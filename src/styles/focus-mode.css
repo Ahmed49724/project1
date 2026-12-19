@@ -1,0 +1,376 @@
+/* ============================================================
+   FOCUS MODE — see src/scripts/focus-mode.js
+   Rule of thumb: the word the child reads takes 40–60% of the
+   screen; nothing on screen needs reading English; no scrolling.
+   ============================================================ */
+
+body.jf-focus-open { overflow: hidden; }
+
+/* Floating helpers would sit on top of the stage. */
+body.jf-focus-open #break-fab,
+body.jf-focus-open #reading-check-btns { display: none !important; }
+
+.sr-playing.jf-focus {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(6px, 1.6vmin, 16px);
+  padding: clamp(10px, 2.5vmin, 28px);
+  padding-top: max(clamp(10px, 2.5vmin, 28px), env(safe-area-inset-top));
+  padding-bottom: max(clamp(10px, 2.5vmin, 28px), env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f7f5ff 65%, #efebff 100%);
+  box-sizing: border-box;
+}
+[data-theme="dark"] .sr-playing.jf-focus {
+  background: radial-gradient(circle at 50% 40%, #1e1b4b 0%, #111827 100%);
+}
+
+/* The old HUD (WORD / SCORE / LEVEL) and the old answer buttons are replaced. */
+.sr-playing.jf-focus .sr-hud,
+.sr-playing.jf-focus .sr-answer-btns { display: none !important; }
+
+/* Countdown: gone on Easy, calm single colour elsewhere */
+.sr-playing.jf-focus.jf-no-timer .sr-timer-bar { display: none !important; }
+.sr-playing.jf-focus .sr-timer-bar {
+  max-width: 720px; width: 100%; margin: 0 auto;
+  height: 8px; background: #ede9fe; border: 0;
+}
+.sr-playing.jf-focus .sr-timer-fill { background: #a78bfa !important; }
+
+/* ---------- top bar: ✕ · dots · 🔊 ---------- */
+.jf-focus-bar, .jf-child, .jf-adult { display: none; }
+.sr-playing.jf-focus .jf-focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.jf-focus-btn {
+  flex: 0 0 auto;
+  width: clamp(48px, 8.5vmin, 72px);
+  height: clamp(48px, 8.5vmin, 72px);
+  border-radius: 50%;
+  border: 3px solid #ddd6fe;
+  background: #fff;
+  font-size: clamp(20px, 4vmin, 32px);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, .12);
+}
+.jf-focus-listen { border-color: #7c3aed; }
+.jf-focus-btn:active { transform: scale(.94); }
+
+.jf-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.4vmin, 12px); }
+.jf-dot {
+  width: clamp(12px, 2.4vmin, 20px);
+  height: clamp(12px, 2.4vmin, 20px);
+  border-radius: 50%;
+  background: #e5e1f8;
+  transition: transform .2s, background .2s;
+}
+.jf-dot.is-now { background: #a78bfa; transform: scale(1.3); }
+.jf-dot.is-ok { background: #10b981; }
+.jf-dot.is-again { background: #f59e0b; }
+
+/* ---------- the word ---------- */
+.sr-playing.jf-focus .sr-word-display {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0 2vw;
+  font-size: clamp(88px, 24vmin, 300px) !important;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #1e1b4b;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  white-space: nowrap;
+  transition: color .2s;
+}
+[data-theme="dark"] .sr-playing.jf-focus .sr-word-display { color: #f5f3ff; }
+.sr-playing.jf-focus.jf-judged-ok .sr-word-display { color: #059669; }
+.sr-playing.jf-focus.jf-judged-again .sr-word-display { color: #d97706; }
+
+/* ---------- child zone: 🎤 + hint ---------- */
+.sr-playing.jf-focus .jf-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.jf-mic {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: clamp(60px, 11vmin, 96px);
+  padding: 0 clamp(22px, 5vmin, 44px);
+  border-radius: 999px;
+  border: 0;
+  background: #7c3aed;
+  color: #fff;
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(20px, 4vmin, 32px);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, .3);
+}
+.jf-mic-icon { font-size: 1.2em; }
+.jf-mic.is-recording { background: #dc2626; animation: jf-pulse 1s ease-in-out infinite; }
+@keyframes jf-pulse { 50% { box-shadow: 0 0 0 14px rgba(220, 38, 38, .15); } }
+.jf-hint {
+  min-height: 1.6em;
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(15px, 2.8vmin, 22px);
+  font-weight: 700;
+  color: #6b7280;
+  text-align: center;
+}
+.jf-hint.is-ok { color: #059669; }
+.jf-hint.is-again { color: #b45309; }
+.jf-hint.is-warn { color: #dc2626; }
+
+/* ---------- adult zone: ✓ / ✗ (smaller, set apart) ---------- */
+.sr-playing.jf-focus .jf-adult {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: clamp(6px, 1.4vmin, 12px);
+  border-top: 2px dashed #e5e1f8;
+}
+.jf-adult-label {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(12px, 2vmin, 15px);
+  font-weight: 800;
+  color: #9ca3af;
+}
+.jf-adult-row { display: flex; gap: clamp(10px, 2vmin, 18px); }
+.jf-judge {
+  min-width: clamp(120px, 20vmin, 200px);
+  min-height: clamp(48px, 8vmin, 68px);
+  border-radius: 16px;
+  border: 0;
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(18px, 3.2vmin, 26px);
+  font-weight: 900;
+  color: #fff;
+  cursor: pointer;
+}
+.jf-judge-yes { background: #10b981; }
+.jf-judge-no { background: #f59e0b; }
+.jf-judge:disabled { opacity: .5; cursor: default; }
+
+/* ---------- auto correction (🤖): no adult buttons ---------- */
+.sr-playing.jf-focus.jf-auto .jf-adult { display: none; }
+.jf-mic.is-thinking { background: #a78bfa; }
+.jf-mic:disabled { opacity: .55; cursor: default; animation: none; }
+.sr-playing.jf-focus.jf-auto .jf-hint { font-size: clamp(17px, 3.2vmin, 26px); }
+
+/* ============================================================
+   GAME FOCUS (game-focus.js) — every game fills the screen
+   ============================================================ */
+/* The fitted game is positioned and scaled by game-focus.js. */
+.fs-section-active.gf-fitted { display: block !important; }
+.fs-section-active.gf-fitted > .fs-content-wrapper { will-change: transform; }
+
+/* One task on screen: English instruction lines go away (the «!» help button keeps them for the teacher). */
+.fs-section-active .puzzle-xo-hint,
+.fs-section-active .fs-content-wrapper > div[style*="text-muted"],
+.fs-section-active .hero-tap-hint,
+.fs-section-active .sound-card-hint { display: none !important; }
+
+/* 🎯 start button on the letter page */
+.gf-start {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #6d28d9;
+  color: #fff;
+  font: 800 1.15rem/1 'Tajawal', sans-serif;
+  box-shadow: 0 10px 26px rgba(76, 29, 149, 0.35);
+  cursor: pointer;
+}
+.gf-start.is-shown { display: inline-flex; }
+.gf-start:hover { background: #5b21b6; }
+.gf-start:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .gf-start { bottom: 12px; padding: 12px 18px; font-size: 1rem; }
+}
+
+/* ============================================================
+   TEACHER VOICE (teacher-voice.js)
+   ============================================================ */
+.jv-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100200;
+  display: none;
+  align-items: center;
+  gap: 14px;
+  direction: rtl;
+  padding: 10px 16px;
+  background: #fff;
+  color: #1f2937;
+  font-family: 'Tajawal', sans-serif;
+  border-top: 4px solid #7c3aed;
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25);
+}
+.jv-panel.is-open { display: flex; }
+.jv-info { display: flex; flex-direction: column; gap: 2px; min-width: 150px; }
+.jv-title { font-weight: 800; font-size: 1rem; color: #5b21b6; white-space: nowrap; }
+.jv-count { font-weight: 600; font-size: 0.85rem; color: #6b7280; }
+.jv-note { font-size: 0.85rem; color: #6b7280; }
+.jv-note.is-ok { color: #047857; font-weight: 700; }
+.jv-note.is-warn { color: #b45309; font-weight: 700; }
+.jv-note.is-rec { color: #b91c1c; font-weight: 700; }
+.jv-target {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #f5f3ff;
+  text-align: center;
+  font: 700 2rem/1.5 'Amiri', 'Noto Naskh Arabic', serif;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jv-target.is-empty { font: 600 1rem/3 'Tajawal', sans-serif; color: #6b7280; }
+.jv-target.is-saved { background: #ecfdf5; box-shadow: inset 0 0 0 2px #10b981; }
+.jv-row { display: flex; gap: 8px; }
+.jv-btn {
+  border: 0;
+  border-radius: 12px;
+  min-width: 52px;
+  padding: 14px 14px;
+  font: 800 1rem/1 'Tajawal', sans-serif;
+  background: #ede9fe;
+  color: #4c1d95;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jv-btn.jv-rec { background: #dc2626; color: #fff; min-width: 110px; }
+.jv-btn.jv-rec.is-recording { animation: jvPulse 1s ease-in-out infinite; }
+.jv-btn:disabled { opacity: 0.4; cursor: default; }
+.jv-close {
+  border: 0; background: #f3f4f6; color: #374151;
+  width: 40px; height: 40px; border-radius: 50%; font-size: 1.05rem; cursor: pointer; flex: none;
+}
+@keyframes jvPulse { 50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.18); } }
+@media (max-width: 700px) {
+  .jv-panel { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  .jv-info { order: 1; flex: 1; min-width: 0; }
+  .jv-close { order: 2; }
+  .jv-target { order: 3; flex-basis: 100%; font-size: 1.7rem; }
+  .jv-row { order: 4; flex-basis: 100%; }
+  .jv-row .jv-btn { flex: 1; }
+}
+/* the floating 🎯 button would sit on the bar */
+body.jv-mode .gf-start { bottom: 96px; }
+
+/* Recording mode: the game words look tappable */
+body.jv-mode .step-section,
+body.jv-mode .letter-hero { cursor: crosshair; }
+
+/* ============================================================
+   STAGES (stages.js) — المد / التنوين / السكون / الشدة in 3 steps
+   ============================================================ */
+.stage-hidden { display: none !important; }
+.stage-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  direction: rtl;
+  margin: 34px auto 14px;
+  max-width: 1200px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: #f5f3ff;
+  color: #3b0764;
+  font-family: 'Tajawal', sans-serif;
+}
+.stage-step:first-child { margin-top: 6px; }
+.stage-step-num {
+  flex: none;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #6d28d9; color: #fff; font-weight: 900; font-size: 1.5rem;
+}
+.stage-step-text { display: flex; flex-direction: column; gap: 2px; }
+.stage-step-text b { font-size: 1.35rem; }
+.stage-step-text small { font-size: 0.95rem; color: #6b21a8; opacity: 0.85; }
+[data-theme="dark"] .stage-step, [data-theme="space"] .stage-step { background: rgba(139, 92, 246, 0.16); color: #ede9fe; }
+[data-theme="dark"] .stage-step-text small, [data-theme="space"] .stage-step-text small { color: #ddd6fe; }
+.stage-title-en { font-size: 0.6em; font-weight: 600; opacity: 0.6; margin-inline-start: 6px; }
+
+/* ---------- Tricky cups: read the one word first ---------- */
+.tc-reveal-one .tc-cup:not(.tc-cup-target) .tc-word-under { visibility: hidden; }
+.tc-reveal-one .tc-cup-target .tc-word-under { font-size: 2.1rem !important; font-weight: 700; padding: 6px 16px !important; }
+.tc-ready-btn { font-size: 1.15rem; padding: 14px 26px; animation: tcReadyIn .35s ease both; }
+@keyframes tcReadyIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+  .tc-reveal-one .tc-cup-target .tc-word-under { font-size: 1.45rem !important; padding: 4px 8px !important; }
+}
+
+/* ── Cups: 2-cup starter level, level-change toast ───────────────── */
+.tc-level-grid.has-starter { grid-template-columns: repeat(4, 1fr); max-width: 680px; }
+.tc-playing { position: relative; }
+.tc-level-toast {
+  position: absolute; inset-inline: 0; top: 6px; margin: 0 auto; width: max-content; max-width: 92%;
+  z-index: 5; padding: 8px 18px; border-radius: 999px;
+  background: #047857; color: #fff; font: 700 1rem/1.4 'Tajawal', sans-serif;
+  box-shadow: 0 8px 22px rgba(4, 120, 87, .28);
+  opacity: 0; transform: translateY(-8px) scale(.96); pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.tc-level-toast.is-on { opacity: 1; transform: none; }
+
+/* ── «📋 For the teacher» review line (speed results, cups) ───────── */
+.jm-review {
+  width: 100%; max-width: 520px; margin: 14px auto 0; padding: 10px 14px;
+  border-radius: 14px; border: 1.5px dashed #f59e0b; background: #fffbeb; color: #78350f;
+  font-family: 'Tajawal', sans-serif; text-align: start;
+}
+.jm-review.is-clean { border-color: #34d399; background: #ecfdf5; color: #065f46; }
+.jm-review-head { font-weight: 700; font-size: .95rem; }
+.jm-review-words { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.jm-review-words:empty { display: none; }
+.jm-review-word {
+  padding: 2px 12px; border-radius: 999px; background: #fff; border: 1px solid #fcd34d;
+  font: 700 1.25rem/1.6 'Noto Naskh Arabic', serif; color: #1f2937;
+}
+[data-theme="dark"] .jm-review, .fs-section-active .jm-review { background: rgba(245, 158, 11, .12); color: #fde68a; }
+[data-theme="dark"] .jm-review.is-clean, .fs-section-active .jm-review.is-clean { background: rgba(52, 211, 153, .12); color: #a7f3d0; }
+[data-theme="dark"] .jm-review-word, .fs-section-active .jm-review-word { background: rgba(255, 255, 255, .08); color: #f9fafb; border-color: rgba(252, 211, 77, .5); }
+
+.ar-only { display: none; }
+@media (max-width: 600px) {
+  .tc-level-grid.has-starter { grid-template-columns: 1fr; }
+  /* Phone: bilingual labels show only the Arabic half; English stays for the teacher on desktop. */
+  .en-part { display: none; }
+  .ar-only { display: inline; }
+}
+/* Mixed Arabic/English and Arabic/number lines take their direction from the Arabic, not the page. */
+.bi-label, .tc-level-info, .sr-level-info, .tc-best, .sr-best, .tc-start-sub, .sr-start-sub { unicode-bidi: plaintext; }
+.jm-review { direction: rtl; }
+@media (prefers-reduced-motion: reduce) {
+  .tc-level-toast { transition: none; }
+}

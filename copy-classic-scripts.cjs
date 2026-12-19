@@ -16,13 +16,13 @@ function copyFiles(sourceDir, targetDir, files) {
 copyFiles(
   path.join(root, 'src', 'scripts'),
   path.join(root, 'dist', 'src', 'scripts'),
-  ['i18n.js', 'auth-session.js', 'main.js', 'space-bg.js', 'verb-lab.js'],
+  ['i18n.js', 'auth-session.js', 'main.js', 'space-bg.js', 'verb-lab.js', 'focus-mode.js', 'game-focus.js', 'teacher-voice.js', 'read-card.js', 'stages.js', 'ui-polish.js', 'game-icons.js', 'bilingual-labels.js'],
 );
 
 copyFiles(
   path.join(root, 'src', 'styles'),
   path.join(root, 'dist', 'src', 'styles'),
-  ['main.css', 'space-bg.css', 'verb-lab.css'],
+  ['main.css', 'space-bg.css', 'verb-lab.css', 'focus-mode.css', 'read-card.css', 'masterpiece.css', 'game-icons.css'],
 );
 
 console.log('Copied classic browser assets to dist/src');

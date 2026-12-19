@@ -1,0 +1,433 @@
+/* ============================================================
+   READ CARD — Jigsaw Puzzle Spelling & Magnetic Word Assembly
+   ------------------------------------------------------------
+   Pedagogical metaphor:
+     • Each letter + haraka is a car motor / jigsaw puzzle piece.
+     • On screen, multi-letter words open as separate interlocking
+       jigsaw puzzle pieces so the child can sound out piece by piece
+       (e.g. «أَ» … «أَ»).
+     • When the teacher taps «✓ صح» (or «ركّب البازل»), the jigsaw
+       pieces magnetically snap & lock together («مسكوا في بعض»)
+       and reveal the unified connected Arabic word!
+
+   API: JameaReadCard.open({ word, team, pieces, wheelNumber, puzzle })
+        → Promise<true | false | null>
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const RECORD_MAX_MS = 7000;
+  const PRAISE = ['أحسنت! اتجمعت الكلمة', 'ممتاز! ركّبت الكلمة صح', 'برافو! قراءة رائعة', 'رائع! قطع البازل اتجمعت'];
+  const AGAIN = ['نجرّبها مرة تانية بهدوء', 'قربت! نتهجّى كل قطعة لوحدها'];
+  const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+  let root = null;
+  let session = null; // { word, units, assembled, resolve, rec, url, audio, done }
+
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const toAr = n => String(n).replace(/\d/g, d => AR_DIGITS[Number(d)]);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  function el(tag, cls, html) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  // Letters with their harakat: «بَابٌ» → ['بَ', 'ا', 'بٌ'], «أَأَ» → ['أَ', 'أَ']
+  function graphemes(word) {
+    const out = [];
+    for (const ch of String(word || '')) {
+      if (/[\u064B-\u0655\u0670]/.test(ch) && out.length) out[out.length - 1] += ch;
+      else if (ch === 'ـ' || /\s/.test(ch)) continue;
+      else out.push(ch);
+    }
+    return out;
+  }
+
+  function resolveUnits(word, explicitPieces) {
+    if (Array.isArray(explicitPieces)) {
+      const cleaned = explicitPieces
+        .map(p => String(p || '').replace(/ـ/g, '').trim())
+        .filter(Boolean);
+      if (cleaned.length >= 2) return cleaned;
+    }
+    return graphemes(word);
+  }
+
+  /* ---------- Motor cue (إشارة الموتور): which way the mouth moves ---------- */
+  // The first haraka in the piece decides: fatha ↑ (open), kasra ↓ (down), damma ◯ (round lips).
+  const MOTORS = {
+    fatha: { label: 'فتحة: افتح فمك لفوق', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>' },
+    kasra: { label: 'كسرة: انزل بفكّك لتحت', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>' },
+    damma: { label: 'ضمة: ضمّ شفايفك', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="6.5"/></svg>' }
+  };
+  function motorOf(unit) {
+    const m = String(unit || '').match(/[\u064B-\u0650]/);
+    if (!m) return /^[اىآ]$/.test(unit) ? 'fatha' : '';
+    return { '\u064B': 'fatha', '\u064E': 'fatha', '\u0650': 'kasra', '\u064D': 'kasra', '\u064F': 'damma', '\u064C': 'damma' }[m[0]];
+  }
+
+  // Letters that never join the letter after them, so a partial word needs no «ـ».
+  const NON_CONNECTORS = 'اأإآدذرزوؤءةى';
+  function partialText(units, count) {
+    const text = units.slice(0, count).join('');
+    const base = text.replace(/[\u064B-\u0655\u0670]/g, '');
+    return NON_CONNECTORS.includes(base.slice(-1)) ? text : text + 'ـ';
+  }
+
+  function playSnapSound() {
+    try {
+      if (typeof window.playToneEnhanced === 'function') {
+        window.playToneEnhanced(523, 'triangle', 0.09, 0.12);
+        setTimeout(() => window.playToneEnhanced(784, 'sine', 0.14, 0.14), 95);
+      } else if (typeof window.playTone === 'function') {
+        window.playTone(620, 'triangle', 0.1, 0.1);
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- Build Overlay DOM ---------- */
+  function build() {
+    if (root) return root;
+    root = el('div', 'jr-overlay');
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'استهجِ واقرأ الكلمة');
+
+    const micSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4M8 21h8"/></svg>';
+
+    root.innerHTML =
+      '<div class="jr-top">' +
+        '<div class="jr-badges">' +
+          '<span class="jr-wheel-badge"></span>' +
+          '<span class="jr-team"></span>' +
+        '</div>' +
+        '<button type="button" class="jr-icon jr-close" aria-label="إغلاق">✕</button>' +
+      '</div>' +
+      '<div class="jr-stage">' +
+        '<div class="jr-word" dir="rtl" lang="ar" hidden></div>' +
+        '<div class="jr-puzzle-area" dir="rtl" lang="ar" hidden>' +
+          '<div class="jr-puzzle-row"></div>' +
+          '<div class="jr-joined-word"></div>' +
+        '</div>' +
+        '<div class="jr-tools">' +
+          '<button type="button" class="jr-pill jr-split">ركّب البازل</button>' +
+          '<button type="button" class="jr-pill jr-model">اسمع النطق</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="jr-child">' +
+        '<button type="button" class="jr-mic"><span class="jr-mic-icon" aria-hidden="true">' + micSvg + '</span><span class="jr-mic-label">اقرأ</span></button>' +
+        '<button type="button" class="jr-pill jr-replay">اسمع صوتك</button>' +
+        '<div class="jr-hint" aria-live="polite"></div>' +
+      '</div>' +
+      '<div class="jr-adult">' +
+        '<span class="jr-adult-label">للمعلم</span>' +
+        '<button type="button" class="jr-judge jr-yes">✓ صح (ركّب الكلمة)</button>' +
+        '<button type="button" class="jr-judge jr-no">↺ مرة تانية</button>' +
+      '</div>' +
+      '<div class="jr-burst" aria-hidden="true"></div>';
+
+    document.body.appendChild(root);
+
+    const on = (sel, fn) => root.querySelector(sel).addEventListener('click', e => { e.stopPropagation(); fn(); });
+    on('.jr-close', () => finish(null));
+    on('.jr-mic', () => (session && session.rec ? stopRecording() : startRecording()));
+    on('.jr-replay', replay);
+    on('.jr-split', toggleAssemble);
+    on('.jr-model', playModel);
+    on('.jr-yes', () => finish(true));
+    on('.jr-no', () => finish(false));
+    root.addEventListener('keydown', e => { if (e.key === 'Escape') finish(null); });
+    return root;
+  }
+
+  function setHint(text, kind) {
+    const h = root.querySelector('.jr-hint');
+    h.textContent = text || '';
+    h.className = 'jr-hint' + (kind ? ' is-' + kind : '');
+  }
+
+  function renderStage() {
+    if (!session) return;
+    const plainWord = root.querySelector('.jr-word');
+    const puzzleArea = root.querySelector('.jr-puzzle-area');
+    const puzzleRow = root.querySelector('.jr-puzzle-row');
+    const splitBtn = root.querySelector('.jr-split');
+
+    const isMulti = session.units.length >= 2;
+    if (!isMulti) {
+      // Single letter/sound (e.g. «أَ»): show big clear word
+      puzzleArea.hidden = true;
+      plainWord.hidden = false;
+      plainWord.textContent = session.word;
+      plainWord.style.setProperty('--jr-len', '3');
+      splitBtn.hidden = true;
+      return;
+    }
+
+    plainWord.hidden = true;
+    puzzleArea.hidden = false;
+    splitBtn.hidden = false;
+
+    puzzleRow.style.setProperty('--pz-count', String(Math.max(2, session.units.length)));
+    puzzleRow.innerHTML = '';
+
+    session.units.forEach((unit, idx) => {
+      const piece = el('div', 'jr-pz-piece');
+      piece.setAttribute('role', 'button');
+      piece.setAttribute('tabindex', '0');
+      piece.setAttribute('aria-label', 'قطعة ' + (idx + 1) + ': ' + unit);
+      const motor = motorOf(unit);
+      const motorHtml = motor
+        ? '<span class="jr-pz-motor is-' + motor + '" role="img" aria-label="' + MOTORS[motor].label + '" title="' + MOTORS[motor].label + '">' + MOTORS[motor].svg + '</span>'
+        : '';
+      piece.innerHTML =
+        '<span class="jr-pz-step">' + toAr(idx + 1) + '</span>' +
+        '<span class="jr-pz-glyph">' + unit + '</span>' + motorHtml;
+      piece.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tapPiece(piece, idx);
+      });
+      piece.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapPiece(piece, idx); }
+      });
+      puzzleRow.appendChild(piece);
+    });
+
+    syncAssembleUI(false);
+  }
+
+  function pointAt(piece, idx) {
+    root.querySelectorAll('.jr-pz-piece').forEach(p => p.classList.remove('is-pointed'));
+    piece.classList.add('is-pointed');
+    try { if (typeof window.playTone === 'function') window.playTone(540 + idx * 70, 'sine', 0.08, 0.06); } catch (err) {}
+    setTimeout(() => piece.classList.remove('is-pointed'), 650);
+  }
+
+  // Tap the pieces in order: 1 then 2 snap together («كَتَـ»), then 3 completes «كَتَبَ».
+  function tapPiece(piece, idx) {
+    if (!session || session.done) return;
+    const s = session;
+    if (s.assembled || idx < s.joined) { pointAt(piece, idx); return; }
+    if (idx > s.joined) {
+      piece.classList.remove('is-wrong');
+      void piece.offsetWidth;
+      piece.classList.add('is-wrong');
+      setTimeout(() => piece.classList.remove('is-wrong'), 450);
+      setHint('ابدأ بالقطعة رقم ' + toAr(s.joined + 1), 'info');
+      return;
+    }
+    s.joined++;
+    pointAt(piece, idx);
+    if (s.joined === s.units.length) {
+      s.assembled = true;
+      syncAssembleUI(true);
+      setHint('اتجمعت! اقرأ الكلمة كلها', 'info');
+      return;
+    }
+    if (s.joined >= 2) setTimeout(playSnapSound, 120);
+    syncAssembleUI(false);
+    setHint('استهجِ القطعة رقم ' + toAr(s.joined + 1) + ' واضغط عليها', 'info');
+  }
+
+  function syncAssembleUI(withSound) {
+    if (!session || !root) return;
+    const s = session;
+    const puzzleArea = root.querySelector('.jr-puzzle-area');
+    const splitBtn = root.querySelector('.jr-split');
+    const partial = !s.assembled && s.joined >= 2;
+    puzzleArea.classList.toggle('is-assembled', !!s.assembled);
+    puzzleArea.classList.toggle('is-partial', partial);
+    root.querySelectorAll('.jr-pz-piece').forEach((p, i) => {
+      p.classList.toggle('is-read', s.assembled || i < s.joined);
+      p.classList.toggle('is-joined', partial && i > 0 && i < s.joined);
+    });
+    root.querySelector('.jr-joined-word').textContent = s.assembled ? s.word : partial ? partialText(s.units, s.joined) : '';
+    splitBtn.textContent = s.assembled ? 'فكّ قطع البازل' : 'ركّب قطع البازل';
+    if (withSound && s.assembled) playSnapSound();
+  }
+
+  function toggleAssemble() {
+    if (!session || session.units.length < 2) return;
+    session.assembled = !session.assembled;
+    session.joined = session.assembled ? session.units.length : 0;
+    syncAssembleUI(true);
+  }
+
+  function hasModel() {
+    return !!(session && window.JameaVoice && window.JameaVoice.has(session.word));
+  }
+  function playModel() {
+    if (!session || !hasModel()) return;
+    window.JameaVoice.play(session.word);
+  }
+
+  /* ---------- Child's Local Voice Recording ---------- */
+  async function startRecording() {
+    if (!session || session.rec || session.done) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      setHint('استهجِ كل قطعة بصوت عالي (الميكروفون غير متاح هنا)', 'info');
+      return;
+    }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { setHint('استهجِ بصوت عالي (نحتاج إذن الميكروفون)', 'info'); return; }
+    if (!session || session.done) { stream.getTracks().forEach(t => t.stop()); return; }
+
+    const chunks = [];
+    const recorder = new MediaRecorder(stream);
+    const mine = session;
+    recorder.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (mine !== session || mine.done || !chunks.length) return;
+      dropAudio();
+      mine.url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
+      root.classList.add('has-voice');
+      setHint('اسمع قراءتك!', 'info');
+      replay();
+    };
+    session.rec = { recorder, stream, timer: setTimeout(stopRecording, RECORD_MAX_MS) };
+    recorder.start();
+    setMic('recording');
+    setHint('بسمعك… استهجِ القطع واقرأ الكلمة', 'rec');
+  }
+
+  function stopRecording() {
+    if (!session || !session.rec) return;
+    const r = session.rec; session.rec = null;
+    clearTimeout(r.timer);
+    try { if (r.recorder.state !== 'inactive') r.recorder.stop(); } catch (e) {}
+    setMic('idle');
+  }
+
+  function cancelRecording() {
+    if (!session || !session.rec) return;
+    const r = session.rec; session.rec = null;
+    clearTimeout(r.timer);
+    try { r.recorder.onstop = null; if (r.recorder.state !== 'inactive') r.recorder.stop(); } catch (e) {}
+    try { r.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    setMic('idle');
+  }
+
+  function replay() {
+    if (!session || !session.url) return;
+    try { if (session.audio) session.audio.pause(); } catch (e) {}
+    session.audio = new Audio(session.url);
+    session.audio.play().catch(() => {});
+  }
+
+  function dropAudio() {
+    if (!session) return;
+    try { if (session.audio) session.audio.pause(); } catch (e) {}
+    if (session.url) URL.revokeObjectURL(session.url);
+    session.audio = null;
+    session.url = null;
+  }
+
+  function setMic(state) {
+    const m = root.querySelector('.jr-mic');
+    m.classList.toggle('is-recording', state === 'recording');
+    m.querySelector('.jr-mic-label').textContent = state === 'recording' ? 'خلّصت' : (root.classList.contains('has-voice') ? 'اقرأ تاني' : 'اقرأ');
+  }
+
+  /* ---------- Verdict & Snap-Together Celebration ---------- */
+  function burst() {
+    const b = root.querySelector('.jr-burst');
+    b.innerHTML = '';
+    for (let i = 0; i < 14; i++) {
+      const s = el('span', 'jr-star', '★');
+      const a = (Math.PI * 2 * i) / 14;
+      s.style.setProperty('--dx', Math.round(Math.cos(a) * (120 + Math.random() * 120)) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(a) * (90 + Math.random() * 110)) + 'px');
+      b.appendChild(s);
+    }
+  }
+
+  async function finish(correct) {
+    if (!session || session.done) return;
+    const s = session;
+    s.done = true;
+    cancelRecording();
+
+    if (correct === true) {
+      // Snap the puzzle pieces together first so the child watches them lock into the word!
+      if (s.units.length >= 2 && !s.assembled) {
+        s.assembled = true;
+        syncAssembleUI(true);
+      }
+      root.classList.add('is-ok');
+      setHint(pick(PRAISE), 'ok');
+      burst();
+      try { window.playMatchPro ? window.playMatchPro() : playSnapSound(); } catch (e) {}
+      try { window.addStars && window.addStars(1); } catch (e) {}
+      await wait(s.units.length >= 2 ? 1650 : 1100);
+    } else if (correct === false) {
+      if (s.units.length >= 2 && (s.assembled || s.joined)) {
+        s.assembled = false;
+        s.joined = 0;
+        syncAssembleUI(false);
+      }
+      root.classList.add('is-again');
+      setHint(pick(AGAIN), 'again');
+      if (hasModel()) { await window.JameaVoice.play(s.word); await wait(300); }
+      else await wait(1350);
+    }
+
+    dropAudio();
+    root.classList.remove('is-open', 'is-ok', 'is-again', 'has-voice');
+    document.documentElement.classList.remove('jr-open');
+    session = null;
+    s.resolve(correct === true ? true : correct === false ? false : null);
+  }
+
+  /* ---------- Open Full-Screen Puzzle Read Card ---------- */
+  function open(opts) {
+    const word = String((opts && opts.word) || '').replace(/ـ/g, '').trim();
+    if (!word) return Promise.resolve(true);
+    build();
+    if (session) finish(null);
+
+    const units = resolveUnits(word, opts && opts.pieces);
+
+    return new Promise(resolve => {
+      session = {
+        word,
+        units,
+        assembled: false,
+        joined: 0,
+        resolve,
+        rec: null,
+        url: null,
+        audio: null,
+        done: false
+      };
+      root.classList.remove('is-ok', 'is-again', 'has-voice');
+
+      const team = opts && opts.team;
+      const t = root.querySelector('.jr-team');
+      t.textContent = team === 'x' ? 'دور فريق X' : team === 'o' ? 'دور فريق O' : '';
+      t.className = 'jr-team' + (team ? ' is-' + team : '');
+
+      const wb = root.querySelector('.jr-wheel-badge');
+      wb.textContent = (opts && opts.wheelNumber)
+        ? 'العجلة: رقم ' + opts.wheelNumber + ' · استهجِ القطع واقرأ'
+        : '';
+
+      const yesBtn = root.querySelector('.jr-yes');
+      yesBtn.textContent = units.length >= 2 ? '✓ صح (ركّب الكلمة)' : '✓ صح';
+
+      root.querySelector('.jr-model').hidden = !hasModel();
+      renderStage();
+      setMic('idle');
+      setHint(units.length >= 2 ? 'استهجِ القطعة رقم ١ واضغط عليها، وبعدين اللي بعدها' : '');
+      root.classList.add('is-open');
+      document.documentElement.classList.add('jr-open');
+      root.querySelector('.jr-mic').focus({ preventScroll: true });
+    });
+  }
+
+  window.JameaReadCard = { open, graphemes, isOpen: () => !!session, _finish: finish };
+})();

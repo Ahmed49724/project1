@@ -1112,7 +1112,7 @@
       display: flex; align-items: center; gap: 20px;
       background: var(--surface); border-radius: 15px; padding: 20px;
       margin-bottom: 25px; box-shadow: var(--shadow);
-      direction: ltr; text-align: left; transition: all 0.3s;
+      text-align: start; transition: all 0.3s; /* direction follows the rule text (dir="auto") */
     }
     [data-theme="dark"] .rule-card { background: var(--surface2); }
     .rule-icon {
@@ -1125,7 +1125,11 @@
       margin-bottom: 5px;
     }
     .rule-desc {
-      font-family: sans-serif; font-size: 1rem; line-height: 1.5; color: var(--text-muted);
+      font-family: 'Tajawal', sans-serif; font-size: 1.05rem; line-height: 1.7; color: var(--text-muted);
+    }
+    @media (max-width: 600px) {
+      .rule-card { gap: 12px; padding: 16px; }
+      .rule-icon { width: 46px; height: 46px; font-size: 1.9rem; }
     }
 
     /* ============================================================
@@ -10553,3 +10557,24 @@ html.has-fs-section body {
   .qtool-word { font-size: clamp(1.7rem, 6.5vw, 2.2rem); }
   .qtool-example { font-size: 1rem; }
 }
+
+/* Quran puzzle: pieces hold whole words, not single letters, so they size to the word. */
+#quran-pieces-area .wb-piece,
+#quran-target-area .wb-piece {
+  width: auto !important;
+  min-width: clamp(64px, 14vw, 96px);
+  height: auto !important;
+  min-height: clamp(64px, 13vw, 88px);
+  padding: 8px clamp(14px, 3vw, 24px);
+  font-size: clamp(1.8rem, 5vw, 2.6rem) !important;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Teacher tool: +1000 stars */
+.dropdown-item.t-teacher-stars i,
+.tool-btn.t-teacher-stars i { color: #f59e0b; }
+.dropdown-item.t-teacher-ai i,
+.tool-btn.t-teacher-ai i { color: #7c3aed; }
+.dropdown-item.t-teacher-voice i,
+.tool-btn.t-teacher-voice i { color: #dc2626; }

@@ -1,0 +1,4 @@
+Animated game icons in this folder are Noto Animated Emoji by Google,
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Source: https://googlefonts.github.io/noto-emoji-animation/
+Files were downloaded unchanged and renamed by game (car.json = U+1F697, …).

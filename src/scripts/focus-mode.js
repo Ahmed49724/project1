@@ -1,0 +1,504 @@
+/* ============================================================
+   FOCUS MODE — one task, one big word, the whole screen
+   ------------------------------------------------------------
+   For children aged 5–8. While ⚡ Speed Reading runs, the game
+   becomes a full-screen stage:
+
+     • the word fills about half the screen;
+     • progress is 10 dots (no English HUD, no score mid-round);
+     • no countdown: the child reads at their own pace;
+     • the child taps 🎤 and reads aloud.
+
+   Two ways to check the reading:
+
+   1. AUTO (🤖) — speech recognition hears the child and the word is
+      corrected automatically: right → green, next word; not heard right →
+      the child hears the correct reading and tries again (2 tries), then
+      the word is marked "again" (orange, never red) and the game moves on.
+      This sends the child's voice to the browser's speech service (Google
+      in Chrome), so it is OFF until a parent/teacher turns it on for this
+      student after the parent's consent.
+
+   2. ADULT — without consent (or where the browser has no speech
+      recognition), the child hears their own recording and the teacher or
+      parent taps ✓ / ✗. Recordings never leave the device in this mode.
+
+   It wraps the game's own functions; the game logic is unchanged.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const RECORD_MAX_MS = 6000;
+  const AUTO_TRIES = 2;
+  const AI_CONSENT_PREFIX = 'jamea_ai_voice_consent_';
+
+  let activeEl = null;
+  let results = [];          // per word: true / false / undefined
+  let busy = false;          // a judgement is being shown / model audio is playing
+  let tries = 0;             // auto mode: failed tries on the current word
+  let rec = null;            // { recorder, stream, recognition, timer, chunks, auto }
+
+  /* ---------- game state (main.js top-level `let`, shared by name) ---------- */
+  function sr() {
+    // eslint-disable-next-line no-undef
+    return typeof _srState !== 'undefined' ? _srState : null;
+  }
+  function currentWord() {
+    const s = sr();
+    return s && s.words ? (s.words[s.currentIdx] || '') : '';
+  }
+  function studentKey() {
+    return AI_CONSENT_PREFIX + (window.studentCode || 'guest');
+  }
+  function aiConsented() {
+    try { return localStorage.getItem(studentKey()) === 'yes'; } catch (e) { return false; }
+  }
+  function speechRecognitionCtor() {
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+  function autoMode() {
+    return aiConsented() && !!speechRecognitionCtor();
+  }
+  function toast(msg) {
+    if (typeof window.showToast === 'function') window.showToast(msg);
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---------- model pronunciation ---------- */
+  // Real recordings win: window.JAMEA_WORD_AUDIO = { 'بَابٌ': '/audio/bab.mp3', ... }
+  // Until they exist, the browser's Arabic voice is a stand-in (quality varies by device).
+  function arabicVoice() {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => /^ar(-|_|$)/i.test(v.lang)) || null;
+  }
+  function playModel(word) {
+    return new Promise(resolve => {
+      let finished = false;
+      const done = () => { if (!finished) { finished = true; resolve(); } };
+      // 1) the teacher's own recording (teacher-voice.js)
+      if (window.JameaVoice && window.JameaVoice.has(word)) {
+        window.JameaVoice.play(word).then(done, done);
+        setTimeout(done, 6000);
+        return;
+      }
+      const url = window.JAMEA_WORD_AUDIO && window.JAMEA_WORD_AUDIO[word];
+      if (url) {
+        const a = new Audio(url);
+        a.onended = done; a.onerror = done;
+        a.play().catch(done);
+        setTimeout(done, 4000);
+        return;
+      }
+      const voice = arabicVoice();
+      if (!voice || !word) { done(); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.voice = voice; u.lang = voice.lang; u.rate = 0.8;
+        u.onend = done; u.onerror = done;
+        window.speechSynthesis.speak(u);
+        setTimeout(done, 3000);
+      } catch (e) { done(); }
+    });
+  }
+  if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
+
+  function playTone(ok) {
+    try {
+      if (ok && typeof window.playMatchPro === 'function') window.playMatchPro();
+      else if (typeof window.playToneEnhanced === 'function') window.playToneEnhanced(ok ? 880 : 360, 'triangle', 0.15, 0.08);
+    } catch (e) {}
+  }
+
+  /* ---------- does what was heard match the word? ---------- */
+  function normalizeArabic(s) {
+    return (s || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')   // harakat, dagger alef, tatweel
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[^\u0621-\u064A\s]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function editDistance(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+    }
+    return d[a.length][b.length];
+  }
+  // Speech recognition writes words without harakat and sometimes drops or swaps a
+  // letter in a child's voice, so a near match (1 letter off) counts — but only for long
+  // words (6+ letters). Short words stay exact: «احمر» must not pass for «احمد»
+  // (د/ر is exactly the kind of mix-up we want to catch).
+  function judgeHeard(alternatives, word) {
+    const target = normalizeArabic(word).replace(/\s/g, '');
+    const heard = alternatives.map(a => normalizeArabic(a)).filter(Boolean);
+    const candidates = [];
+    heard.forEach(h => { candidates.push(h.replace(/\s/g, '')); h.split(' ').forEach(w => candidates.push(w)); });
+    const ok = !!target && candidates.some(c =>
+      c === target || (target.length >= 6 && editDistance(c, target) <= 1)
+    );
+    return { ok, heard: heard[0] || '' };
+  }
+
+  /* ---------- UI ---------- */
+  function el(tag, cls, html) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function buildStage(playing) {
+    if (playing.querySelector('.jf-focus-bar')) return;
+
+    const bar = el('div', 'jf-focus-bar');
+    const close = el('button', 'jf-focus-btn jf-focus-close', '✕');
+    close.type = 'button'; close.setAttribute('aria-label', 'إغلاق');
+    close.addEventListener('click', e => { e.stopPropagation(); quit(); });
+    const dots = el('div', 'jf-dots'); dots.setAttribute('aria-hidden', 'true');
+    const listen = el('button', 'jf-focus-btn jf-focus-listen', '🔊');
+    listen.type = 'button'; listen.setAttribute('aria-label', 'استمع');
+    listen.addEventListener('click', e => { e.stopPropagation(); playModel(currentWord()); });
+    bar.append(close, dots, listen);
+    playing.insertBefore(bar, playing.firstChild);
+
+    // Child zone: 🎤 + feedback line
+    const child = el('div', 'jf-child');
+    const mic = el('button', 'jf-mic', '<span class="jf-mic-icon">🎤</span><span class="jf-mic-label">سجّل</span>');
+    mic.type = 'button';
+    mic.addEventListener('click', e => { e.stopPropagation(); rec ? stopRecording() : startRecording(); });
+    const hint = el('div', 'jf-hint');
+    child.append(mic, hint);
+
+    // Adult zone (only without auto correction)
+    const adult = el('div', 'jf-adult');
+    adult.append(el('div', 'jf-adult-label', 'للمعلم / ولي الأمر'));
+    const row = el('div', 'jf-adult-row');
+    const yes = el('button', 'jf-judge jf-judge-yes', '✓ صح');
+    const no = el('button', 'jf-judge jf-judge-no', '✗ لسه');
+    yes.type = no.type = 'button';
+    yes.addEventListener('click', e => { e.stopPropagation(); finishWord(true); });
+    no.addEventListener('click', e => { e.stopPropagation(); finishWord(false); });
+    row.append(yes, no);
+    adult.append(row);
+
+    const answers = playing.querySelector('.sr-answer-btns');
+    playing.insertBefore(child, answers || null);
+    playing.insertBefore(adult, answers || null);
+  }
+
+  function renderDots() {
+    if (!activeEl) return;
+    const s = sr();
+    const box = activeEl.querySelector('.jf-dots');
+    if (!s || !box) return;
+    const n = s.words.length;
+    if (box.children.length !== n) box.innerHTML = '<span class="jf-dot"></span>'.repeat(n);
+    [...box.children].forEach((d, i) => {
+      d.className = 'jf-dot' +
+        (i === s.currentIdx ? ' is-now' : '') +
+        (results[i] === true ? ' is-ok' : results[i] === false ? ' is-again' : '');
+    });
+  }
+
+  function setHint(text, kind) {
+    const h = activeEl && activeEl.querySelector('.jf-hint');
+    if (!h) return;
+    h.textContent = text || '';
+    h.className = 'jf-hint' + (kind ? ' is-' + kind : '');
+  }
+
+  function setMicState(state) {
+    const m = activeEl && activeEl.querySelector('.jf-mic');
+    if (!m) return;
+    m.classList.toggle('is-recording', state === 'recording');
+    m.classList.toggle('is-thinking', state === 'thinking');
+    m.disabled = state === 'thinking' || state === 'locked';
+    m.querySelector('.jf-mic-label').textContent =
+      state === 'recording' ? (rec && rec.auto ? 'بسمعك…' : 'خلّصت') :
+      state === 'thinking' ? 'لحظة…' : 'سجّل';
+  }
+
+  function flash(kind) {
+    if (!activeEl) return;
+    activeEl.classList.remove('jf-judged-ok', 'jf-judged-again');
+    if (kind) activeEl.classList.add(kind === 'ok' ? 'jf-judged-ok' : 'jf-judged-again');
+  }
+
+  function stopTimer() {
+    const s = sr();
+    if (!s) return;
+    clearTimeout(s.autoAdvanceTimeout);
+    clearInterval(s.timerInterval);
+    const fill = typeof window._srResolve === 'function' ? window._srResolve('sr-timer-fill') : null;
+    if (fill) fill.style.transition = 'none';
+  }
+
+  /* ---------- recording ---------- */
+  async function startRecording() {
+    if (busy || rec) return;
+    stopTimer();                       // no countdown while the child reads aloud
+    const auto = autoMode();
+    const word = currentWord();
+
+    if (auto) {
+      startRecognition(word);
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      setHint('الميكروفون مش متاح هنا (محتاج https أو localhost)', 'warn');
+      return;
+    }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      setHint('محتاجين إذن الميكروفون', 'warn');
+      return;
+    }
+    const chunks = [];
+    const recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (!chunks.length) return;
+      const url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
+      const audio = new Audio(url);
+      setHint('🔁 اسمع نفسك', 'info');
+      audio.onended = () => URL.revokeObjectURL(url);   // the recording is not kept
+      audio.play().catch(() => URL.revokeObjectURL(url));
+    };
+    rec = { recorder, stream, chunks, recognition: null, timer: null, auto: false };
+    recorder.start();
+    setMicState('recording');
+    setHint('اقرا الكلمة بصوت عالي…', 'info');
+    rec.timer = setTimeout(stopRecording, RECORD_MAX_MS);
+  }
+
+  // AUTO: recognition only — it stops by itself when the child goes quiet.
+  function startRecognition(word) {
+    const Ctor = speechRecognitionCtor();
+    const r = new Ctor();
+    r.lang = 'ar-SA';
+    r.interimResults = false;
+    r.continuous = false;
+    r.maxAlternatives = 5;
+    let alts = null;
+    let failed = null;
+    r.onresult = ev => { alts = [...ev.results[0]].map(a => a.transcript); };
+    r.onerror = ev => { failed = ev.error || 'error'; };
+    r.onend = () => {
+      const mine = rec && rec.recognition === r;
+      if (mine) { clearTimeout(rec.timer); rec = null; }
+      if (!mine && !alts) return;                       // cancelled
+      onHeard(word, alts, failed);
+    };
+    rec = { recognition: r, timer: null, auto: true };
+    try { r.start(); } catch (e) { rec = null; setHint('🤖 الميكروفون مش جاهز، جرّب تاني', 'warn'); return; }
+    setMicState('recording');
+    setHint('اقرا الكلمة بصوت عالي…', 'info');
+    rec.timer = setTimeout(() => { try { r.stop(); } catch (e) {} }, RECORD_MAX_MS);
+  }
+
+  async function onHeard(word, alts, failed) {
+    if (!activeEl || word !== currentWord()) return;   // the word changed meanwhile
+    setMicState('idle');
+
+    if (!alts || !alts.length) {
+      // Nothing heard: not the child's fault, doesn't count as a try.
+      const msg = failed === 'not-allowed' || failed === 'service-not-allowed'
+        ? 'محتاجين إذن الميكروفون'
+        : failed === 'network' ? '🤖 محتاج إنترنت للتصحيح' : 'ما سمعتش كويس، سجّل تاني بصوت أعلى 🎤';
+      setHint(msg, 'warn');
+      return;
+    }
+
+    const { ok, heard } = judgeHeard(alts, word);
+    if (ok) {
+      setHint('👏 برافو!', 'ok');
+      finishWord(true);
+      return;
+    }
+
+    tries++;
+    if (tries >= AUTO_TRIES) {
+      setHint('اسمعها كده 👂', 'again');
+      finishWord(false);
+      return;
+    }
+    // Not quite: hear the right reading, then try again.
+    busy = true;
+    setMicState('locked');
+    flash('again');
+    setHint('🤖 سمعت «' + (heard || '؟') + '» — اسمعها وجرّب تاني', 'again');
+    playTone(false);
+    await playModel(word);
+    flash(null);
+    busy = false;
+    setMicState('idle');
+  }
+
+  function stopRecording() {
+    if (!rec) return;
+    if (rec.auto) { try { rec.recognition.stop(); } catch (e) {} setMicState('thinking'); return; }
+    const r = rec; rec = null;
+    clearTimeout(r.timer);
+    try { if (r.recorder.state !== 'inactive') r.recorder.stop(); } catch (e) {}
+    setMicState('idle');
+  }
+
+  function cancelRecording() {
+    if (!rec) return;
+    const r = rec; rec = null;
+    clearTimeout(r.timer);
+    if (r.auto) {
+      try { r.recognition.onend = null; r.recognition.abort(); } catch (e) {}
+    } else {
+      try { r.recorder.onstop = null; if (r.recorder.state !== 'inactive') r.recorder.stop(); } catch (e) {}
+      try { r.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    }
+    setMicState('idle');
+  }
+
+  /* ---------- end of a word (auto or adult) ---------- */
+  async function finishWord(correct) {
+    const s = sr();
+    if (!s || busy) return;
+    busy = true;
+    cancelRecording();
+    stopTimer();
+    results[s.currentIdx] = correct;
+    renderDots();
+    flash(correct ? 'ok' : 'again');
+    setMicState('locked');
+    activeEl && activeEl.querySelectorAll('.jf-judge').forEach(b => b.disabled = true);
+    await playModel(currentWord());              // the child hears the right reading either way
+    await wait(250);
+    flash(null);
+    activeEl && activeEl.querySelectorAll('.jf-judge').forEach(b => b.disabled = false);
+    busy = false;
+    if (typeof window.speedReadAnswer === 'function') window.speedReadAnswer(correct);
+  }
+
+  /* ---------- enter / exit ---------- */
+  function enterFocus(playing) {
+    if (!playing) return;
+    if (activeEl && activeEl !== playing) exitFocus();
+    buildStage(playing);
+    playing.classList.add('jf-focus');
+    document.body.classList.add('jf-focus-open');
+    const first = activeEl !== playing;
+    activeEl = playing;
+    if (first) refitGame();
+  }
+
+  // game-focus.js scales the fullscreen game; the stage needs it unscaled.
+  function refitGame() {
+    try { window.JameaGameFocus && window.JameaGameFocus.refit(); } catch (e) {}
+  }
+
+  function exitFocus() {
+    cancelRecording();
+    if (activeEl) activeEl.classList.remove('jf-focus', 'jf-no-timer', 'jf-auto', 'jf-judged-ok', 'jf-judged-again');
+    document.body.classList.remove('jf-focus-open');
+    const was = activeEl;
+    activeEl = null;
+    busy = false;
+    if (was) refitGame();
+  }
+
+  function quit() {
+    if (typeof window.speedReadRestart === 'function') window.speedReadRestart();
+    exitFocus();
+  }
+
+  function playingEl() {
+    return typeof window._srResolve === 'function' ? window._srResolve('sr-playing') : null;
+  }
+
+  function onNextWord() {
+    const s = sr();
+    const playing = playingEl();
+    if (!s || !playing || playing.style.display === 'none') return;
+    if (s.currentIdx === 0) results = [];
+    // The countdown ran out on the previous word: show it as "again".
+    if (s.currentIdx > 0 && results[s.currentIdx - 1] === undefined) results[s.currentIdx - 1] = false;
+    enterFocus(playing);
+    cancelRecording();
+    busy = false;
+    tries = 0;
+    flash(null);
+    setMicState('idle');
+    const auto = autoMode();
+    playing.classList.toggle('jf-auto', auto);
+    setHint(auto ? '🎤 اضغط وسجّل — 🤖 هصحّحلك' : '');
+    // No countdown in focus mode: the child reads at their own pace and the
+    // reading is checked by voice (or by the adult), not by the clock.
+    playing.classList.add('jf-no-timer');
+    stopTimer();
+    renderDots();
+  }
+
+  // Wrap a global game function; top-level function declarations live on window,
+  // so the game's own internal calls go through the wrapper too.
+  function wrap(name, after) {
+    const original = window[name];
+    if (typeof original !== 'function' || original._jfWrapped) return;
+    const wrapped = function () {
+      const result = original.apply(this, arguments);
+      try { after(); } catch (e) { console.warn('focus-mode:', e); }
+      return result;
+    };
+    wrapped._jfWrapped = true;
+    window[name] = wrapped;
+  }
+
+  function install() {
+    wrap('_srNextWord', onNextWord);
+    wrap('_srShowResults', exitFocus);
+    wrap('speedReadRestart', exitFocus);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (activeEl && e.key === 'Escape') quit();
+  });
+
+  /* ---------- teacher / parent: AI auto-correction consent ---------- */
+  function toggleAiVoiceHint() {
+    if (aiConsented()) {
+      if (window.confirm('إيقاف التصحيح التلقائي بالذكاء الاصطناعي لهذا الطالب؟\n(هيرجع المعلم / ولي الأمر يصحح بالزراير)')) {
+        try { localStorage.removeItem(studentKey()); } catch (e) {}
+        toast('🤖 التصحيح التلقائي: متوقف');
+      }
+      return;
+    }
+    if (!speechRecognitionCtor()) {
+      window.alert('المتصفح ده ما بيدعمش التعرف على الكلام. استخدم Chrome أو Edge.');
+      return;
+    }
+    const ok = window.confirm(
+      'تشغيل التصحيح التلقائي بالذكاء الاصطناعي لهذا الطالب؟\n\n' +
+      '• صوت الطفل وهو بيقرا هيتبعت لخدمة التعرف على الكلام في المتصفح (Google في Chrome) عشان تصحح القراءة.\n' +
+      '• جامع مش بتحفظ الصوت، بس الخدمة دي خارج جامع.\n' +
+      '• لازم موافقة ولي الأمر قبل التشغيل، وتقدر توقفه في أي وقت.\n\n' +
+      'ولي الأمر موافق؟'
+    );
+    if (!ok) return;
+    try { localStorage.setItem(studentKey(), 'yes'); } catch (e) {}
+    toast('🤖 التصحيح التلقائي: شغّال لهذا الطالب');
+  }
+  window.toggleAiVoiceHint = toggleAiVoiceHint;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
+  else install();
+
+  window.JameaFocusMode = { enter: enterFocus, exit: exitFocus, normalizeArabic, judgeHeard, _onHeard: onHeard };
+})();

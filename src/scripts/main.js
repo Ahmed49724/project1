@@ -26,28 +26,43 @@
   ============================================================ */
   const CONNECTION_RULES = {
     'Broken Plate': {
+      id: 'plate',
       name: 'Broken Plate Rule',
       desc: 'This letter looks like a plate! When it joins another letter, the left side of the plate breaks so it can hold hands with the next letter.',
+      nameAr: 'قاعدة الطبق المكسور',
+      descAr: 'هذا الحرف شكله طبق! 🍽️ وحين يمسك يد الحرف الذي بعده، ينكسر طرف الطبق ليصافحه… لا تقلق، لن نأكل فيه! 😄',
       icon: 'fa-utensils', color: '#3498db'
     },
     'Belly': {
+      id: 'belly',
       name: 'Belly Rule',
       desc: 'This letter has a big belly hanging below the line. When it joins another letter, it loses its belly to walk straight on the line!',
+      nameAr: 'قاعدة البطن الكبير',
+      descAr: 'هذا الحرف بطنه كبير ومتدلٍّ تحت السطر من كثرة الأكل! 😋 لكن حين يمسك يد حرف بعده، يشدّ بطنه ويمشي مستقيمًا على السطر… رياضة! 💪',
       icon: 'fa-child', color: '#e67e22'
     },
     'DoorZ': {
+      id: 'doorz',
       name: 'The DoorZ Rule (Stubborn Letters)',
       desc: 'This is a stubborn letter! It only holds hands with the letter before it, but closes the door on the letter after it (never connects to the left).',
+      nameAr: 'قاعدة الحرف العنيد',
+      descAr: 'حرف عنيد جدًّا! 🚪 يمسك يد الحرف الذي قبله، لكنه يقفل الباب في وجه الحرف الذي بعده ولا يتصل به أبدًا. طق طق… ممنوع الدخول! 😅',
       icon: 'fa-door-closed', color: '#e74c3c'
     },
     'Transformer': {
+      id: 'transformer',
       name: 'Transformers Rule',
       desc: 'This letter is a master of disguise! It completely transforms and changes its shape depending on where it stands in the word.',
+      nameAr: 'قاعدة الحرف المتحوّل',
+      descAr: 'هذا الحرف ساحر يحب التنكّر! 🤖 يغيّر شكله تمامًا حسب مكانه في الكلمة: في الأول شكل، وفي الوسط شكل، وفي الآخر شكل… فتّش عنه جيدًا! 🕵️',
       icon: 'fa-robot', color: '#9b59b6'
     },
     'Friendly': {
+      id: 'friendly',
       name: 'Friendly Letter',
       desc: 'This letter is simple and friendly. It connects to both sides while keeping its main shape sitting nicely on the line.',
+      nameAr: 'الحرف الصديق',
+      descAr: 'حرف لطيف وبسيط! 🤝 يمسك يد الحرف الذي قبله والذي بعده، ويبقى جالسًا بأدب على السطر محافظًا على شكله. أخلاق عالية! 😊',
       icon: 'fa-handshake', color: '#2ecc71'
     }
   };
@@ -63,6 +78,50 @@
     if (transformers.includes(letter)) return CONNECTION_RULES['Transformer'];
     return CONNECTION_RULES['Friendly'];
   }
+
+  // Register each rule (and the position labels) in the i18n dictionary, so the
+  // card follows the site language, including when it is switched later.
+  const SHAPE_POSITIONS = [
+    { key: 'shape_pos_begin',  en: 'Beginning', ar: 'في الأول' },
+    { key: 'shape_pos_middle', en: 'Middle',    ar: 'في الوسط' },
+    { key: 'shape_pos_end',    en: 'End',       ar: 'في الآخر' },
+    { key: 'shape_pos_alone',  en: 'Isolated',  ar: 'لوحده' }
+  ];
+  (function registerRuleTexts() {
+    if (typeof dictionary === 'undefined') return;
+    Object.values(CONNECTION_RULES).forEach(r => {
+      dictionary['rule_' + r.id + '_name'] = { en: r.name, ar: r.nameAr };
+      dictionary['rule_' + r.id + '_desc'] = { en: r.desc, ar: r.descAr };
+    });
+    SHAPE_POSITIONS.forEach(p => { dictionary[p.key] = { en: p.en, ar: p.ar }; });
+  })();
+  function _i18nText(key, fallback) {
+    const lang = (typeof currentLang !== 'undefined' && currentLang) || 'en';
+    const entry = typeof dictionary !== 'undefined' && dictionary[key];
+    return (entry && entry[lang]) || fallback;
+  }
+
+  // «شَجَبَ» → «شَـجَـبَ»: stretch every join so a beginner sees each letter on its own.
+  // Letters that never join the next one (ا د ذ ر ز و …) and the لا ligature stay as they are.
+  const _NO_JOIN_AFTER = 'اأإآدذرزوؤءةى';
+  function stretchWord(word) {
+    const text = String(word || '');
+    if (!text || text.includes('ـ')) return text;
+    const units = [];
+    for (const ch of text) {
+      if (/[\u064B-\u0655\u0670]/.test(ch) && units.length) units[units.length - 1] += ch;
+      else units.push(ch);
+    }
+    const isLetter = c => /[\u0621-\u064A]/.test(c || '');
+    return units.map((u, i) => {
+      const base = u[0], next = units[i + 1] && units[i + 1][0];
+      if (!isLetter(base) || !isLetter(next)) return u;
+      if (_NO_JOIN_AFTER.includes(base) || next === 'ء') return u;
+      if (base === 'ل' && 'اأإآ'.includes(next)) return u;
+      return u + 'ـ';
+    }).join('');
+  }
+  window.stretchWord = stretchWord;
 
 
   /* ============================================================
@@ -1595,7 +1654,7 @@ function syncProgressInBackground() {
 async function loginWithGoogle() {
   const errorEl = document.getElementById('loginError');
   if (!GOOGLE_SIGN_IN_ENABLED) {
-    if (errorEl) errorEl.textContent = '';
+    if (errorEl) errorEl.textContent = 'Google login is not enabled in Supabase yet. Use email login, or enable Google in Supabase Auth Providers.';
     return false;
   }
 
@@ -1704,7 +1763,13 @@ window.submitLogin = submitLogin;
 async function restoreAuthSession() {
   const auth = getJameaAuth();
   const savedSession = auth ? auth.loadSession() : null;
-  const remoteUser = auth ? await auth.getRemoteUser() : null;
+  // Don't let an unreachable Supabase keep a saved local session from opening.
+  const remoteUser = auth
+    ? await Promise.race([
+        auth.getRemoteUser().catch(() => null),
+        new Promise(resolve => setTimeout(() => resolve(null), 3000)),
+      ])
+    : null;
   if (remoteUser && auth) {
     const email = (remoteUser.email || savedSession?.parentEmail || '').toLowerCase();
     if (email) {
@@ -1757,6 +1822,23 @@ async function restoreAuthSession() {
     return false;
   }
 }
+
+// Reopen a saved session on page load, so a refresh doesn't log the student out,
+// then return to the screen they were on (#arabic, #letter-…).
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(async function() {
+    const startHash = window.location.hash;
+    const restored = await restoreAuthSession();
+    if (restored && startHash && startHash !== '#dashboard') {
+      // The router only hides the dashboard on #arabic, so a letter route goes through it first.
+      const viaArabic = startHash.startsWith('#letter-');
+      setTimeout(function() {
+        window.location.hash = viaArabic ? '#arabic' : startHash;
+        if (viaArabic) setTimeout(function() { window.location.hash = startHash; }, 250);
+      }, 150);
+    }
+  }, 0);
+});
 
 /* ----------------------------------------------------------
    2. Phaser — الكائن المركزي للعبة
@@ -2074,6 +2156,21 @@ function addStars(n) {
 }
 
 /**
+ * teacherAddStars — أداة المعلم: يضيف 1000 نجمة للطالب (لفتح الحروف أثناء الحصة)
+ * يطلب تأكيداً أولاً حتى لا يضغطها الطفل بالخطأ.
+ */
+const TEACHER_STAR_GIFT = 1000;
+function teacherAddStars() {
+  const ok = window.confirm(
+    `أداة المعلم: إضافة ${TEACHER_STAR_GIFT} نجمة للطالب؟\nTeacher tool: add ${TEACHER_STAR_GIFT} stars?`
+  );
+  if (!ok) return;
+  addStars(TEACHER_STAR_GIFT);
+  if (typeof renderAlphabetGrid === 'function') renderAlphabetGrid();
+}
+window.teacherAddStars = teacherAddStars;
+
+/**
  * updateStarsUI — يحدث رقم النجوم في الشريط العلوي
  */
 function updateStarsUI() {
@@ -2336,10 +2433,17 @@ function renderNumberedText(text, letter, containerId, type) {
 /**
  * handleWordClick — معالجة النقر على كلمة في الصياد
  */
-function handleWordClick(el, type) {
+function handleWordClick(el, type, readDone) {
   if (el.classList.contains('found')) return; // منعاً للنقر المتعدد
 
   const isTgt = el.dataset.target === 'true';
+
+  // 📖 found the right word → it fills the screen → read → the teacher checks
+  if (isTgt && !readDone && window.JameaReadCard) {
+    const w = (el.querySelector('.w-text') || el).textContent.replace(/[﴿﴾۝،.]/g, '').trim();
+    _readGate(w).then(ok => { if (ok === true) handleWordClick(el, type, true); });
+    return;
+  }
 
   if (isTgt) {
     el.classList.add('found');
@@ -2414,9 +2518,13 @@ function initMissingLetterGame(words, shapes) {
       <div class="missing-card" id="mcard-${i}">
         <div class="missing-word">${obj.display}</div>
         <div class="missing-opts">
-          ${shapes.map((sh, si) => `
-            <button class="missing-opt" onclick="checkMissing(${i},${si},${obj.correctShape},'${sh}',this)">${si + 1}</button>
-          `).join('')}
+          ${shapes.map((sh, si) => {
+            // Letters like أ د ر و repeat a shape (e.g. أ / ـأ / ـأ / أ): any copy of the right shape counts.
+            const chosen = sh === shapes[obj.correctShape] ? obj.correctShape : si;
+            return `
+            <button class="missing-opt" onclick="checkMissing(${i},${chosen},${obj.correctShape},'${sh}',this)">${si + 1}</button>
+          `;
+          }).join('')}
         </div>
       </div>
     `).join('');
@@ -2426,6 +2534,12 @@ function initMissingLetterGame(words, shapes) {
 /**
  * checkMissing — يتحقق من صحة الاختيار في لعبة المفقود
  */
+function _readSolvedCard(cardId) {
+  const card = document.getElementById(cardId);
+  const word = card && card.querySelector('.missing-word');
+  if (word) _readGateLater(word.textContent.replace(/[ـ\s]/g, ''), 700);
+}
+
 function checkMissing(cardIdx, chosen, correct, shapeChar, btn) {
   const card = document.getElementById('mcard-' + cardIdx);
   if (!card || card.classList.contains('solved')) return;
@@ -2446,6 +2560,7 @@ function checkMissing(cardIdx, chosen, correct, shapeChar, btn) {
     if (missingWordsFound >= total) {
       setTimeout(() => sectionComplete('Missing Letter'), 400);
     }
+    _readSolvedCard('mcard-' + cardIdx);
   } else {
     btn.classList.add('shake');
     try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (e) {}
@@ -2465,12 +2580,51 @@ function checkMissing(cardIdx, chosen, correct, shapeChar, btn) {
    @param {string} lineId  - id عنصر خط الفوز في HTML
    @returns {Object}       - { init(words), restart() }
    ============================================================ */
+/* ============================================================
+   📖 اختار رقم ← الكلمة تملا الشاشة ← الطالب يقرا ويسمع نفسه ← المعلم يصحح
+   (read-card.js). الخانة مقفولة برقم لحد ما الطالب يقرا كلمتها.
+   ============================================================ */
+function _readGate(word, team) {
+  if (!window.JameaReadCard || !word) return Promise.resolve(true);
+  return window.JameaReadCard.open({ word, team });
+}
+function _readGateLater(word, ms) {
+  if (!window.JameaReadCard || !word) return;
+  setTimeout(() => _readGate(word), ms || 900);
+}
+function _coverTile(el, num) {
+  if (!el || !window.JameaReadCard) return;
+  el.classList.add('jr-covered');
+  el.dataset.jrNum = String(num);
+}
+function _uncoverTile(el) {
+  if (!el) return;
+  el.classList.remove('jr-covered');
+  el.classList.add('jr-revealed');
+}
+function _plainLength(text) {
+  return String(text || '').replace(/[\u064B-\u0652\u0670ـ\s]/g, '').length;
+}
+// Easy words first: the numbers 1, 2, 3… go to the shortest words.
+function _numbersByDifficulty(texts) {
+  const order = texts.map((t, i) => i).sort((a, b) => _plainLength(texts[a]) - _plainLength(texts[b]) || a - b);
+  const nums = Array(texts.length);
+  order.forEach((idx, rank) => { nums[idx] = rank + 1; });
+  return nums;
+}
+function _tileText(piece, cellSelector) {
+  const parts = cellSelector ? piece.querySelectorAll(cellSelector) : [];
+  const text = parts.length ? Array.from(parts).map(x => x.textContent).join('') : piece.textContent;
+  return text.replace(/ـ/g, '').replace(/\s+/g, '').trim();
+}
+
 function createXOEngine(boardId, lineId) {
   // حالة داخلية خاصة بهذه اللعبة — لا تشارك مع XO آخر
   let words      = [];
   let turn       = 'x';
   let boardState = Array(9).fill(null);
   let active     = false;
+  let reading    = false;
 
   /**
    * _render — يرسم البورد من الصفر
@@ -2487,11 +2641,16 @@ function createXOEngine(boardId, lineId) {
     boardState = Array(9).fill(null);
     active     = true;
 
-    words.forEach((w, i) => {
+    reading    = false;
+    // 1 = the easiest word, 9 = the hardest
+    const ordered = words.slice().sort((a, b) => _plainLength(a) - _plainLength(b));
+    ordered.forEach((w, i) => {
       const cell = document.createElement('div');
       cell.className = 'xo-cell';
+      cell.dataset.word = w;
       cell.innerHTML = `<span class="cell-n">${i + 1}</span><span>${w}</span>`;
       cell.onclick = () => _click(cell, i);
+      _coverTile(cell, i + 1);
       board.appendChild(cell);
     });
   }
@@ -2500,7 +2659,18 @@ function createXOEngine(boardId, lineId) {
    * _click — منطق النقر على خلية
    */
   function _click(cell, i) {
-    if (!active || boardState[i]) return;
+    if (!active || boardState[i] || reading) return;
+
+    // 📖 the child reads the word first: ✓ → the cell is theirs, ↺ → the turn passes
+    if (cell.classList.contains('jr-covered')) {
+      reading = true;
+      _readGate(cell.dataset.word, turn).then(ok => {
+        reading = false;
+        if (ok === true) { _uncoverTile(cell); _click(cell, i); }
+        else if (ok === false) turn = (turn === 'x') ? 'o' : 'x';
+      });
+      return;
+    }
 
     boardState[i] = turn;
     cell.classList.add(turn);
@@ -3637,6 +3807,7 @@ class MainScene extends Phaser.Scene {
     } else {
       this.playing=true; this.env.start();
       try{addStars(2);playTone(800,'triangle',0.2);}catch(e){}
+      _readGateLater(this.mainCar.letterText && this.mainCar.letterText.text, 1400);
     }
   }
 
@@ -3866,6 +4037,7 @@ class SukoonScene extends Phaser.Scene {
     this.tweens.add({ targets: bigText, scale: 1, duration: 800, ease: 'Back.out' });
 
     try { setTimeout(() => playVictorySound(), 300); } catch (e) {}
+    _readGateLater(fullWord, 1800);
   }
 }
 
@@ -4073,6 +4245,7 @@ startFusion() {
 
             // ====== الإضافة الجديدة: ظهور المقطع بخط كبير في منتصف الشاشة ======
             const fullWord = this.targetLetter + this.currentShortVowel + this.currentLongVowel;
+            _readGateLater(fullWord, 1800);
             const winText = this.add.text(this.scale.width / 2, this.scale.height / 2 - 50, fullWord, {
                 fontSize: '150px',
                 fontFamily: '"Noto Naskh Arabic", sans-serif',
@@ -4299,6 +4472,7 @@ class ShaddaScene extends Phaser.Scene {
 
     this.tweens.add({ targets: bigTxt, scale: 1, duration: 800, ease: 'Back.out' });
     try { setTimeout(() => playVictorySound(), 200); addStars(5); } catch (e) {}
+    _readGateLater(finalWord, 1800);
   }
 
 }
@@ -4403,6 +4577,7 @@ _buildEngine(color, mark) {
       const bigTxt = this.add.text(this.scale.width/2, this.scale.height/2-160, finalWord, { fontSize:'150px', fontFamily:'"Noto Naskh Arabic",sans-serif', color:'#ee5337', stroke:'#fff', strokeThickness:12, padding:{left:40,right:40,top:40,bottom:40} }).setOrigin(0.5).setScale(0).setDepth(100);
       this.tweens.add({targets:bigTxt,scale:1,duration:800,ease:'Back.out'});
       try { setTimeout(()=>playVictorySound(),200); addStars(5); } catch(e){}
+      _readGateLater(finalWord, 1800);
     });
   }
 }
@@ -5283,14 +5458,14 @@ function openLetter(key) {
   }).join('');
 
   // ── قسم أشكال الحرف وقاعدة الاتصال ───────────────────
-  const positions = ['Beginning', 'Middle', 'End', 'Isolated'];
   const rule      = getLetterRule(data.symbol);
+  const ruleKey   = 'rule_' + rule.id;
   let shapesHTML  = `
-    <div class="rule-card" style="border-left:6px solid ${rule.color};">
+    <div class="rule-card" dir="auto" style="border-inline-start:6px solid ${rule.color};">
       <div class="rule-icon" style="color:${rule.color};"><i class="fas ${rule.icon}"></i></div>
       <div>
-        <div class="rule-title" style="color:${rule.color};">${rule.name}</div>
-        <div class="rule-desc">${rule.desc}</div>
+        <div class="rule-title" style="color:${rule.color};" data-i18n="${ruleKey}_name">${_i18nText(ruleKey + '_name', rule.name)}</div>
+        <div class="rule-desc" data-i18n="${ruleKey}_desc">${_i18nText(ruleKey + '_desc', rule.desc)}</div>
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;gap:15px;direction:rtl;flex-wrap:wrap;">`;
@@ -5298,7 +5473,7 @@ function openLetter(key) {
     <div style="background:var(--surface);padding:20px 10px;border-radius:15px;box-shadow:var(--shadow);flex:1;min-width:70px;text-align:center;border-bottom:4px solid ${rule.color};">
       <div class="shape-badge" style="background:${rule.color};margin:0 auto 10px auto;">${i + 1}</div>
       <div style="font-size:3.8rem;color:var(--text);font-weight:700;line-height:1;">${sh}</div>
-      <div style="color:var(--text-muted);font-size:0.9rem;margin-top:10px;font-family:sans-serif;">${positions[i]}</div>
+      <div style="color:var(--text-muted);font-size:0.9rem;margin-top:10px;" data-i18n="${SHAPE_POSITIONS[i].key}">${_i18nText(SHAPE_POSITIONS[i].key, SHAPE_POSITIONS[i].en)}</div>
     </div>`).join('');
   shapesHTML += '</div>';
   document.getElementById('ui-shapes-container').innerHTML = shapesHTML;
@@ -6051,6 +6226,16 @@ window.footballMoveRod = footballMoveRod;
       speakAr(_footballState.shotWord);
       playTone(620, 'triangle', 0.12, 0.07);
     } catch(e) {}
+    if (window.JameaReadCard) {
+      // 📖 no clock: the child reads, hears themselves, the teacher decides goal or save
+      const shot = _footballState.shotIndex;
+      setTimeout(() => _readGate(_footballState.shotWord).then(ok => {
+        if (_footballState.shotIndex !== shot || _footballState.phase !== 'reading') return;
+        if (ok === true) resolvePenaltyShot(true);
+        else if (ok === false) resolvePenaltyShot(false, 'judge');
+      }), 500);
+      return;
+    }
     startPenaltyTimer();
   }
 
@@ -6402,6 +6587,16 @@ window.footballMoveRod = footballMoveRod;
       speakAr(_footballState.shotWord);
       playTone(620, 'triangle', 0.12, 0.07);
     } catch(e) {}
+    if (window.JameaReadCard) {
+      // 📖 no clock: the child reads, hears themselves, the teacher decides goal or save
+      const shot = _footballState.shotIndex;
+      setTimeout(() => _readGate(_footballState.shotWord).then(ok => {
+        if (_footballState.shotIndex !== shot || _footballState.phase !== 'reading') return;
+        if (ok === true) singleResolveShot(true);
+        else if (ok === false) singleResolveShot(false, 'judge');
+      }), 500);
+      return;
+    }
     singleStartTimer();
   }
 
@@ -8024,6 +8219,11 @@ function openTanweenLevel(letter = null) {
    10. رسم شبكات المستويات في خريطة التعلم
    ============================================================ */
 
+// The separate "R" revision tile after every letter doubled the path length without adding
+// new learning. Review should come back inside the next letters instead; the revision
+// screen code stays so its games can be reused there.
+var SHOW_REVISION_MAP_TILES = false;
+
 /**
  * renderAlphabetGrid — يرسم شبكة حروف الهجاء مع حالة كل حرف
  */
@@ -8058,7 +8258,7 @@ function renderAlphabetGrid() {
       };
     }
     grid.appendChild(btn);
-    grid.appendChild(_makeRevisionMapButton(key, isUnlocked));
+    if (SHOW_REVISION_MAP_TILES) grid.appendChild(_makeRevisionMapButton(key, isUnlocked));
   });
 }
 
@@ -8408,7 +8608,7 @@ function renderSukoonGrid() {
   if (!grid) return;
   grid.innerHTML = '';
   grid.appendChild(_makeLevelBtn(
-    'sukoon', 20, 'Sukoon Stage', 'مرحلة السكون', 'fa-moon',
+    'sukoon', 35, 'Sukoon Stage', 'مرحلة السكون', 'fa-moon',
     () => renderSukoonGrid(),
     () => openSukoonLevel('أ', 'ب')
   ));
@@ -8419,7 +8619,7 @@ function renderShaddaGrid() {
   if (!grid) return;
   grid.innerHTML = '';
   grid.appendChild(_makeLevelBtn(
-    'shadda', 30, 'Shadda Stage', 'مرحلة الشدة', 'fa-bolt',
+    'shadda', 40, 'Shadda Stage', 'مرحلة الشدة', 'fa-bolt',
     () => renderShaddaGrid(),
     () => openShaddaLevel('ب', 'أ')
   ));
@@ -8430,7 +8630,7 @@ function renderTanweenGrid() {
   if (!grid) return;
   grid.innerHTML = '';
   grid.appendChild(_makeLevelBtn(
-    'tanween', 35, 'Tanween Stage', 'مرحلة التنوين', 'fa-music',
+    'tanween', 30, 'Tanween Stage', 'مرحلة التنوين', 'fa-music',
     () => renderTanweenGrid(),
     () => openTanweenLevel('ب')
   ));
@@ -8442,9 +8642,9 @@ function renderMaddGrid() {
   grid.innerHTML = '';
 
   const modules = [
-    { id: 'madd_a', title: 'Long Vowel (A)', subtitle: 'مد بالألف', cost: 25, char: 'ا', mark: 'َ', icon: 'fa-font' },
-    { id: 'madd_w', title: 'Long Vowel (U)', subtitle: 'مد بالواو',  cost: 25, char: 'و', mark: 'ُ', icon: 'fa-circle-notch' },
-    { id: 'madd_y', title: 'Long Vowel (I)', subtitle: 'مد بالياء',  cost: 25, char: 'ي', mark: 'ِ', icon: 'fa-seedling' },
+    { id: 'madd_a', title: 'Long Vowel (A)', subtitle: 'مد بالألف', cost: 20, char: 'ا', mark: 'َ', icon: 'fa-font' },
+    { id: 'madd_w', title: 'Long Vowel (U)', subtitle: 'مد بالواو',  cost: 20, char: 'و', mark: 'ُ', icon: 'fa-circle-notch' },
+    { id: 'madd_y', title: 'Long Vowel (I)', subtitle: 'مد بالياء',  cost: 20, char: 'ي', mark: 'ِ', icon: 'fa-seedling' },
   ];
 
   // نُضيف كل زر بشكل مستقل — لا نمسح الـ grid في _makeLevelBtn
@@ -8755,6 +8955,7 @@ function checkSukoonMissing(cardIdx, chosen, correct, sh, btn) {
     document.getElementById('sukoon-missing-found').textContent = _sukoonMissingFound;
     const total = parseInt(document.getElementById('sukoon-missing-total').textContent);
     if (_sukoonMissingFound >= total) setTimeout(() => sectionComplete('Sukoon Missing'), 400);
+    _readSolvedCard('sukoon-mcard-' + cardIdx);
   } else {
     btn.classList.add('shake');
     try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (e) {}
@@ -8791,6 +8992,7 @@ function checkMaddMissing(cardIdx, chosen, correct, shapeChar, btn) {
     document.getElementById('madd-missing-found').textContent = maddMissingWordsFound;
     const total = parseInt(document.getElementById('madd-missing-total').textContent);
     if (maddMissingWordsFound >= total) setTimeout(() => sectionComplete('Missing Vowel'), 400);
+    _readSolvedCard('madd-mcard-' + cardIdx);
   } else {
     btn.classList.add('shake');
     try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (e) {}
@@ -8827,6 +9029,7 @@ function checkShaddaMissing(cardIdx, chosen, correct, sh, btn) {
     document.getElementById('shadda-missing-found').textContent = shaddaMissingFound;
     const total = parseInt(document.getElementById('shadda-missing-total').textContent);
     if (shaddaMissingFound >= total) setTimeout(() => sectionComplete('Shadda Missing'), 400);
+    _readSolvedCard('shadda-mcard-' + cardIdx);
   } else {
     btn.classList.add('shake');
     try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (e) {}
@@ -8863,6 +9066,7 @@ function checkTanweenMissing(cardIdx, chosen, correct, sh, btn) {
     document.getElementById('tanween-missing-found').textContent = tanweenMissingFound;
     const total = parseInt(document.getElementById('tanween-missing-total').textContent);
     if (tanweenMissingFound >= total) setTimeout(() => sectionComplete('Tanween Missing'), 400);
+    _readSolvedCard('tanween-mcard-' + cardIdx);
   } else {
     btn.classList.add('shake');
     try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (e) {}
@@ -9739,6 +9943,7 @@ function _memFlipCard(card) {
     _memMatchedCount++;
 
     setTimeout(() => {
+      if (window.JameaReadCard) { _readGate(matchedWord); return; }   // 📖 read the pair's word
       showVictory(
         matchedWord,
         `Pair matched! — زوج متطابق! (${_memMatchedCount}/${_memTotalPairs})`
@@ -10004,6 +10209,7 @@ function spinWheel() {
       resultEl.textContent = winningWord;
     }
     if (btn) btn.disabled = false;
+    setTimeout(() => _readGate(winningWord), 700);   // 📖 read the word the wheel landed on
     // NO fireworks/victory overlay on wheel stop — just show result
     // Soft positive chime only
     try {
@@ -10122,6 +10328,7 @@ function initTwoLetterXO() {
     if (pz) pz.remove();
     p.onclick = () => _puzzleXoClick('two', i);
   });
+  _coverPuzzleTiles(pieces, '.piece');
   _updatePuzzleXoTurnUI('two-letter-turn', 'x');
 }
 
@@ -10140,6 +10347,7 @@ function initThreeLetterXO() {
     if (pz) pz.remove();
     p.onclick = () => _puzzleXoClick('three', i);
   });
+  _coverPuzzleTiles(pieces, '.piece');
   _updatePuzzleXoTurnUI('three-letter-turn', 'x');
 }
 
@@ -10158,7 +10366,30 @@ function initSplitWordsXO() {
     if (pz) pz.remove();
     p.onclick = () => _puzzleXoClick('split', i);
   });
+  _coverPuzzleTiles(pieces, '.split-cell');
   _updatePuzzleXoTurnUI('split-words-turn', 'x');
+}
+
+function _coverPuzzleTiles(pieces, cellSelector) {
+  const list = Array.from(pieces);
+  const nums = _numbersByDifficulty(list.map(p => _tileText(p, cellSelector)));
+  list.forEach((p, i) => {
+    p.classList.remove('jr-revealed');
+    _coverTile(p, nums[i]);
+  });
+}
+
+// Shared by the puzzle XOs: read first, then claim (or pass the turn).
+function _puzzleReadThenClaim(state, piece, cellSelector, claim, passTurn) {
+  if (!piece.classList.contains('jr-covered')) return false;
+  if (state.reading) return true;
+  state.reading = true;
+  _readGate(_tileText(piece, cellSelector), state.turn).then(ok => {
+    state.reading = false;
+    if (ok === true) { _uncoverTile(piece); claim(); }
+    else if (ok === false) passTurn();
+  });
+  return true;
 }
 
 function _updatePuzzleXoTurnUI(elId, turn) {
@@ -10198,6 +10429,10 @@ function _puzzleXoClick(which, idx) {
   const pieces = document.querySelectorAll(`#${containerId} ${pieceSelector}`);
   const piece = pieces[idx];
   if (!piece) return;
+  if (state.reading) return;
+  if (_puzzleReadThenClaim(state, piece, cellSelector,
+      () => _puzzleXoClick(which, idx),
+      () => { state.turn = state.turn === 'x' ? 'o' : 'x'; _updatePuzzleXoTurnUI(turnUIId, state.turn); })) return;
 
   state.claimed[idx] = state.turn;
   piece.classList.add(state.turn === 'x' ? 'xo-x' : 'xo-o');
@@ -10628,6 +10863,7 @@ function initLevelPuzzleXO(key) {
       }
     };
   });
+  _coverPuzzleTiles(pieces, cfg.cellSelector);
   _updatePuzzleXoTurnUI(cfg.turnId, 'x');
 }
 
@@ -10639,6 +10875,10 @@ function _levelPuzzleXoClick(key, idx) {
   const pieces = document.querySelectorAll(`#${cfg.containerId} ${cfg.pieceSelector}`);
   const piece = pieces[idx];
   if (!piece) return;
+  if (state.reading) return;
+  if (_puzzleReadThenClaim(state, piece, cfg.cellSelector,
+      () => _levelPuzzleXoClick(key, idx),
+      () => { state.turn = state.turn === 'x' ? 'o' : 'x'; _updatePuzzleXoTurnUI(cfg.turnId, state.turn); })) return;
 
   state.claimed[idx] = state.turn;
   piece.classList.add(state.turn === 'x' ? 'xo-x' : 'xo-o');
@@ -10859,37 +11099,34 @@ function _enhanceMotorsSection(key) {
   const zIdx = ARABIC_LETTERS.indexOf('ز');
   const gIdx = ARABIC_LETTERS.indexOf('غ');
 
-  let html = `
-    <div class="motor-item" style="margin-bottom:15px;">
-      <div class="motor-label" style="color:var(--red);font-size:1.2rem;">
-        <span class="motor-lottie" data-motor-color="#e74c3c" style="--motor-color:#e74c3c;"></span>
-        <span>The Fatha Motor</span>
+  // Each motor in both languages; the dictionary keys let the language switch update them live.
+  const MOTORS = [
+    { id: 'fatha', color: '#e74c3c', css: 'var(--red)', show: true,
+      name: ['The Fatha Motor', 'محرّك الفتحة'],
+      how:  ['Fat-hah is pronounced by separating the two jaws and opening the mouth.', 'الفتحة ننطقها بأن نُبعد الفكّين عن بعض ونفتح الفم.'],
+      cue:  ['Fatha opens the mouth — Open your mouth!', 'الفتحة تفتح الفم — افتح فمك! 😮'] },
+    { id: 'kasra', color: '#2980b9', css: '#2980b9', show: idx >= zIdx,
+      name: ['The Kasrah Motor', 'محرّك الكسرة'],
+      how:  ['Kasrah is pronounced by dropping the lower jaw.', 'الكسرة ننطقها بأن نُنزل الفكّ السفلي لتحت.'],
+      cue:  ['Kasrah drops the jaw — Drop your jaw!', 'الكسرة تُنزل الفكّ — انزل بفكّك! 😁'] },
+    { id: 'damma', color: '#27ae60', css: 'var(--green)', show: idx >= gIdx,
+      name: ['The Dhammah Motor', 'محرّك الضمة'],
+      how:  ['Dhammah is pronounced by rounding the two lips completely.', 'الضمة ننطقها بأن نضمّ الشفتين حتى تصيرا دائرة.'],
+      cue:  ['Dhammah rounds the lips — Round your lips!', 'الضمة تضمّ الشفتين — ضمّ شفتيك! 😗'] }
+  ];
+  const tr = (key, pair) => {
+    if (typeof dictionary !== 'undefined') dictionary[key] = { en: pair[0], ar: pair[1] };
+    return `<span data-i18n="${key}">${_i18nText(key, pair[0])}</span>`;
+  };
+  const html = MOTORS.filter(m => m.show).map((m, i) => `
+    <div class="motor-item" dir="auto" style="margin-bottom:15px;${i ? 'border-top:1px solid var(--border);padding-top:15px;' : ''}">
+      <div class="motor-label" style="color:${m.css};font-size:1.2rem;">
+        <span class="motor-lottie" data-motor-color="${m.color}" style="--motor-color:${m.color};"></span>
+        ${tr('motor_' + m.id + '_name', m.name)}
       </div>
-      Fat-hah is pronounced by separating the two jaws and opening the mouth.<br>
-      <span style="font-weight:bold;color:var(--red);">Fatha opens the mouth — Open your mouth!</span>
-    </div>`;
-  if (idx >= zIdx) {
-    html += `
-      <div class="motor-item" style="margin-bottom:15px;border-top:1px solid var(--border);padding-top:15px;">
-        <div class="motor-label" style="color:#2980b9;font-size:1.2rem;">
-          <span class="motor-lottie" data-motor-color="#2980b9" style="--motor-color:#2980b9;"></span>
-          <span>The Kasrah Motor</span>
-        </div>
-        Kasrah is pronounced by dropping the lower jaw.<br>
-        <span style="font-weight:bold;color:#2980b9;">Kasrah drops the jaw — Drop your jaw!</span>
-      </div>`;
-  }
-  if (idx >= gIdx) {
-    html += `
-      <div class="motor-item" style="border-top:1px solid var(--border);padding-top:15px;">
-        <div class="motor-label" style="color:var(--green);font-size:1.2rem;">
-          <span class="motor-lottie" data-motor-color="#27ae60" style="--motor-color:#27ae60;"></span>
-          <span>The Dhammah Motor</span>
-        </div>
-        Dhammah is pronounced by rounding the two lips completely.<br>
-        <span style="font-weight:bold;color:var(--green);">Dhammah rounds the lips — Round your lips!</span>
-      </div>`;
-  }
+      ${tr('motor_' + m.id + '_how', m.how)}<br>
+      <span style="font-weight:bold;color:${m.css};">${tr('motor_' + m.id + '_cue', m.cue)}</span>
+    </div>`).join('');
   el.innerHTML = html;
   initMotorLotties(el);
 }
@@ -12641,29 +12878,89 @@ function _srContainer() {
   return document.querySelector('#letter-screen .sr-wrap') || document;
 }
 
+const SR_ROUND_MAX = 10;
+
+// The different words of the active letter or stage.
+function _srSourceWords() {
+  const advKey = _srState.levelKey;
+  if (advKey && ADVANCED_LEVELS_DB[advKey]) return [...new Set(ADVANCED_LEVELS_DB[advKey].words)];
+  const data = (typeof lettersDB !== 'undefined' && activeLetterKey) ? lettersDB[activeLetterKey] : null;
+  if (!data) return [];
+  const source = (data.splitWords && data.splitWords.length) ? data.splitWords : (data.xoWords || []);
+  return [...new Set(source)];
+}
+
+// The HTML writes «/10» after the word counter and the best score; show the real round length.
+function _srSetTotal(n) {
+  _srState.total = n;
+  ['sr-word-num', 'sr-best-score'].forEach(id => {
+    const el = _srResolve(id);
+    const after = el && el.nextSibling;
+    if (after && after.nodeType === 3 && /^\/\d+/.test(after.nodeValue)) {
+      after.nodeValue = after.nodeValue.replace(/^\/\d+/, '/' + n);
+    }
+  });
+  // Results: <span sr-final-score>0</span><span class="sr-result-divider">/</span>10
+  const finalEl = _srResolve('sr-final-score');
+  const tail = finalEl && finalEl.nextElementSibling && finalEl.nextElementSibling.nextSibling;
+  if (tail && tail.nodeType === 3 && /^\s*\d+/.test(tail.nodeValue)) {
+    tail.nodeValue = tail.nodeValue.replace(/\d+/, String(n));
+  }
+}
+
+// Words the child needs to practise again, kept once each, for the teacher's summary.
+function _jmNoteMissed(list, word) {
+  if (list && word && !list.includes(word)) list.push(word);
+}
+
+// «📋 For the teacher» line: which words need review. In speed reading it shows at the
+// end even when nothing was missed; in the endless cups game it appears with the first word.
+function _jmRenderReview(host, words, showWhenClean) {
+  let box = host.querySelector(':scope > .jm-review');
+  const list = words || [];
+  if (!list.length && !showWhenClean) { if (box) box.remove(); return; }
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'jm-review';
+    box.setAttribute('role', 'status');
+    host.appendChild(box);
+  }
+  box.classList.toggle('is-clean', !list.length);
+  const head = document.createElement('div');
+  head.className = 'jm-review-head';
+  const chips = document.createElement('div');
+  chips.className = 'jm-review-words';
+  if (!list.length) {
+    head.textContent = '📋 للمعلم: كل الكلمات اتقرت صح 👏 · All words read';
+  } else {
+    const n = list.length;
+    const count = n === 1 ? 'كلمة واحدة محتاجة' : n === 2 ? 'كلمتين محتاجين' : `${n} كلمات محتاجة`;
+    head.textContent = `📋 للمعلم: ${count} مراجعة · To review`;
+    list.forEach(w => {
+      const chip = document.createElement('span');
+      chip.className = 'jm-review-word';
+      chip.textContent = w;
+      chips.appendChild(chip);
+    });
+  }
+  box.replaceChildren(head, chips);
+}
+
 function speedReadStart(intervalMs, levelName, levelKey) {
   // levelKey is optional; when provided, switch to that level's DOM IDs.
   const advKey = levelKey || (_srState && _srState.levelKey) || window.activeAdvancedLevel || null;
   _srState.levelKey = advKey;
 
-  let words;
-  if (advKey && ADVANCED_LEVELS_DB[advKey]) {
-    words = [...ADVANCED_LEVELS_DB[advKey].words];
-  } else {
-    const data = (typeof lettersDB !== 'undefined' && activeLetterKey)
-      ? lettersDB[activeLetterKey] : null;
-    if (!data) return;
-    const source = (data.splitWords && data.splitWords.length)
-      ? data.splitWords : (data.xoWords || []);
-    words = [...new Set(source)];
-  }
-  // We need 10 words — pad by repeating
-  while (words.length < 10) words = words.concat(words);
-  words = words.slice(0, 10).sort(() => 0.5 - Math.random());
+  // Up to 10 different words: when the letter has fewer, the round is shorter
+  // instead of showing the same word twice.
+  const words = _srSourceWords().sort(() => 0.5 - Math.random()).slice(0, SR_ROUND_MAX);
+  if (!words.length) return;
 
   _srState.words = words;
+  _srState.missed = [];
   _srState.currentIdx = 0;
   _srState.score = 0;
+  _srSetTotal(words.length);
   _srState.intervalMs = intervalMs;
   _srState.levelName = levelName;
 
@@ -12707,7 +13004,8 @@ function _srNextWord() {
   const numEl = _srResolve('sr-word-num');
   const scoreEl = _srResolve('sr-score');
   if (disp) {
-    disp.textContent = word;
+    // Letters stage: show the joins stretched (شَـجَـبَ); the word itself stays as-is for checking.
+    disp.textContent = disp.closest('#letter-screen') ? stretchWord(word) : word;
     disp.style.fontFamily = "'Noto Naskh Arabic', serif";
     disp.classList.remove('sr-pop');
     void disp.offsetWidth;  // reflow
@@ -12768,6 +13066,7 @@ function speedReadAnswer(didRead, isTimeout) {
     _srState.score++;
     try { playMatchPro && playMatchPro(); } catch(e) {}
   } else {
+    _jmNoteMissed(_srState.missed, _srState.words[_srState.currentIdx]);
     if (!isTimeout) {
       try { playToneEnhanced(350, 'triangle', 0.15, 0.1); } catch(e) {}
     } else {
@@ -12796,24 +13095,28 @@ function _srShowResults() {
   const sub = _srResolve('sr-result-sub');
 
   if (finalScore) finalScore.textContent = score;
+  const total = _srState.words.length || 10;
+  _srSetTotal(total);
+  const ratio = score / total;
 
   let iconStr, titleStr, subStr;
-  if (score === 10) {
-    iconStr = '🏆'; titleStr = 'Perfect! — ممتاز!';
-    subStr = 'You read them all! — قرأت الكل!';
-  } else if (score >= 7) {
-    iconStr = '🎉'; titleStr = 'Excellent! — رائع!';
-    subStr = 'Great reading speed — سرعة قراءة ممتازة';
-  } else if (score >= 4) {
-    iconStr = '👍'; titleStr = 'Good Job! — أحسنت!';
-    subStr = 'Keep practicing — استمر في التدريب';
+  if (score === total) {
+    iconStr = '🏆'; titleStr = 'ممتاز! · Perfect!';
+    subStr = 'قرأت كل الكلمات! · You read them all!';
+  } else if (ratio >= 0.7) {
+    iconStr = '🎉'; titleStr = 'رائع! · Excellent!';
+    subStr = 'سرعة قراءة ممتازة · Great reading speed';
+  } else if (ratio >= 0.4) {
+    iconStr = '👍'; titleStr = 'أحسنت! · Good Job!';
+    subStr = 'كمّل تدريب وهتبقى أسرع · Keep practicing';
   } else {
-    iconStr = '💪'; titleStr = 'Keep Trying! — حاول أكثر!';
-    subStr = 'Try an easier level — جرب مستوى أسهل';
+    iconStr = '💪'; titleStr = 'شدّ حيلك! · Keep Trying!';
+    subStr = 'جرّب السلحفاة 🐢 الأول · Try an easier level';
   }
   if (icon) icon.textContent = iconStr;
   if (title) title.textContent = titleStr;
   if (sub) sub.textContent = subStr;
+  if (resultsEl) _jmRenderReview(resultsEl, _srState.missed, true);
 
   // Save best (per-level best when in advanced mode)
   try {
@@ -12828,9 +13131,9 @@ function _srShowResults() {
 
   // Reward
   try {
-    if (score >= 7) {
+    if (ratio >= 0.7) {
       addStars(score);
-      showVictory('⚡', `${score}/10 — ${_srState.levelName} level!`);
+      showVictory('⚡', `${score}/${total} — ${_srState.levelName} level!`);
     } else if (score > 0) {
       addStars(Math.floor(score / 2));
     }
@@ -12844,7 +13147,8 @@ function _srUpdateBest() {
     const keySuffix = _srState.levelKey || activeLetterKey || 'x';
     const storeKey = 'sr_best_' + keySuffix;
     const best = parseInt(localStorage.getItem(storeKey) || '0');
-    el.textContent = best;
+    // Older rounds always had 10 words; never show a best above this letter's round.
+    el.textContent = Math.min(best, _srState.total || SR_ROUND_MAX);
   } catch (e) { el.textContent = '0'; }
 }
 
@@ -12858,6 +13162,7 @@ function speedReadRestart(levelKey) {
   if (playingEl) playingEl.style.display = 'none';
   if (resultsEl) resultsEl.style.display = 'none';
   if (startEl)   startEl.style.display   = 'flex';
+  _srSetTotal(Math.min(SR_ROUND_MAX, _srSourceWords().length) || SR_ROUND_MAX);
   _srUpdateBest();
 }
 
@@ -12957,6 +13262,83 @@ function _tcContainer() {
   return document.querySelector('#letter-screen .tc-wrap') || document;
 }
 
+// Cup levels from the youngest up. The game moves one level up after 2 finds in a row
+// and one level down after 2 misses in a row, so each child plays at their own edge.
+const TC_TIERS = [
+  { cups: 2, shuffles: 2, speed: 1400, ar: 'كتكوت', en: 'Starter' },
+  { cups: 3, shuffles: 3, speed: 1200, ar: 'برونزي', en: 'Easy' },
+  { cups: 4, shuffles: 5, speed: 900,  ar: 'فضي', en: 'Medium' },
+  { cups: 5, shuffles: 8, speed: 650,  ar: 'ذهبي', en: 'Hard' },
+];
+const TC_STEP_AFTER = 2;
+
+function _tcApplyTier(i) {
+  const t = TC_TIERS[i];
+  _tcState.tier = i;
+  _tcState.numCups = t.cups;
+  _tcState.numShuffles = t.shuffles;
+  _tcState.shuffleSpeed = t.speed;
+}
+
+// Called after each pick: returns the toast text when the level changed, else ''.
+function _tcAdapt(correct) {
+  _tcState.upRun = correct ? (_tcState.upRun || 0) + 1 : 0;
+  _tcState.downRun = correct ? 0 : (_tcState.downRun || 0) + 1;
+  const tier = _tcState.tier;
+  if (tier == null) return '';
+  if (_tcState.upRun >= TC_STEP_AFTER && tier < TC_TIERS.length - 1) {
+    _tcApplyTier(tier + 1);
+    _tcState.upRun = 0;
+    const t = TC_TIERS[tier + 1];
+    return `🚀 طلعت مستوى! ${t.ar} · Level up: ${t.en}`;
+  }
+  if (_tcState.downRun >= TC_STEP_AFTER && tier > 0) {
+    _tcApplyTier(tier - 1);
+    _tcState.downRun = 0;
+    const t = TC_TIERS[tier - 1];
+    return `🌱 نهدّيها شوية: ${t.ar} · A bit easier: ${t.en}`;
+  }
+  return '';
+}
+
+function _tcToast(text) {
+  const playing = _tcResolve('tc-playing');
+  if (!playing || !text) return;
+  let toast = playing.querySelector(':scope > .tc-level-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'tc-level-toast';
+    toast.setAttribute('role', 'status');
+    playing.prepend(toast);
+  }
+  toast.textContent = text;
+  toast.classList.remove('is-on');
+  void toast.offsetWidth;
+  toast.classList.add('is-on');
+  clearTimeout(toast._hide);
+  toast._hide = setTimeout(() => toast.classList.remove('is-on'), 2800);
+}
+
+// Adds the 2-cup «starter» button before the existing medals in every cups start screen.
+function _tcAddStarterLevels() {
+  document.querySelectorAll('.tc-level-grid').forEach(grid => {
+    if (grid.querySelector('.tc-level-starter')) return;
+    const first = grid.querySelector('.tc-level-btn[onclick*="trickyCupsStart"]');
+    if (!first) return;
+    const key = (first.getAttribute('onclick').match(/'([^']+)'/) || [])[1] || '';
+    const t = TC_TIERS[0];
+    const btn = document.createElement('button');
+    btn.className = 'tc-level-btn tc-level-starter';
+    btn.addEventListener('click', () => trickyCupsStart(t.cups, t.shuffles, t.speed, key || undefined));
+    btn.innerHTML = `<div class="tc-level-icon" aria-hidden="true">🐣</div>
+      <div class="tc-level-name">${t.ar} · ${t.en}</div>
+      <div class="tc-level-info">كوبين · حركتين بس</div>`;
+    grid.prepend(btn);
+    grid.classList.add('has-starter');
+  });
+}
+document.addEventListener('DOMContentLoaded', _tcAddStarterLevels);
+
 function trickyCupsStart(numCups, numShuffles, shuffleSpeed, levelKey) {
   const advKey = levelKey || (_tcState && _tcState.levelKey) || window.activeAdvancedLevel || null;
   _tcState.levelKey = advKey;
@@ -12964,6 +13346,11 @@ function trickyCupsStart(numCups, numShuffles, shuffleSpeed, levelKey) {
   _tcState.numCups = numCups;
   _tcState.numShuffles = numShuffles;
   _tcState.shuffleSpeed = shuffleSpeed;
+  const tier = TC_TIERS.findIndex(t => t.cups === numCups);
+  _tcState.tier = tier < 0 ? null : tier;
+  _tcState.upRun = 0;
+  _tcState.downRun = 0;
+  _tcState.missed = [];
   _tcState.score = 0;
   _tcState.streak = 0;
   _tcState.round = 0;
@@ -12972,6 +13359,7 @@ function trickyCupsStart(numCups, numShuffles, shuffleSpeed, levelKey) {
   const playingEl = _tcResolve('tc-playing');
   if (startEl)   startEl.style.display   = 'none';
   if (playingEl) playingEl.style.display = 'flex';
+  if (playingEl) _jmRenderReview(playingEl, _tcState.missed);
 
   _tcLoadBest();
   _tcStartRound();
@@ -13008,15 +13396,27 @@ function _tcStartRound() {
   _tcState.phase = 'reveal';
 
   _tcRender();
-  _tcUpdateStatus('👀 Watch the word under the highlighted cup!');
+  // Only the word under the glowing cup shows, and the cups wait until the child
+  // has read it: reading comes first, no beginner is rushed by a timer.
+  const stage = _tcResolve('tc-stage');
+  if (stage) stage.classList.add('tc-reveal-one');
+  _tcUpdateStatus('👀 اقرأ الكلمة اللي تحت الكوب المضيء · Read the word under the glowing cup');
+  const inst = _tcResolve('tc-instruction');
+  if (inst) {
+    inst.innerHTML = `<button class="tc-continue-btn tc-ready-btn" onclick="trickyCupsCover()">🙈 قرأتها! غطّي الأكواب · Cover the cups</button>`;
+  }
+}
 
-  // Highlight target cup & show words for 2.2s
-  setTimeout(() => {
-    _tcCoverCups();
-    _tcUpdateStatus('🔀 Cups are shuffling...');
-    _tcState.phase = 'shuffle';
-    setTimeout(() => _tcDoShuffle(), 500);
-  }, 2200);
+function trickyCupsCover() {
+  if (_tcState.phase !== 'reveal') return;
+  const inst = _tcResolve('tc-instruction');
+  if (inst) inst.innerHTML = '';
+  const stage = _tcResolve('tc-stage');
+  if (stage) stage.classList.remove('tc-reveal-one');
+  _tcCoverCups();
+  _tcUpdateStatus('🔀 الأكواب بتتحرك… عينك على الكلمة! · Keep your eyes on it');
+  _tcState.phase = 'shuffle';
+  setTimeout(() => _tcDoShuffle(), 500);
 }
 
 function _tcRender() {
@@ -13073,7 +13473,7 @@ function _tcDoShuffle() {
   const doNext = () => {
     if (shufflesLeft <= 0) {
       _tcState.phase = 'waiting';
-      _tcUpdateStatus('🎯 Click the cup with the word! — اضغط على الكوب الصحيح!');
+      _tcUpdateStatus('🎯 فين الكلمة؟ اضغط على الكوب · Tap the cup with the word');
       // Number each cup by its current visual slot (1..n) so the player
       // can refer to "cup 3" before picking.
       _tcState.cups.forEach(cup => {
@@ -13135,8 +13535,9 @@ function _tcCupClick(cupIdx) {
     }
     try { playMatchPro && playMatchPro(); } catch (e) {}
     try { addStars(2); } catch (e) {}
-    _tcUpdateStatus(`✅ Correct! — ${cup.word}`);
+    _tcUpdateStatus(`✅ برافو! لقيتها: ${cup.word} · You found it`);
     _tcUpdateHUD();
+    _tcToast(_tcAdapt(true));
 
     // Enter "post-correct" phase: show word big, wait for Continue
     _tcState.phase = 'post-correct';
@@ -13150,8 +13551,9 @@ function _tcCupClick(cupIdx) {
 
     _tcState.streak = 0;
     try { playErrorPro && playErrorPro(); } catch (e) {}
-    _tcUpdateStatus(`❌ Wrong! It was: ${targetCup.word}`);
+    _tcUpdateStatus(`🤏 قربت! الكلمة كانت هنا: ${targetCup.word} · It was here`);
     _tcUpdateHUD();
+    _tcToast(_tcAdapt(false));
 
     // Also wait for Continue on wrong answer
     _tcState.phase = 'post-wrong';
@@ -13162,6 +13564,21 @@ function _tcCupClick(cupIdx) {
 function _tcShowContinueButton(word) {
   const inst = _tcResolve('tc-instruction');
   if (!inst) return;
+  if (window.JameaReadCard) {
+    // 📖 the word under the cup fills the screen; after the check the next round starts,
+    // so no separate «continue» button is needed here.
+    inst.innerHTML = `<div class="tc-reveal-word" style="font-family:'Noto Naskh Arabic',serif;">${word}</div>`;
+    setTimeout(() => _readGate(word).then(ok => {
+      // A missed cup is about attention; a word the teacher marks ↺ is about reading.
+      if (ok === false) {
+        _jmNoteMissed(_tcState.missed, word);
+        const playing = _tcResolve('tc-playing');
+        if (playing) _jmRenderReview(playing, _tcState.missed);
+      }
+      if (_tcState.phase === 'post-correct' || _tcState.phase === 'post-wrong') trickyCupsNextRound();
+    }), 900);
+    return;
+  }
   inst.innerHTML = `
     <div class="tc-reveal-word" style="font-family:'Noto Naskh Arabic',serif;">${word}</div>
     <button class="tc-continue-btn" onclick="trickyCupsNextRound()">
@@ -13343,6 +13760,7 @@ function trickyCupsRestart(levelKey) {
     }
     // Remove nav arrows
     section.querySelectorAll('.fs-nav-arrow').forEach(a => a.remove());
+    try { window.JameaGameFocus && window.JameaGameFocus.onExit(section); } catch (e) {}
 
     if (_currentFsSection === section) _currentFsSection = null;
     if (!keepFs && !_currentFsSection) {
@@ -13711,6 +14129,7 @@ function _exitFullscreen(section, keepFs) {
     }
 
     section.querySelectorAll('.fs-nav-arrow').forEach(a => a.remove());
+    try { window.JameaGameFocus && window.JameaGameFocus.onExit(section); } catch (e) {}
 
     if (_currentFsSection === section) _currentFsSection = null;
     if (!keepFs && !_currentFsSection) {
@@ -13751,7 +14170,8 @@ function _exitFullscreen(section, keepFs) {
       const hudH = footballHud ? footballHud.offsetHeight : 0;
       const teamsH = footballTeams ? footballTeams.offsetHeight : 0;
 
-      const topPadding = 20 + headingH + (motorsH ? motorsH + 10 : 0) + (teamsH ? teamsH + 8 : 0) + (hudH ? hudH + 8 : 0);
+      const hudClear = 64; // keeps the focus bar from covering the game title
+      const topPadding = hudClear + headingH + (motorsH ? motorsH + 10 : 0) + (teamsH ? teamsH + 8 : 0) + (hudH ? hudH + 8 : 0);
 
       const horizontalGutter = window.innerWidth < 700 ? 32 : 190;
       const verticalGutter = window.innerHeight < 700 ? 72 : 110;
@@ -13794,8 +14214,11 @@ function _exitFullscreen(section, keepFs) {
       wrapper.style.setProperty('height', '100%', 'important');
       wrapper.style.setProperty('margin', '0 auto', 'important');
       wrapper.style.setProperty('box-sizing', 'border-box', 'important');
+      wrapper.style.setProperty('padding-top', hudClear + 'px', 'important');
 
       if (gameContainer) _refreshPhaser();
+    } else if (window.JameaGameFocus && window.JameaGameFocus.fit(section, wrapper)) {
+      // 🎯 game-focus.js: اللعبة تكبر لحد ما تملا الشاشة
     } else {
       // 🧩 وضع الأقسام الأخرى (تعريف الموتور، XO، إلخ)
       const REF_WIDTH = 1200;
