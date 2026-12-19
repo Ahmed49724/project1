@@ -13531,7 +13531,7 @@ function _tcRender() {
     el.innerHTML = `
       <div class="tc-cup-num"></div>
       <div class="tc-cup-body">
-        <div class="tc-cup-art" aria-hidden="true">🧋</div>
+        <div class="tc-cup-art" aria-hidden="true">🥤</div>
       </div>
       <div class="tc-word-under" style="font-family:'Noto Naskh Arabic',serif;">${cup.word}</div>
     `;

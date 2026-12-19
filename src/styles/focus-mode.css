@@ -469,3 +469,8 @@ body.jv-mode .letter-hero { cursor: crosshair; }
   html .jf-studio-hud .jf-hud-exit { padding-inline: 10px; }
   html.has-fs-section .fs-nav-arrow { display: none !important; }
 }
+
+/* Tricky cups in focus mode: the focus rule that forces every game word to show
+   (main.css «.fs-section-active .tc-word-under {opacity:1 !important}») must not
+   uncover the words while the cups are closed and shuffling. */
+.fs-section-active .tc-cup-closed .tc-word-under { opacity: 0 !important; }

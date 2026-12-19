@@ -2686,3 +2686,18 @@ html.jr-open .jf-studio-hud {
   .nav-brand-logo { height: 28px; }
   .nav-brand-pill.has-logo { padding: 2px 7px; }
 }
+
+/* Login + dashboard: the logo itself replaces the small brand pill and the big logo */
+.login-brand.has-logo {
+  display: inline-flex !important;
+  padding: 8px 18px !important;
+  background: #fff !important;
+  border: 1px solid color-mix(in srgb, var(--green) 16%, transparent) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 26px rgba(4, 120, 87, 0.10);
+  margin-bottom: 18px;
+}
+.login-brand .brand-logo { display: block; height: 72px; width: auto; }
+@media (max-width: 600px) {
+  .login-brand .brand-logo { height: 58px; }
+}
