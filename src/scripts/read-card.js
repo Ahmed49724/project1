@@ -10,8 +10,11 @@
        pieces magnetically snap & lock together («مسكوا في بعض»)
        and reveal the unified connected Arabic word!
 
-   API: JameaReadCard.open({ word, team, pieces, wheelNumber, puzzle })
-        → Promise<true | false | null>
+   API: JameaReadCard.open({ word, team, pieces, wheelNumber, puzzle, timerMs })
+        → Promise<true | false | 'timeout' | null>
+        timerMs: optional countdown shown on the card. It stops for good once the
+        child starts recording (they began reading in time); if it runs out first
+        the card closes with 'timeout'.
    ============================================================ */
 (function () {
   'use strict';
@@ -99,6 +102,7 @@
     const micSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4M8 21h8"/></svg>';
 
     root.innerHTML =
+      '<div class="jr-timer" hidden><div class="jr-timer-fill"></div></div>' +
       '<div class="jr-top">' +
         '<div class="jr-badges">' +
           '<span class="jr-wheel-badge"></span>' +
@@ -118,14 +122,16 @@
         '</div>' +
       '</div>' +
       '<div class="jr-child">' +
-        '<button type="button" class="jr-mic"><span class="jr-mic-icon" aria-hidden="true">' + micSvg + '</span><span class="jr-mic-label">اقرأ</span></button>' +
         '<button type="button" class="jr-pill jr-replay">اسمع صوتك</button>' +
         '<div class="jr-hint" aria-live="polite"></div>' +
       '</div>' +
       '<div class="jr-adult">' +
         '<span class="jr-adult-label">للمعلم</span>' +
-        '<button type="button" class="jr-judge jr-yes">✓ صح (ركّب الكلمة)</button>' +
-        '<button type="button" class="jr-judge jr-no">↺ مرة تانية</button>' +
+        '<div class="jr-adult-row">' +
+          '<button type="button" class="jr-judge jr-yes">✓ صح (ركّب الكلمة)</button>' +
+          '<button type="button" class="jr-mic"><span class="jr-rec-dot" aria-hidden="true"></span><span class="jr-mic-icon" aria-hidden="true">' + micSvg + '</span><span class="jr-mic-label">سجّل</span></button>' +
+          '<button type="button" class="jr-judge jr-no">↺ مرة تانية</button>' +
+        '</div>' +
       '</div>' +
       '<div class="jr-burst" aria-hidden="true"></div>';
 
@@ -286,10 +292,12 @@
       dropAudio();
       mine.url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
       root.classList.add('has-voice');
-      setHint('اسمع قراءتك!', 'info');
-      replay();
+      setMic('idle');
+      setHint('🔊 اسمع قراءتك…', 'info');
+      replay();                         // plays by itself as soon as the recording stops
     };
     session.rec = { recorder, stream, timer: setTimeout(stopRecording, RECORD_MAX_MS) };
+    clearCountdown(true);              // the child started reading in time
     recorder.start();
     setMic('recording');
     setHint('بسمعك… استهجِ القطع واقرأ الكلمة', 'rec');
@@ -330,7 +338,41 @@
   function setMic(state) {
     const m = root.querySelector('.jr-mic');
     m.classList.toggle('is-recording', state === 'recording');
-    m.querySelector('.jr-mic-label').textContent = state === 'recording' ? 'خلّصت' : (root.classList.contains('has-voice') ? 'اقرأ تاني' : 'اقرأ');
+    root.classList.toggle('is-recording', state === 'recording');
+    m.setAttribute('aria-pressed', state === 'recording' ? 'true' : 'false');
+    m.querySelector('.jr-mic-label').textContent = state === 'recording' ? 'خلّصت' : (root.classList.contains('has-voice') ? 'سجّل تاني' : 'سجّل');
+  }
+
+  /* ---------- Optional countdown (games that play against the clock) ---------- */
+  function startCountdown(ms) {
+    const bar = root.querySelector('.jr-timer');
+    const fill = root.querySelector('.jr-timer-fill');
+    bar.hidden = false;
+    bar.classList.remove('is-stopped', 'is-low');
+    fill.style.transition = 'none';
+    fill.style.width = '100%';
+    void fill.offsetWidth;
+    fill.style.transition = 'width ' + ms + 'ms linear';
+    fill.style.width = '0%';
+    const mine = session;
+    mine.countdown = {
+      low: setTimeout(() => bar.classList.add('is-low'), Math.max(0, ms - 1500)),
+      end: setTimeout(() => { if (session === mine && !mine.done) finish('timeout'); }, ms)
+    };
+  }
+
+  // keepVisible: the bar freezes where it is (the child is reading), instead of disappearing.
+  function clearCountdown(keepVisible) {
+    if (!session || !session.countdown) return;
+    clearTimeout(session.countdown.low);
+    clearTimeout(session.countdown.end);
+    session.countdown = null;
+    const bar = root.querySelector('.jr-timer');
+    const fill = root.querySelector('.jr-timer-fill');
+    fill.style.width = getComputedStyle(fill).width;
+    fill.style.transition = 'none';
+    if (keepVisible) bar.classList.add('is-stopped');
+    else bar.hidden = true;
   }
 
   /* ---------- Verdict & Snap-Together Celebration ---------- */
@@ -349,6 +391,7 @@
   async function finish(correct) {
     if (!session || session.done) return;
     const s = session;
+    clearCountdown(correct !== 'timeout');
     s.done = true;
     cancelRecording();
 
@@ -374,13 +417,18 @@
       setHint(pick(AGAIN), 'again');
       if (hasModel()) { await window.JameaVoice.play(s.word); await wait(300); }
       else await wait(1350);
+    } else if (correct === 'timeout') {
+      root.classList.add('is-again');
+      setHint('⏰ خلص الوقت!', 'again');
+      await wait(1300);
     }
 
     dropAudio();
-    root.classList.remove('is-open', 'is-ok', 'is-again', 'has-voice');
+    root.classList.remove('is-open', 'is-ok', 'is-again', 'has-voice', 'is-recording');
+    root.querySelector('.jr-timer').hidden = true;
     document.documentElement.classList.remove('jr-open');
     session = null;
-    s.resolve(correct === true ? true : correct === false ? false : null);
+    s.resolve(correct === true || correct === false || correct === 'timeout' ? correct : null);
   }
 
   /* ---------- Open Full-Screen Puzzle Read Card ---------- */
@@ -402,9 +450,11 @@
         rec: null,
         url: null,
         audio: null,
+        countdown: null,
         done: false
       };
-      root.classList.remove('is-ok', 'is-again', 'has-voice');
+      root.classList.remove('is-ok', 'is-again', 'has-voice', 'is-recording');
+      root.querySelector('.jr-timer').hidden = true;
 
       const team = opts && opts.team;
       const t = root.querySelector('.jr-team');
@@ -425,6 +475,7 @@
       setHint(units.length >= 2 ? 'استهجِ القطعة رقم ١ واضغط عليها، وبعدين اللي بعدها' : '');
       root.classList.add('is-open');
       document.documentElement.classList.add('jr-open');
+      if (opts && opts.timerMs > 0) startCountdown(opts.timerMs);
       root.querySelector('.jr-mic').focus({ preventScroll: true });
     });
   }

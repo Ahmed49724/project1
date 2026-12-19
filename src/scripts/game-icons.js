@@ -44,8 +44,10 @@
   const EMOJI_FILES = new Set(['1f423', '1f422', '1f697', '1f680', '26a1', '1f3c6', '1f389', '1f44d', '1f4aa',
     '1f949', '1f948', '1f947', '1f9cb', '1f440', '1fae3', '1f973']);
   const EMOJI_ALIAS = { '🥤': '1f9cb' };   // the cup with a straw has no animated version
-  const EMOJI_HOSTS = '.sr-start-icon, .sr-level-icon, .sr-result-icon, .tc-start-icon, .tc-level-icon';
-  const CALM_HOSTS = '.sr-level-icon, .tc-level-icon';  // play once, then only on hover/tap
+  const EMOJI_HOSTS = '.sr-start-icon, .sr-level-icon, .sr-result-icon, .tc-start-icon, .tc-level-icon, .tc-cup-art';
+  // Play once, then only on hover/tap. The cups stay still while they shuffle,
+  // so the child's eyes can follow the right one.
+  const CALM_HOSTS = '.sr-level-icon, .tc-level-icon, .tc-cup-art';
   const emojiCode = t => [...t].map(c => c.codePointAt(0)).filter(cp => cp !== 0xfe0f).map(cp => cp.toString(16)).join('_');
   const dataCache = {};
 

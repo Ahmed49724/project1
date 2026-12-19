@@ -272,6 +272,9 @@
             done.add(winnerIdx);
             markWheelSlice(svg, winnerIdx);
             if (resultEl) {
+              // A sentence, not a word: smaller type, so the box stays narrow (focus mode
+              // scales the whole game to its widest part).
+              resultEl.className = 'wheel-result is-note';
               resultEl.textContent = done.size >= n
                 ? 'برافو! قريت كل كلمات العجلة 🎉 دوّر تاني لجولة جديدة'
                 : '✓ أحسنت! باقي ' + (n - done.size) + ' أرقام';

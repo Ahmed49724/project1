@@ -333,7 +333,7 @@
       '<span class="jf-hud-status" id="jf-hud-status">وضع التركيز</span>' +
       '<button type="button" class="jf-hud-step" id="jf-hud-next" aria-label="النشاط التالي" title="النشاط التالي">›</button>' +
       '<span class="jf-hud-sep" aria-hidden="true"></span>' +
-      '<button type="button" class="jf-hud-exit" id="jf-hud-exit" aria-label="إنهاء وضع التركيز">إنهاء التركيز ✕</button>';
+      '<button type="button" class="jf-hud-exit" id="jf-hud-exit" aria-label="إنهاء وضع التركيز"><span class="jf-hud-long">إنهاء التركيز </span>✕</button>';
     document.body.appendChild(hud);
 
     hud.querySelector('#jf-hud-prev').addEventListener('click', (e) => { e.stopPropagation(); stepFocusActivity(-1); });
@@ -357,8 +357,8 @@
     const nextBtn = hud.querySelector('#jf-hud-next');
 
     if (statusEl) {
-      statusEl.textContent = idx >= 0
-        ? 'وضع التركيز · نشاط ' + toAr(idx + 1) + ' من ' + toAr(list.length)
+      statusEl.innerHTML = idx >= 0
+        ? '<span class="jf-hud-long">وضع التركيز · نشاط </span>' + toAr(idx + 1) + ' من ' + toAr(list.length)
         : 'وضع التركيز';
     }
     if (prevBtn) prevBtn.disabled = idx <= 0;

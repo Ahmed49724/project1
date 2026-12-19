@@ -169,15 +169,16 @@
     bar.append(close, dots, listen);
     playing.insertBefore(bar, playing.firstChild);
 
-    // Child zone: 🎤 + feedback line
+    // Feedback line for the child
     const child = el('div', 'jf-child');
-    const mic = el('button', 'jf-mic', '<span class="jf-mic-icon">🎤</span><span class="jf-mic-label">سجّل</span>');
+    const hint = el('div', 'jf-hint');
+    child.append(hint);
+
+    // Bottom row: ✓ · 🎤 · ✗ — the mic sits between the adult's buttons
+    // (with auto correction only the mic shows).
+    const mic = el('button', 'jf-mic', '<span class="jf-rec-dot" aria-hidden="true"></span><span class="jf-mic-icon">🎤</span><span class="jf-mic-label">سجّل</span>');
     mic.type = 'button';
     mic.addEventListener('click', e => { e.stopPropagation(); rec ? stopRecording() : startRecording(); });
-    const hint = el('div', 'jf-hint');
-    child.append(mic, hint);
-
-    // Adult zone (only without auto correction)
     const adult = el('div', 'jf-adult');
     adult.append(el('div', 'jf-adult-label', 'للمعلم / ولي الأمر'));
     const row = el('div', 'jf-adult-row');
@@ -186,7 +187,7 @@
     yes.type = no.type = 'button';
     yes.addEventListener('click', e => { e.stopPropagation(); finishWord(true); });
     no.addEventListener('click', e => { e.stopPropagation(); finishWord(false); });
-    row.append(yes, no);
+    row.append(yes, mic, no);
     adult.append(row);
 
     const answers = playing.querySelector('.sr-answer-btns');
@@ -219,6 +220,7 @@
     const m = activeEl && activeEl.querySelector('.jf-mic');
     if (!m) return;
     m.classList.toggle('is-recording', state === 'recording');
+    activeEl.classList.toggle('jf-recording', state === 'recording');
     m.classList.toggle('is-thinking', state === 'thinking');
     m.disabled = state === 'thinking' || state === 'locked';
     m.querySelector('.jf-mic-label').textContent =
@@ -272,7 +274,7 @@
       if (!chunks.length) return;
       const url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
       const audio = new Audio(url);
-      setHint('🔁 اسمع نفسك', 'info');
+      setHint('🔊 اسمع نفسك…', 'info');   // plays by itself as soon as the recording stops
       audio.onended = () => URL.revokeObjectURL(url);   // the recording is not kept
       audio.play().catch(() => URL.revokeObjectURL(url));
     };
@@ -440,10 +442,8 @@
     const auto = autoMode();
     playing.classList.toggle('jf-auto', auto);
     setHint(auto ? '🎤 اضغط وسجّل — 🤖 هصحّحلك' : '');
-    // No countdown in focus mode: the child reads at their own pace and the
-    // reading is checked by voice (or by the adult), not by the clock.
-    playing.classList.add('jf-no-timer');
-    stopTimer();
+    // The countdown runs as in the game; it stops once the child starts recording.
+    playing.classList.remove('jf-no-timer');
     renderDots();
   }
 

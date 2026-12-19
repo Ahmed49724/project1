@@ -70,13 +70,6 @@
   --shadow-lg:        0 28px 64px -12px rgba(0, 0, 0, 0.62);
 }
 
-[data-theme="space"] {
-  --bezel-bg:         rgba(120, 160, 255, 0.06);
-  --bezel-ring:       rgba(120, 160, 255, 0.18);
-  --card-ring:        rgba(120, 160, 255, 0.22);
-  --inner-gleam:      inset 0 1px 0 rgba(255, 255, 255, 0.09);
-}
-
 /* ── 2. GLOBAL BASE & FIXED GPU-SAFE TEXTURE LAYER ──────────── */
 html {
   scroll-behavior: smooth;
@@ -109,9 +102,6 @@ body::before {
     radial-gradient(ellipse 75% 45% at 50% -8%, rgba(16, 185, 129, 0.10), transparent 65%),
     radial-gradient(ellipse 50% 38% at 92% 16%, rgba(245, 158, 11, 0.06), transparent 62%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%2334d399' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
-}
-[data-theme="space"] body::before {
-  display: none;
 }
 
 /* Tabular numbers everywhere scores/counters change */
@@ -282,10 +272,6 @@ html.has-fs-section #app-nav {
     0 18px 42px -10px rgba(0, 0, 0, 0.55) !important;
 }
 
-[data-theme="space"] #app-nav {
-  border-radius: 999px !important;
-}
-
 body.nav-open {
   padding-top: 84px !important;
 }
@@ -299,25 +285,15 @@ body.nav-open {
 }
 
 /* Theme Icon State Switching via [data-theme] */
-.nav-theme-trigger .theme-svg-dark,
-.nav-theme-trigger .theme-svg-space {
+.nav-theme-trigger .theme-svg-dark {
   display: none;
 }
-[data-theme="dark"] .nav-theme-trigger .theme-svg-light,
-[data-theme="dark"] .nav-theme-trigger .theme-svg-space {
+[data-theme="dark"] .nav-theme-trigger .theme-svg-light {
   display: none;
 }
 [data-theme="dark"] .nav-theme-trigger .theme-svg-dark {
   display: block;
   color: #fbbf24;
-}
-[data-theme="space"] .nav-theme-trigger .theme-svg-light,
-[data-theme="space"] .nav-theme-trigger .theme-svg-dark {
-  display: none;
-}
-[data-theme="space"] .nav-theme-trigger .theme-svg-space {
-  display: block;
-  color: #00d4aa;
 }
 
 /* Start Slot: Back + Brand Pill + Breadcrumb */
@@ -368,7 +344,6 @@ body.nav-open {
   place-items: center;
 }
 [data-theme="dark"] .nav-brand-emblem { color: #34d399; }
-[data-theme="space"] .nav-brand-emblem { color: #00d4aa; }
 
 .nav-logo {
   font-family: var(--font-arabic-art) !important;
@@ -446,11 +421,6 @@ body.nav-open {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(16, 35, 26, 0.9));
   border-color: rgba(52, 211, 153, 0.3);
   color: #a7f3d0;
-}
-[data-theme="space"] .nav-focus-pill {
-  background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(14, 20, 64, 0.85));
-  border-color: rgba(0, 212, 170, 0.38);
-  color: #7ef9de;
 }
 
 /* Highlighted state when student is inside a Letter / Stage screen */
@@ -763,6 +733,21 @@ body.nav-open {
   font-weight: 800;
   letter-spacing: 0.16em;
   margin-bottom: 14px;
+}
+/* Login: the brand mark exactly as in the top bar («جامع» + emblem), not an English tagline. */
+.dash-eyebrow.login-brand { display: inline-flex; align-items: center; }
+/* Home header: the same wordmark, just bigger. */
+.home-title.brand-wordmark .nav-logo {
+  font-size: clamp(2.2rem, 4.6vw, 3.1rem) !important;
+  line-height: 1.2 !important;
+  padding-bottom: 4px;
+}
+.login-eyebrow.login-brand,
+.dash-eyebrow.login-brand {
+  gap: 7px;
+  padding: 6px 14px 6px 12px;
+  letter-spacing: normal;
+  font-size: inherit;
 }
 [data-theme="dark"] .login-eyebrow {
   background: rgba(16, 185, 129, 0.14);
@@ -1737,13 +1722,13 @@ body.nav-open {
   -webkit-text-fill-color: #6ee7b7 !important;
   color: #6ee7b7 !important;
 }
-[data-theme="space"] .letter-hero .hero-root {
-  -webkit-text-fill-color: #00d4aa !important;
-  color: #00d4aa !important;
-}
 .letter-hero.fs-section-active .hero-root {
-  -webkit-text-fill-color: #ecfdf5 !important;
-  color: #ecfdf5 !important;
+  -webkit-text-fill-color: var(--green-dark) !important;
+  color: var(--green-dark) !important;
+}
+[data-theme="dark"] .letter-hero.fs-section-active .hero-root {
+  -webkit-text-fill-color: #6ee7b7 !important;
+  color: #6ee7b7 !important;
 }
 @media (hover: hover) and (pointer: fine) {
   .hero-medallion-stage:hover::before {
@@ -2528,8 +2513,7 @@ html.jr-open .jf-studio-hud {
 .stage-step-num {
   background: linear-gradient(145deg, var(--step-accent), color-mix(in srgb, var(--step-accent) 75%, #000)) !important;
 }
-[data-theme="dark"] .stage-step,
-[data-theme="space"] .stage-step {
+[data-theme="dark"] .stage-step {
   background: linear-gradient(135deg, color-mix(in srgb, var(--step-accent) 22%, #0e1d16), rgba(16, 36, 27, 0.78)) !important;
   color: #ecfdf5 !important;
 }

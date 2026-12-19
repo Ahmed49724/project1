@@ -2256,15 +2256,11 @@ function fireConfetti() {
  * toggleTheme — يبدّل بين الثيم الفاتح والداكن ويحفظ الاختيار
  */
 function _themeIconClass(theme) {
-  return theme === 'dark'  ? 'fas fa-sun'
-       : theme === 'space' ? 'fas fa-rocket'
-       :                     'fas fa-moon';
+  return theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
 
 function _themeLabel(theme) {
-  return theme === 'dark'  ? 'الوضع الليلي'
-       : theme === 'space' ? 'وضع الفضاء'
-       :                     'الوضع الهادئ';
+  return theme === 'dark' ? 'الوضع الليلي' : 'الوضع الهادئ';
 }
 
 function _syncThemeControls(theme) {
@@ -2280,9 +2276,8 @@ function _syncThemeControls(theme) {
 
 function toggleTheme() {
   const current  = document.body.getAttribute('data-theme') || 'light';
-  // Cycle: light → dark → space → light
-  const cycle    = { light: 'dark', dark: 'space', space: 'light' };
-  const newTheme = cycle[current] || 'dark';
+  // Two themes: light ↔ dark (space mode was removed).
+  const newTheme = current === 'dark' ? 'light' : 'dark';
   document.body.setAttribute('data-theme', newTheme);
 
   _syncThemeControls(newTheme);
@@ -2298,7 +2293,12 @@ function toggleTheme() {
  */
 function loadSavedTheme() {
   try {
-    const saved = localStorage.getItem('jami3_theme');
+    let saved = localStorage.getItem('jami3_theme');
+    // Space mode was removed: whoever had it gets the dark theme, the nearest look.
+    if (saved && saved !== 'light' && saved !== 'dark') {
+      saved = 'dark';
+      localStorage.setItem('jami3_theme', saved);
+    }
     if (saved) {
       document.body.setAttribute('data-theme', saved);
       _syncThemeControls(saved);
@@ -2447,6 +2447,7 @@ function handleWordClick(el, type, readDone) {
 
   if (isTgt) {
     el.classList.add('found');
+    _setTargetApart(el);
     try { playTone(600, 'sine', 0.1, 0.1); } catch (e) {}
     targetCounts[type].found++;
     updateHuntProgress(type);
@@ -2463,13 +2464,44 @@ function handleWordClick(el, type, readDone) {
   }
 }
 
+// A found word shows its letter standing a little apart, in colour, still joined
+// to its neighbours with «ـ» («الشَّـمْـس» → «الـشَّـمْس»). Only after it is found,
+// so the answer is not given away. Zero-width joiners keep the letter's joined shape.
+const _HUNT_NO_JOIN = 'اأإآٱدذرزوؤءةى';
+const _HUNT_MARKS = /[\u064B-\u065F\u0670\u06D6-\u06ED]/;
+const _HUNT_LETTER = /[\u0621-\u064A\u0671]/;
+function _huntBase(text, fromEnd) {
+  const chars = [...(text || '')];
+  if (fromEnd) chars.reverse();
+  for (const c of chars) {
+    if (_HUNT_MARKS.test(c) || c === '\u200d') continue;
+    return c;
+  }
+  return '';
+}
+function _setTargetApart(chip) {
+  chip.querySelectorAll('.target-letter:not(.is-apart)').forEach(span => {
+    const prev = span.previousSibling, next = span.nextSibling;
+    const prevBase = prev && prev.nodeType === 3 ? _huntBase(prev.nodeValue, true) : '';
+    const nextBase = next && next.nodeType === 3 ? _huntBase(next.nodeValue, false) : '';
+    const ownBase = _huntBase(span.textContent, false);
+    if (!_HUNT_LETTER.test(ownBase)) return;               // a haraka search (tanween…): colour only
+    const joinPrev = _HUNT_LETTER.test(prevBase) && !_HUNT_NO_JOIN.includes(prevBase);
+    const joinNext = _HUNT_LETTER.test(nextBase) && !_HUNT_NO_JOIN.includes(ownBase);
+    span.textContent = (joinPrev ? '\u200d' : '') + span.textContent + (joinNext ? '\u200d' : '');
+    if (joinPrev) span.before('ـ');
+    if (joinNext) span.after('ـ');
+    span.classList.add('is-apart');
+  });
+}
+
 /**
  * updateHuntProgress — تحديث عداد التقدم في الصياد
  */
 function updateHuntProgress(type) {
   const { found, total } = targetCounts[type] || { found: 0, total: 0 };
   const el = document.getElementById(type + '-progress');
-  if (el) el.textContent = `Progress / التقدم: ${found} / ${total}`;
+  if (el) el.textContent = `🎯 التقدم: ${found} من ${total} · Progress`;
 }
 
 /**
@@ -2492,6 +2524,29 @@ function sectionComplete(label = '') {
  * @param {Array} words  - مصفوفة كائنات { display, correctShape }
  * @param {Array} shapes - مصفوفة الأشكال المتاحة للاختيار
  */
+// «ـ» rule for the missing-letter cards: the letters around the blank show how they
+// hold hands with it («حَـ ⬚ ـرَ»), and the rest of the word is stretched too («شَـجَـرَ»).
+const _MISSING_GAP = '<span class="missing-gap"></span>';
+function _missingParts(display) {
+  const at = display.indexOf(_MISSING_GAP);
+  if (at < 0) return null;
+  const before = display.slice(0, at);
+  const after = display.slice(at + _MISSING_GAP.length);
+  const marks = (after.match(/^[\u064B-\u0655\u0670]*/) || [''])[0];   // the blank letter's harakat
+  return { before, marks, after: after.slice(marks.length) };
+}
+function _missingDisplay(display, shape, solvedLetter) {
+  const parts = _missingParts(display);
+  const stretch = typeof window.stretchWord === 'function' ? window.stretchWord : (t => t);
+  if (!parts || /[<>]/.test(parts.before + parts.after)) return display;
+  const joinsPrev = String(shape || '').startsWith('ـ') && !!parts.before;
+  const joinsNext = String(shape || '').endsWith('ـ') && !!parts.after;
+  const middle = solvedLetter
+    ? `<span class="missing-solved">${solvedLetter}${parts.marks}</span>`
+    : _MISSING_GAP;
+  return stretch(parts.before) + (joinsPrev ? 'ـ' : '') + middle + (joinsNext ? 'ـ' : '') + stretch(parts.after);
+}
+
 function initMissingLetterGame(words, shapes) {
   missingWordsFound = 0;
 
@@ -2515,8 +2570,8 @@ function initMissingLetterGame(words, shapes) {
   const grid = document.getElementById('ui-missing-grid');
   if (grid) {
     grid.innerHTML = words.map((obj, i) => `
-      <div class="missing-card" id="mcard-${i}">
-        <div class="missing-word">${obj.display}</div>
+      <div class="missing-card" id="mcard-${i}" data-display="${encodeURIComponent(obj.display)}">
+        <div class="missing-word">${_missingDisplay(obj.display, shapes[obj.correctShape])}</div>
         <div class="missing-opts">
           ${shapes.map((sh, si) => {
             // Letters like أ د ر و repeat a shape (e.g. أ / ـأ / ـأ / أ): any copy of the right shape counts.
@@ -2546,10 +2601,14 @@ function checkMissing(cardIdx, chosen, correct, shapeChar, btn) {
 
   if (chosen === correct) {
     card.classList.add('solved');
-    const gap = card.querySelector('.missing-gap');
-    if (gap) {
-      // نضع الحرف الصحيح مكان الفراغ — نزيل الشرطة السفلية من بعض الأشكال
-      gap.outerHTML = `<span style="color:var(--green);font-weight:700;">${shapeChar.replace(/ـ/g, '')}</span>`;
+    const wordEl = card.querySelector('.missing-word');
+    const original = card.dataset.display && decodeURIComponent(card.dataset.display);
+    if (wordEl && original && _missingParts(original)) {
+      // The letter takes the blank's place, in colour, still holding hands with its neighbours.
+      wordEl.innerHTML = _missingDisplay(original, shapeChar, shapeChar.replace(/ـ/g, ''));
+    } else {
+      const gap = card.querySelector('.missing-gap');
+      if (gap) gap.outerHTML = `<span class="missing-solved">${shapeChar.replace(/ـ/g, '')}</span>`;
     }
     missingWordsFound++;
     const foundEl = document.getElementById('missing-found');
@@ -2584,9 +2643,10 @@ function checkMissing(cardIdx, chosen, correct, shapeChar, btn) {
    📖 اختار رقم ← الكلمة تملا الشاشة ← الطالب يقرا ويسمع نفسه ← المعلم يصحح
    (read-card.js). الخانة مقفولة برقم لحد ما الطالب يقرا كلمتها.
    ============================================================ */
-function _readGate(word, team) {
+// extra: more read-card options, e.g. { timerMs } for games against the clock.
+function _readGate(word, team, extra) {
   if (!window.JameaReadCard || !word) return Promise.resolve(true);
-  return window.JameaReadCard.open({ word, team });
+  return window.JameaReadCard.open(Object.assign({ word, team }, extra));
 }
 function _readGateLater(word, ms) {
   if (!window.JameaReadCard || !word) return;
@@ -6179,6 +6239,11 @@ window.footballMoveRod = footballMoveRod;
     setTimeout(() => el.classList.remove('show'), 1100);
   }
 
+  // Same limit as the game's own shot clock (the level's seconds).
+  function _footballTimerMs() {
+    return Math.max(1, _footballState.seconds || 4) * 1000;
+  }
+
   function startPenaltyTimer() {
     clearPenaltyTimers();
     const fill = document.getElementById('football-timer-fill');
@@ -6227,12 +6292,14 @@ window.footballMoveRod = footballMoveRod;
       playTone(620, 'triangle', 0.12, 0.07);
     } catch(e) {}
     if (window.JameaReadCard) {
-      // 📖 no clock: the child reads, hears themselves, the teacher decides goal or save
+      // 📖 the clock runs on the card: start reading before it ends; then the child
+      // hears themselves and the teacher decides goal or save
       const shot = _footballState.shotIndex;
-      setTimeout(() => _readGate(_footballState.shotWord).then(ok => {
+      setTimeout(() => _readGate(_footballState.shotWord, null, { timerMs: _footballTimerMs() }).then(ok => {
         if (_footballState.shotIndex !== shot || _footballState.phase !== 'reading') return;
         if (ok === true) resolvePenaltyShot(true);
         else if (ok === false) resolvePenaltyShot(false, 'judge');
+        else if (ok === 'timeout') resolvePenaltyShot(false, 'timeout');
       }), 500);
       return;
     }
@@ -6547,6 +6614,10 @@ window.footballMoveRod = footballMoveRod;
     setTimeout(() => el.classList.remove('show'), 1000);
   }
 
+  function _footballTimerMs() {
+    return Math.max(1, _footballState.seconds || 4) * 1000;
+  }
+
   function singleStartTimer() {
     singleClearTimers();
     const fill = document.getElementById('football-timer-fill');
@@ -6588,12 +6659,13 @@ window.footballMoveRod = footballMoveRod;
       playTone(620, 'triangle', 0.12, 0.07);
     } catch(e) {}
     if (window.JameaReadCard) {
-      // 📖 no clock: the child reads, hears themselves, the teacher decides goal or save
+      // 📖 the clock runs on the card (see the penalty mode above)
       const shot = _footballState.shotIndex;
-      setTimeout(() => _readGate(_footballState.shotWord).then(ok => {
+      setTimeout(() => _readGate(_footballState.shotWord, null, { timerMs: _footballTimerMs() }).then(ok => {
         if (_footballState.shotIndex !== shot || _footballState.phase !== 'reading') return;
         if (ok === true) singleResolveShot(true);
         else if (ok === false) singleResolveShot(false, 'judge');
+        else if (ok === 'timeout') singleResolveShot(false, 'timeout');
       }), 500);
       return;
     }
@@ -10469,8 +10541,11 @@ function _puzzleXoClick(which, idx) {
   _updatePuzzleXoTurnUI(turnUIId, state.turn);
 }
 
+// Letter phases («Level Up» gates) are switched off: every letter opens with all its
+// sections, as if the last phase were reached. The phase code stays so it can return.
+const LETTER_PHASES_ENABLED = false;
 const LETTER_PHASE_STATE = {
-  phase: 1,
+  phase: LETTER_PHASES_ENABLED ? 1 : 3,
   key: '',
   openTimer: null,
 };
@@ -10735,7 +10810,8 @@ function _applyLetterPhaseDemo() {
     return;
   }
 
-  _ensureLetterLevelGates();
+  if (LETTER_PHASES_ENABLED) _ensureLetterLevelGates();
+  else document.querySelectorAll('.letter-level-gate').forEach(gate => gate.remove());
 
   const maxPhase = Math.max(1, Math.min(3, LETTER_PHASE_STATE.phase || 1));
   _getLetterPhaseSections().forEach(section => {
@@ -10774,10 +10850,11 @@ function _applyLetterPhaseDemo() {
 }
 
 function _initLetterPhaseDemo(key) {
-  LETTER_PHASE_STATE.phase = 1;
+  LETTER_PHASE_STATE.phase = LETTER_PHASES_ENABLED ? 1 : 3;
   LETTER_PHASE_STATE.key = key || '';
   clearTimeout(LETTER_PHASE_STATE.openTimer);
   setTimeout(_applyLetterPhaseDemo, 0);
+  if (!LETTER_PHASES_ENABLED) return;              // no «Stage 1 Open!» celebration
   LETTER_PHASE_STATE.openTimer = setTimeout(() => {
     if (LETTER_PHASE_STATE.key === (key || '') && activeLetterKey === key) {
       _letterPhaseCelebrate(1);
@@ -13036,13 +13113,18 @@ function _srNextWord() {
       try { playToneEnhanced(600, 'triangle', 0.1, 0.08); } catch(e){}
       setTimeout(() => { try { playToneEnhanced(600, 'triangle', 0.1, 0.08); } catch(e){} }, 300);
       setTimeout(() => { try { playToneEnhanced(600, 'triangle', 0.1, 0.08); } catch(e){} }, 600);
-      // Auto-advance as "didn't read" if no answer
-      setTimeout(() => {
+      // Auto-advance as "didn't read" if no answer. Kept in autoAdvanceTimeout too, so
+      // pressing the mic in the last second still stops the clock.
+      _srState.autoAdvanceTimeout = setTimeout(() => {
         if (_srState.currentIdx === idx) {
           speedReadAnswer(false, true);
         }
       }, 1000);
     }, tickTimer);
+  } else {
+    _srState.autoAdvanceTimeout = setTimeout(() => {
+      if (_srState.currentIdx === idx) speedReadAnswer(false, true);
+    }, _srState.intervalMs);
   }
 }
 
@@ -13265,11 +13347,12 @@ function _tcContainer() {
 // Cup levels from the youngest up. The game moves one level up after 2 finds in a row
 // and one level down after 2 misses in a row, so each child plays at their own edge.
 const TC_TIERS = [
-  { cups: 2, shuffles: 2, speed: 1400, ar: 'كتكوت', en: 'Starter' },
-  { cups: 3, shuffles: 3, speed: 1200, ar: 'برونزي', en: 'Easy' },
-  { cups: 4, shuffles: 5, speed: 900,  ar: 'فضي', en: 'Medium' },
-  { cups: 5, shuffles: 8, speed: 650,  ar: 'ذهبي', en: 'Hard' },
+  { cups: 2, shuffles: 2, speed: 1400, revealMs: 5000, ar: 'كتكوت', en: 'Starter' },
+  { cups: 3, shuffles: 3, speed: 1200, revealMs: 4000, ar: 'برونزي', en: 'Easy' },
+  { cups: 4, shuffles: 5, speed: 900,  revealMs: 3000, ar: 'فضي', en: 'Medium' },
+  { cups: 5, shuffles: 8, speed: 650,  revealMs: 2200, ar: 'ذهبي', en: 'Hard' },
 ];
+const TC_REVEAL_DEFAULT_MS = 3000;
 const TC_STEP_AFTER = 2;
 
 function _tcApplyTier(i) {
@@ -13396,19 +13479,32 @@ function _tcStartRound() {
   _tcState.phase = 'reveal';
 
   _tcRender();
-  // Only the word under the glowing cup shows, and the cups wait until the child
-  // has read it: reading comes first, no beginner is rushed by a timer.
+  // Only the word under the glowing cup shows. A timer covers the cups when it runs
+  // out (longer for the younger levels); the child can cover them sooner after reading.
   const stage = _tcResolve('tc-stage');
   if (stage) stage.classList.add('tc-reveal-one');
   _tcUpdateStatus('👀 اقرأ الكلمة اللي تحت الكوب المضيء · Read the word under the glowing cup');
+  const tier = TC_TIERS[_tcState.tier];
+  const revealMs = tier ? tier.revealMs : TC_REVEAL_DEFAULT_MS;
   const inst = _tcResolve('tc-instruction');
   if (inst) {
-    inst.innerHTML = `<button class="tc-continue-btn tc-ready-btn" onclick="trickyCupsCover()">🙈 قرأتها! غطّي الأكواب · Cover the cups</button>`;
+    inst.innerHTML = `<div class="tc-reveal-timer" aria-hidden="true"><div class="tc-reveal-timer-fill"></div></div>
+      <button class="tc-continue-btn tc-ready-btn" onclick="trickyCupsCover()">🙈 قرأتها! غطّي الأكواب · Cover the cups</button>`;
+    const fill = inst.querySelector('.tc-reveal-timer-fill');
+    void fill.offsetWidth;
+    fill.style.transition = `width ${revealMs}ms linear`;
+    fill.style.width = '0%';
   }
+  clearTimeout(_tcState.revealTimer);
+  const round = _tcState.round;
+  _tcState.revealTimer = setTimeout(() => {
+    if (_tcState.round === round) trickyCupsCover();
+  }, revealMs);
 }
 
 function trickyCupsCover() {
   if (_tcState.phase !== 'reveal') return;
+  clearTimeout(_tcState.revealTimer);
   const inst = _tcResolve('tc-instruction');
   if (inst) inst.innerHTML = '';
   const stage = _tcResolve('tc-stage');
@@ -13435,8 +13531,7 @@ function _tcRender() {
     el.innerHTML = `
       <div class="tc-cup-num"></div>
       <div class="tc-cup-body">
-        <div class="tc-cup-top"></div>
-        <div class="tc-cup-mid"></div>
+        <div class="tc-cup-art" aria-hidden="true">🧋</div>
       </div>
       <div class="tc-word-under" style="font-family:'Noto Naskh Arabic',serif;">${cup.word}</div>
     `;
@@ -13630,6 +13725,8 @@ function _tcLoadBest() {
 
 function trickyCupsRestart(levelKey) {
   if (levelKey) _tcState.levelKey = levelKey;
+  clearTimeout(_tcState.revealTimer);
+  _tcState.phase = 'idle';
   const playing = _tcResolve('tc-playing');
   const start   = _tcResolve('tc-start');
   if (playing) playing.style.display = 'none';
@@ -14195,7 +14292,7 @@ function _exitFullscreen(section, keepFs) {
         }
       }
       
-      const minW = footballField ? 300 : 400;
+      const minW = Math.min(footballField ? 300 : 400, availW); // never wider than the phone screen
       if (w < minW) { w = minW; h = w / aspect; }
 
       targetEl.style.setProperty('width', w + 'px', 'important');
