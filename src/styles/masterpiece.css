@@ -2677,3 +2677,12 @@ html.jr-open .jf-studio-hud {
     transform: none;
   }
 }
+
+/* Top-bar brand: the real Jamea logo */
+.nav-brand-pill.has-logo { padding: 3px 10px; }
+.nav-brand-logo { display: block; height: 38px; width: auto; }
+[data-theme="dark"] .nav-brand-pill.has-logo { background: #fff; border-color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 600px) {
+  .nav-brand-logo { height: 28px; }
+  .nav-brand-pill.has-logo { padding: 2px 7px; }
+}

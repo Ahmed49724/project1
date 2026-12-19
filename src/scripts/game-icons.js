@@ -42,12 +42,18 @@
   // Emoji inside the games (levels, start and result icons) that have an animated
   // version in public/lottie/icons/emoji, named by code point.
   const EMOJI_FILES = new Set(['1f423', '1f422', '1f697', '1f680', '26a1', '1f3c6', '1f389', '1f44d', '1f4aa',
-    '1f949', '1f948', '1f947', '1f9cb', '1f440', '1fae3', '1f973']);
-  const EMOJI_ALIAS = { '🥤': '1f9cb' };   // the cup with a straw has no animated version
-  const EMOJI_HOSTS = '.sr-start-icon, .sr-level-icon, .sr-result-icon, .tc-start-icon, .tc-level-icon, .tc-cup-art';
+    '1f949', '1f948', '1f947', '1f9cb', '1f440', '1fae3', '1f973',
+    // memory card star, football, and the letter-story pictures
+    '2b50', '26bd', '1f43e', '1f40a', '2744', '1f40e', '1f6b2', '1f331', '1f438', '2708', '1f347',
+    '1f426_200d_2b1b', '1f98b', '1f415', '1f34b', '1f41d', '1f381', '1f339', '1f54a', '1f31e', '1f31b']);
+  // Emoji with no animated version borrow a close one.
+  const EMOJI_ALIAS = { '🥤': '1f9cb', '☀️': '1f31e', '☀': '1f31e', '🌙': '1f31b' };
+  const EMOJI_HOSTS = '.sr-start-icon, .sr-level-icon, .sr-result-icon, .tc-start-icon, .tc-level-icon, .tc-cup-art,' +
+    ' .hunt-icon, .football-ball, .mem-star-art';
   // Play once, then only on hover/tap. The cups stay still while they shuffle,
-  // so the child's eyes can follow the right one.
-  const CALM_HOSTS = '.sr-level-icon, .tc-level-icon, .tc-cup-art';
+  // so the child's eyes can follow the right one; a whole grid of memory stars
+  // or the ball looping would pull the eyes away from the words.
+  const CALM_HOSTS = '.sr-level-icon, .tc-level-icon, .tc-cup-art, .football-ball, .mem-star-art';
   const emojiCode = t => [...t].map(c => c.codePointAt(0)).filter(cp => cp !== 0xfe0f).map(cp => cp.toString(16)).join('_');
   const dataCache = {};
 
@@ -173,9 +179,18 @@
     // Already ours (glyph or animation still in place): nothing to do.
     if (el.dataset.geEmoji === txt && el.querySelector('.gi-glyph, .gi-lottie')) return;
     const code = EMOJI_ALIAS[txt] || emojiCode(txt);
-    if (!txt || !EMOJI_FILES.has(code)) return;
+    const known = !!txt && EMOJI_FILES.has(code);
+    if (!known && !el.dataset.geEmoji) return;
     if (el._gi && el._gi.anim) { try { el._gi.anim.destroy(); } catch (e) {} }
     el._gi = null;
+    if (!known) {
+      // The game put in a picture with no animation (e.g. the next letter's story
+      // icon): drop our classes so the plain text shows as it is.
+      el.classList.remove('has-lottie', 'ge-anim');
+      delete el.dataset.src;
+      delete el.dataset.geEmoji;
+      return;
+    }
     el.classList.remove('has-lottie');
     el.classList.add('ge-anim');
     el.dataset.src = 'emoji/' + code;
@@ -183,7 +198,7 @@
     el.innerHTML = '<span class="gi-glyph" aria-hidden="true">' + txt + '</span>';
     if (el.matches(CALM_HOSTS)) {
       el.dataset.calm = '1';
-      const host = el.closest('button') || el;
+      const host = el.closest('button, .mem-card') || el;
       if (!host.dataset.geHover) {
         host.dataset.geHover = '1';
         host.addEventListener('pointerenter', () => replay(el));
@@ -195,6 +210,14 @@
 
   function decorateAll() {
     document.querySelectorAll('.step-section[data-section]:not([data-gi])').forEach(decorate);
+    // Memory card backs carry a Font Awesome star: give them the animated star.
+    document.querySelectorAll('.mem-back > i.fa-star').forEach(i => {
+      const star = document.createElement('span');
+      star.className = 'mem-star-art';
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '⭐';
+      i.replaceWith(star);
+    });
     document.querySelectorAll(EMOJI_HOSTS).forEach(animateEmoji);
   }
 
