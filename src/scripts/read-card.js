@@ -49,6 +49,9 @@
     return out;
   }
 
+  // A word with no Arabic letters (the English stage) reads left to right.
+  function isLatin(word) { return !/[\u0600-\u06FF]/.test(String(word || '')) && /[A-Za-z]/.test(String(word || '')); }
+
   function resolveUnits(word, explicitPieces) {
     if (Array.isArray(explicitPieces)) {
       const cleaned = explicitPieces
@@ -56,6 +59,8 @@
         .filter(Boolean);
       if (cleaned.length >= 2) return cleaned;
     }
+    // English word: phonics pieces (c·a·t, sh·o·p) when the English stage is loaded
+    if (isLatin(word) && typeof window.jameaEnPieces === 'function') return window.jameaEnPieces(word);
     return graphemes(word);
   }
 
@@ -77,6 +82,7 @@
   function partialText(units, count) {
     const text = units.slice(0, count).join('');
     const base = text.replace(/[\u064B-\u0655\u0670]/g, '');
+    if (!/[\u0600-\u06FF]/.test(base)) return text;   // English letters never join with «ـ»
     return NON_CONNECTORS.includes(base.slice(-1)) ? text : text + 'ـ';
   }
 
@@ -439,6 +445,12 @@
     if (session) finish(null);
 
     const units = resolveUnits(word, opts && opts.pieces);
+    const latin = isLatin(word);
+    root.classList.toggle('is-en', latin);
+    root.querySelectorAll('.jr-word, .jr-puzzle-area').forEach(n => {
+      n.setAttribute('dir', latin ? 'ltr' : 'rtl');
+      n.setAttribute('lang', latin ? 'en' : 'ar');
+    });
 
     return new Promise(resolve => {
       session = {

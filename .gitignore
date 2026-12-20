@@ -16,3 +16,6 @@ patch-html.js
 refactor.js
 search.js
 tags.txt
+
+# Full-size adventure art from Gemini (web copies live in public/adventure)
+docs/adventure-originals/

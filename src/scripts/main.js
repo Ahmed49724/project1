@@ -1209,7 +1209,7 @@ let activeLetterKey = ''; // الحرف المفتوح حالياً
 const SUPABASE_URL = 'https://oxknepxwnsgsphhklplm.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_YYDRjNE2GUdRpQqFfA5LEg_eIVrx_0X';
 const SUPABASE_PROGRESS_TABLE = 'student_progress';
-const GOOGLE_SIGN_IN_ENABLED = true;
+const GOOGLE_SIGN_IN_ENABLED = false;
 const REMOTE_SUPABASE_ENABLED = true;
 const DEFAULT_PLAYER_PROGRESS = { unlocked: ['أ'], stars: 0, completed: [] };
 const supabaseClient = REMOTE_SUPABASE_ENABLED && window.supabase
@@ -1403,6 +1403,7 @@ function openMainDashboardAfterLogin() {
   const dashboard = document.getElementById('dashboard-screen');
   if (loginOverlay) loginOverlay.style.display = 'none';
   if (dashboard) {
+    if (typeof setDashTrack === 'function') setDashTrack('choose');
     dashboard.style.display = 'block';
     _pushRoute('#dashboard');
   }
@@ -2485,6 +2486,7 @@ function _setTargetApart(chip) {
     const prevBase = prev && prev.nodeType === 3 ? _huntBase(prev.nodeValue, true) : '';
     const nextBase = next && next.nodeType === 3 ? _huntBase(next.nodeValue, false) : '';
     const ownBase = _huntBase(span.textContent, false);
+    if (/^[A-Za-z]+$/.test(span.textContent)) { span.classList.add('is-apart'); return; }  // English: letters never join
     if (!_HUNT_LETTER.test(ownBase)) return;               // a haraka search (tanween…): colour only
     const joinPrev = _HUNT_LETTER.test(prevBase) && !_HUNT_NO_JOIN.includes(prevBase);
     const joinNext = _HUNT_LETTER.test(nextBase) && !_HUNT_NO_JOIN.includes(ownBase);
@@ -5087,7 +5089,7 @@ function _launchPhaser(parentId, scenes, h = 400) {
    ============================================================ */
 const ALL_SCREENS = [
   'home-screen','letter-screen','revision-screen','sukoon-screen',
-  'madd-screen','shadda-screen','tanween-screen','verb-lab-screen',
+  'madd-screen','shadda-screen','tanween-screen','verb-lab-screen','english-screen',
 ];
 
 function _showScreen(id) {
