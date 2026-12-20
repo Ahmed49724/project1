@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Lock, Mail, UserRound } from 'lucide-react'
-import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
+import { createClient, isGoogleAuthEnabled, isSupabaseConfigured } from '@/lib/supabase/client'
 import { loginAdult } from '@/features/auth/api'
 import { useAuthStore } from '@/features/auth/store'
 import { ApiError } from '@/lib/api/client'
@@ -78,6 +78,10 @@ export function AdultLoginForm() {
 
   async function handleGoogleLogin() {
     if (!isSupabaseConfigured) return
+    if (!isGoogleAuthEnabled) {
+      setError('Google login is not enabled yet. Enable the Google provider in Supabase, then set NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true.')
+      return
+    }
     setStatus('loading-google')
     setError(null)
     setNotice(null)
@@ -214,7 +218,7 @@ export function AdultLoginForm() {
         type="button"
         className={styles.googleButton}
         onClick={handleGoogleLogin}
-        disabled={isBusy || !isSupabaseConfigured}
+        disabled={isBusy || !isSupabaseConfigured || !isGoogleAuthEnabled}
       >
         {status === 'loading-google' ? <Loader2 className={styles.spin} size={18} aria-hidden /> : <span className={styles.googleMark}>G</span>}
         المتابعة بحساب Google

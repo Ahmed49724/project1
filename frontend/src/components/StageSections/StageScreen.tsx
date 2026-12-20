@@ -1,247 +1,279 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import StageHero from "@/components/StageSections/StageHero";
 import StageMotorsSection from "@/components/StageSections/StageMotorsSection";
 import StageDetectiveSection from "@/components/StageSections/StageDetectiveSection";
-import StageQuestionTools from "@/components/StageSections/StageQuestionTools";
 import StageMissingMarkGame from "@/components/StageSections/StageMissingMarkGame";
+import { ColorMixerGame } from "@/components/Games/ColorMixerGame";
 import { MemoryGame } from "@/components/LetterSections/MemoryGame";
 import { SpeedReadGame } from "@/components/LetterSections/SpeedReadGame";
 import { SpinWheelGame } from "@/components/LetterSections/SpinWheelGame";
 import { XOWordGame } from "@/components/LetterSections/XOWordGame";
-import { ColorMixerGame } from "@/components/Games/ColorMixerGame";
+import { useAppContext } from "@/context/AppContext";
+import { SECTIONS, type StageType } from "@/data/letterSectionData";
 import type { StageData } from "@/data/stageData";
+import { speakAr } from "@/lib/speech";
 
 interface StageScreenProps {
   stageData: StageData;
   onComplete?: () => void;
 }
 
-const SECTION_ORDER = [
-  { id: "hero", label: "DNA", icon: "🧬" },
-  { id: "motors", label: "Motors", icon: "⚙️" },
-  { id: "shapes", label: "Shapes", icon: "🔤" },
-  { id: "detective", label: "Detective", icon: "🕵️‍♂️" },
-  { id: "questions", label: "Questions", icon: "❓" },
-  { id: "practice", label: "Practice", icon: "🟩" },
-  { id: "review", label: "Review", icon: "🟦" },
-  { id: "missing", label: "Missing", icon: "🧩" },
-  { id: "spin", label: "Football", icon: "⚽" },
-  { id: "colors", label: "Colors", icon: "🎨" },
-  { id: "memory", label: "Memory", icon: "🧠" },
-  { id: "speed", label: "Speed", icon: "⏱️" },
-  { id: "story", label: "Story", icon: "📖" },
-  { id: "build", label: "Build", icon: "🧱" },
-  { id: "bonus", label: "Bonus", icon: "🏅" },
-];
-
 export default function StageScreen({ stageData, onComplete }: StageScreenProps) {
+  const router = useRouter();
+  const { addStars } = useAppContext();
   const [activeSection, setActiveSection] = useState(0);
-  const sectionIndex = Math.min(activeSection, SECTION_ORDER.length - 1);
+  const [currentStage, setCurrentStage] = useState<StageType>(1);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showCelebration, setShowCelebration] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
-  const stageDescription = useMemo(() => {
-    return stageData.examples.slice(0, 5).join(" · ");
-  }, [stageData.examples]);
+  const wordGameData = useMemo(() => ({
+    xoWords: stageData.xoWords,
+    cardWords: stageData.cardWords,
+    splitWords: stageData.splitWords,
+  }), [stageData]);
+
+  useEffect(() => {
+    if (!isFullscreen) {
+      if (wrapperRef.current) {
+        wrapperRef.current.style.transform = "";
+        wrapperRef.current.style.width = "";
+      }
+      return;
+    }
+
+    const handleResize = () => {
+      if (!wrapperRef.current) return;
+      const winW = window.innerWidth - 40;
+      const winH = window.innerHeight - 40;
+      const naturalW = 1000;
+      const naturalH = 700;
+      const scale = Math.min(winW / naturalW, winH / naturalH, 1.5);
+      wrapperRef.current.style.width = `${naturalW}px`;
+      wrapperRef.current.style.transform = `scale(${scale})`;
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [isFullscreen, activeSection]);
+
+  const toggleFullscreen = () => {
+    const next = !isFullscreen;
+    setIsFullscreen(next);
+    document.documentElement.classList.toggle("has-phaser-fs", next);
+  };
 
   const goNext = () => {
-    if (activeSection < SECTION_ORDER.length - 1) {
-      setActiveSection((prev) => prev + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
+    addStars(10);
+
+    const isLastSectionInStage =
+      activeSection === SECTIONS.length - 1 ||
+      SECTIONS[activeSection + 1]?.stage !== currentStage;
+
+    if (isLastSectionInStage && currentStage < 3) {
+      setShowCelebration(true);
+      window.setTimeout(() => setShowCelebration(false), 2000);
+      return;
+    }
+
+    if (isLastSectionInStage && currentStage === 3) {
       onComplete?.();
+      router.push("/journey/arabic");
+      return;
+    }
+
+    setActiveSection((prev) => prev + 1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleLevelUp = () => {
+    addStars(50);
+    if (currentStage < 3) {
+      const nextStage = (currentStage + 1) as StageType;
+      setCurrentStage(nextStage);
+      setActiveSection(SECTIONS.findIndex((section) => section.stage === nextStage));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
-  return (
-    <div id="stage-screen" style={{ padding: "32px 20px", maxWidth: "1200px", margin: "0 auto" }}>
-      <div className="stage-layout">
-        <aside className="stage-sidebar">
-          <div className="stage-sidebar-header">
-            <div className="section-heading" style={{ marginBottom: "14px" }}>
-              رحلة المرحلة
-            </div>
-            <div style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text)", marginBottom: "10px" }}>
-              {stageData.title}
-            </div>
-            <p style={{ color: "var(--text-muted)", lineHeight: 1.8 }}>
-              {stageData.description}
-            </p>
-            <p style={{ marginTop: "16px", color: "var(--text-muted)" }}>
-              {stageDescription}
-            </p>
-          </div>
+  const filteredSections = SECTIONS.filter((section) => section.stage <= currentStage);
+  const progressIndex = filteredSections.findIndex((section) => section.id === SECTIONS[activeSection]?.id);
+  const progress = ((Math.max(progressIndex, 0) + 1) / filteredSections.length) * 100;
+  const currentSectionStage = SECTIONS[activeSection]?.stage || 1;
+  const stageTitle =
+    currentStage === 1 ? "المرحلة الأولى" :
+    currentStage === 2 ? "المرحلة الثانية" :
+    "المرحلة الثالثة";
 
-          <div className="stage-nav-list">
-            {SECTION_ORDER.map((section, idx) => {
-              const completed = idx < activeSection;
-              const isActive = idx === activeSection;
-              return (
-                <button
-                  key={section.id}
-                  type="button"
-                  className={`stage-nav-item ${isActive ? "active" : ""} ${completed ? "completed" : ""}`}
-                  onClick={() => idx <= activeSection && setActiveSection(idx)}
-                >
-                  <span className="stage-nav-icon">{section.icon}</span>
-                  <span className="stage-nav-text">{section.label}</span>
-                </button>
-              );
-            })}
-          </div>
+  return (
+    <div id={`${stageData.id}-screen`} style={{ display: "block" }}>
+      <div className="letter-layout stage-letter-layout">
+        <div className="letter-sidebar">
+          {filteredSections.map((section) => {
+            const actualIndex = SECTIONS.findIndex((item) => item.id === section.id);
+            const completed = activeSection > actualIndex;
+            const active = activeSection === actualIndex;
+            return (
+              <button
+                key={section.id}
+                type="button"
+                className={`ls-nav-item ${active ? "active" : ""} ${completed ? "completed" : ""}`}
+                onClick={() => { if (actualIndex <= activeSection) setActiveSection(actualIndex); }}
+                style={{ cursor: actualIndex <= activeSection ? "pointer" : "default" }}
+              >
+                <div className="ls-icon">
+                  {completed ? (
+                    <i className="fas fa-check-circle" style={{ color: "#10b981" }} />
+                  ) : (
+                    <i className={`fas ${section.icon}`} />
+                  )}
+                </div>
+                <div className="ls-text">{section.title}</div>
+              </button>
+            );
+          })}
 
           <Link href="/journey/arabic" className="btn-secondary stage-return-btn">
-            العودة إلى الخريطة
+            العودة للخريطة
           </Link>
-        </aside>
+        </div>
 
-        <main className="stage-main">
-          <div className="stage-top-bar">
-            <div className="stage-title">مسار {stageData.title}</div>
-            <div className="stage-progress">
-              <div className="stage-progress-track">
-                <div
-                  className="stage-progress-fill"
-                  style={{ width: `${((sectionIndex + 1) / SECTION_ORDER.length) * 100}%`, background: stageData.color }}
-                />
+        <div className="letter-main">
+          <div className="letter-top-bar">
+            <div className="lt-title">
+              رحلة {stageData.title}: <span style={{ color: stageData.color, fontSize: "1.25em" }}>{stageData.symbol}</span>
+              <span style={{ fontSize: "0.85em", marginRight: "12px", opacity: 0.7 }}>({stageTitle})</span>
+            </div>
+            <div className="lt-progress">
+              <div className="lt-progress-track">
+                <div className="lt-progress-fill" style={{ width: `${progress}%`, transition: "width 0.4s ease", background: stageData.color }} />
+              </div>
+            </div>
+            <button className="fs-toggle-btn" onClick={toggleFullscreen} title="Fullscreen Mode / وضع ملء الشاشة">
+              <i className="fas fa-expand-arrows-alt fs-icon-expand" />
+              <i className="fas fa-compress fs-icon-compress" />
+            </button>
+          </div>
+
+          <div className="letter-content-area">
+            <div className={`step-section ${isFullscreen ? "fs-section-active" : ""}`} data-section={`${stageData.id}-${SECTIONS[activeSection]?.id}`} data-stage={currentSectionStage}>
+              <div className="fs-content-wrapper" ref={wrapperRef}>
+                {showCelebration && (
+                  <div className="stage-level-overlay">
+                    <div className="stage-level-card">
+                      <div style={{ fontSize: "5rem", marginBottom: "20px" }}>🎉</div>
+                      <h2>أحسنت! أكملت {stageTitle}</h2>
+                      <p>+50 نقطة</p>
+                      <button className="btn-primary" onClick={handleLevelUp}>
+                        Level Up! <i className="fas fa-arrow-up" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeSection === 0 && <StageHero stageData={stageData} onNext={goNext} />}
+                {activeSection === 1 && <StageMotorsSection stageData={stageData} onNext={goNext} />}
+
+                {activeSection === 2 && (
+                  <section className="section-content">
+                    <div className="section-heading">
+                      <span className="section-badge">3</span> أشكال وتراكيب {stageData.title}
+                    </div>
+                    <p style={{ color: "var(--text-muted)", marginBottom: "18px" }}>
+                      لاحظ مكان العلامة في الكلمة، ثم اقرأ الكلمة كاملة بهدوء.
+                    </p>
+                    <div className="stage-pattern-grid">
+                      {stageData.examples.map((word) => (
+                        <button key={word} type="button" className="stage-pattern-card stage-word-button" onClick={() => speakAr(word)}>
+                          {word}
+                        </button>
+                      ))}
+                    </div>
+                    <div style={{ textAlign: "center", marginTop: "28px" }}>
+                      <button className="btn-primary" onClick={goNext}>التالي <i className="fas fa-arrow-left" /></button>
+                    </div>
+                  </section>
+                )}
+
+                {activeSection === 3 && (
+                  <section className="section-content">
+                    <StageDetectiveSection stageData={stageData} />
+                    <div style={{ textAlign: "center", marginTop: "28px" }}>
+                      <button className="btn-primary" onClick={goNext}>التالي <i className="fas fa-arrow-left" /></button>
+                    </div>
+                  </section>
+                )}
+
+                {activeSection === 4 && (
+                  <XOWordGame words={stageData.cardWords} title={`${stageData.title} — المقاطع`} badge="5" onComplete={goNext} />
+                )}
+
+                {activeSection === 5 && (
+                  <XOWordGame words={stageData.xoWords} title={`${stageData.title} — الكلمات`} badge="6" onComplete={goNext} />
+                )}
+
+                {activeSection === 6 && (
+                  <section className="section-content">
+                    <StageMissingMarkGame stageData={stageData} />
+                    <div style={{ textAlign: "center", marginTop: "28px" }}>
+                      <button className="btn-primary" onClick={goNext}>التالي <i className="fas fa-arrow-left" /></button>
+                    </div>
+                  </section>
+                )}
+
+                {activeSection === 7 && (
+                  <XOWordGame words={stageData.splitWords} title={`${stageData.title} — التركيب`} badge="8" onComplete={goNext} />
+                )}
+
+                {activeSection === 8 && <SpinWheelGame letterData={wordGameData} onComplete={goNext} />}
+
+                {activeSection === 9 && (
+                  <section className="section-content">
+                    <ColorMixerGame onComplete={goNext} />
+                  </section>
+                )}
+
+                {activeSection === 10 && (
+                  <section className="section-content" style={{ textAlign: "center" }}>
+                    <div className="section-heading" style={{ marginBottom: "24px" }}>
+                      <span className="section-badge">🥤</span> Tricky Cups — اتبع الكلمة
+                    </div>
+                    <div style={{ fontSize: "5rem", marginBottom: "24px" }}>🥤🥤🥤</div>
+                    <p style={{ fontSize: "1.2rem", marginBottom: "32px", color: "var(--text-muted)" }}>
+                      اقرأ كلمة من كلمات {stageData.title} ثم انتقل للتدريب التالي.
+                    </p>
+                    <button className="btn-primary" onClick={goNext}>التالي <i className="fas fa-arrow-left" /></button>
+                  </section>
+                )}
+
+                {activeSection === 11 && <MemoryGame letterData={wordGameData} onComplete={goNext} />}
+                {activeSection === 12 && <SpeedReadGame letterData={wordGameData} onComplete={goNext} />}
+
+                {activeSection === 13 && (
+                  <section className="section-content" style={{ textAlign: "center" }}>
+                    <div className="section-heading" style={{ marginBottom: "24px" }}>
+                      <span className="section-badge">📖</span> قصة {stageData.title}
+                    </div>
+                    <div className="stage-story-card">
+                      {stageData.storyText}
+                    </div>
+                    <button className="btn-secondary" onClick={() => speakAr(stageData.storyText)} style={{ marginBottom: "16px" }}>
+                      <i className="fas fa-volume-high" /> استمع
+                    </button>
+                    <div style={{ marginTop: "16px" }}>
+                      <button className="btn-primary" onClick={goNext}>إنهاء المرحلة <i className="fas fa-arrow-left" /></button>
+                    </div>
+                  </section>
+                )}
               </div>
             </div>
           </div>
-
-          <div className="stage-content-area">
-            {activeSection === 0 && <StageHero stageData={stageData} onNext={goNext} />}
-            {activeSection === 1 && <StageMotorsSection stageData={stageData} onNext={goNext} />}
-            {activeSection === 2 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">🔤</span> الأشكال والتراكيب
-                </div>
-                <p style={{ color: "var(--text-muted)", marginBottom: "18px" }}>
-                  هذه الكلمات توضح كيف يظهر علامة المرحلة في سياق الكلمات.
-                </p>
-                <div className="stage-pattern-grid">
-                  {stageData.examples.map((word) => (
-                    <div key={word} className="stage-pattern-card">
-                      {word}
-                    </div>
-                  ))}
-                </div>
-                <div style={{ textAlign: "center", marginTop: "28px" }}>
-                  <button className="btn-primary" onClick={goNext}>
-                    التالي <i className="fas fa-arrow-left" />
-                  </button>
-                </div>
-              </section>
-            )}
-            {activeSection === 3 && <StageDetectiveSection stageData={stageData} />}
-            {activeSection === 4 && <StageQuestionTools stageData={stageData} />}
-            {activeSection === 5 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">🟩</span> التدريب الأول
-                </div>
-                <XOWordGame words={stageData.practiceWords} title="لعبة الحروف" badge="🟩" onComplete={() => setActiveSection(6)} />
-              </section>
-            )}
-            {activeSection === 6 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">🟦</span> التدريب الثاني
-                </div>
-                <XOWordGame words={stageData.reviewWords} title="التدريب الثاني" badge="🟦" onComplete={() => setActiveSection(7)} />
-              </section>
-            )}
-            {activeSection === 7 && <StageMissingMarkGame stageData={stageData} />}
-            {activeSection === 8 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">⚽</span> كرة القدم — Word Spin
-                </div>
-                <SpinWheelGame letterData={stageData} onComplete={() => setActiveSection(9)} />
-              </section>
-            )}
-            {activeSection === 9 && (
-              <section className="section-content">
-                <ColorMixerGame onComplete={goNext} />
-              </section>
-            )}
-            {activeSection === 10 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">🧠</span> لعبة الذاكرة
-                </div>
-                <MemoryGame letterData={stageData} onComplete={() => setActiveSection(11)} />
-              </section>
-            )}
-            {activeSection === 11 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">⏱️</span> قراءة سريعة
-                </div>
-                <SpeedReadGame letterData={stageData} onComplete={() => setActiveSection(12)} />
-              </section>
-            )}
-            {activeSection === 12 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">📖</span> قصة المرحلة
-                </div>
-                <p style={{ color: "var(--text-muted)", lineHeight: 1.8 }}>{stageData.storyText}</p>
-                <div style={{ textAlign: "center", marginTop: "28px" }}>
-                  <button className="btn-primary" onClick={goNext}>
-                    التالي <i className="fas fa-arrow-left" />
-                  </button>
-                </div>
-              </section>
-            )}
-            {activeSection === 13 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">🧱</span> تركيب الكلمات
-                </div>
-                <div className="stage-split-grid">
-                  {stageData.splitWords.map((part) => (
-                    <div key={part} className="stage-split-box">
-                      {part}
-                    </div>
-                  ))}
-                </div>
-                <div style={{ textAlign: "center", marginTop: "28px" }}>
-                  <button className="btn-primary" onClick={goNext}>
-                    التالي <i className="fas fa-arrow-left" />
-                  </button>
-                </div>
-              </section>
-            )}
-            {activeSection === 14 && (
-              <section className="section-content">
-                <div className="section-heading">
-                  <span className="section-badge">🏅</span> تحدي المرحلة
-                </div>
-                <div className="stage-quiz-grid">
-                  {stageData.quickQuiz.map((quiz, idx) => (
-                    <div key={idx} className="stage-quiz-card">
-                      <div className="stage-quiz-title">{idx + 1}. {quiz.prompt}</div>
-                      <div className="stage-quiz-options">
-                        {quiz.options.map((option, optionIndex) => (
-                          <button key={optionIndex} className="btn-secondary" type="button">
-                            {option}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ textAlign: "center", marginTop: "28px" }}>
-                  <button className="btn-primary" onClick={goNext}>
-                    إتمام المرحلة <i className="fas fa-arrow-left" />
-                  </button>
-                </div>
-              </section>
-            )}
-          </div>
-        </main>
+        </div>
       </div>
     </div>
   );

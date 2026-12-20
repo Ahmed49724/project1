@@ -1209,7 +1209,7 @@ let activeLetterKey = ''; // الحرف المفتوح حالياً
 const SUPABASE_URL = 'https://oxknepxwnsgsphhklplm.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_YYDRjNE2GUdRpQqFfA5LEg_eIVrx_0X';
 const SUPABASE_PROGRESS_TABLE = 'student_progress';
-const GOOGLE_SIGN_IN_ENABLED = true;
+const GOOGLE_SIGN_IN_ENABLED = false;
 const REMOTE_SUPABASE_ENABLED = true;
 const DEFAULT_PLAYER_PROGRESS = { unlocked: ['أ'], stars: 0, completed: [] };
 const supabaseClient = REMOTE_SUPABASE_ENABLED && window.supabase
@@ -1403,6 +1403,7 @@ function openMainDashboardAfterLogin() {
   const dashboard = document.getElementById('dashboard-screen');
   if (loginOverlay) loginOverlay.style.display = 'none';
   if (dashboard) {
+    if (typeof setDashTrack === 'function') setDashTrack('choose');
     dashboard.style.display = 'block';
     _pushRoute('#dashboard');
   }

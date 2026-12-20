@@ -524,6 +524,68 @@
       justify-content: center;
       padding: 12px 18px;
     }
+    .stage-letter-layout .ls-nav-item {
+      text-align: inherit;
+      font: inherit;
+    }
+    .stage-word-button {
+      border: 0;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .stage-word-button:hover,
+    .stage-word-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(15,23,42,0.12);
+      outline: 2px solid rgba(16,185,129,0.35);
+      outline-offset: 3px;
+    }
+    .stage-level-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 24px;
+      animation: fadeIn 0.3s ease;
+    }
+    .stage-level-card {
+      width: min(420px, 100%);
+      padding: 40px 28px;
+      border-radius: 24px;
+      background: #fff;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.24);
+      animation: bounce 0.6s ease;
+    }
+    .stage-level-card h2 {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+    }
+    .stage-level-card p {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+    .stage-story-card {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      padding: 28px;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface2);
+      color: var(--text);
+      direction: rtl;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.7rem;
+      line-height: 2;
+    }
 
     @media (max-width: 960px) {
       .stage-layout { grid-template-columns: 1fr; }
