@@ -110,8 +110,10 @@
     'selectors': 'intro', 'motors': 'motors', '2': 'car', '3': 'syllable', '4-cards': 'word', '4': 'link', '5': 'shapes',
     'wheel': 'wheel', 'memory': 'memory', 'speed': 'speed', 'cups': 'cups', 'missing': 'missing',
     'story': 'story', 'xo': 'xo', 'quran': 'quran', 'detective': 'detective',
+    // English stage
+    'blend': 'syllable', 'listen': 'word', 'cluster': 'link', 'sentence': 'shapes',
   };
-  const STAGES = ['sukoon', 'madd', 'shadda', 'tanween'];
+  const STAGES = ['sukoon', 'madd', 'shadda', 'tanween', 'english'];
 
   function typeOf(section) {
     const id = section.dataset.section || '';

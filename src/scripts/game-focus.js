@@ -139,7 +139,7 @@
   }
 
   /* ---------- Focus Mode Top-Bar & HUD Orchestration ---------- */
-  const SCREENS = '#letter-screen, #sukoon-screen, #madd-screen, #shadda-screen, #tanween-screen';
+  const SCREENS = '#letter-screen, #sukoon-screen, #madd-screen, #shadda-screen, #tanween-screen, #english-screen';
 
   function visibleScreen() {
     return [...document.querySelectorAll(SCREENS)].find(s => {
