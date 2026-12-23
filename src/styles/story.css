@@ -52,6 +52,13 @@
 [data-scene="en"] .story-motes i { top: calc(56% + var(--y) * .42); width: calc(70px * var(--s)); height: 4px; border-radius: 4px; background: #fff; animation: story-wave calc(var(--d) * .4) ease-in-out var(--w) infinite; }
 @keyframes story-wave { 0%, 100% { opacity: 0; transform: translateX(-22px) scaleX(.5); } 50% { opacity: .6; transform: translateX(22px) scaleX(1); } }
 
+/* sign-in: the scene comes up in front of the page, just behind the card */
+.story-login #story { z-index: 199999; }
+.story-login #login-overlay { background: none !important; }
+/* the Verb Lab's frame is a window on the same scene (a frame of another colour scheme would be painted solid) */
+#verb-lab-screen, .verb-lab-frame { background: none; }
+.verb-lab-frame { color-scheme: light; }
+
 /* words never sit on the picture itself */
 .jw-head, .jw-top { padding: 14px 22px; border-radius: 26px; background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 10px 26px -16px rgba(10, 30, 60, .45); }
 .jw-note { background: color-mix(in srgb, var(--surface) 92%, transparent); }

@@ -23,16 +23,22 @@
   document.body.insertBefore(stage, document.body.firstChild);
   var pics = stage.querySelectorAll('.story-pic'), front = 0, scene = '';
 
-  function shown(id) { var el = document.getElementById(id); return !!el && el.style.display !== 'none' && el.offsetHeight > 0; }
+  function visible(el) { return !!el && el.style.display !== 'none' && el.offsetHeight > 0; }
+  function shown(id) { return visible(document.getElementById(id)); }
+  // The Verb Lab is a page of its own inside a frame; its map is a map too.
+  var lab = document.getElementById('verb-lab-frame');
+  function labPage() { try { return lab && lab.contentDocument; } catch (e) { return null; } }
   // Which place is on the screen now, and is the child at work there?
   function place() {
+    if (shown('login-overlay')) return { scene: 'home', calm: false, login: true };
     if (shown('learn-screen')) {
       var track = document.getElementById('learn-root').dataset.track;
       return SCENES[track] ? { scene: track, calm: !!document.getElementById('learn-card') } : { scene: 'home', calm: true };
     }
     if (shown('home-screen')) return { scene: 'ar', calm: false };
     if (shown('english-screen') || shown('english-letter-screen')) return { scene: 'en', calm: true };
-    if (['letter-screen', 'revision-screen', 'sukoon-screen', 'madd-screen', 'shadda-screen', 'tanween-screen', 'verb-lab-screen'].some(shown)) return { scene: 'ar', calm: true };
+    if (shown('verb-lab-screen')) return { scene: 'ar', calm: !!labPage() && !visible(labPage().getElementById('home-screen')) };
+    if (['letter-screen', 'revision-screen', 'sukoon-screen', 'madd-screen', 'shadda-screen', 'tanween-screen'].some(shown)) return { scene: 'ar', calm: true };
     if (shown('dashboard-screen')) return { scene: document.getElementById('dashboard-screen').dataset.track === 'en' ? 'en' : 'home', calm: false };
     return null;                       // between two screens: keep the last place
   }
@@ -60,6 +66,7 @@
     var now = place();
     if (!now) return;
     document.documentElement.classList.toggle('story-calm', now.calm);
+    document.documentElement.classList.toggle('story-login', !!now.login);
     if (now.scene !== scene) enter(now.scene);
   }
 
@@ -70,12 +77,17 @@
     soon();
   });
   function watch() {
-    document.querySelectorAll('[id$="-screen"]').forEach(function (el) { seen.observe(el, { attributes: true, attributeFilter: ['style', 'class', 'data-track'] }); });
+    document.querySelectorAll('[id$="-screen"], #login-overlay').forEach(function (el) { seen.observe(el, { attributes: true, attributeFilter: ['style', 'class', 'data-track'] }); });
     var root = document.getElementById('learn-root');
     if (root) seen.observe(root, { attributes: true, attributeFilter: ['data-track'], childList: true });
   }
   seen.observe(document.body, { childList: true });
   window.addEventListener('hashchange', soon);
+  if (lab) lab.addEventListener('load', function () {
+    var page = labPage(), map = page && page.getElementById('home-screen');
+    if (map) seen.observe(map, { attributes: true, attributeFilter: ['style', 'class'] });
+    soon();
+  });
   watch();
   soon();
 })();
