@@ -102,7 +102,7 @@ const VERBS_DB = {
     prepositions: [
       { word: 'يَقُومُ بِـ',   en: 'Performs/Undertakes (Task)', ex: 'يَقُومُ بِالْوَاجِبِ / بِالْعَمَلِ' },
       { word: 'يَقُومُ لِـ',   en: 'Stands up for (Purpose/Respect)', ex: 'يَقُومُ لِلصَّلَاةِ / لِلْمُعَلِّمِ' },
-      { word: 'يَقُومُ مِنْ',  en: 'Gets up from (Place/State)', ex: 'يَقُومُ مِنَ النَّوْمِ / مِنَ مَكَانِهِ' },
+      { word: 'يَقُومُ مِنْ',  en: 'Gets up from (Place/State)', ex: 'يَقُومُ مِنَ النَّوْمِ / مِنْ مَكَانِهِ' },
       { word: 'يَقُومُ عَلَى', en: 'Supervises/Takes care of', ex: 'يَقُومُ عَلَى رِعَايَةِ الْأَيْتَامِ' }
     ]
   },
@@ -598,6 +598,10 @@ function playMatchPro() { playTone(880,'sine',0.2,0.15); setTimeout(()=>playTone
 function playErrorPro() { playTone(200,'sawtooth',0.25,0.1); }
 
 /* ── UI UTILS ────────────────────────────────────────────────── */
+const _laterTimers = {};
+function _later(name, fn, ms) { clearTimeout(_laterTimers[name]); _laterTimers[name] = setTimeout(fn, ms); }
+function _clearLater(name) { (name ? [name] : Object.keys(_laterTimers)).forEach(n => { clearTimeout(_laterTimers[n]); delete _laterTimers[n]; }); }
+function _shuffled(list) { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let _toastTimer = null;
 function showToast(msg) {
   const t = document.getElementById('toast'); if(!t) return;
@@ -634,7 +638,7 @@ function fireConfetti() {
 }
 function showVictory(word, sub='') {
   const ov = document.getElementById('victory-overlay');
-  document.getElementById('victory-word').textContent = word;
+  document.getElementById('victory-word').textContent = [word, sub].filter(Boolean).join(' ');
   ov.style.display = 'block';
   playVictorySound(); fireConfetti();
 }
@@ -859,7 +863,8 @@ function _toggleAccountMenu(e) {
 
 function goHome() {
   const vs = document.getElementById('verb-screen'); vs.style.opacity = '0';
-  setTimeout(() => {
+  _clearLater();
+  _later('leave', () => {
     vs.style.display = 'none';
     document.getElementById('home-screen').style.display = 'block';
     document.getElementById('reading-check-btns').classList.remove('visible');
@@ -945,6 +950,7 @@ function openVerb(key, lessonType = 'core') {
   if (!v) return;
 
   _cleanupObservers();
+  _clearLater();
 
   // إخفاء الخريطة الرئيسية وإظهار شاشة الفعل
   document.getElementById('home-screen').style.display = 'none';
@@ -958,10 +964,10 @@ function openVerb(key, lessonType = 'core') {
   allSections.forEach(s => s.style.display = 'none');
 
   // تعريف أرقام وأسماء الأقسام الخاصة بكل مستوى
-  // ملاحظة: 4 = XO, 6 = Memory Match, 7 = Speed Reading
-  const coreSections = ['0', '1', '2', '3', 'prepositions', 'review', 'dna', 'final-quiz', '4', '6', '7'];
-  const pronounSections = ['summary', 'decoder', 'decoder-game', '4', '6', '7'];
-  const nounSections = ['match-review', 'nouns-family', 'sentence-builder', '4', '6', '7'];
+  // ملاحظة: 4 = XO, 7 = Speed Reading
+  const coreSections = ['0', '1', '2', '3', 'prepositions', 'review', 'dna', 'final-quiz', '4', '7'];
+  const pronounSections = ['summary', 'decoder', 'decoder-game', '4', '7'];
+  const nounSections = ['match-review', 'nouns-family', 'sentence-builder', '4', '7'];
 
   let activeList;
   let gameWordsPool = []; // مسبح الكلمات الذي سيغذي الألعاب
@@ -987,8 +993,8 @@ function openVerb(key, lessonType = 'core') {
       gameWordsPool = [
           nData.deriv.masdar.ar,
           nData.deriv.faail.ar,
-          nData.deriv.mafool.ar,
-          nData.deriv.makan.ar,
+          ...(['أَكَلَ', 'شَرِبَ', 'فَتَحَ'].includes(_huwaVerb(v).symbol) ? [nData.deriv.mafool.ar] : []), // الفعل اللازم مالوش اسم مفعول
+          ...(_huwaVerb(v).symbol === 'فَتَحَ' ? [] : [nData.deriv.makan.ar]),
           ...nData.vocab.map(x => x.ar)
       ].filter(w => w && w !== '—');
   }
@@ -1005,7 +1011,7 @@ function openVerb(key, lessonType = 'core') {
   if (lessonType === 'core') {
       // تحديث بيانات بطاقة الـ DNA (Hero Section)
       if (document.getElementById('ui-verb-root')) document.getElementById('ui-verb-root').textContent = v.symbol;
-      if (document.getElementById('ui-verb-en')) document.getElementById('ui-verb-en').textContent = v.pastEn;
+      if (document.getElementById('ui-verb-en')) document.getElementById('ui-verb-en').textContent = v.pastEn || '';
       if (document.getElementById('ui-trait-action')) document.getElementById('ui-trait-action').textContent = v.actionEn;
       if (document.getElementById('ui-trait-time')) document.getElementById('ui-trait-time').textContent = 'Past -> Future';
       if (document.getElementById('ui-trait-doer')) document.getElementById('ui-trait-doer').textContent = v.pronoun;
@@ -1026,6 +1032,16 @@ function openVerb(key, lessonType = 'core') {
       _initMissing(v);
       _initPrepositions(v);
       initDnaMatcher();
+      const quizSec = document.getElementById('section-final-quiz');
+      const learned = playerProgress.completed.length;
+      if (quizSec) {
+          quizSec.style.display = learned >= 3 ? 'flex' : 'none';
+          document.getElementById('quiz-title').textContent = learned >= VERB_KEYS.length ? 'مبروك! خلصت الـ20 فعل · All 20 verbs done!' : `اختبار الأفعال اللي خلصتها (${learned}) · Quiz on your ${learned} verbs`;
+          quizSec.querySelector('.quiz-sub').textContent = '10 أسئلة على الأفعال اللي اتعلمتها · 10 questions on the verbs you know.';
+          quizSec.querySelector('.quiz-intro').style.display = '';
+          document.getElementById('quiz-playing').style.display = 'none';
+          document.getElementById('quiz-complete').style.display = 'none';
+      }
       const reviewSec = document.getElementById('section-review');
       if (reviewSec && reviewSec.style.display !== 'none') initReviewLab();
 
@@ -1046,16 +1062,13 @@ function openVerb(key, lessonType = 'core') {
   window.currentLevelWords = gameWordsPool;
 
   // 4. تشغيل الألعاب المشتركة بشكل آمن
-  setTimeout(() => {
+  _later('games', () => {
       try {
           // التأكد من ظهور حاويات الألعاب إذا كانت مطلوبة في المستوى الحالي
           const xoWrap = document.querySelector('[data-section="4"]');
-          const memWrap = document.querySelector('[data-section="6"]');
           if (xoWrap && activeList.includes('4')) xoWrap.style.display = 'flex';
-          if (memWrap && activeList.includes('6')) memWrap.style.display = 'flex';
 
           if(typeof initXO === 'function') initXO(gameWordsPool);
-          if(typeof initMemory === 'function') initMemory(gameWordsPool);
           if(typeof verbSrRestart === 'function') verbSrRestart();
       } catch(err) {
           console.error("Game Engine Error:", err);
@@ -1084,7 +1097,9 @@ function goNextVerb() {
   } else {
     saveProgress();
     // Stay on v20 so user can take the Final Quiz
-    showVictory('🎓', 'All 20 verbs! Try the Master Quiz below.');
+    openVerb(activeVerb, 'core');
+    document.getElementById('section-final-quiz').scrollIntoView({ block: 'start' });
+    showVictory('🎓', 'خلصت الـ20 فعل! جرّب الاختبار النهائي · All 20 verbs!');
   }
 }
 
@@ -1098,6 +1113,7 @@ function _initAffixes(v) {
   if (!grid) return;
 
   const pastWord = v.tenses.past;
+  const heWord = _huwaVerb(v).tenses.past; // المضارع بيتبني على «هُوَ»: أَ + شَرِبَ، مش أَ + شَرِبْتُ
   const presentWord = v.tenses.present;
   const noConnect = ['أ', 'آ', 'د', 'ذ', 'ر', 'ز', 'و'];
 
@@ -1113,7 +1129,7 @@ function _initAffixes(v) {
       const lastChar = a.prefix.slice(-1).replace(/[ًٌٍَُِّْ]/g, '');
       const dash = noConnect.includes(lastChar) ? '' : 'ـ';
       p1 = a.prefix + dash;
-      p2 = pastWord;
+      p2 = heWord;
       res = presentWord;
     }
     else if (a.label.includes('Future سَ')) {
@@ -1173,7 +1189,7 @@ function _initTenses(v) {
   const presAfx = getAfx('Present');
   const futSaAfx = getAfx('Future سَ');
   const futSawfaAfx = getAfx('Future سوف');
-  const cmdAfx = getAfx('Command');
+  const cmdAfx = afx.find(a => a.label.includes('Command')) || { prefix: '', root: v.tenses.command, color: 'var(--text)' };
 
  // دالة لتلوين البادئة مع الاعتماد على محرك المتصفح الطبيعي لربط الحروف
   const formatWord = (a) => {
@@ -1360,14 +1376,15 @@ function _checkMissing(cIdx, pickedNum, correctNum) {
     document.getElementById('m-prog-val').textContent = window._mProg;
 
     if (window._mProg === 6) {
-        setTimeout(() => showVictory('🧩', 'Prefix Master!'), 500);
+        _later('missing', () => showVictory('🧩', 'Prefix Master!'), 500);
+        document.getElementById('ui-missing-prog').insertAdjacentHTML('beforeend', `<br><button class="btn-secondary vl-again" type="button" onclick="_initMissing(VERBS_DB[activeVerb])">العب تاني · Play again</button>`);
     }
   } else {
     // ❌ الإجابة خاطئة (UX السحري: نكتبها له ليراها بعينه ثم نمسحها)
     btn.classList.add('wrong');
     btn.disabled = true;
 
-    const originalGapText = gap.innerHTML;
+    const originalGapText = '----';
     gap.textContent = pickedLegend === 'فراغ' ? ' [فراغ] ' : pickedLegend;
     gap.style.color = 'var(--red)';
     gap.style.opacity = '1';
@@ -1408,6 +1425,7 @@ function initXO(customWords = null) {
   if(!board) return;
   board.innerHTML = '';
   board.classList.remove('draw-state');
+  document.querySelectorAll('.xo-winner-banner').forEach(b => b.remove());
 
   const winLine = document.getElementById('xo-win-line');
   if(winLine) winLine.style.display = 'none';
@@ -1425,7 +1443,7 @@ function initXO(customWords = null) {
       pool.push(pool[pool.length % poolWords.length] || 'كلمة');
   }
 
-  const words = pool.slice(0, 9).sort(() => 0.5 - Math.random());
+  const words = _shuffled(_shuffled([...new Set(pool)]).concat(_shuffled(pool)).slice(0, 9));
 
   words.forEach((w, i) => {
     const c = document.createElement('div');
@@ -1448,7 +1466,7 @@ function _xoCellClick(cell, i, word) {
     xoFinished = true;
     const board = document.getElementById('xo-board');
     win.forEach(idx => board.children[idx].classList.add('win'));
-    _showXoBanner(xoTurn === 'x' ? '❌ X Wins!' : '⭕ O Wins!');
+    _showXoBanner(xoTurn === 'x' ? '❌ فاز X · X wins!' : '⭕ فاز O · O wins!');
     playVictorySound();
     addStars(5);
     fireConfetti();
@@ -1457,7 +1475,7 @@ function _xoCellClick(cell, i, word) {
 
   if (xoState.every(s => s !== null)) {
     xoFinished = true;
-    _showXoBanner('🤝 Draw! — تعادل');
+    _showXoBanner('🤝 تعادل · Draw!');
     playTone(400, 'triangle', 0.4, 0.12);
     return;
   }
@@ -1482,131 +1500,12 @@ function _showXoBanner(msg) {
   const banner = document.createElement('div');
   banner.className = 'xo-winner-banner';
   banner.textContent = msg;
+  banner.insertAdjacentHTML('beforeend', `<br><button class="btn-secondary vl-again" type="button" onclick="initXO()">العب تاني · Play again</button>`);
+  const status = document.getElementById('xo-turn-status');
+  if (status) { status.textContent = msg; status.className = 'xo-status'; }
   wrap.appendChild(banner);
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   6. MEMORY MATCH (Bulletproof Engine)
-══════════════════════════════════════════════════════════════════ */
-let _memCards = [], _memFirst = null, _memSecond = null;
-let _memLock = false, _memFlipped = false;
-let _memMatchedCount = 0, _memTotalPairs = 5;
-
-function initMemory(customWords = null) {
-  const v = VERBS_DB[activeVerb];
-  if (!v) return;
-
-  const grid = document.getElementById('memory-grid');
-  if (!grid) return;
-
-  // 🌟 معالجة ذكية للكلمات
-  let poolWords = Array.isArray(customWords) ? customWords : window.currentLevelWords;
-  if (!poolWords || poolWords.length === 0) {
-      poolWords = [...new Set(v.allForms || [])];
-  }
-  if (!poolWords || poolWords.length === 0) poolWords = ['فعل', 'اسم', 'حرف'];
-
-  const uniq = [...poolWords];
-  const pool = uniq.slice(0, 5);
-  while (pool.length < 5 && uniq.length > 0) {
-      pool.push(uniq[pool.length % uniq.length]);
-  }
-
-  _memTotalPairs = 5;
-  _memMatchedCount = 0;
-
-  const deck = [...pool, ...pool].sort(() => 0.5 - Math.random());
-  _memCards = deck;
-
-  grid.innerHTML = '';
-  deck.forEach((w, i) => {
-    const card = document.createElement('div');
-    card.className = 'mem-card';
-    card.dataset.word = w;
-    card.innerHTML = `<div class="mem-face mem-back"><div class="mem-num">${i + 1}</div><i class="fas fa-star"></i></div><div class="mem-face mem-front">${w}</div>`;
-    card.onclick = () => _memFlipCard(card);
-    grid.appendChild(card);
-  });
-
-  _memFirst = _memSecond = null;
-  _memLock = false;
-  _memFlipped = false;
-}
-
-function _memFlipCard(card) {
-  if (_memLock || card === _memFirst || card.classList.contains('matched')) return;
-
-  try { playTone(600, 'sine', 0.1, 0.08); } catch(e){}
-  card.classList.add('flip');
-  speakAr(card.dataset.word);
-
-  if (!_memFlipped) {
-    _memFlipped = true;
-    _memFirst = card;
-    return;
-  }
-
-  _memSecond = card;
-  _memLock = true;
-
-  if (_memFirst.dataset.word === _memSecond.dataset.word) {
-    try {
-      playTone(1320, 'sine', 0.15, 0.12);
-      setTimeout(() => playTone(1760, 'sine', 0.2, 0.1), 100);
-    } catch(e){}
-
-    _memFirst.classList.add('matched');
-    _memSecond.classList.add('matched');
-
-    _memFirst = _memSecond = null;
-    _memFlipped = false;
-    _memLock = false;
-    _memMatchedCount++;
-
-    if (_memMatchedCount === _memTotalPairs) {
-      addStars(5);
-      setTimeout(() => {
-        if(typeof showVictory === 'function') showVictory('🧠', 'All Matched! — ممتاز!');
-      }, 500);
-    }
-  } else {
-    try {
-      playTone(320, 'triangle', 0.15, 0.12);
-      setTimeout(() => playTone(220, 'triangle', 0.2, 0.12), 80);
-    } catch(e){}
-
-    setTimeout(() => {
-      if (_memFirst) _memFirst.classList.remove('flip');
-      if (_memSecond) _memSecond.classList.remove('flip');
-      _memFirst = _memSecond = null;
-      _memFlipped = false;
-      _memLock = false;
-    }, 900);
-  }
-}
-
-function memoryPeek() {
-  if (_memLock) return;
-  const peekBtn = document.getElementById('memory-peek-btn');
-  const all = document.querySelectorAll('.mem-card');
-
-  all.forEach(c => c.classList.add('flip'));
-  _memLock = true;
-
-  if (peekBtn) {
-    peekBtn.disabled = true;
-    peekBtn.innerHTML = 'Memorize... <i class="fas fa-clock"></i>';
-  }
-
-  setTimeout(() => {
-    all.forEach(c => { if (!c.classList.contains('matched')) c.classList.remove('flip'); });
-    _memLock = false;
-    if (peekBtn) {
-      peekBtn.disabled = false;
-      peekBtn.innerHTML = 'Done! <i class="fas fa-check"></i>';
-    }
-  }, 4000);
-}
 /* ─── 7. SPEED READING (Repaired & Verb Lab Compatible) ──────────────────────── */
 let _srState = {
   words: [], currentIdx: 0, score: 0, intervalMs: 2500, levelName: 'Medium',
@@ -1620,8 +1519,8 @@ function verbSrStart(ms, level) {
   // 🌟 استخدام الكلمات الممررة للمستوى الحالي
   const poolWords = window.currentLevelWords || [...new Set(v.allForms || [])];
   let words = [...poolWords];
-  while (words.length < 10) words = words.concat(poolWords);
-  words = words.slice(0, 10).sort(() => 0.5 - Math.random());
+  while (words.length < 10) words = words.concat(_shuffled(poolWords));
+  words = _shuffled(_shuffled(poolWords).concat(words).slice(0, 10));
 
   _srState.words = words;
   _srState.currentIdx = 0;
@@ -1644,6 +1543,8 @@ function verbSrStartCustom() {
   if (val > 30) val = 30;
   verbSrStart(Math.round(val * 1000), `Custom (${val}s)`);
 }
+
+function _srStopTicks() { [0, 1, 2].forEach(i => _clearLater('srTick' + i)); }
 
 function _srNext() {
   clearTimeout(_srState.autoAdvanceTimeout);
@@ -1676,19 +1577,12 @@ function _srNext() {
   bar.style.transition = `width ${_srState.intervalMs}ms linear`;
   bar.style.width = '0%';
 
-  // التخطي التلقائي (Auto-miss) وأصوات التكتكة
-  const tickTimer = _srState.intervalMs - 1000;
-  if (tickTimer > 0) {
-    _srState.autoAdvanceTimeout = setTimeout(() => {
-      try { playTone(600, 'triangle', 0.1, 0.08); } catch(e){}
-      setTimeout(() => { try { playTone(600, 'triangle', 0.1, 0.08); } catch(e){} }, 300);
-      setTimeout(() => { try { playTone(600, 'triangle', 0.1, 0.08); } catch(e){} }, 600);
-
-      setTimeout(() => {
-        if (_srState.currentIdx === idx) verbSrAnswer(false, true);
-      }, 1000);
-    }, tickTimer);
-  }
+  // نغمات آخر ثانية، وبعدها الكلمة تتحسب «سريعة عليّا»
+  const left = _srState.intervalMs - 1000;
+  [0, 300, 600].forEach((d, i) => { if (left + d > 0) _later('srTick' + i, () => { try { playTone(600, 'triangle', 0.1, 0.08); } catch(e){} }, left + d); });
+  _srState.autoAdvanceTimeout = setTimeout(() => {
+    if (_srState.currentIdx === idx) verbSrAnswer(false, true);
+  }, _srState.intervalMs);
 }
 
 function verbSrAnswer(didRead, isTimeout = false) {
@@ -1697,6 +1591,7 @@ function verbSrAnswer(didRead, isTimeout = false) {
   buttons.forEach(b => b.disabled = true);
 
   clearTimeout(_srState.autoAdvanceTimeout);
+  _srStopTicks();
   const bar = document.getElementById('sr-timer');
   const computed = getComputedStyle(bar).width;
   bar.style.transition = 'none';
@@ -1713,7 +1608,7 @@ function verbSrAnswer(didRead, isTimeout = false) {
   }
 
   _srState.currentIdx++;
-  setTimeout(_srNext, 400);
+  _later('srNext', _srNext, 400);
 }
 
 function _srShowResults() {
@@ -1733,6 +1628,8 @@ function _srShowResults() {
 
 function verbSrRestart() {
   clearTimeout(_srState.autoAdvanceTimeout);
+  _clearLater('srNext');
+  _srStopTicks();
   document.getElementById('sr-playing').style.display = 'none';
   document.getElementById('sr-results').style.display = 'none';
   document.getElementById('sr-start').style.display = 'flex';
@@ -1786,6 +1683,7 @@ function initReviewLab() {
   _reviewState.idx = 0;
   _reviewState.score = 0;
   _reviewState.streak = 0;
+  _clearLater('review');
   document.getElementById('review-q-total').textContent = _reviewState.total;
   document.getElementById('review-final-total').textContent = _reviewState.total;
   document.getElementById('review-complete').style.display = 'none';
@@ -1794,7 +1692,7 @@ function initReviewLab() {
 }
 function _generateReviewQuestions(priorKeys, count) {
   const qs = [];
-  const types = ['identifyTense','identifyDoer','identifyRoot'];
+  const types = _shuffled(['identifyTense','identifyDoer','identifyRoot']);
   for (let i = 0; i < count; i++) {
     const verbKey = priorKeys[Math.floor(Math.random() * priorKeys.length)];
     const v = VERBS_DB[verbKey];
@@ -1816,14 +1714,15 @@ function _makeReviewQuestion(v, type) {
     return {
       prompt: 'What tense is this?',
       word: word,
-      hint: `From: ${v.actionEn} (${v.pronoun})`,
+      hint: `From: ${_actionName(v)}${chosen === 'command' ? '' : ` (${v.pronoun})`}`,
       options: opts,
       correctIdx: opts.indexOf(correct),
       type: type
     };
   }
   if (type === 'identifyDoer') {
-    const tenseKeys = Object.keys(v.tenses||{}).filter(k => v.tenses[k]);
+    // الأمر للمخاطَب (أَنْتَ)، فماينفعش نسأل فيه هُوَ ولا أَنَا
+    const tenseKeys = Object.keys(v.tenses||{}).filter(k => v.tenses[k] && k !== 'command');
     const chosen = tenseKeys[Math.floor(Math.random() * tenseKeys.length)];
     const word = v.tenses[chosen];
     const correct = v.pronoun;
@@ -1841,14 +1740,14 @@ function _makeReviewQuestion(v, type) {
   const tenseKeys = Object.keys(v.tenses||{}).filter(k => v.tenses[k]);
   const chosen = tenseKeys[Math.floor(Math.random() * tenseKeys.length)];
   const word = v.tenses[chosen];
-  const correct = v.actionEn.replace(' (I)','');
-  const allActions = [...new Set(VERB_KEYS.map(k => VERBS_DB[k].actionEn.replace(' (I)','')))];
+  const correct = _actionName(v);
+  const allActions = [...new Set(VERB_KEYS.map(k => _actionName(VERBS_DB[k])))];
   const distractors = allActions.filter(a => a !== correct).sort(()=>0.5-Math.random()).slice(0,3);
   const opts = [correct, ...distractors].sort(()=>0.5-Math.random());
   return {
     prompt: 'What action does this verb describe?',
     word: word,
-    hint: `Tense: ${TENSE_LABELS[chosen]} • Doer: ${v.pronoun}`,
+    hint: `Tense: ${TENSE_LABELS[chosen]}${chosen === 'command' ? '' : ` • Doer: ${v.pronoun}`}`,
     options: opts,
     correctIdx: opts.indexOf(correct),
     type: 'identifyRoot'
@@ -1902,7 +1801,7 @@ function _reviewAnswer(i) {
   }
   document.getElementById('review-score').textContent = _reviewState.score;
   document.getElementById('review-streak').textContent = _reviewState.streak;
-  setTimeout(() => { _reviewState.idx++; _reviewNext(); }, 1500);
+  _later('review', () => { _reviewState.idx++; _reviewNext(); }, 1500);
 }
 function _reviewComplete() {
   document.getElementById('review-card').style.display = 'none';
@@ -1921,9 +1820,12 @@ function _reviewComplete() {
 /* ══════════════════════════════════════════════════════════════════
    🧬 DNA MATCHER — For each verb, pick Action + Time + Doer
 ══════════════════════════════════════════════════════════════════ */
+const _actionName = v => v.actionEn.replace(/ \(I\)/, '').replace(/\s*\/\s*/, ' / ');
 let _dnaState = { questions:[], idx:0, score:0, total:5, selAction:null, selTime:null, selDoer:null };
 
 function initDnaMatcher() {
+  _clearLater('dna');
+  _dnaState.locked = false;
   _dnaState.questions = _generateDnaQuestions(5);
   _dnaState.idx = 0;
   _dnaState.score = 0;
@@ -1960,14 +1862,14 @@ function _generateDnaQuestions(n) {
     const v = VERBS_DB[verbKey];
 
     // اختيار زمن عشوائي
-    const tenseKeys = Object.keys(v.tenses||{}).filter(k => v.tenses[k]);
+    const tenseKeys = Object.keys(v.tenses||{}).filter(k => v.tenses[k] && k !== 'command'); // فاعل الأمر «أَنْتَ» مش من الاختيارات
     const chosenTense = tenseKeys[Math.floor(Math.random() * tenseKeys.length)];
 
     // توليد خيارات أحداث خاطئة (Action Distractors) من الـ distractorPool فقط
     let actionOpts = [verbKey];
     while (actionOpts.length < 4) {
       let randK = distractorPool[Math.floor(Math.random() * distractorPool.length)];
-      if (!actionOpts.includes(randK)) actionOpts.push(randK);
+      if (!actionOpts.some(k => _actionName(VERBS_DB[k]) === _actionName(VERBS_DB[randK]))) actionOpts.push(randK);
     }
     actionOpts = actionOpts.sort(() => 0.5 - Math.random());
 
@@ -1994,6 +1896,11 @@ function _generateDnaQuestions(n) {
 function _dnaNext() {
   if (_dnaState.idx >= _dnaState.total) {
     showVictory('🧬 DNA Complete!', _dnaState.score + '/' + _dnaState.total);
+    const end = document.getElementById('dna-feedback');
+    end.className = 'dna-feedback correct';
+    end.innerHTML = `🏆 ${_dnaState.score} / ${_dnaState.total}<br><button class="btn-secondary vl-again" type="button" onclick="initDnaMatcher()">العب تاني · Play again</button>`;
+    document.querySelectorAll('.dna-choice-btn').forEach(b => { b.disabled = true; });
+    document.getElementById('dna-submit').disabled = true;
     if (_dnaState.score === _dnaState.total) addStars(8);
     else if (_dnaState.score >= _dnaState.total * 0.7) addStars(3);
     return;
@@ -2020,13 +1927,13 @@ function _dnaNext() {
   // تم ربطها بالخيارات المسموحة فقط المدروسة سابقاً
   const actionBtns = document.getElementById('dna-action-btns');
   actionBtns.innerHTML = q.actionOptions.map(k => {
-      const actName = VERBS_DB[k].actionEn.replace(' (I)', '');
+      const actName = _actionName(VERBS_DB[k]);
       return `<button class="dna-choice-btn" data-action="${k}" onclick="_dnaPickAction('${k}')">${actName}</button>`;
   }).join('');
 
   // 2. أزرار الزمن (Time)
   const timeBtns = document.getElementById('dna-time-btns');
-  const timeOpts = ['past','present','futureSa','futureSawfa','command'];
+  const timeOpts = ['past','present','futureSa','futureSawfa'];
   timeBtns.innerHTML = timeOpts.map(t => `<button class="dna-choice-btn" data-time="${t}" onclick="_dnaPickTime('${t}')">${TENSE_LABELS[t]}</button>`).join('');
 
   // 3. أزرار الفاعل (Doer)
@@ -2061,6 +1968,10 @@ function _dnaCheckReady() {
 }
 
 function dnaSubmit() {
+  if (_dnaState.locked || !_dnaState.questions[_dnaState.idx]) return;
+  _dnaState.locked = true;
+  document.getElementById('dna-submit').disabled = true;
+  document.querySelectorAll('.dna-choice-btn').forEach(b => { b.disabled = true; });
   const q = _dnaState.questions[_dnaState.idx];
   const fb = document.getElementById('dna-feedback');
 
@@ -2076,7 +1987,7 @@ function dnaSubmit() {
     addStars(2);
   } else {
     let msg = '❌ ';
-    if (!actOk)  msg += `Action: ${VERBS_DB[q.correctAction].actionEn.replace(' (I)','')}. `;
+    if (!actOk)  msg += `Action: ${_actionName(VERBS_DB[q.correctAction])}. `;
     if (!timeOk) msg += `Time: ${TENSE_LABELS[q.correctTime]}. `;
     if (!doerOk) msg += `Doer: ${q.correctDoer==='هُوَ'?'هُوَ (He)':'أَنَا (I)'}.`;
 
@@ -2086,7 +1997,7 @@ function dnaSubmit() {
   }
 
   document.getElementById('dna-score').textContent = _dnaState.score;
-  setTimeout(() => { _dnaState.idx++; _dnaNext(); }, 2500); // تأخير ليقرأ التصحيح
+  _later('dna', () => { _dnaState.locked = false; _dnaState.idx++; _dnaNext(); }, 2500); // تأخير ليقرأ التصحيح
 }
 /* ══════════════════════════════════════════════════════════════════
    🏆 FINAL MASTER QUIZ — 10 questions across all 20 verbs
@@ -2149,7 +2060,7 @@ function _quizAnswer(i) {
     fb.className = 'review-feedback wrong';
     playErrorSound();
   }
-  setTimeout(() => { _quizState.idx++; _quizNext(); }, 1500);
+  _later('quiz', () => { _quizState.idx++; _quizNext(); }, 1500);
 }
 function _quizFinish() {
   document.getElementById('quiz-playing').style.display = 'none';
@@ -2157,6 +2068,7 @@ function _quizFinish() {
   document.getElementById('quiz-prog-fill').style.width = '100%';
   document.getElementById('cert-name').textContent = document.getElementById('studentName').textContent || 'Student';
   document.getElementById('cert-score').textContent = _quizState.score;
+  if (!document.querySelector('#quiz-complete .vl-again')) document.querySelector('#quiz-complete .quiz-cert').insertAdjacentHTML('beforeend', `<button class="btn-secondary vl-again" type="button" onclick="startFinalQuiz()">العب تاني · Play again</button>`);
   const starsStr = _quizState.score === 10 ? '⭐⭐⭐⭐⭐' : _quizState.score >= 8 ? '⭐⭐⭐⭐' : _quizState.score >= 6 ? '⭐⭐⭐' : _quizState.score >= 4 ? '⭐⭐' : '⭐';
   document.getElementById('cert-stars').textContent = starsStr;
   if (_quizState.score === 10) {
@@ -2420,168 +2332,35 @@ function movePronounCircle(cardEl, speechText) {
     circle.style.top = `${targetTop}px`;
 }
 
-function _initSummaryTable(v) {
-    const container = document.getElementById('pronoun-sections-container');
-    if (!container) return;
-
-    // 1. استخراج الجذور بدقة
-    let pastStem = v.symbol.slice(0, -1);
-    if (v.symbol === 'نَامَ') pastStem = 'نِم';
-    if (v.symbol === 'قَامَ') pastStem = 'قُم';
-    if (v.symbol === 'جَاءَ') pastStem = 'جِئ';
-
-    const pAffix = v.affixes.find(a => a.label.includes('Present')) || {root: ''};
-    const presentRoot = pAffix.root;
-    const presentStem = presentRoot ? presentRoot.slice(0, -1) : '';
-
-    const cmd = v.tenses.command || '';
-    let cmdStem = cmd ? cmd.slice(0, -1) : '';
-    let cSufAnti = 'ِي';
-    let cSufAntum = 'ُوا';
-    let cmdAnti = cmdStem + cSufAnti;
-    let cmdAntum = cmdStem + cSufAntum;
-
-    if (v.symbol === 'جَاءَ') {
-        cmdStem = 'تَعَالَ';
-        cSufAnti = 'يْ';
-        cmdAnti = 'تَعَالَيْ';
-        cSufAntum = 'وْا';
-        cmdAntum = 'تَعَالَوْا';
-    }
-
-    const noConnect = ['أ', 'آ', 'د', 'ذ', 'ر', 'ز', 'و'];
-    function getPref(p) {
-        if (!p) return '';
-        if (p.endsWith(' ')) return p;
-        const lastChar = p.slice(-1).replace(/[ًٌٍَُِّْ]/g, '');
-        return p + (noConnect.includes(lastChar) ? '' : 'ـ');
-    }
-
-    // 2. دالة بناء الكارت (🌟 تم عكس الترتيب هنا + إضافة المسمى الإنجليزي)
-    function buildCard(labelAr, labelEn, prefix, root, suffix, plainResult, color) {
-        let eqHtml = '';
-        if (prefix) eqHtml += `<span style="color:${color}; font-weight:900;">${getPref(prefix)}</span> <span style="color:var(--text-muted); font-family:sans-serif; opacity:0.4; margin:0 6px; font-size:1.5rem;">+</span> `;
-        eqHtml += `<span style="color:var(--text); font-weight:900;">${root}</span>`;
-        if (suffix) eqHtml += ` <span style="color:var(--text-muted); font-family:sans-serif; opacity:0.4; margin:0 6px; font-size:1.5rem;">+</span> <span style="color:${color}; font-weight:900;">${suffix}</span>`;
-
-        let resultInnerHtml = '';
-        if (prefix) resultInnerHtml += `<span style="color:${color};">${prefix}</span>`;
-        resultInnerHtml += `<span style="color:inherit;">${root}</span>`;
-        if (suffix) resultInnerHtml += `<span style="color:${color};">${suffix}</span>`;
-
-        let resultHtml = `<span style="color:var(--text-muted); font-family:sans-serif; font-size:1.5rem; opacity:0.4; margin: 0 15px;">=</span>
-                          <span style="background:var(--surface2); padding:5px 25px; border-radius:12px; border:2px solid var(--border); font-family:var(--font-ar); font-size:2.2rem; font-weight:900; color:var(--text); white-space:nowrap;" >
-                              ${resultInnerHtml}
-                          </span>`;
-
-        // 🌟 المعادلة أولاً (يمين)، ثم الفاصل، ثم الاسم (يسار)
-        return `
-            <div class="v-affix-card" onclick="movePronounCircle(this, '${plainResult}')">
-                <div class="v-tense-eq">
-                    ${eqHtml}
-                    ${resultHtml}
-                </div>
-                <div class="v-divider"></div>
-                <div class="v-tense-label" style="color:${color};">
-                    <div class="ar">${labelAr}</div>
-                    <div class="en">${labelEn}</div>
-                </div>
-            </div>
-        `;
-    }
-
-    // 3. بناء البيانات مع تمرير (العربي + الإنجليزي)
-    const data = [
-        { pro: 'أَنَا', cards: [
-            buildCard('الماضي', 'Past', '', pastStem, 'ْتُ', `${pastStem}ْتُ`, '#B45309'),
-            buildCard('المضارع', 'Present', 'أَ', presentRoot, '', `أَ${presentRoot}`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَأَ', presentRoot, '', `سَأَ${presentRoot}`, '#22c55e')
-        ] },
-        { pro: 'أَنْتَ', cards: [
-            buildCard('الماضي', 'Past', '', pastStem, 'ْتَ', `${pastStem}ْتَ`, '#B45309'),
-            buildCard('المضارع', 'Present', 'تَ', presentRoot, '', `تَ${presentRoot}`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَتَ', presentRoot, '', `سَتَ${presentRoot}`, '#22c55e'),
-            buildCard('الأمر', 'Command', '', cmd, '', cmd, '#ee5337')
-        ] },
-        { pro: 'أَنْتِ', cards: [
-            buildCard('الماضي', 'Past', '', pastStem, 'ْتِ', `${pastStem}ْتِ`, '#B45309'),
-            buildCard('المضارع', 'Present', 'تَ', presentStem, 'ِينَ', `تَ${presentStem}ِينَ`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَتَ', presentStem, 'ِينَ', `سَتَ${presentStem}ِينَ`, '#22c55e'),
-            buildCard('الأمر', 'Command', '', cmdStem, cSufAnti, cmdAnti, '#ee5337')
-        ] },
-        { pro: 'أَنْتُمْ', cards: [
-            buildCard('الماضي', 'Past', '', pastStem, 'ْتُمْ', `${pastStem}ْتُمْ`, '#B45309'),
-            buildCard('المضارع', 'Present', 'تَ', presentStem, 'ُونَ', `تَ${presentStem}ُونَ`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَتَ', presentStem, 'ُونَ', `سَتَ${presentStem}ُونَ`, '#22c55e'),
-            buildCard('الأمر', 'Command', '', cmdStem, cSufAntum, cmdAntum, '#ee5337')
-        ] },
-        { pro: 'نَحْنُ', cards: [
-            buildCard('الماضي', 'Past', '', pastStem, 'ْنَا', `${pastStem}ْنَا`, '#B45309'),
-            buildCard('المضارع', 'Present', 'نَ', presentRoot, '', `نَ${presentRoot}`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَنَ', presentRoot, '', `سَنَ${presentRoot}`, '#22c55e')
-        ] },
-        { pro: 'هُوَ', cards: [
-            buildCard('الماضي', 'Past', '', v.tenses.past, '', v.tenses.past, '#B45309'),
-            buildCard('المضارع', 'Present', 'يَ', presentRoot, '', `يَ${presentRoot}`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَيَ', presentRoot, '', `سَيَ${presentRoot}`, '#22c55e')
-        ] },
-        { pro: 'هِيَ', cards: [
-            buildCard('الماضي', 'Past', '', pastStem, 'َتْ', `${pastStem}َتْ`, '#B45309'),
-            buildCard('المضارع', 'Present', 'تَ', presentRoot, '', `تَ${presentRoot}`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَتَ', presentRoot, '', `سَتَ${presentRoot}`, '#22c55e')
-        ] },
-        { pro: 'هُمْ', cards: [
-            buildCard('الماضي', 'Past', '', pastStem, 'ُوا', `${pastStem}ُوا`, '#B45309'),
-            buildCard('المضارع', 'Present', 'يَ', presentStem, 'ُونَ', `يَ${presentStem}ُونَ`, '#3b82f6'),
-            buildCard('المستقبل', 'Future', 'سَيَ', presentStem, 'ُونَ', `سَيَ${presentStem}ُونَ`, '#22c55e')
-        ] }
-    ];
-
-    container.innerHTML = data.map((group, index) => `
-        <div class="pronoun-row animate-up" id="p-row-${index}">
-            <div class="pronoun-circle-wrap">
-                <div class="pronoun-circle">${group.pro}</div>
-            </div>
-            <div class="conjugation-grid">
-                ${group.cards.join('')}
-            </div>
-        </div>
-    `).join('');
-
-    setTimeout(() => {
-        document.querySelectorAll('.pronoun-row').forEach(row => {
-            const firstCard = row.querySelector('.v-affix-card');
-            if(firstCard && window.innerWidth > 800) {
-                const circle = row.querySelector('.pronoun-circle');
-                const targetTop = firstCard.offsetTop + (firstCard.offsetHeight / 2) - (circle.offsetHeight / 2);
-                circle.style.top = `${targetTop}px`;
-                firstCard.classList.add('active-card');
-            }
-        });
-    }, 100);
+/* التصريف كله بيتبني على صيغة «هُوَ»، وأفعال «أَنَا» (11-20) هي نفس العشرة الأولى */
+function _huwaVerb(v) {
+    const key = Object.keys(VERBS_DB).find(k => VERBS_DB[k] === v) || 'v1';
+    return VERBS_DB['v' + ((parseInt(key.slice(1), 10) - 1) % 10 + 1)];
 }
-
+// أشكال ماينفعش تتبني بالقص واللزق: الأجوف والمهموز
+const VERB_SPECIAL = {
+    'أَكَلَ': { iPresent: 'آكُلُ' },
+    'نَامَ': { short: 'نِم', cmd: 'نَام' },
+    'قَامَ': { short: 'قُم', cmd: 'قُوم' },
+    'جَاءَ': { short: 'جِئ', they: 'جَاؤ', joined: 'جِيئ', cmdShe: ['تَعَال', 'َيْ'], cmdThey: ['تَعَال', 'َوْا'] }
+};
 
 function _getPronounTenseGroups(v) {
-    let pastStem = v.symbol.slice(0, -1);
-    if (v.symbol === 'نَامَ') pastStem = 'نِم';
-    if (v.symbol === 'قَامَ') pastStem = 'قُم';
-    if (v.symbol === 'جَاءَ') pastStem = 'جِئ';
+    v = _huwaVerb(v);
+    const special = VERB_SPECIAL[v.symbol] || {};
+    const longStem = v.symbol.slice(0, -1);
+    const pastStem = special.short || longStem;
+    const theyStem = special.they || longStem;
 
-    const pAffix = v.affixes.find(a => a.label.includes('Present')) || {root: ''};
-    const presentRoot = pAffix.root || v.tenses.present || '';
-    const presentStem = presentRoot ? presentRoot.slice(0, -1) : '';
+    const presentRoot = v.affixes.find(a => a.label.includes('Present')).root;
+    const presentStem = special.joined || presentRoot.slice(0, -1);
+    const iRoot = special.iPresent ? special.iPresent.slice(1) : presentRoot;
+    const iPref = special.iPresent ? special.iPresent[0] : 'أَ';
 
-    const cmd = v.tenses.command || '';
-    let cmdStem = cmd ? cmd.slice(0, -1) : '';
-    let cmdAnti = cmdStem + 'ِي';
-    let cmdAntum = cmdStem + 'ُوا';
-
-    if (v.symbol === 'جَاءَ') {
-        cmdStem = 'تَعَالَ';
-        cmdAnti = 'تَعَالَي';
-        cmdAntum = 'تَعَالَوْا';
-    }
+    const cmd = v.tenses.command;
+    const cmdStem = special.cmd || cmd.slice(0, -1);
+    const cmdShe = special.cmdShe || [cmdStem, 'ِي'];
+    const cmdThey = special.cmdThey || [cmdStem, 'ُوا'];
 
     const make = (pronoun, form, parts = []) => ({ pronoun, form, parts: parts.filter(p => p && p.text) });
 
@@ -2598,8 +2377,8 @@ function _getPronounTenseGroups(v) {
                 make('أَنْتُمْ', `${pastStem}ْتُمْ`, [{text: pastStem, kind: 'root'}, {text: 'ْتُمْ', kind: 'affix'}]),
                 make('نَحْنُ', `${pastStem}ْنَا`, [{text: pastStem, kind: 'root'}, {text: 'ْنَا', kind: 'affix'}]),
                 make('هُوَ', v.tenses.past, [{text: v.tenses.past, kind: 'root'}]),
-                make('هِيَ', `${pastStem}َتْ`, [{text: pastStem, kind: 'root'}, {text: 'َتْ', kind: 'affix'}]),
-                make('هُمْ', `${pastStem}ُوا`, [{text: pastStem, kind: 'root'}, {text: 'ُوا', kind: 'affix'}])
+                make('هِيَ', `${longStem}َتْ`, [{text: longStem, kind: 'root'}, {text: 'َتْ', kind: 'affix'}]),
+                make('هُمْ', `${theyStem}ُوا`, [{text: theyStem, kind: 'root'}, {text: 'ُوا', kind: 'affix'}])
             ]
         },
         {
@@ -2608,7 +2387,7 @@ function _getPronounTenseGroups(v) {
             labelEn: 'Present',
             color: '#2563eb',
             forms: [
-                make('أَنَا', `أَ${presentRoot}`, [{text: 'أَ', kind: 'affix'}, {text: presentRoot, kind: 'root'}]),
+                make('أَنَا', `${iPref}${iRoot}`, [{text: iPref, kind: 'affix'}, {text: iRoot, kind: 'root'}]),
                 make('أَنْتَ', `تَ${presentRoot}`, [{text: 'تَ', kind: 'affix'}, {text: presentRoot, kind: 'root'}]),
                 make('أَنْتِ', `تَ${presentStem}ِينَ`, [{text: 'تَ', kind: 'affix'}, {text: presentStem, kind: 'root'}, {text: 'ِينَ', kind: 'affix'}]),
                 make('أَنْتُمْ', `تَ${presentStem}ُونَ`, [{text: 'تَ', kind: 'affix'}, {text: presentStem, kind: 'root'}, {text: 'ُونَ', kind: 'affix'}]),
@@ -2624,7 +2403,7 @@ function _getPronounTenseGroups(v) {
             labelEn: 'Future',
             color: '#16a34a',
             forms: [
-                make('أَنَا', `سَأَ${presentRoot}`, [{text: 'سَ', kind: 'future'}, {text: 'أَ', kind: 'affix'}, {text: presentRoot, kind: 'root'}]),
+                make('أَنَا', `سَ${iPref}${iRoot}`, [{text: 'سَ', kind: 'future'}, {text: iPref, kind: 'affix'}, {text: iRoot, kind: 'root'}]),
                 make('أَنْتَ', `سَتَ${presentRoot}`, [{text: 'سَ', kind: 'future'}, {text: 'تَ', kind: 'affix'}, {text: presentRoot, kind: 'root'}]),
                 make('أَنْتِ', `سَتَ${presentStem}ِينَ`, [{text: 'سَ', kind: 'future'}, {text: 'تَ', kind: 'affix'}, {text: presentStem, kind: 'root'}, {text: 'ِينَ', kind: 'affix'}]),
                 make('أَنْتُمْ', `سَتَ${presentStem}ُونَ`, [{text: 'سَ', kind: 'future'}, {text: 'تَ', kind: 'affix'}, {text: presentStem, kind: 'root'}, {text: 'ُونَ', kind: 'affix'}]),
@@ -2641,8 +2420,8 @@ function _getPronounTenseGroups(v) {
             color: '#dc2626',
             forms: [
                 make('أَنْتَ', cmd, [{text: cmd, kind: 'root'}]),
-                make('أَنْتِ', cmdAnti, [{text: cmdStem, kind: 'root'}, {text: 'ِي', kind: 'affix'}]),
-                make('أَنْتُمْ', cmdAntum, [{text: cmdStem, kind: 'root'}, {text: 'ُوا', kind: 'affix'}])
+                make('أَنْتِ', cmdShe.join(''), [{text: cmdShe[0], kind: 'root'}, {text: cmdShe[1], kind: 'affix'}]),
+                make('أَنْتُمْ', cmdThey.join(''), [{text: cmdThey[0], kind: 'root'}, {text: cmdThey[1], kind: 'affix'}])
             ].filter(item => item.form)
         }
     ];
@@ -2655,7 +2434,7 @@ function selectTensePronounCard(cardEl, speechText) {
     speakAr(speechText);
 }
 
-_initSummaryTable = function(v) {
+function _initSummaryTable(v) {
     const container = document.getElementById('pronoun-sections-container');
     if (!container) return;
 
@@ -2685,7 +2464,7 @@ _initSummaryTable = function(v) {
             </div>
         </div>
     `).join('');
-};
+}
 
 
 function _initPronounDecoder() {
@@ -2742,6 +2521,7 @@ function _initDecoderGame() {
         {w: 'أَنَا وَأَخِي', p: 'نَحْنُ'}, {w: 'أَنْتَ وَأَخُوكَ', p: 'أَنْتُمْ'}
     ].sort(()=> 0.5 - Math.random()).slice(0, 5); // 5 أسئلة عشوائية
 
+    _clearLater('dg');
     _dgState.q = pool;
     _dgState.idx = 0;
     _dgState.score = 0;
@@ -2793,9 +2573,43 @@ function _dgCheck(selected, correct, btn) {
         playErrorSound();
     }
     document.getElementById('dg-score').textContent = _dgState.score;
-    setTimeout(() => { _dgState.idx++; _dgNext(); }, 1500);
+    _later('dg', () => { _dgState.idx++; _dgNext(); }, 1500);
 }
 // 🌳 🧩 محرك عائلة الاسم والمحادثة (The Ultimate Fluency Dictionary V10.0)
+// محادثة وقصة وموقف لكل فعل من العشرة (وأفعال «أَنَا» بتاخد بتاعة فعلها)
+const VERB_SCENES = [
+    { chatData: { bot: 'أَنَا جَائِعٌ. مَاذَا نَأْكُلُ الْيَوْمَ؟', opts: ['نَأْكُلُ الْأَرُزَّ وَالدَّجَاجَ.', 'نَنَامُ عَلَى السَّرِيرِ.', 'نَفْتَحُ النَّافِذَةَ.'], correctIdx: 0, successReply: 'مَا أَلَذَّهُ! هَيَّا نَغْسِلْ أَيْدِيَنَا أَوَّلًا.' },
+      storyData: { text: 'جَلَسَ الْوَلَدُ إِلَى (1)، وَقَالَ: بِسْمِ (2)، ثُمَّ أَكَلَ الشُّورْبَةَ (3).', blanks: ['الْمَائِدَةِ', 'اللهِ', 'بِالْمِلْعَقَةِ'], bank: ['الْمَائِدَةِ', 'اللهِ', 'بِالْمِلْعَقَةِ', 'بِالْمِفْتَاحِ'] },
+      idiomQuizData: { scenario: 'صَدِيقُكَ انْتَهَى مِنْ تَنَاوُلِ الطَّعَامِ، مَاذَا تَقُولُ لَهُ؟', opts: ['بِالْهَنَاءِ وَالشِّفَاءِ', 'تُصْبِحُ عَلَى خَيْرٍ', 'مَعَ السَّلَامَةِ'], correctIdx: 0 } },
+    { chatData: { bot: 'الْجَوُّ حَارٌّ! مَاذَا تَشْرَبُ؟', opts: ['أَشْرَبُ كُوبًا مِنَ الْمَاءِ الْبَارِدِ.', 'أَجْلِسُ عَلَى الْكُرْسِيِّ.', 'أَذْهَبُ إِلَى الْمَدْرَسَةِ.'], correctIdx: 0, successReply: 'فِكْرَةٌ جَمِيلَةٌ! الْمَاءُ مُفِيدٌ لِجِسْمِكَ.' },
+      storyData: { text: 'لَعِبَ عُمَرُ (1) ثُمَّ شَعَرَ (2)، فَشَرِبَ كُوبًا مِنَ (3).', blanks: ['بِالْكُرَةِ', 'بِالْعَطَشِ', 'الْمَاءِ'], bank: ['بِالْكُرَةِ', 'بِالْعَطَشِ', 'الْمَاءِ', 'الْخُبْزِ'] },
+      idiomQuizData: { scenario: 'شَرِبَ أَخُوكَ الْمَاءَ، مَاذَا تَقُولُ لَهُ؟', opts: ['هَنِيئًا', 'تُصْبِحُ عَلَى خَيْرٍ', 'مَعَ السَّلَامَةِ'], correctIdx: 0 } },
+    { chatData: { bot: 'مَتَى تَنَامُ كُلَّ يَوْمٍ؟', opts: ['أَنَامُ مُبَكِّرًا فِي اللَّيْلِ.', 'آكُلُ التُّفَّاحَةَ الْحَمْرَاءَ.', 'أَخْرُجُ مِنَ الْبَابِ.'], correctIdx: 0, successReply: 'أَحْسَنْتَ! النَّوْمُ الْمُبَكِّرُ مُفِيدٌ.' },
+      storyData: { text: 'فِي (1)، غَسَلَتْ مَرْيَمُ (2)، ثُمَّ نَامَتْ عَلَى (3).', blanks: ['اللَّيْلِ', 'أَسْنَانَهَا', 'السَّرِيرِ'], bank: ['اللَّيْلِ', 'أَسْنَانَهَا', 'السَّرِيرِ', 'الْمِلْعَقَةِ'] },
+      idiomQuizData: { scenario: 'أَخُوكَ ذَاهِبٌ لِيَنَامَ، مَاذَا تَقُولُ لَهُ؟', opts: ['تُصْبِحُ عَلَى خَيْرٍ', 'صَبَاحَ الْخَيْرِ', 'بِالْهَنَاءِ وَالشِّفَاءِ'], correctIdx: 0 } },
+    { chatData: { bot: 'سَمِعْتَ الْأَذَانَ. مَاذَا تَفْعَلُ؟', opts: ['أَقُومُ وَأَتَوَضَّأُ لِلصَّلَاةِ.', 'أَشْرَبُ مِنَ الْكِتَابِ.', 'أَنَامُ فِي الْكُوبِ.'], correctIdx: 0, successReply: 'بَارَكَ اللهُ فِيكَ!' },
+      storyData: { text: 'قَامَ سَعِيدٌ مِنَ (1) مُبَكِّرًا، وَغَسَلَ (2)، وَقَامَ لِيُصَلِّيَ صَلَاةَ (3).', blanks: ['النَّوْمِ', 'وَجْهَهُ', 'الْفَجْرِ'], bank: ['النَّوْمِ', 'وَجْهَهُ', 'الْفَجْرِ', 'الْكُرَةِ'] },
+      idiomQuizData: { scenario: 'دَخَلَ جَدُّكَ وَلَا يَجِدُ مَكَانًا يَجْلِسُ فِيهِ، مَاذَا تَقُولُ لَهُ؟', opts: ['تَفَضَّلْ، اجْلِسْ مَكَانِي', 'مَعَ السَّلَامَةِ', 'تُصْبِحُ عَلَى خَيْرٍ'], correctIdx: 0 } },
+    { chatData: { bot: 'هَلْ يُمْكِنُنِي أَنْ أَجْلِسَ بِجَانِبِكَ؟', opts: ['نَعَمْ، تَفَضَّلْ وَاجْلِسْ.', 'نَعَمْ، شَرِبْتُ الْعَصِيرَ.', 'لَا، الْبَابُ أَزْرَقُ.'], correctIdx: 0, successReply: 'شُكْرًا لَكَ يَا صَدِيقِي!' },
+      storyData: { text: 'دَخَلَ الْمُعَلِّمُ (1)، فَجَلَسَ التَّلَامِيذُ عَلَى (2)، وَفَتَحُوا (3).', blanks: ['الْفَصْلَ', 'الْكَرَاسِيِّ', 'الْكُتُبَ'], bank: ['الْفَصْلَ', 'الْكَرَاسِيِّ', 'الْكُتُبَ', 'الْقَمَرَ'] },
+      idiomQuizData: { scenario: 'زَارَكَ ضَيْفٌ فِي الْبَيْتِ، مَاذَا تَقُولُ لَهُ؟', opts: ['أَهْلًا وَسَهْلًا، تَفَضَّلْ بِالْجُلُوسِ', 'إِلَى اللِّقَاءِ', 'تُصْبِحُ عَلَى خَيْرٍ'], correctIdx: 0 } },
+    { chatData: { bot: 'إِلَى أَيْنَ تَذْهَبُ؟', opts: ['أَذْهَبُ إِلَى الْمَدْرَسَةِ.', 'آكُلُ الْمَوْزَ.', 'نَعَمْ، أَنَا أَحْمَدُ.'], correctIdx: 0, successReply: 'مَعَ السَّلَامَةِ! أَتَمَنَّى لَكَ يَوْمًا سَعِيدًا.' },
+      storyData: { text: 'فِي الصَّبَاحِ الْبَاكِرِ، خَرَجَ الطَّالِبُ مِنَ (1) لِيَذْهَبَ إِلَى (2) وَيَلْتَقِيَ مَعَ (3).', blanks: ['الْبَيْتِ', 'الْمَدْرَسَةِ', 'أَصْدِقَائِهِ'], bank: ['الْبَيْتِ', 'الْمَدْرَسَةِ', 'أَصْدِقَائِهِ', 'الْمِلْعَقَةِ'] },
+      idiomQuizData: { scenario: 'صَدِيقُكَ مُسَافِرٌ، مَاذَا تَقُولُ لَهُ؟', opts: ['رِحْلَةً سَعِيدَةً', 'بِالْهَنَاءِ وَالشِّفَاءِ', 'صَبَاحَ الْخَيْرِ'], correctIdx: 0 } },
+    { chatData: { bot: 'مِنْ أَيْنَ جِئْتَ؟', opts: ['جِئْتُ مِنَ الْبَيْتِ.', 'سَأَنَامُ اللَّيْلَةَ.', 'أُحِبُّ التُّفَّاحَ.'], correctIdx: 0, successReply: 'أَهْلًا بِكَ!' },
+      storyData: { text: 'جَاءَ (1) إِلَى بَيْتِنَا، وَمَعَهُ (2) جَمِيلَةٌ، فَقُلْتُ لَهُ: (3).', blanks: ['جَدِّي', 'هَدِيَّةٌ', 'شُكْرًا'], bank: ['جَدِّي', 'هَدِيَّةٌ', 'شُكْرًا', 'بَحْرٌ'] },
+      idiomQuizData: { scenario: 'جَاءَ صَدِيقُكَ لِزِيَارَتِكَ، مَاذَا تَقُولُ لَهُ؟', opts: ['أَهْلًا وَسَهْلًا', 'مَعَ السَّلَامَةِ', 'تُصْبِحُ عَلَى خَيْرٍ'], correctIdx: 0 } },
+    { chatData: { bot: 'مَنْ يَطْرُقُ الْبَابَ؟', opts: ['أَنَا أَحْمَدُ، هَلْ أَدْخُلُ؟', 'الْعَصِيرُ بَارِدٌ.', 'أَنَامُ مُبَكِّرًا.'], correctIdx: 0, successReply: 'تَفَضَّلْ بِالدُّخُولِ يَا أَحْمَدُ!' },
+      storyData: { text: 'طَرَقَ خَالِدٌ (1)، ثُمَّ دَخَلَ (2)، وَقَالَ: السَّلَامُ (3).', blanks: ['الْبَابَ', 'الْغُرْفَةَ', 'عَلَيْكُمْ'], bank: ['الْبَابَ', 'الْغُرْفَةَ', 'عَلَيْكُمْ', 'الْحَلِيبَ'] },
+      idiomQuizData: { scenario: 'دَخَلْتَ الْبَيْتَ وَأَهْلُكَ جَالِسُونَ، مَاذَا تَقُولُ لَهُمْ؟', opts: ['السَّلَامُ عَلَيْكُمْ', 'إِلَى اللِّقَاءِ', 'بِالْهَنَاءِ وَالشِّفَاءِ'], correctIdx: 0 } },
+    { chatData: { bot: 'إِلَى أَيْنَ خَرَجَ الْأَوْلَادُ؟', opts: ['خَرَجُوا إِلَى الْحَدِيقَةِ.', 'شَرِبُوا الْحَلِيبَ.', 'الْكِتَابُ جَدِيدٌ.'], correctIdx: 0, successReply: 'هَيَّا نَلْعَبْ مَعَهُمْ!' },
+      storyData: { text: 'لَبِسَتْ سَارَةُ (1)، وَخَرَجَتْ مِنَ (2)، لِتَلْعَبَ فِي (3).', blanks: ['الْحِذَاءَ', 'الْبَيْتِ', 'الْحَدِيقَةِ'], bank: ['الْحِذَاءَ', 'الْبَيْتِ', 'الْحَدِيقَةِ', 'الْكُوبِ'] },
+      idiomQuizData: { scenario: 'تَخْرُجُ مِنْ بَيْتِ صَدِيقِكَ، مَاذَا تَقُولُ لَهُ؟', opts: ['مَعَ السَّلَامَةِ', 'صَبَاحَ الْخَيْرِ', 'بِالْهَنَاءِ وَالشِّفَاءِ'], correctIdx: 0 } },
+    { chatData: { bot: 'الْغُرْفَةُ حَارَّةٌ! مَاذَا نَفْعَلُ؟', opts: ['نَفْتَحُ النَّافِذَةَ.', 'نَأْكُلُ الْخُبْزَ.', 'نَنَامُ عَلَى الْمَائِدَةِ.'], correctIdx: 0, successReply: 'شُكْرًا! الْهَوَاءُ جَمِيلٌ الْآنَ.' },
+      storyData: { text: 'فَتَحَتْ لَيْلَى (1) لِيَدْخُلَ الْهَوَاءُ، ثُمَّ فَتَحَتْ (2) لِتَقْرَأَ (3).', blanks: ['النَّافِذَةَ', 'الْكِتَابَ', 'الْقِصَّةَ'], bank: ['النَّافِذَةَ', 'الْكِتَابَ', 'الْقِصَّةَ', 'السَّمَكَةَ'] },
+      idiomQuizData: { scenario: 'فَتَحَ لَكَ صَدِيقُكَ الْبَابَ، مَاذَا تَقُولُ لَهُ؟', opts: ['شُكْرًا لَكَ', 'تُصْبِحُ عَلَى خَيْرٍ', 'بِالْهَنَاءِ وَالشِّفَاءِ'], correctIdx: 0 } }
+];
+
 function _getNounData(verbKey) {
     const dict = {
         // ════════════ المرحلة الأولى: أفعال الغائب - هُوَ (He) ════════════
@@ -2819,7 +2633,7 @@ function _getNounData(verbKey) {
             deriv: { masdar: {ar:'شُرْب', en:'Drinking', wazn:'فُعْل'}, faail: {ar:'شَارِب', en:'Drinker', wazn:'فَاعِل'}, mafool: {ar:'مَشْرُوب', en:'Beverage', wazn:'مَفْعُول'}, makan: {ar:'مَشْرَب', en:'Drinking Place', wazn:'مَفْعَل'} },
             vocab: [
                 { ar: 'مَاء', en: 'Water', ex: 'يَشْرَبُ مَاءً بَارِداً' }, { ar: 'كُوب', en: 'Cup/Glass', ex: 'يَسْكُبُ الْعَصِيرَ فِي الْكُوبِ' },
-                { ar: 'قَهْوَة', en: 'Coffee', ex: 'يَشْرَبُ الْقَهْوَةَ كُلَّ صَبَاحٍ' }, { ar: 'عَطْشَان', en: 'Thirsty', ex: 'الْمُسَافِرُ عَطْشَانٌ' }
+                { ar: 'قَهْوَة', en: 'Coffee', ex: 'يَشْرَبُ الْقَهْوَةَ كُلَّ صَبَاحٍ' }, { ar: 'عَطْشَان', en: 'Thirsty', ex: 'الْمُسَافِرُ عَطْشَانُ' }
             ],
             qa: [
                 { q: 'مَاذَا يَشْرَبُ فِي الصَّبَاحِ؟', a: 'يَشْرَبُ الشَّايَ بِالنَّعْنَاعِ.' },
@@ -2896,7 +2710,7 @@ function _getNounData(verbKey) {
             sentence: { ar: ['يَذْهَبُ', 'الطَّالِبُ', 'إِلَى', 'الْمَدْرَسَةِ', 'بِالْحَافِلَةِ'], en: "The student goes to school by bus." }
         },
         'v7': { // جَاءَ
-            deriv: { masdar: {ar:'مَجِيء', en:'Coming', wazn:'مَفْعِل'}, faail: {ar:'جَائِي', en:'Comer', wazn:'فَاعِل'}, mafool: {ar:'—', en:'—', wazn:'—'}, makan: {ar:'—', en:'—', wazn:'—'} },
+            deriv: { masdar: {ar:'مَجِيء', en:'Coming', wazn:'مَفْعِل'}, faail: {ar:'جَاءٍ', en:'Comer', wazn:'فَاعِل'}, mafool: {ar:'—', en:'—', wazn:'—'}, makan: {ar:'—', en:'—', wazn:'—'} },
             vocab: [
                 { ar: 'بَيْت', en: 'House', ex: 'يَجِيءُ إِلَى الْبَيْتِ مُتَأَخِّراً' }, { ar: 'سَفَر', en: 'Travel', ex: 'جَاءَ أَبِي مِنَ السَّفَرِ' },
                 { ar: 'هَدِيَّة', en: 'Gift', ex: 'جَاءَ بِهَدِيَّةٍ رَائِعَةٍ' }, { ar: 'ضَيْف', en: 'Guest', ex: 'جَاءَ الضَّيْفُ يَطْرُقُ الْبَابَ' }
@@ -2964,7 +2778,7 @@ function _getNounData(verbKey) {
         'v11': { // أَكَلْتُ
             deriv: { masdar: {ar:'أَكْل', en:'Eating', wazn:'فَعْل'}, faail: {ar:'آكِل', en:'Eater', wazn:'فَاعِل'}, mafool: {ar:'مَأْكُول', en:'Eaten', wazn:'مَفْعُول'}, makan: {ar:'مَأْكَل', en:'Eatery/Food', wazn:'مَفْعَل'} },
             vocab: [
-                { ar: 'حِمْيَة', en: 'Diet', ex: 'أَنَا مُلْتَزِمٌ بِحِمْيَةٍ غِذَائِيَّةٍ' }, { ar: 'مُفَضَّل', en: 'Favorite', ex: 'هَذَا هُوَ طَعَامِي الْمُفَضَّلُ' },
+                { ar: 'تُفَّاحَة', en: 'Apple', ex: 'أَكَلْتُ تُفَّاحَةً حَمْرَاءَ' }, { ar: 'مُفَضَّل', en: 'Favorite', ex: 'هَذَا هُوَ طَعَامِي الْمُفَضَّلُ' },
                 { ar: 'مَطْبَخ', en: 'Kitchen', ex: 'أَنَا آكُلُ فِي الْمَطْبَخِ' }, { ar: 'جَائِع', en: 'Hungry', ex: 'أَنَا جَائِعٌ جِدّاً، أُرِيدُ أَنْ آكُلَ' }
             ],
             qa: [
@@ -2981,7 +2795,7 @@ function _getNounData(verbKey) {
             deriv: { masdar: {ar:'شُرْب', en:'Drinking', wazn:'فُعْل'}, faail: {ar:'شَارِب', en:'Drinker', wazn:'فَاعِل'}, mafool: {ar:'مَشْرُوب', en:'Beverage', wazn:'مَفْعُول'}, makan: {ar:'مَشْرَب', en:'Drinking Place', wazn:'مَفْعَل'} },
             vocab: [
                 { ar: 'شَاي', en: 'Tea', ex: 'أَشْرَبُ الشَّايَ مَعَ النَّعْنَاعِ' }, { ar: 'حَلِيب', en: 'Milk', ex: 'أَشْرَبُ كُوباً مِنَ الْحَلِيبِ' },
-                { ar: 'سَاخِن', en: 'Hot', ex: 'أُحِبُّ الْمَشْرُوبَاتِ السَّاخِنَةَ' }, { ar: 'عَطْشَان', en: 'Thirsty', ex: 'أَنَا عَطْشَانٌ بَعْدَ الْجَرْيِ' }
+                { ar: 'سَاخِن', en: 'Hot', ex: 'أُحِبُّ الْمَشْرُوبَاتِ السَّاخِنَةَ' }, { ar: 'عَطْشَان', en: 'Thirsty', ex: 'أَنَا عَطْشَانُ بَعْدَ الْجَرْيِ' }
             ],
             qa: [
                 { q: 'تَشْرَبُ شَاي أَمْ قَهْوَة؟', a: 'أُفَضِّلُ أَنْ أَشْرَبَ الْقَهْوَةَ.' },
@@ -2991,7 +2805,7 @@ function _getNounData(verbKey) {
                 { ar: 'قَهْوَة مَضْبُوطَة', en: 'Perfectly balanced coffee' },
                 { ar: 'بِالصِّحَّةِ', en: 'Cheers / To your health' }
             ],
-            sentence: { ar: ['أَنَا', 'أَشْرَبُ', 'الْمَاءَ', 'لِأَنَّنِي', 'عَطْشَانٌ'], en: "I drink water because I am thirsty." }
+            sentence: { ar: ['أَنَا', 'أَشْرَبُ', 'الْمَاءَ', 'لِأَنَّنِي', 'عَطْشَانُ'], en: "I drink water because I am thirsty." }
         },
         'v13': { // نِمْتُ
             deriv: { masdar: {ar:'نَوْم', en:'Sleep', wazn:'فَعْل'}, faail: {ar:'نَائِم', en:'Sleeper', wazn:'فَاعِل'}, mafool: {ar:'—', en:'—', wazn:'—'}, makan: {ar:'مَنَام', en:'Bed/Dream', wazn:'مَفْعَل'} },
@@ -3058,7 +2872,7 @@ function _getNounData(verbKey) {
             sentence: { ar: ['أَنَا', 'أَذْهَبُ', 'إِلَى الْعَمَلِ', 'بِالسَّيَّارَةِ', 'صَبَاحاً'], en: "I go to work by car in the morning." }
         },
         'v17': { // جِئْتُ
-            deriv: { masdar: {ar:'مَجِيء', en:'Coming', wazn:'مَفْعِل'}, faail: {ar:'جَائِي', en:'Comer', wazn:'فَاعِل'}, mafool: {ar:'—', en:'—', wazn:'—'}, makan: {ar:'—', en:'—', wazn:'—'} },
+            deriv: { masdar: {ar:'مَجِيء', en:'Coming', wazn:'مَفْعِل'}, faail: {ar:'جَاءٍ', en:'Comer', wazn:'فَاعِل'}, mafool: {ar:'—', en:'—', wazn:'—'}, makan: {ar:'—', en:'—', wazn:'—'} },
             vocab: [
                 { ar: 'مُبَكِّراً', en: 'Early', ex: 'أَنَا جِئْتُ مُبَكِّراً الْيَوْمَ' }, { ar: 'مُتَأَخِّراً', en: 'Late', ex: 'أَعْتَذِرُ، جِئْتُ مُتَأَخِّراً' },
                 { ar: 'ازْدِحَام', en: 'Traffic', ex: 'جِئْتُ بِصُعُوبَةٍ بِسَبَبِ الِازْدِحَامِ' }, { ar: 'زِيَارَة', en: 'Visit', ex: 'جِئْتُ لِزِيَارَتِكَ يَا صَدِيقِي' }
@@ -3108,7 +2922,7 @@ function _getNounData(verbKey) {
         'v20': { // فَتَحْتُ
             deriv: { masdar: {ar:'فَتْح', en:'Opening', wazn:'فَعْل'}, faail: {ar:'فَاتِح', en:'Opener', wazn:'فَاعِل'}, mafool: {ar:'مَفْتُوح', en:'Opened', wazn:'مَفْعُول'}, makan: {ar:'مَفْتَح', en:'Place/Key', wazn:'مَفْعَل'} },
             vocab: [
-                { ar: 'حِسَاب', en: 'Account', ex: 'فَتَحْتُ حِسَاباً بَنْكِيّاً جَدِيداً' }, { ar: 'هَدِيَّة', en: 'Gift', ex: 'فَتَحْتُ الْهَدِيَّةَ بِسَعَادَةٍ' },
+                { ar: 'نَافِذَة', en: 'Window', ex: 'فَتَحْتُ النَّافِذَةَ فِي الصَّبَاحِ' }, { ar: 'هَدِيَّة', en: 'Gift', ex: 'فَتَحْتُ الْهَدِيَّةَ بِسَعَادَةٍ' },
                 { ar: 'قَلْب', en: 'Heart', ex: 'فَتَحْتُ قَلْبِي لِصَدِيقِي الْمُقَرَّبِ' }, { ar: 'بَرِيد', en: 'Email/Mail', ex: 'هَلْ فَتَحْتَ الْبَرِيدَ الْإِلِكْتُرُونِيَّ؟' }
             ],
             qa: [
@@ -3126,10 +2940,10 @@ function _getNounData(verbKey) {
 // نظام الـ Fallback الشامل للبيانات الجديدة
     let baseKey = verbKey;
     let num = parseInt(verbKey.replace('v',''));
-    if (num > 10) baseKey = 'v' + (num - 10);
+    if (!dict[verbKey] && num > 10) baseKey = 'v' + (num - 10);
 
     // دمج البيانات الافتراضية مع بيانات الفعل إذا كانت ناقصة
-    let verbData = dict[baseKey] || {};
+    let verbData = Object.assign({}, VERB_SCENES[(num - 1) % 10], dict[baseKey]);
 
     return {
         deriv: verbData.deriv || { masdar: {ar:'فَعْل', en:'Idea', wazn:'فَعْل'}, faail: {ar:'فَاعِل', en:'Doer', wazn:'فَاعِل'}, mafool: {ar:'مَفْعُول', en:'Receiver', wazn:'مَفْعُول'}, makan: {ar:'مَفْعَل', en:'Place', wazn:'مَفْعَل'} },
@@ -3203,8 +3017,8 @@ function _initNounsLesson(v, key) {
                 <div class="msg-bot">${data.chatData.bot}</div>
                 <div class="msg-user" id="chat-user-reply"></div>
                 <div class="chat-opts" id="chat-options-box">
-                    ${data.chatData.opts.map((opt, i) => `
-                        <button class="chat-opt-btn" onclick="_checkChatAnswer(${i}, ${data.chatData.correctIdx}, '${opt}', '${data.chatData.successReply}', this)">${opt}</button>
+                    ${_shuffled(data.chatData.opts.map((opt, i) => ({ opt, i }))).map(({ opt, i }) => `
+                        <button class="chat-opt-btn" data-i="${i}" onclick="_checkChatAnswer(${i}, ${data.chatData.correctIdx}, '${opt}', '${data.chatData.successReply}', this)">${opt}</button>
                     `).join('')}
                 </div>
             </div>
@@ -3233,7 +3047,7 @@ function _initNounsLesson(v, key) {
             <div class="story-wrap">
                 <div class="story-text">${formattedText}</div>
                 <div class="story-bank">
-                    ${data.storyData.bank.sort(() => 0.5 - Math.random()).map((word, i) => `
+                    ${_shuffled(data.storyData.bank).map((word, i) => `
                         <button class="story-word-btn" onclick="_storyFillWord('${word}', this)">${word}</button>
                     `).join('')}
                 </div>
@@ -3259,7 +3073,7 @@ function _initNounsLesson(v, key) {
                 </div>
                 <div class="idiom-scenario">🤔 ${data.idiomQuizData.scenario}</div>
                 <div class="idiom-opts" id="idiom-options-box">
-                    ${data.idiomQuizData.opts.map((opt, i) => `
+                    ${_shuffled(data.idiomQuizData.opts.map((opt, i) => ({ opt, i }))).map(({ opt, i }) => `
                         <button class="idiom-opt-btn" onclick="_checkIdiomAnswer(${i}, ${data.idiomQuizData.correctIdx}, this)">${opt}</button>
                     `).join('')}
                 </div>
@@ -3287,17 +3101,22 @@ function _checkChatAnswer(selectedIdx, correctIdx, text, successReply, btn) {
         addStars(3);
 
         // رد الروبوت النهائي
-        setTimeout(() => {
-            document.getElementById('chat-simulator-box').innerHTML += `<div class="msg-bot animate-up" style="margin-top:10px;">${successReply}</div>`;
+        _later('chat', () => {
+            document.getElementById('chat-simulator-box').insertAdjacentHTML('beforeend', `<div class="msg-bot animate-up" style="margin-top:10px;">${successReply}</div>`);
             playTone(800, 'sine', 0.1, 0.1);
         }, 1000);
 
     } else {
+        // الرد مش مناسب: يقدر يجرّب غيره
         btn.classList.add('wrong');
-        btns[correctIdx].classList.add('correct');
         playErrorSound();
         userMsg.style.borderColor = 'var(--red)';
         userMsg.style.color = 'var(--red)';
+        _later('chat', () => {
+            userMsg.style.display = 'none';
+            userMsg.style.borderColor = userMsg.style.color = '';
+            btns.forEach(b => { b.disabled = b.classList.contains('wrong'); });
+        }, 1200);
     }
 }
 
@@ -3331,6 +3150,7 @@ function _storyFillWord(word, btn) {
             _storySelectBlank(nextBlank);
         } else {
             // اكتملت القصة
+            _activeStoryBlank = null;
             addStars(5);
             fireConfetti();
         }
@@ -3353,8 +3173,8 @@ function _checkIdiomAnswer(selectedIdx, correctIdx, btn) {
         fireConfetti();
     } else {
         btn.classList.add('wrong');
-        btns[correctIdx].classList.add('correct');
         playErrorSound();
+        _later('idiom', () => btns.forEach(b => { b.disabled = b.classList.contains('wrong'); }), 700);
     }
 }
 
@@ -3429,6 +3249,7 @@ function _initVocabQuiz(vocabArray) {
     if(!vocabArray || vocabArray.length < 4) return; // نحتاج 4 كلمات على الأقل
 
     document.getElementById('ui-vocab-quiz-wrap').style.display = 'block';
+    _clearLater('vq');
     _vqState.pool = vocabArray;
     _vqState.score = 0;
     _vqState.idx = 0;
@@ -3447,7 +3268,7 @@ function _initVocabQuiz(vocabArray) {
 
 function _vqNext() {
     if (_vqState.idx >= _vqState.questions.length) {
-        document.getElementById('vq-question').innerHTML = '🎉 أداء ممتاز!';
+        document.getElementById('vq-question').innerHTML = `${_vqState.score === 4 ? '🏆 أداء ممتاز!' : _vqState.score >= 2 ? '👍 شاطر!' : '💪 جرّب تاني!'} ${_vqState.score} / 4`;
         document.getElementById('vq-options').innerHTML = `<button class="btn-primary" style="max-width:300px; margin:0 auto;" onclick="_initVocabQuiz(_vqState.pool)">إعادة التحدي <i class="fas fa-redo"></i></button>`;
         document.getElementById('vq-feedback').textContent = '';
         if(_vqState.score === 4) addStars(5);
@@ -3490,7 +3311,7 @@ function _vqCheckAnswer(selected, correct, btn) {
     }
 
     document.getElementById('vq-score').textContent = _vqState.score;
-    setTimeout(() => { _vqState.idx++; _vqNext(); }, 1500);
+    _later('vq', () => { _vqState.idx++; _vqNext(); }, 1500);
 }
 
 
@@ -3511,34 +3332,15 @@ function _initMatchGame(verbData) {
     const svg = document.getElementById('match-lines-svg');
     if(svg) svg.innerHTML = '';
 
-    // استخراج الجذور بدقة
-    let pastStem = verbData.symbol.slice(0, -1);
-    if(verbData.symbol === 'نَامَ') pastStem = 'نِم';
-    if(verbData.symbol === 'قَامَ') pastStem = 'قُم';
-    if(verbData.symbol === 'جَاءَ') pastStem = 'جِئ';
-
-    const presentRoot = (verbData.affixes.find(a => a.label.includes('Present')) || {root: ''}).root;
-    const presentStem = presentRoot ? presentRoot.slice(0, -1) : '';
-
-    // تجميع كل التصريفات الممكنة
-    const allConjugations = [
-        { pro: 'أَنَا', verb: pastStem + 'ْتُ' }, { pro: 'أَنَا', verb: 'أَ' + presentRoot }, { pro: 'أَنَا', verb: 'سَأَ' + presentRoot },
-        { pro: 'نَحْنُ', verb: pastStem + 'ْنَا' }, { pro: 'نَحْنُ', verb: 'نَ' + presentRoot }, { pro: 'نَحْنُ', verb: 'سَنَ' + presentRoot },
-        { pro: 'أَنْتَ', verb: pastStem + 'ْتَ' }, { pro: 'أَنْتَ', verb: 'تَ' + presentRoot }, { pro: 'أَنْتَ', verb: 'سَتَ' + presentRoot },
-        { pro: 'هُوَ', verb: verbData.tenses.past }, { pro: 'هُوَ', verb: 'يَ' + presentRoot }, { pro: 'هُوَ', verb: 'سَيَ' + presentRoot },
-        { pro: 'هِيَ', verb: pastStem + 'َتْ' }, { pro: 'هِيَ', verb: 'تَ' + presentRoot }, { pro: 'هِيَ', verb: 'سَتَ' + presentRoot },
-        { pro: 'هُمْ', verb: pastStem + 'ُوا' }, { pro: 'هُمْ', verb: 'يَ' + presentStem + 'ُونَ' }, { pro: 'هُمْ', verb: 'سَيَ' + presentStem + 'ُونَ' }
-    ];
-
-    // 🌟 جلب كل الضمائر הستة، واختيار زمن عشوائي لكل ضمير
-    const pros = ['أَنَا', 'نَحْنُ', 'أَنْتَ', 'هُوَ', 'هِيَ', 'هُمْ'];
-    const selectedPairs = pros.map(p => {
-        const availableForPro = allConjugations.filter(c => c.pro === p);
-        return availableForPro[Math.floor(Math.random() * availableForPro.length)];
+    document.querySelectorAll('.match-game-wrap .vl-again').forEach(b => b.remove());
+    const forms = _getPronounTenseGroups(verbData).filter(g => g.key !== 'command').map(g => Object.fromEntries(g.forms.map(f => [f.pronoun, f.form])));
+    const pros = _shuffled(['أَنَا', 'نَحْنُ', 'أَنْتَ', 'هُوَ', 'هِيَ', 'هُمْ']).slice(0, 5);
+    // «تَأْكُلُ» تنفع لـ أَنْتَ و هِيَ: لو الاتنين موجودين ناخدهم في الماضي عشان كل توصيلة يبقى ليها حل واحد
+    const twins = pros.includes('أَنْتَ') && pros.includes('هِيَ');
+    const finalPairs = pros.map(pro => {
+        const tense = twins && (pro === 'أَنْتَ' || pro === 'هِيَ') ? 0 : Math.floor(Math.random() * 3);
+        return { pro, verb: forms[tense][pro] };
     });
-
-    // سحب 5 ضمائر عشوائية فقط لتناسب حجم الشاشة والتصميم
-    const finalPairs = selectedPairs.sort(() => 0.5 - Math.random()).slice(0, 5);
 
     _matchState.pairs = finalPairs;
 
@@ -3605,10 +3407,8 @@ function _checkMatch() {
         try { playMatchPro(); addStars(2); } catch(e){}
 
         if (_matchState.matches === _matchState.pairs.length) {
-            setTimeout(() => {
-                showVictory('🌟', 'Perfect Match! / توصيل رائع!');
-                fireConfetti();
-            }, 500);
+            _later('match', () => showVictory('🌟', 'Perfect Match! / توصيل رائع!'), 500);
+            document.querySelector('.match-game-wrap').insertAdjacentHTML('beforeend', `<button class="btn-secondary vl-again" type="button" onclick="_initMatchGame(VERBS_DB[activeVerb])">العب تاني · Play again</button>`);
         }
     } else {
         const r = _matchState.selectedRight;
@@ -4113,12 +3913,11 @@ window._tabMe = function() {
     send('save-progress', { progress: normalizeProgress(playerProgress) });
   };
 
-  window.scheduleRemoteProgressSave = function() {
-    window.saveProgress();
-  };
-
+  // The site around the lab does the remote save. These two must not call saveProgress:
+  // it calls them, and the circle sent thousands of messages for every star.
+  window.scheduleRemoteProgressSave = function() {};
   window.saveProgressRemote = async function() {
-    window.saveProgress();
+    send('save-progress', { progress: normalizeProgress(playerProgress) });
   };
 
   window.addEventListener('message', function(event) {

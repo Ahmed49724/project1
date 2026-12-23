@@ -134,26 +134,26 @@
     'ث': "﴿ أَلْهَاكُمُ التَّكَاثُرُ ۝ حَتَّىٰ زُرْتُمُ الْمَقَابِرَ ۝ كَلَّا سَوْفَ تَعْلَمُونَ ۝ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ ۝ كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ ۝ لَتَرَوُنَّ الْجَحِيمَ ۝ ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ ۝ ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ ﴾",
     'ج': "﴿ إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ۝ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ۝ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا ﴾",
     'ح': "﴿ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴾",
-    'خ': "﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴾",
+    'خ': "﴿ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ﴾",
     'د': "﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾",
-    'ذ': "﴿ إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا ۝ وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا ۝ يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا ﴾",
+    'ذ': "﴿ وَالذَّارِيَاتِ ذَرْوًا ۝ فَالْحَامِلَاتِ وِقْرًا ۝ فَالْجَارِيَاتِ يُسْرًا ۝ فَالْمُقَسِّمَاتِ أَمْرًا ﴾",
     'ر': "﴿ إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴾",
-    'ز': "﴿ وَالذَّارِيَاتِ ذَرْوًا ۝ فَالْحَامِلَاتِ وِقْرًا ۝ فَالْجَارِيَاتِ يُسْرًا ۝ فَالْمُقَسِّمَاتِ أَمْرًا ﴾",
+    'ز': "﴿ إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا ۝ وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا ۝ وَقَالَ الْإِنسَانُ مَا لَهَا ۝ يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا ﴾",
     'س': "﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴾",
     'ش': "﴿ لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ ﴾",
-    'ص': "﴿ وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالصَّبْرِ ﴾",
-    'ض': "﴿ وَالضُّحَىٰ ۝ وَاللَّيْلِ إِذَا سَجَىٰ ۝ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ۝ وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ ﴾",
+    'ص': "﴿ وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴾",
+    'ض': "﴿ إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا ۝ وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا ﴾",
     'ط': "﴿ وَالسَّمَاءِ وَالطَّارِقِ ۝ وَمَا أَدْرَاكَ مَا الطَّارِقُ ۝ النَّجْمُ الثَّاقِبُ ﴾",
-    'ظ': "﴿ أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ ۝ وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ ۝ وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ ﴾",
+    'ظ': "﴿ إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ ۝ فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ ﴾",
     'ع': "﴿ عَبَسَ وَتَوَلَّىٰ ۝ أَن جَاءَهُ الْأَعْمَىٰ ۝ وَمَا يُدْرِيكَ لَعَلَّهُ يَزَّكَّىٰ ﴾",
-    'غ': "﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ۝ الَّذِي خَلَقَ فَسَوَّىٰ ۝ وَالَّذِي قَدَّرَ فَهَدَىٰ ﴾",
+    'غ': "﴿ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴾",
     'ف': "﴿ أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ﴾",
     'ق': "﴿ إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ۝ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ۝ لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ﴾",
-    'ك': "﴿ قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ﴾",
+    'ك': "﴿ أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنكَ وِزْرَكَ ۝ الَّذِي أَنقَضَ ظَهْرَكَ ۝ وَرَفَعْنَا لَكَ ذِكْرَكَ ﴾",
     'ل': "﴿ وَاللَّيْلِ إِذَا يَغْشَىٰ ۝ وَالنَّهَارِ إِذَا تَجَلَّىٰ ۝ وَمَا خَلَقَ الذَّكَرَ وَالْأُنثَىٰ ﴾",
     'م': "﴿ أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ ﴾",
     'ن': "﴿ عَمَّ يَتَسَاءَلُونَ ۝ عَنِ النَّبَإِ الْعَظِيمِ ۝ الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ ﴾",
-    'هـ': "﴿ الْقَارِعَةُ ۝ مَا الْقَارِعَةُ ۝ وَمَا أَدْرَاكَ مَا الْقَارِعَةُ ۝ يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ ﴾",
+    'هـ': "﴿ وَالشَّمْسِ وَضُحَاهَا ۝ وَالْقَمَرِ إِذَا تَلَاهَا ۝ وَالنَّهَارِ إِذَا جَلَّاهَا ۝ وَاللَّيْلِ إِذَا يَغْشَاهَا ﴾",
     'و': "﴿ وَالتِّينِ وَالزَّيْتُونِ ۝ وَطُورِ سِينِينَ ۝ وَهَٰذَا الْبَلَدِ الْأَمِينِ ﴾",
     'ي': "﴿ لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ ﴾"
   };
@@ -170,17 +170,6 @@
       jollyRawSound: 'uh - uh - uh<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "u" in "up")</span>',
       jollyArabic: false, storyIcon: '🐾',
       storyText: 'أَخَذَ أَحْمَدُ كِتَابَهُ وَجَلَسَ أَمَامَ أُمِّهِ. قَرَأَ أَوَّلَ كَلِمَةٍ، ثُمَّ أَشَارَ إِلَى حَرْفِ أَ.',
-      cardWords: ['أَ','أَأَ','أَأَأَ','أَأَ','أَ','أَأَأَ'],
-      splitWords: ['أَ','أَأَ','أَأَأَ','أَأَ','أَ','أَأَأَ','أَأَ','أَأَأَ','أَ'],
-      xoWords: ['أَ','أَأَ','أَأَأَ','أَأَ','أَ','أَأَأَ','أَأَ','أَأَأَ','أَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َ`, correctShape: 0 },
-        { display: `أَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `<span class="missing-gap"></span>َأَ`, correctShape: 0 },
-        { display: `أَأَ<span class="missing-gap"></span>`, correctShape: 3 },
-        { display: `أَ<span class="missing-gap"></span>َأَ`, correctShape: 0 },
-        { display: `أَأَ<span class="missing-gap"></span>`, correctShape: 3 }
-      ]
     },
     'ب': {
       shapes: ['بـ','ـبـ','ـب','ب'],
@@ -188,18 +177,7 @@
       jollyAction: 'Press your lips together tightly and open them to make the duck\'s splashing sound.',
       jollyRawSound: 'b - b - b<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "b" in "bat")</span>',
       jollyArabic: false, storyIcon: '🦆',
-      storyText: 'ذَهَبَ بَاسِمُ مَعَ أَبِيهِ إِلَى الْبُسْتَانِ. رَأَى بَابًا بُنِّيًا وَبَطَّةً تَسْبَحُ قُرْبَ الْمَاءِ.',
-      cardWords: ['أَبَ','بَأَ','بَبَ','أَأَ','أَبَبَ','بَأَبَ','بَبَبَ','بَأَأَ'],
-      splitWords: ['أَبَ','بَأَ','بَبَ','أَأَ','أَبَبَ','بَأَبَ','بَبَبَ','بَأَأَ','أَبَأَ'],
-      xoWords: ['أَبَ','بَأَ','بَبَ','أَأَ','أَبَبَ','بَأَبَ','بَبَبَ','بَأَأَ','أَبَأَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َأَبَ`, correctShape: 0 },
-        { display: `أَ<span class="missing-gap"></span>َأَ`, correctShape: 0 },
-        { display: `أَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `أَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ]
+      storyText: 'ذَهَبَ بَاسِمٌ مَعَ أَبِيهِ إِلَى الْبُسْتَانِ. رَأَى بَابًا بُنِّيًا وَبَطَّةً تَسْبَحُ قُرْبَ الْمَاءِ.',
     },
     'ت': {
       shapes: ['تـ','ـتـ','ـت','ت'],
@@ -208,17 +186,6 @@
       jollyRawSound: 't - t - t<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "t" in "tap")</span>',
       jollyArabic: false, storyIcon: '🐊',
       storyText: 'تَجَوَّلَتْ تَالا فِي الْحَدِيقَةِ وَهِيَ تَحْمِلُ تُفَّاحَةً. تَوَقَّفَتْ تَحْتَ شَجَرَةٍ ثُمَّ تَابَعَتْ طَرِيقَهَا.',
-      cardWords: ['تَبَ','بَتَ','أَتَ','تَأَ','تَتَ','تَبَتَ','بَتَتَ','أَتَبَ'],
-      splitWords: ['تَبَ','بَتَ','أَتَ','تَأَ','تَتَ','تَبَتَ','بَتَتَ','أَتَبَ','تَأَبَ','بَأَتَ','تَتَبَ','أَتَتَ'],
-      xoWords: ['تَبَ','بَتَ','أَتَ','تَأَ','تَتَ','تَبَتَ','بَتَتَ','أَتَبَ','تَأَبَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَتَ`, correctShape: 0 },
-        { display: `أَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `بَتَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `أَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
       detective: {
         target: 'ت', compareWith: 'ب', type: 'visual',
         dots: { target: 'نقطتان فوق', compare: 'نقطة تحت' },
@@ -232,17 +199,6 @@
       jollyRawSound: 'th - th - th<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the soft "th" in "think")</span>',
       jollyArabic: false, storyIcon: '❄️',
       storyText: 'ثَابِتٌ طِفْلٌ هَادِئٌ يُحِبُّ الْبَحْثَ. وَجَدَ ثَوْبًا ثَمِينًا، ثُمَّ رَأَى ثَلَاثَ ثَمَرَاتٍ.',
-      cardWords: ['ثَبَ','ثَتَ','ثَأَ','أَثَ','تَثَ','ثَبَتَ','بَثَثَ','أَثَبَ'],
-      splitWords: ['ثَبَ','ثَتَ','ثَأَ','أَثَ','تَثَ','ثَبَتَ','بَثَثَ','أَثَبَ','تَأَثَ','بَأَثَ','ثَثَبَ','أَثَثَ'],
-      xoWords: ['ثَبَ','ثَتَ','ثَأَ','أَثَ','تَثَ','ثَبَتَ','بَثَثَ','أَثَبَ','تَأَثَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَتَ`, correctShape: 0 },
-        { display: `بَ<span class="missing-gap"></span>َثَ`, correctShape: 1 },
-        { display: `أَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `تَأَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
       detective: {
         target: 'ث', compareWith: 'ت', type: 'visual',
         dots: { target: '٣ نقاط فوق', compare: 'نقطتان فوق' },
@@ -256,17 +212,6 @@
       jollyRawSound: 'j - j - j<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "j" in "jump")</span>',
       jollyArabic: false, storyIcon: '🐪',
       storyText: 'جَلَسَ جَادٌّ قُرْبَ جَدِّهِ فِي الْمَجْلِسِ. حَكَى الْجَدُّ قِصَّةً عَنْ جَمَلٍ جَمِيلٍ وَجِسْرٍ صَغِيرٍ.',
-      cardWords: ['جَبَ','جَتَ','جَثَ','جَأَ','بَأَجَ','جَأَبَ','أَجَبَ','تَجَبَ'],
-      splitWords: ['جَبَ','جَتَ','جَثَ','جَأَ','بَأَجَ','جَأَبَ','أَجَبَ','تَجَبَ','جَثَبَ','جَتَثَ','أَجَثَ','تَجَأَ'],
-      xoWords: ['جَبَ','جَتَ','جَثَ','جَأَ','بَأَجَ','جَأَبَ','أَجَبَ','تَجَبَ','جَثَبَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َأَبَ`, correctShape: 0 },
-        { display: `أَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `تَثَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `تَ<span class="missing-gap"></span>َبَ`, correctShape: 1 },
-        { display: `تَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ]
     },
     'ح': {
       shapes: ['حـ','ـحـ','ـح','ح'],
@@ -274,18 +219,7 @@
       jollyAction: 'Squeeze the middle of your throat and breathe out a sharp, breathy sound.',
       jollyRawSound: 'H - H - H<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A sharp, crispy "h" from the throat)</span>',
       jollyArabic: true, storyIcon: '🐎',
-      storyText: 'حِصَانٌ سَرِيعٌ يَجْرِي فِي الْحَقْلِ يَحْمِلُ الْحَطَبَ. ثُمَّ يَحُطُّ بِجَانِبِ الْحَدِيقَةِ لِيَرْتَاحَ بِهُدُوءٍ.',
-      cardWords: ['بَحَثَ','أَحَبَ','تَأَحَ','حَبَبَ','تَحَبَ'],
-      splitWords: ['بَحَثَ','أَحَبَ','تَأَحَ','حَبَبَ','تَحَبَ','حَجَبَ','تَحَجَ','أَحَجَ','بَأَحَ'],
-      xoWords: ['بَحَثَ','أَحَبَ','تَأَحَ','حَبَبَ','تَحَبَ','حَجَبَ','تَحَجَ','أَحَجَ','بَأَحَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَثَ`, correctShape: 0 },
-        { display: `بَ<span class="missing-gap"></span>َثَ`, correctShape: 1 },
-        { display: `بَجَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `تَأَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
+      storyText: 'حِصَانٌ سَرِيعٌ يَجْرِي فِي الْحَقْلِ يَحْمِلُ الْحَطَبَ. ثُمَّ يَقِفُ بِجَانِبِ الْحَدِيقَةِ لِيَرْتَاحَ بِهُدُوءٍ.',
       detective: {
         target: 'ح', compareWith: 'ج', type: 'visual',
         dots: { target: 'بدون نقاط', compare: 'نقطة تحت' },
@@ -299,17 +233,6 @@
       jollyRawSound: 'kh - kh - kh<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the Scottish "ch" or Spanish "j")</span>',
       jollyArabic: true, storyIcon: '⛺',
       storyText: 'خَيْمَةٌ كَبِيرَةٌ فِي الصَّحْرَاءِ نَخْبِزُ فِيهَا الْخُبْزَ. وَفِي الْمَسَاءِ نَدْخُلُ إِلَيْهَا لِنَنَامَ بِأَمَانٍ.',
-      cardWords: ['خَبَأَ','تَأَخَ','بَخَتَ','تَخَبَ','بَأَخَ'],
-      splitWords: ['خَبَأَ','تَأَخَ','بَخَتَ','تَخَبَ','بَأَخَ','أَخَبَ','حَخَجَ','خَأَتَ','جَخَأَ'],
-      xoWords: ['خَبَأَ','تَأَخَ','بَخَتَ','تَخَبَ','بَأَخَ','أَخَبَ','حَخَجَ','خَأَتَ','جَخَأَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَأَ`, correctShape: 0 },
-        { display: `تَ<span class="missing-gap"></span>َبَ`, correctShape: 1 },
-        { display: `بَجَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `تَأَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
       detective: {
         target: 'خ', compareWith: 'ح', type: 'visual',
         dots: { target: 'نقطة فوق', compare: 'بدون نقاط' },
@@ -323,17 +246,6 @@
       jollyRawSound: 'd - d - d<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "d" in "dog")</span>',
       jollyArabic: false, storyIcon: '🚲',
       storyText: 'دَرَّاجَةٌ سَرِيعَةٌ فِي الْحَدِيقَةِ يَرْكَبُهَا وَلَدٌ نَشِيطٌ. ثُمَّ يَدْعُو أَصْدِقَاءَهُ لِيَتَدَرَّبُوا مَعَهُ بِفَرَحٍ.',
-      cardWords: ['بَدَأَ','حَدَثَ','أَدَبَ','جَدَدَ','أَدَدَ'],
-      splitWords: ['بَدَأَ','حَدَثَ','أَدَبَ','جَدَدَ','أَدَدَ','دَأَبَ','بَأَدَ','دَبَبَ','تَدَجَ'],
-      xoWords: ['بَدَأَ','حَدَثَ','أَدَبَ','جَدَدَ','أَدَدَ','دَأَبَ','بَأَدَ','دَبَبَ','تَدَجَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َأَبَ`, correctShape: 0 },
-        { display: `بَ<span class="missing-gap"></span>َأَ`, correctShape: 1 },
-        { display: `أَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَ<span class="missing-gap"></span>َدَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َثَ`, correctShape: 1 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ]
     },
     'ذ': {
       shapes: ['ذ','ـذ','ـذ','ذ'],
@@ -342,17 +254,6 @@
       jollyRawSound: 'th - th - th<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the buzzing "th" in "that")</span>',
       jollyArabic: true, storyIcon: '🌱',
       storyText: 'ذَهَبَ الْفَلَّاحُ إِلَى الْحَقْلِ لِيَزْرَعَ الذُّرَةَ بِنَفْسِهِ. ثُمَّ أَخَذَ يَذْكُرُ أَيَّامَ صِبَاهُ وَيَبْتَسِمُ.',
-      cardWords: ['أَخَذَ','ذَبَحَ','جَذَبَ','بَذَخَ','أَدَذَ'],
-      splitWords: ['أَخَذَ','ذَبَحَ','جَذَبَ','بَذَخَ','أَدَذَ','بَأَذَ','حَذَأَ','ذَجَتَ','أَذَتَ'],
-      xoWords: ['أَخَذَ','ذَبَحَ','جَذَبَ','بَذَخَ','أَدَذَ','بَأَذَ','حَذَأَ','ذَجَتَ','أَذَتَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَحَ`, correctShape: 0 },
-        { display: `أَخَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `جَذَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `جَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
       detective: {
         target: 'ذ', compareWith: 'د', type: 'visual',
         dots: { target: 'نقطة فوق', compare: 'بدون نقاط' },
@@ -366,17 +267,6 @@
       jollyRawSound: 'r - r - r<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A rolled "r" like in Spanish)</span>',
       jollyArabic: false, storyIcon: '🖌️',
       storyText: 'رَسَمَ رَامِي رَسْمَةً رَائِعَةً فِيهَا قَمَرٌ مُنِيرٌ. ثُمَّ رَفَعَ الرَّسْمَةَ لِيَرَاهَا أَخُوهُ الصَّغِيرُ.',
-      cardWords: ['بَدَرَ','خَرَجَ','حَرَثَ','بَرَدَ','جَبَرَ'],
-      splitWords: ['بَدَرَ','خَرَجَ','حَرَثَ','بَرَدَ','جَبَرَ','حَجَرَ','ذَخَرَ','رَتَبَ','رَبَتَ'],
-      xoWords: ['بَدَرَ','خَرَجَ','حَرَثَ','بَرَدَ','جَبَرَ','حَجَرَ','ذَخَرَ','رَتَبَ','رَبَتَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َتَبَ`, correctShape: 0 },
-        { display: `خَ<span class="missing-gap"></span>َجَ`, correctShape: 1 },
-        { display: `حَجَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `بَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `حَ<span class="missing-gap"></span>َثَ`, correctShape: 1 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ]
     },
     'ز': {
       shapes: ['ز','ـز','ـز','ز'],
@@ -385,17 +275,6 @@
       jollyRawSound: 'z - z - z<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "z" in "zoo")</span>',
       jollyArabic: false, storyIcon: '🌳',
       storyText: 'زَرَعَ زَيْدٌ زَهْرَةً جَمِيلَةً فِي الْحَدِيقَةِ. ثُمَّ زَارَهَا كُلَّ صَبَاحٍ لِيَسْقِيَهَا الْمَاءَ.',
-      cardWords: ['بَرَزَ','زَجَرَ','حَجَزَ','زَأَرَ','زَحَرَ'],
-      splitWords: ['بَرَزَ','زَجَرَ','حَجَزَ','زَأَرَ','زَحَرَ','خَزَأَ','دَرَزَ','جَزَرَ','أَزَرَ'],
-      xoWords: ['بَرَزَ','زَجَرَ','حَجَزَ','زَأَرَ','زَحَرَ','خَزَأَ','دَرَزَ','جَزَرَ','أَزَرَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َجَرَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `حَجَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `بَرَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `خَ<span class="missing-gap"></span>َأَ`, correctShape: 1 },
-        { display: `دَرَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
       detective: {
         target: 'ز', compareWith: 'ر', type: 'visual',
         dots: { target: 'نقطة فوق', compare: 'بدون نقاط' },
@@ -409,17 +288,6 @@
       jollyRawSound: 's - s - s<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "s" in "sun")</span>',
       jollyArabic: false, storyIcon: '🚗',
       storyText: 'سَيَّارَةٌ سَرِيعَةٌ تَسِيرُ فِي الطَّرِيقِ بِسُرْعَةٍ. سَائِقُهَا حَذِرٌ وَيَنْتَبِهُ لِكُلِّ السَّيَّارَاتِ حَوْلَهُ.',
-      cardWords: ['دَرَسَ','سَجَدَ','سَحَبَ','سَرَدَ','حَسَدَ'],
-      splitWords: ['دَرَسَ','سَجَدَ','سَحَبَ','سَرَدَ','حَسَدَ','حَبَسَ','أَسَرَ','سَتَرَ','سَبَرَ'],
-      xoWords: ['دَرَسَ','سَجَدَ','سَحَبَ','سَرَدَ','حَسَدَ','حَبَسَ','أَسَرَ','سَتَرَ','سَبَرَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َجَدَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َدَ`, correctShape: 1 },
-        { display: `حَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `دَرَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `سَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `أَ<span class="missing-gap"></span>َرَ`, correctShape: 0 }
-      ]
     },
     'ش': {
       shapes: ['شـ','ـشـ','ـش','ش'],
@@ -428,17 +296,6 @@
       jollyRawSound: 'sh - sh - sh<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "sh" in "shoe")</span>',
       jollyArabic: false, storyIcon: '☀️',
       storyText: 'أَشْرَقَتِ الشَّمْسُ الدَّافِئَةُ فَشَرِبَ شَادِي الشَّايَ. ثُمَّ خَرَجَ يَمْشِي تَحْتَ الشَّجَرَةِ الْكَبِيرَةِ.',
-      cardWords: ['خَدَشَ','شَجَرَ','حَشَرَ','خَشَبَ','حَشَدَ'],
-      splitWords: ['خَدَشَ','شَجَرَ','حَشَرَ','خَشَبَ','حَشَدَ','شَجَبَ','شَرَدَ','بَأَشَ','أَشَرَ'],
-      xoWords: ['خَدَشَ','شَجَرَ','حَشَرَ','خَشَبَ','حَشَدَ','شَجَبَ','شَرَدَ','بَأَشَ','أَشَرَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َجَرَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `حَشَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `خَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `خَ<span class="missing-gap"></span>َبَ`, correctShape: 1 },
-        { display: `بَأَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
       detective: {
         target: 'ش', compareWith: 'س', type: 'visual',
         dots: { target: '٣ نقاط فوق', compare: 'بدون نقاط' },
@@ -451,18 +308,7 @@
       jollyAction: 'Say "S", but drop your jaw down and make the back of your tongue heavy.',
       jollyRawSound: 'S - S - S<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A deep, heavy, hollow "S")</span>',
       jollyArabic: true, storyIcon: '🚀',
-      storyText: 'صَنَعَ صَالِحٌ صَارُوخاً صَغِيراً لِلْفَضَاءِ. ثُمَّ صَوَّرَهُ بِالْكَامِيرَا وَفَخَرَ بِصُنْعِهِ الْجَمِيلِ.',
-      cardWords: ['حَرَصَ','صَبَرَ','صَدَرَ','بَصَرَ','حَصَدَ'],
-      splitWords: ['حَرَصَ','صَبَرَ','صَدَرَ','بَصَرَ','حَصَدَ','حَصَرَ','صَخَبَ','صَدَأَ','أَصَرَ'],
-      xoWords: ['حَرَصَ','صَبَرَ','صَدَرَ','بَصَرَ','حَصَدَ','حَصَرَ','صَخَبَ','صَدَأَ','أَصَرَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَرَ`, correctShape: 0 },
-        { display: `بَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `حَصَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `حَرَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `حَ<span class="missing-gap"></span>َدَ`, correctShape: 1 },
-        { display: `أَ<span class="missing-gap"></span>َرَ`, correctShape: 0 }
-      ],
+      storyText: 'صَنَعَ صَالِحٌ صَارُوخًا صَغِيرًا لِلْفَضَاءِ. ثُمَّ صَوَّرَهُ بِالْكَامِيرَا وَفَخَرَ بِصُنْعِهِ الْجَمِيلِ.',
       detective: {
         target: 'ص', compareWith: 'س', type: 'sound',
         weight: { heavy: 'ص', light: 'س' },
@@ -475,18 +321,7 @@
       jollyAction: 'Press the sides of your tongue against your upper back teeth to block the air.',
       jollyRawSound: 'D - D - D<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A deep, heavy, muffled "D")</span>',
       jollyArabic: true, storyIcon: '🐸',
-      storyText: 'ضِفْدَعٌ أَخْضَرُ يَقْفِزُ فِي الضَّحَى عَلَى وَرَقَةٍ كَبِيرَةٍ. ثُمَّ يَسْبَحُ فِي الْمَاءِ بِنَشَاطٍ.',
-      cardWords: ['ضَرَبَ','حَضَرَ','ضَجَرَ','ضَرَجَ','دَرَضَ'],
-      splitWords: ['ضَرَبَ','حَضَرَ','ضَجَرَ','ضَرَجَ','دَرَضَ','حَرَضَ','أَرَضَ','بَأَضَ','رَأَضَ'],
-      xoWords: ['ضَرَبَ','حَضَرَ','ضَجَرَ','ضَرَجَ','دَرَضَ','حَرَضَ','أَرَضَ','بَأَضَ','رَأَضَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َرَبَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `حَرَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `دَرَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `<span class="missing-gap"></span>َجَرَ`, correctShape: 0 },
-        { display: `أَرَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
+      storyText: 'ضِفْدَعٌ أَخْضَرُ يَقْفِزُ فِي الضُّحَى عَلَى وَرَقَةٍ كَبِيرَةٍ. ثُمَّ يَسْبَحُ فِي الْمَاءِ بِنَشَاطٍ.',
       detective: {
         target: 'ض', compareWith: 'د', type: 'sound',
         weight: { heavy: 'ض', light: 'د' },
@@ -499,18 +334,7 @@
       jollyAction: 'Place your tongue exactly like "T", but fill your mouth with air to make it heavy.',
       jollyRawSound: 'T - T - T<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A deep, heavy, explosive "T")</span>',
       jollyArabic: true, storyIcon: '✈️',
-      storyText: 'طَارَتِ الطَّائِرَةُ طَوِيلاً وَاطْمَأَنَّ الرُّكَّابُ. ثُمَّ هَبَطَتْ بِسَلَامٍ فِي الْمَطَارِ الْكَبِيرِ.',
-      cardWords: ['شَرَطَ','طَبَخَ','رَبَطَ','طَرَدَ','حَطَبَ'],
-      splitWords: ['شَرَطَ','طَبَخَ','رَبَطَ','طَرَدَ','حَطَبَ','طَرَحَ','طَرَأَ','ضَبَطَ','طَبَطَ'],
-      xoWords: ['شَرَطَ','طَبَخَ','رَبَطَ','طَرَدَ','حَطَبَ','طَرَحَ','طَرَأَ','ضَبَطَ','طَبَطَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَخَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َبَ`, correctShape: 1 },
-        { display: `رَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `شَرَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `ضَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `أَ<span class="missing-gap"></span>َرَ`, correctShape: 0 }
-      ],
+      storyText: 'طَارَتِ الطَّائِرَةُ طَوِيلًا وَاطْمَأَنَّ الرُّكَّابُ. ثُمَّ هَبَطَتْ بِسَلَامٍ فِي الْمَطَارِ الْكَبِيرِ.',
       detective: {
         target: 'ط', compareWith: 'ت', type: 'sound',
         weight: { heavy: 'ط', light: 'ت' },
@@ -524,17 +348,6 @@
       jollyRawSound: 'TH - TH - TH<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A deep, heavy buzzing "TH")</span>',
       jollyArabic: true, storyIcon: '✉️',
       storyText: 'ظَافِرٌ يَحْفَظُ رِسَالَتَهُ فِي الظَّرْفِ بِعِنَايَةٍ. ثُمَّ يَنْظُرُ إِلَيْهَا قَبْلَ أَنْ يَنَامَ.',
-      cardWords: ['حَظَرَ','ظَرَبَ','حَرَظَ','ظَبَرَ','بَظَرَ'],
-      splitWords: ['حَظَرَ','ظَرَبَ','حَرَظَ','ظَبَرَ','بَظَرَ','أَظَرَ','ظَحَظَ','دَظَرَ','ظَدَحَ'],
-      xoWords: ['حَظَرَ','ظَرَبَ','حَرَظَ','ظَبَرَ','بَظَرَ','أَظَرَ','ظَحَظَ','دَظَرَ','ظَدَحَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َرَبَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `حَرَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `بَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `أَ<span class="missing-gap"></span>َرَ`, correctShape: 0 },
-        { display: `ظَحَ<span class="missing-gap"></span>َ`, correctShape: 2 }
-      ],
       detective: {
         target: 'ظ', compareWith: 'ذ', type: 'sound',
         weight: { heavy: 'ظ', light: 'ذ' },
@@ -547,18 +360,7 @@
       jollyAction: 'Squeeze the middle of your throat tightly and push the sound out.',
       jollyRawSound: '\'a - \'a - \'a<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A deep, tight throat sound)</span>',
       jollyArabic: true, storyIcon: '🍇',
-      storyText: 'عِمَادٌ يَعْمَلُ فِي الْمَزْرَعَةِ يَقْطِفُ عِنَباً نَاضِجاً. ثُمَّ يَعُودُ إِلَى بَيْتِهِ يَحْمِلُ السَّلَّةَ بِفَرَحٍ.',
-      cardWords: ['زَرَعَ','عَبَرَ','رَجَعَ','خَدَعَ','جَزَعَ'],
-      splitWords: ['زَرَعَ','عَبَرَ','رَجَعَ','خَدَعَ','جَزَعَ','خَضَعَ','طَبَعَ','ضَرَعَ','عَزَبَ'],
-      xoWords: ['زَرَعَ','عَبَرَ','رَجَعَ','خَدَعَ','جَزَعَ','خَضَعَ','طَبَعَ','ضَرَعَ','عَزَبَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َبَرَ`, correctShape: 0 },
-        { display: `جَ<span class="missing-gap"></span>َزَ`, correctShape: 1 },
-        { display: `رَجَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `زَرَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `طَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `خَدَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ]
+      storyText: 'عِمَادٌ يَعْمَلُ فِي الْمَزْرَعَةِ يَقْطِفُ عِنَبًا نَاضِجًا. ثُمَّ يَعُودُ إِلَى بَيْتِهِ يَحْمِلُ السَّلَّةَ بِفَرَحٍ.',
     },
     'غ': {
       shapes: ['غـ','ـغـ','ـغ','غ'],
@@ -566,18 +368,7 @@
       jollyAction: 'Tilt your head back slightly and vibrate the very back of your throat.',
       jollyRawSound: 'gh - gh - gh<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the French "R" in "Paris")</span>',
       jollyArabic: true, storyIcon: '🐦‍⬛',
-      storyText: 'غُرَابٌ صَغِيرٌ يَقِفُ فَوْقَ الْغُصْنِ يُغَنِّي بِفَرَحٍ. ثُمَّ يَطِيرُ بَعِيداً نَحْوَ الْغَيْمِ الْأَبْيَضِ.',
-      cardWords: ['بَزَغَ','غَرَسَ','شَغَبَ','ضَغَطَ','غَدَرَ'],
-      splitWords: ['بَزَغَ','غَرَسَ','شَغَبَ','ضَغَطَ','غَدَرَ','غَرَزَ','أَغَرَ','بَغَتَ','غَضَبَ'],
-      xoWords: ['بَزَغَ','غَرَسَ','شَغَبَ','ضَغَطَ','غَدَرَ','غَرَزَ','أَغَرَ','بَغَتَ','غَضَبَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َرَسَ`, correctShape: 0 },
-        { display: `ضَ<span class="missing-gap"></span>َطَ`, correctShape: 1 },
-        { display: `بَزَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `شَ<span class="missing-gap"></span>َبَ`, correctShape: 1 },
-        { display: `رَجَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `أَ<span class="missing-gap"></span>َرَ`, correctShape: 0 }
-      ],
+      storyText: 'غُرَابٌ صَغِيرٌ يَقِفُ فَوْقَ الْغُصْنِ يُغَنِّي بِفَرَحٍ. ثُمَّ يَطِيرُ بَعِيدًا نَحْوَ الْغَيْمِ الْأَبْيَضِ.',
       detective: {
         target: 'غ', compareWith: 'ع', type: 'visual',
         dots: { target: 'نقطة فوق', compare: 'بدون نقاط' },
@@ -591,17 +382,6 @@
       jollyRawSound: 'f - f - f<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "f" in "fish")</span>',
       jollyArabic: false, storyIcon: '🦋',
       storyText: 'فَرَاشَةٌ فَاتِنَةٌ تَطِيرُ فَوْقَ الزُّهُورِ بِخِفَّةٍ. ثُمَّ تَحُطُّ عَلَى وَرْدَةٍ حَمْرَاءَ لِتَسْتَرِيحَ.',
-      cardWords: ['فَتَحَ','عَرَفَ','رَفَعَ','دَفَعَ','رَدَفَ'],
-      splitWords: ['فَتَحَ','عَرَفَ','رَفَعَ','دَفَعَ','رَدَفَ','فَخَرَ','فَطَرَ','شَفَعَ','فَجَرَ'],
-      xoWords: ['فَتَحَ','عَرَفَ','رَفَعَ','دَفَعَ','رَدَفَ','فَخَرَ','فَطَرَ','شَفَعَ','فَجَرَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َتَحَ`, correctShape: 0 },
-        { display: `شَ<span class="missing-gap"></span>َعَ`, correctShape: 1 },
-        { display: `عَطَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `عَرَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `رَ<span class="missing-gap"></span>َعَ`, correctShape: 0 },
-        { display: `رَدَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ]
     },
     'ق': {
       shapes: ['قـ','ـقـ','ـق','ق'],
@@ -610,17 +390,6 @@
       jollyRawSound: 'q - q - q<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(A deep, hollow, popping "K")</span>',
       jollyArabic: true, storyIcon: '🚆',
       storyText: 'قِطَارٌ قَوِيٌّ يَقْطَعُ الطَّرِيقَ بِسُرْعَةٍ. ثُمَّ يَقِفُ فِي الْمَحَطَّةِ لِيَنْزِلَ الرُّكَّابُ.',
-      cardWords: ['قَرَأَ','قَطَعَ','سَبَقَ','رَزَقَ','رَفَقَ'],
-      splitWords: ['قَرَأَ','قَطَعَ','سَبَقَ','رَزَقَ','رَفَقَ','قَعَدَ','صَدَقَ','شَرَقَ','قَفَزَ'],
-      xoWords: ['قَرَأَ','قَطَعَ','سَبَقَ','رَزَقَ','رَفَقَ','قَعَدَ','صَدَقَ','شَرَقَ','قَفَزَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َرَأَ`, correctShape: 0 },
-        { display: `سَ<span class="missing-gap"></span>َطَ`, correctShape: 1 },
-        { display: `سَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `رَزَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `صَدَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `أَ<span class="missing-gap"></span>َعَ`, correctShape: 0 }
-      ],
       detective: {
         target: 'ق', compareWith: 'ف', type: 'visual',
         dots: { target: 'نقطتان فوق', compare: 'نقطة فوق' },
@@ -634,17 +403,6 @@
       jollyRawSound: 'k - k - k<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "k" in "kite")</span>',
       jollyArabic: false, storyIcon: '🐕',
       storyText: 'كَلْبٌ كَرِيمٌ يَحْرُسُ الْمَزْرَعَةَ كُلَّ لَيْلَةٍ. ثُمَّ يَنَامُ فِي رُكْنِهِ بَعْدَ أَنْ يَأْكُلَ طَعَامَهُ.',
-      cardWords: ['كَتَبَ','كَسَرَ','شَكَرَ','تَرَكَ','ذَكَرَ'],
-      splitWords: ['كَتَبَ','كَسَرَ','شَكَرَ','تَرَكَ','ذَكَرَ','كَذَبَ','سَكَتَ','بَرَكَ','كَدَحَ'],
-      xoWords: ['كَتَبَ','كَسَرَ','شَكَرَ','تَرَكَ','ذَكَرَ','كَذَبَ','سَكَتَ','بَرَكَ','كَدَحَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َتَبَ`, correctShape: 0 },
-        { display: `شَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `حَكَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `تَرَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `سَ<span class="missing-gap"></span>َتَ`, correctShape: 1 },
-        { display: `بَرَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ],
       detective: {
         target: 'ك', compareWith: 'ق', type: 'sound',
         weight: { heavy: 'ق', light: 'ك' },
@@ -658,17 +416,6 @@
       jollyRawSound: 'l - l - l<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "l" in "lemon")</span>',
       jollyArabic: false, storyIcon: '🍋',
       storyText: 'لَبِسَ لُؤَيٌّ مَلَابِسَهُ وَشَرِبَ عَصِيرَ اللَّيْمُونِ. ثُمَّ ذَهَبَ لِيَلْعَبَ مَعَ زَمِيلِهِ فِي الْحَدِيقَةِ.',
-      cardWords: ['بَدَلَ','دَخَلَ','بَطَلَ','جَعَلَ','خَلَقَ'],
-      splitWords: ['دَخَلَ','جَعَلَ','بَدَلَ','بَطَلَ','خَلَقَ','لَفَظَ','لَطَفَ','لَطَخَ','أَكَلَ'],
-      xoWords: ['دَخَلَ','جَعَلَ','بَدَلَ','بَطَلَ','خَلَقَ','لَفَظَ','لَطَفَ','لَطَخَ','أَكَلَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َفَظَ`, correctShape: 0 },
-        { display: `خَ<span class="missing-gap"></span>َقَ`, correctShape: 1 },
-        { display: `جَعَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `بَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `أَكَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `دَخَ<span class="missing-gap"></span>َ`, correctShape: 2 }
-      ]
     },
     'م': {
       shapes: ['مـ','ـمـ','ـم','م'],
@@ -676,18 +423,7 @@
       jollyAction: 'Press your lips completely together and let your voice hum through your nose.',
       jollyRawSound: 'm - m - m<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "m" in "moon")</span>',
       jollyArabic: false, storyIcon: '🌙',
-      storyText: 'مَشَى مَاجِدٌ فَرَأَى قَمَراً مُنِيراً وَنُجُوماً جَمِيلَةً. ثُمَّ ابْتَسَمَ وَعَادَ إِلَى مَنْزِلِهِ مَسْرُوراً.',
-      cardWords: ['جَمَعَ','حَكَمَ','مَسَحَ','رَسَمَ','خَتَمَ'],
-      splitWords: ['جَمَعَ','حَكَمَ','مَسَحَ','رَسَمَ','خَتَمَ','ظَلَمَ','مَدَحَ','مَلَكَ','لَمَسَ'],
-      xoWords: ['جَمَعَ','حَكَمَ','مَسَحَ','رَسَمَ','خَتَمَ','ظَلَمَ','مَدَحَ','مَلَكَ','لَمَسَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َسَحَ`, correctShape: 0 },
-        { display: `جَ<span class="missing-gap"></span>َعَ`, correctShape: 1 },
-        { display: `حَكَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `رَسَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `ظَلَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `رَدَ<span class="missing-gap"></span>َ`, correctShape: 3 }
-      ]
+      storyText: 'مَشَى مَاجِدٌ فَرَأَى قَمَرًا مُنِيرًا وَنُجُومًا جَمِيلَةً. ثُمَّ ابْتَسَمَ وَعَادَ إِلَى مَنْزِلِهِ مَسْرُورًا.',
     },
     'ن': {
       shapes: ['نـ','ـنـ','ـن','ن'],
@@ -695,18 +431,7 @@
       jollyAction: 'Place your tongue on the roof of your mouth and hum the sound through your nose.',
       jollyRawSound: 'n - n - n<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "n" in "nest")</span>',
       jollyArabic: false, storyIcon: '🐝',
-      storyText: 'نَحْلَةٌ نَشِيطَةٌ تَصْنَعُ عَسَلاً لَذِيذاً فِي خَلِيَّتِهَا. ثُمَّ تَطِيرُ مِنْ زَهْرَةٍ إِلَى أُخْرَى تَجْمَعُ الرَّحِيقَ.',
-      cardWords: ['بَدَنَ','نَجَحَ','نَزَلَ','مَنَعَ','نَصَحَ'],
-      splitWords: ['نَجَحَ','نَزَلَ','مَنَعَ','نَصَحَ','بَدَنَ','نَفَخَ','نَطَقَ','دَفَنَ','طَعَنَ'],
-      xoWords: ['نَجَحَ','نَزَلَ','مَنَعَ','نَصَحَ','بَدَنَ','نَفَخَ','نَطَقَ','دَفَنَ','طَعَنَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َجَحَ`, correctShape: 0 },
-        { display: `مَ<span class="missing-gap"></span>َعَ`, correctShape: 1 },
-        { display: `بَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `دَفَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `طَعَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `رَ<span class="missing-gap"></span>َزَ`, correctShape: 0 }
-      ],
+      storyText: 'نَحْلَةٌ نَشِيطَةٌ تَصْنَعُ عَسَلًا لَذِيذًا فِي خَلِيَّتِهَا. ثُمَّ تَطِيرُ مِنْ زَهْرَةٍ إِلَى أُخْرَى تَجْمَعُ الرَّحِيقَ.',
       detective: {
         target: 'ن', compareWith: 'ب', type: 'visual',
         dots: { target: 'نقطة فوق', compare: 'نقطة تحت' },
@@ -719,18 +444,7 @@
       jollyAction: 'Open your mouth, relax your throat, and push air gently from your chest.',
       jollyRawSound: 'h - h - h<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "h" in "hat")</span>',
       jollyArabic: false, storyIcon: '🎁',
-      storyText: 'هَدِيَّةٌ أَعْطَاهَا هِشَامٌ لِأُخْتِهِ فِيهَا هِلَالٌ مِنَ الذَّهَبِ. ثُمَّ ابْتَهَجَتْ بِهَا كَثِيراً.',
-      cardWords: ['ذَهَبَ','هَرَبَ','ظَهَرَ','جَهَرَ','بَهَرَ'],
-      splitWords: ['ذَهَبَ','هَرَبَ','ظَهَرَ','جَهَرَ','بَهَرَ','نَهَجَ','دَهَنَ','زَهَدَ','مَهَرَ'],
-      xoWords: ['ذَهَبَ','هَرَبَ','ظَهَرَ','جَهَرَ','بَهَرَ','نَهَجَ','دَهَنَ','زَهَدَ','مَهَرَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َرَبَ`, correctShape: 0 },
-        { display: `ذَ<span class="missing-gap"></span>َبَ`, correctShape: 0 },
-        { display: `ظَ<span class="missing-gap"></span>َرَ`, correctShape: 1 },
-        { display: `نَبَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `رَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `مَ<span class="missing-gap"></span>َرَ`, correctShape: 1 }
-      ]
+      storyText: 'هَدِيَّةٌ أَعْطَاهَا هِشَامٌ لِأُخْتِهِ فِيهَا هِلَالٌ مِنَ الذَّهَبِ. ثُمَّ ابْتَهَجَتْ بِهَا كَثِيرًا.',
     },
     'و': {
       shapes: ['و','ـو','ـو','و'],
@@ -739,17 +453,6 @@
       jollyRawSound: 'w - w - w<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "w" in "wind")</span>',
       jollyArabic: false, storyIcon: '🌹',
       storyText: 'وَلَدٌ وَدُودٌ يَقِفُ عِنْدَ حَوْضِ الْوَرْدِ بِهُدُوءٍ. ثُمَّ يَجْنِي وَرْدَةً وَيُهْدِيهَا لِأُمِّهِ.',
-      cardWords: ['وَجَدَ','وَلَدَ','وَقَعَ','وَعَدَ','وَزَنَ'],
-      splitWords: ['وَجَدَ','وَلَدَ','وَقَعَ','وَعَدَ','وَزَنَ','وَهَبَ','وَصَلَ','وَدَعَ','وَكَلَ'],
-      xoWords: ['وَجَدَ','وَلَدَ','وَقَعَ','وَعَدَ','وَزَنَ','وَهَبَ','وَصَلَ','وَدَعَ','وَكَلَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َجَدَ`, correctShape: 0 },
-        { display: `حَ<span class="missing-gap"></span>َصَ`, correctShape: 1 },
-        { display: `ذَ<span class="missing-gap"></span>َعَ`, correctShape: 0 },
-        { display: `عَطَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `بَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `كَ<span class="missing-gap"></span>َلَ`, correctShape: 1 }
-      ]
     },
     'ي': {
       shapes: ['يـ','ـيـ','ـي','ي'],
@@ -758,17 +461,6 @@
       jollyRawSound: 'y - y - y<br><span style="font-size:1rem;font-weight:normal;color:#7f8c8d;">(Like the "y" in "yes")</span>',
       jollyArabic: false, storyIcon: '🕊️',
       storyText: 'يَطِيرُ يَمَامٌ أَبْيَضُ فِي يَوْمٍ يَسِيرٍ بِسَلَامٍ. ثُمَّ يَنْزِلُ عَلَى يَدِ الطِّفْلِ يَأْكُلُ الْحَبَّ.',
-      cardWords: ['يَنَعَ','يَسَرَ','يَبَسَ','يَقَظَ','بَيَنَ'],
-      splitWords: ['يَنَعَ','يَسَرَ','يَفَعَ','يَبَسَ','يَقَظَ','بَيَنَ','يَدَعَ','رَدَيَ','بَنَيَ'],
-      xoWords: ['يَنَعَ','يَسَرَ','يَفَعَ','يَبَسَ','يَقَظَ','بَيَنَ','يَدَعَ','رَدَيَ','بَنَيَ'],
-      missingWords: [
-        { display: `<span class="missing-gap"></span>َنَعَ`, correctShape: 0 },
-        { display: `بَ<span class="missing-gap"></span>َنَ`, correctShape: 1 },
-        { display: `بَنَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `رَدَ<span class="missing-gap"></span>َ`, correctShape: 3 },
-        { display: `بَسَ<span class="missing-gap"></span>َ`, correctShape: 2 },
-        { display: `أَ<span class="missing-gap"></span>َرَ`, correctShape: 0 }
-      ],
       detective: {
         target: 'ي', compareWith: 'ب', type: 'visual',
         dots: { target: 'نقطتان تحت', compare: 'نقطة تحت' },
@@ -844,8 +536,7 @@ function buildCards(letter, words) {
     const check = ch => {
       if (!ch) return false;
       if (letter === 'أ') return /[أإآا]/.test(ch);
-      if (letter === 'هـ') return /[هة]/.test(ch);
-      if (letter === 'ي') return /[يىئ]/.test(ch);
+      if (letter === 'هـ') return ch.includes('ه');
       return ch.includes(letter);
     };
     return {
@@ -858,6 +549,7 @@ function buildCards(letter, words) {
 
 ARABIC_LETTERS.forEach(letter => {
   const d = FULL_DB[letter];
+  const bank = window.JAMEA_ARABIC.letters[letter];   // arabic-content.js
   lettersDB[letter] = {
     symbol:        letter,
     shapes:        d.shapes,
@@ -867,12 +559,16 @@ ARABIC_LETTERS.forEach(letter => {
     jollyArabic:   d.jollyArabic,
     storyIcon:     d.storyIcon,
     storyText:     d.storyText,
-    cardWords:     d.cardWords,
-    splitWords:    d.splitWords,
-    xoWords:       d.xoWords,
-    missingWords:  d.missingWords,
+    soundText:     bank.soundText,
+    soundHint:     bank.soundHint,
+    soundStory:    bank.story,
+    soundAction:   bank.action,
+    cardWords:     bank.words,
+    splitWords:    bank.words,
+    xoWords:       bank.words,
+    missingWords:  bank.missing,
     quranText:     QURAN_VERSES[letter] || '',
-    cards:         buildCards(letter, d.splitWords.slice(0, 9)),
+    cards:         buildCards(letter, bank.words.slice(0, 9)),
     detective:     DETECTIVE_DATA[letter] // 👈 السر هنا! تم الربط بالقاعدة الشاملة
   };
 });
@@ -890,11 +586,11 @@ ARABIC_LETTERS.forEach(letter => {
     }
     const l1 = p[0] || '', l2 = p[1] || '', l3 = p.slice(2).join('');
     const c1 = !RAFISA.some(c => l1.includes(c));
-    const c2 = !RAFISA.some(c => l2.includes(c));
+    const c2 = !!l3 && !RAFISA.some(c => l2.includes(c));   // a two-letter word has no third part
     return {
       w1: l1 + (c1 ? 'ـ' : ''),
       w2: (c1 ? 'ـ' : '') + l2 + (c2 ? 'ـ' : ''),
-      w3: (c2 ? 'ـ' : '') + l3
+      w3: l3 && (c2 ? 'ـ' : '') + l3
     };
   }
 
@@ -903,58 +599,48 @@ ARABIC_LETTERS.forEach(letter => {
   ============================================================ */
   function generateFathAlRahmanPairs(targetLetter) {
     const idx = ARABIC_LETTERS.indexOf(targetLetter);
-    let vowels = ['َ'];
-    if (idx >= ARABIC_LETTERS.indexOf('ز')) vowels.push('ِ');
-    if (idx >= ARABIC_LETTERS.indexOf('غ')) vowels.push('ُ');
-    const rnd = () => vowels[Math.floor(Math.random() * vowels.length)];
-    let pairs = [];
-    let availableLetters = ARABIC_LETTERS.slice(0, idx + 1);
-    for (let i = 0; i < 12; i++) {
-      let randomPrev = availableLetters[Math.floor(Math.random() * availableLetters.length)];
-      if (Math.random() > 0.5) {
-        pairs.push({ c1: targetLetter + rnd(), c2: randomPrev + rnd() });
-      } else {
-        pairs.push({ c1: randomPrev + rnd(), c2: targetLetter + rnd() });
-      }
-    }
-    return pairs;
+    return window.JAMEA_ARABIC.pairs(targetLetter, ARABIC_LETTERS.slice(0, idx + 1), getAvailableHarakat(targetLetter));
   }
-
-
 
   /* ================================================================
    DATA & UI FUNCTIONS FOR SHADDA & TANWEEN
 ================================================================ */
 const SHADDA_DATA = {
-  words_fatha: ['رَبَّ','مَدَّ','شَدَّ','مَرَّ','حَقَّ','أَحَبَّ','قِطَّة','بَطَّة','سَلَّمَ'],
-  words_damma: ['أُمُّ','جَدُّ','حُبُّ','لُبُّ','عُشُّ','دُبُّ'],
-  words_kasra: ['رَبِّ','حَقِّ','سِرِّ','بِرِّ','ظِلِّ','طِبِّ'],
+  // Mixed on purpose: each run of three words meets the three vowels.
+  words: ['رَبَّ','أُمُّ','سِرِّ','مَدَّ','جَدُّ','ظِلِّ','بَطَّةٌ','حُبُّ','حَقِّ','سَلَّمَ','دُبُّ','بِرِّ','قِطَّةٌ','عُشُّ'],
+  // A shadda is two letters in one: the first silent (sukoon), the second with a vowel.
   missing: [
-    {display:'رَب<span class="missing-gap"></span>',correct:0,opts:['َّ','ُّ','ِّ']},
-    {display:'أُم<span class="missing-gap"></span>',correct:1,opts:['َّ','ُّ','ِّ']},
-    {display:'حَق<span class="missing-gap"></span>',correct:2,opts:['َّ','ُّ','ِّ']},
-    {display:'قِط<span class="missing-gap"></span>ةُ',correct:0,opts:['َّ','ُّ','ِّ']},
+    {display:'رَبْبَ ← رَب<span class="missing-gap"></span>',correct:0,opts:['َّ','ُّ','ِّ']},
+    {display:'أُمْمُ ← أُم<span class="missing-gap"></span>',correct:1,opts:['َّ','ُّ','ِّ']},
+    {display:'حَقْقِ ← حَق<span class="missing-gap"></span>',correct:2,opts:['َّ','ُّ','ِّ']},
+    {display:'قِطْطَةٌ ← قِط<span class="missing-gap"></span>ةٌ',correct:0,opts:['َّ','ُّ','ِّ']},
+    {display:'جَدْدُ ← جَد<span class="missing-gap"></span>',correct:1,opts:['َّ','ُّ','ِّ']},
+    {display:'سِرْرِ ← سِر<span class="missing-gap"></span>',correct:2,opts:['َّ','ُّ','ِّ']},
   ],
-  xoWords:['رَبَّ','مَدَّ','شَدَّ','مَرَّ','حَقَّ','أُمُّ','جَدُّ','حَقِّ','سِرِّ'],
+  xoWords:['رَبَّ','مَدَّ','شَدَّ','مَرَّ','بَطَّةٌ','أُمُّ','جَدُّ','حَقِّ','سِرِّ'],
   storyText:'رَبَّى المُعَلِّمُ الصَّغِيرَ عَلَى القِرَاءَةِ. مَرَّ الوَلَدُ بِجَانِبِ القِطَّةِ، ثُمَّ قَالَ: أُمِّي تُحِبُّنِي، وَجَدِّي يَقُصُّ الحِكَايَةَ فِيهَا الشَّدَّةُ الوَاضِحَةُ.',
-  quranText:'﴿ رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا ۝ وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۝ إِنَّكَ أَنتَ الْوَهَّابُ ﴾'
+  quranText:'﴿ رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ ﴾'
 };
 
 const TANWEEN_DATA = {
+  // Tanween comes before sukoon and shadda in the path, so these words use neither.
   syllables: [
-    {mark:'ً',label:'فتحتان',words:['كِتَابًا','قَلَمًا','بَيْتًا','رَجُلًا','نَهَارًا','جَبَلًا']},
-    {mark:'ٌ',label:'ضمتان', words:['كِتَابٌ','قَلَمٌ','بَيْتٌ','رَجُلٌ','نَهَارٌ','جَبَلٌ']},
-    {mark:'ٍ',label:'كسرتان',words:['كِتَابٍ','قَلَمٍ','بَيْتٍ','رَجُلٍ','نَهَارٍ','جَبَلٍ']}
+    {mark:'ً',short:'َ',label:'فتحتان',words:['قَلَمًا','بَابًا','جَبَلًا','نُورًا','قَمَرًا','وَلَدًا']},
+    {mark:'ٌ',short:'ُ',label:'ضمتان',words:['وَلَدٌ','قَمَرٌ','جَمَلٌ','حُوتٌ','تِينٌ','كِتَابٌ']},
+    {mark:'ٍ',short:'ِ',label:'كسرتان',words:['رَجُلٍ','شَجَرٍ','بَابٍ','نَهَارٍ','فِيلٍ','قَلَمٍ']},
   ],
+  // Left: what the ear hears. Right: what the pen writes.
   missing:[
-    {display:'كِتَابًا = كِتَابَ + <span class="missing-gap"></span>',correct:0,opts:['نْ','مْ','لْ']},
-    {display:'قَلَمٌ = قَلَمُ + <span class="missing-gap"></span>',correct:0,opts:['نْ','مْ','لْ']},
-    {display:'بَيْتٍ = بَيْتِ + <span class="missing-gap"></span>',correct:0,opts:['نْ','مْ','لْ']},
-    {display:'رَجُلًا = رَجُلَ + <span class="missing-gap"></span>',correct:0,opts:['نْ','مْ','لْ']},
+    {display:'قَلَمُنْ ← قَلَم<span class="missing-gap"></span>',correct:1,opts:['ً','ٌ','ٍ']},
+    {display:'بَابِنْ ← بَاب<span class="missing-gap"></span>',correct:2,opts:['ً','ٌ','ٍ']},
+    {display:'وَلَدَنْ ← وَلَد<span class="missing-gap"></span>ا',correct:0,opts:['ً','ٌ','ٍ']},
+    {display:'جَمَلُنْ ← جَمَل<span class="missing-gap"></span>',correct:1,opts:['ً','ٌ','ٍ']},
+    {display:'نُورَنْ ← نُور<span class="missing-gap"></span>ا',correct:0,opts:['ً','ٌ','ٍ']},
+    {display:'رَجُلِنْ ← رَجُل<span class="missing-gap"></span>',correct:2,opts:['ً','ٌ','ٍ']},
   ],
-  xoWords:['كِتَابًا','قَلَمٌ','بَيْتٍ','رَجُلًا','نَهَارٌ','جَبَلٍ','مَاءً','هَوَاءٌ','ضَوْءٍ'],
+  xoWords:['قَلَمًا','وَلَدٌ','بَابٍ','جَبَلًا','قَمَرٌ','رَجُلٍ','نُورًا','حُوتٌ','شَجَرٍ'],
   storyText:'قَرَأَ وَلَدٌ كِتَابًا جَمِيلًا، ثُمَّ كَتَبَ بِقَلَمٍ أَزْرَقَ جُمْلَةً قَصِيرَةً. فِي الدَّفْتَرِ بَيْتٌ صَغِيرٌ وَشَجَرَةٌ عَالِيَةٌ.',
-  quranText:'﴿ فِيهَا كُتُبٌ قَيِّمَةٌ ۝ رَسُولٌ مِّنَ اللَّهِ يَتْلُو صُحُفًا مُّطَهَّرَةً ۝ فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ ﴾'
+  quranText:'﴿ رَسُولٌ مِّنَ اللَّهِ يَتْلُو صُحُفًا مُّطَهَّرَةً ۝ فِيهَا كُتُبٌ قَيِّمَةٌ ﴾'
 };
 /* ============================================================
    SURVIVAL KIT — مفردات بقاء تدريجية
@@ -1027,7 +713,7 @@ const SURVIVAL_KIT = {
     verb:  { ar: 'ذَهَبَ', en: 'He went',   icon: '🚶', lottie: 'go.json' },
     nouns: [
       { ar: 'ذِئْبٌ',  en: 'Wolf',     icon: '🐺', emoji: true },
-      { ar: 'ذَهَبٌ',  en: 'Gold',     icon: '🪙', emoji: true },
+      { ar: 'ذَهَبٌ',  en: 'Gold',     icon: '🏅', emoji: true },
     ]
   },
   'ر': {
@@ -1288,6 +974,7 @@ async function loadProgressOnline(code) {
   const { data, error } = await query.maybeSingle();
 
   if (error) throw error;
+  if (data && data.progress && data.progress.tracks) window.JameaSync.apply(code, data.progress.tracks);
   return data && data.progress ? normalizeProgress(data.progress) : null;
 }
 
@@ -1319,11 +1006,28 @@ async function loadProgressOnlineLegacy(code) {
   return data && data.progress ? normalizeProgress(data.progress) : null;
 }
 
+// The cloud copy is read and merged once per student before anything is written over it,
+// so a device that was offline never erases what another device saved.
+let cloudMergedFor = '';
+async function mergeCloudProgress() {
+  const code = studentCode;
+  const online = await loadProgressOnline(code);
+  if (code !== studentCode) return null;
+  cloudMergedFor = code;
+  if (online) {
+    playerProgress = normalizeProgress(window.JameaSync.mergeStars(playerProgress, online));
+    saveLocalProgress(code, playerProgress);
+  }
+  return online;
+}
+
 async function saveProgressOnline() {
   if (!supabaseClient || !studentCode) return false;
+  if (cloudMergedFor !== studentCode) await mergeCloudProgress();
+  if (cloudMergedFor !== studentCode) return false;
   const payload = Object.assign({
     student_code: studentCode,
-    progress: normalizeProgress(playerProgress),
+    progress: Object.assign(normalizeProgress(playerProgress), { tracks: window.JameaSync.collect(studentCode) }),
   }, getProgressOwnerFields());
   const { error } = await supabaseClient
     .from(SUPABASE_PROGRESS_TABLE)
@@ -1483,27 +1187,17 @@ function escapeHtml(value) {
   });
 }
 
+function isBackupKey(key) {
+  return ['jamea_auth_session_v1', 'jamea_child_profiles_v1', 'jamea_lang'].includes(key) ||
+    /^(jami3|jamea_en_progress|jamea_learn|verblab|sws|dq|sts|tc|sr|lc|ls)_/.test(key);
+}
+
 function getPlatformBackupData() {
   const auth = getJameaAuth();
   const keys = [];
   for (let i = 0; i < localStorage.length; i += 1) {
     const key = localStorage.key(i);
-    if (
-      key === 'jamea_auth_session_v1' ||
-      key === 'jamea_child_profiles_v1' ||
-      key === 'jamea_lang' ||
-      key.indexOf('jami3_') === 0 ||
-      key.indexOf('verblab_') === 0 ||
-      key.indexOf('sws_') === 0 ||
-      key.indexOf('dq_') === 0 ||
-      key.indexOf('sts_') === 0 ||
-      key.indexOf('tc_') === 0 ||
-      key.indexOf('sr_') === 0 ||
-      key.indexOf('lc_') === 0 ||
-      key.indexOf('ls_') === 0
-    ) {
-      keys.push(key);
-    }
+    if (isBackupKey(key)) keys.push(key);
   }
   const storage = {};
   keys.sort().forEach(function(key) {
@@ -1548,8 +1242,8 @@ function restorePlatformBackup(data) {
     throw new Error('Invalid Jamea backup file.');
   }
   Object.keys(data.storage).forEach(function(key) {
-    if (typeof data.storage[key] === 'string') {
-      localStorage.setItem(key, data.storage[key]);
+    if (typeof data.storage[key] === 'string' && isBackupKey(key)) {
+      localStorage.setItem(key, window.JameaSync.mergeEntry(key, data.storage[key]));
     }
   });
   const auth = getJameaAuth();
@@ -1561,6 +1255,8 @@ function restorePlatformBackup(data) {
   updateHomeProgress();
   renderParentPanel();
   initApp();
+  window.JameaSync.touch();
+  document.dispatchEvent(new CustomEvent('jamea:lang'));   // every open page draws itself again
 }
 
 function importPlatformBackupFromInput(input) {
@@ -1635,18 +1331,15 @@ function enterChildProfile(childId) {
 }
 
 function syncProgressInBackground() {
-  loadProgressOnline(studentCode).then(function(onlineProgress) {
+  if (!supabaseClient) return;
+  mergeCloudProgress().then(function(onlineProgress) {
     if (onlineProgress) {
-      playerProgress = onlineProgress;
-      saveLocalProgress(studentCode, playerProgress);
       updateStarsUI();
       initApp();
       sendVerbLabSession();
-    } else {
-      saveProgressOnline().catch(function(e) {
-        console.warn('Supabase initial save failed:', e);
-      });
+      if (window.JameaHome) window.JameaHome.draw();
     }
+    window.JameaSync.touch();
   }).catch(function(e) {
     console.warn('Supabase load failed, using local progress:', e);
   });
@@ -2366,20 +2059,28 @@ function renderNumberedText(text, letter, containerId, type) {
   if (!text || !containerId) return;
 
   // بناء regex ذكي يشمل أشكال الحرف المختلفة
+  // Only the letter whose sound is being taught: a silent or long «ا», «ة» and «ى» are other sounds.
   let regexStr = letter;
-  if (letter === 'أ')  regexStr = '[أإآا]';
-  else if (letter === 'هـ') regexStr = '[هـهة]';
-  else if (letter === 'ي')  regexStr = '[يىئ]';
-  else if (letter === 'ت')  regexStr = '[تة]';
+  if (letter === 'أ')  regexStr = '[أإآ]';
+  else if (letter === 'هـ') regexStr = 'ه';
+
+  // «madd_ا»: a long vowel is the letter after its own short vowel, with no vowel on it.
+  const maddRegex = {
+    // not the silent alef of «وَالشَّمْسِ» or «فَاكْتُبْ»: one joined letter before it, a sukoon, a shadda or a bare lam after it
+    'madd_ا': /(?<=\u064E\u0651?|\u0651\u064E)(?<!(?:^|[\uFD3F«])[وفبكلت]\u064E)ا(?![ً-ْ])|(?<=(?:^|[\uFD3F«])[وفبكلت]\u064E)ا(?![ً-ْ]|[ء-ي][\u0651\u0652]|ل(?![ً-ْ]))/g,
+    'madd_و': /(?<=\u064F\u0651?|\u0651\u064F)و(?![ً-ْ])/g,
+    'madd_ي': /(?<=\u0650\u0651?|\u0651\u0650)ي(?![ً-ْ])/g,
+  }[letter];
 
   const regex = new RegExp(regexStr);
   const words = text.split(/\s+/);
   let html = '', count = 0;
 
   // هل نبحث عن حركة/سكون أم حرف عادي؟
-  const isMarkSearch = ['ً', 'ٌ', 'ٍ', 'ّ', 'ْ', 'tanween'].includes(letter);
+  const isMarkSearch = !!maddRegex || ['ً', 'ٌ', 'ٍ', 'ّ', 'ْ', 'tanween'].includes(letter);
   const markChars = '\u064b-\u0652\u0670';
   const makeHighlightRegex = () => {
+    if (maddRegex) return maddRegex;
     if (letter === 'tanween') return /[ًٌٍ]/g;
     if (isMarkSearch) return new RegExp(letter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
     return new RegExp(`(${regexStr})([${markChars}]*)`, 'g');
@@ -2405,12 +2106,14 @@ function renderNumberedText(text, letter, containerId, type) {
 
     let isTgt = false;
     if (isMarkSearch) {
-      isTgt = letter === 'tanween'
+      isTgt = maddRegex ? cleanForMark.search(maddRegex) >= 0
+        : letter === 'tanween'
         ? /[ًٌٍ]/.test(cleanForMark)
         : cleanForMark.includes(letter);
     } else {
       // نتجنب الكلمات المؤلفة من حرف واحد (كحروف الجر) حتى لا تُربك الطالب
-      isTgt = regex.test(fullyClean) && fullyClean.length >= 2;
+      // (the English «a» is a word of its own)
+      isTgt = regex.test(fullyClean) && (fullyClean.length >= 2 || /[A-Za-z]/.test(fullyClean));
     }
 
     if (isTgt) count++;
@@ -2594,7 +2297,7 @@ function initMissingLetterGame(words, shapes) {
 function _readSolvedCard(cardId) {
   const card = document.getElementById(cardId);
   const word = card && card.querySelector('.missing-word');
-  if (word) _readGateLater(word.textContent.replace(/[ـ\s]/g, ''), 700);
+  if (word) _readGateLater(word.textContent.split('←').pop().replace(/[ـ\s]/g, ''), 700, card);
 }
 
 function checkMissing(cardIdx, chosen, correct, shapeChar, btn) {
@@ -2650,9 +2353,11 @@ function _readGate(word, team, extra) {
   if (!window.JameaReadCard || !word) return Promise.resolve(true);
   return window.JameaReadCard.open(Object.assign({ word, team }, extra));
 }
-function _readGateLater(word, ms) {
+// The card opens only if the game it belongs to (el) is still on the screen.
+const _onScreen = el => !el || (el.isConnected !== false && el.getBoundingClientRect().width > 0);
+function _readGateLater(word, ms, el) {
   if (!window.JameaReadCard || !word) return;
-  setTimeout(() => _readGate(word), ms || 900);
+  setTimeout(() => { if (_onScreen(el)) _readGate(word); }, ms || 900);
 }
 function _coverTile(el, num) {
   if (!el || !window.JameaReadCard) return;
@@ -2680,6 +2385,25 @@ function _tileText(piece, cellSelector) {
   return text.replace(/ـ/g, '').replace(/\s+/g, '').trim();
 }
 
+// Shared by every XO: whose turn it is, and who won. The panel stays until the next round.
+const _xoName = turn => `<b class="turn-${turn}">${turn === 'x' ? '✕ X' : '◯ O'}</b>`;
+function _xoResult(after, winner, again) {
+  _xoClearResult(after);
+  if (!after) return;
+  const box = document.createElement('div');
+  box.className = 'xo-result' + (winner ? ' is-' + winner : '');
+  box.setAttribute('role', 'status');
+  box.innerHTML = `<b>${winner ? `فاز ${_xoName(winner)} 🏆` : 'تعادل! 🤝'}</b><small dir="ltr">${winner ? winner.toUpperCase() + ' wins!' : 'Draw'}</small>
+    <button type="button" class="xg-go">العب تاني · Play again</button>`;
+  box.querySelector('button').onclick = again;
+  after.after(box);
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function _xoClearResult(after) {
+  const next = after && after.nextElementSibling;
+  if (next && next.classList.contains('xo-result')) next.remove();
+}
+
 function createXOEngine(boardId, lineId) {
   // حالة داخلية خاصة بهذه اللعبة — لا تشارك مع XO آخر
   let words      = [];
@@ -2691,10 +2415,24 @@ function createXOEngine(boardId, lineId) {
   /**
    * _render — يرسم البورد من الصفر
    */
+  function _showTurn() {
+    const board = document.getElementById(boardId);
+    if (!board) return;
+    let badge = board.parentElement.previousElementSibling;
+    if (!badge || !badge.classList.contains('xo-turn-row')) {
+      badge = document.createElement('div');
+      badge.className = 'xo-turn-row';
+      board.parentElement.before(badge);
+    }
+    badge.innerHTML = `الدور: ${_xoName(turn)}`;
+    badge.hidden = !active;
+  }
+
   function _render() {
     const board = document.getElementById(boardId);
     const line  = document.getElementById(lineId);
     if (!board) return;
+    _xoClearResult(board.parentElement);
 
     board.innerHTML = '';
     if (line) line.style.display = 'none';
@@ -2706,7 +2444,10 @@ function createXOEngine(boardId, lineId) {
     reading    = false;
     // 1 = the easiest word, 9 = the hardest
     const ordered = words.slice().sort((a, b) => _plainLength(a) - _plainLength(b));
-    ordered.forEach((w, i) => {
+    // always a full 3×3 board: a short list repeats its words
+    for (let i = 0; ordered.length && ordered.length < 9; i++) ordered.push(ordered[i]);
+    _boardLength(board, ordered.slice(0, 9));
+    ordered.slice(0, 9).forEach((w, i) => {
       const cell = document.createElement('div');
       cell.className = 'xo-cell';
       cell.dataset.word = w;
@@ -2715,6 +2456,7 @@ function createXOEngine(boardId, lineId) {
       _coverTile(cell, i + 1);
       board.appendChild(cell);
     });
+    _showTurn();
   }
 
   /**
@@ -2729,7 +2471,7 @@ function createXOEngine(boardId, lineId) {
       _readGate(cell.dataset.word, turn).then(ok => {
         reading = false;
         if (ok === true) { _uncoverTile(cell); _click(cell, i); }
-        else if (ok === false) turn = (turn === 'x') ? 'o' : 'x';
+        else if (ok === false) { turn = (turn === 'x') ? 'o' : 'x'; _showTurn(); }
       });
       return;
     }
@@ -2739,8 +2481,15 @@ function createXOEngine(boardId, lineId) {
     try { playTone(500, 'sine', 0.1, 0.1); } catch (e) {}
 
     if (_checkWin()) return;
+    if (boardState.every(Boolean)) {
+      active = false;
+      _showTurn();
+      _xoResult(document.getElementById(boardId).parentElement, null, _render);
+      return;
+    }
 
     turn = (turn === 'x') ? 'o' : 'x';
+    _showTurn();
   }
 
   /**
@@ -2752,6 +2501,8 @@ function createXOEngine(boardId, lineId) {
       if (boardState[a] && boardState[a] === boardState[b] && boardState[a] === boardState[c]) {
         active = false;
         _drawWinLine(a, c);
+        _showTurn();
+        _xoResult(document.getElementById(boardId).parentElement, turn, _render);
         try { playVictorySound(); } catch (e) {}
         fireConfetti();
         addStars(5);
@@ -3799,6 +3550,9 @@ function createPhaserMotor(scene, mark, color, options = {}) {
    MAINSCENE.JS — مشهد الحرف الرئيسي
    H=600px: motors at y=50, car at H-95, word appears center
 ============================================================ */
+// On a phone the 1000-wide scene is drawn at a third of its size: what the finger grabs grows.
+const _carZoom = big => (window.innerWidth < 600 ? big : 1);
+
 class MainScene extends Phaser.Scene {
   constructor() { super('MainScene'); }
 
@@ -3814,8 +3568,9 @@ class MainScene extends Phaser.Scene {
     this.engines = [];
 
     // المواتير في أعلى الكانفاس تماماً — y=50
-    const motorY  = 50;
-    const spacing = 115;
+    const zoom    = _carZoom(1.55);
+    const motorY  = 50 * zoom;
+    const spacing = 115 * zoom;
     const count   = 4;
     const startX  = W / 2 - (spacing * (count - 1)) / 2;
 
@@ -3830,7 +3585,7 @@ class MainScene extends Phaser.Scene {
     this.input.on('drop', (_, obj) => this._handleDrop(obj));
 
     // زر إيقاف — يمين أعلى
-    const sBtn = this.add.container(W - 52, 50).setSize(46,46).setInteractive({useHandCursor:true});
+    const sBtn = this.add.container(W - 52 * zoom, 50 * zoom).setScale(zoom).setSize(46,46).setInteractive({useHandCursor:true});
     sBtn.add([this.add.circle(0,0,22,0xe74c3c), this.add.text(0,0,'⏹',{fontSize:'20px',color:'#fff'}).setOrigin(0.5)]);
     sBtn.on('pointerdown', () => this._stopGame());
 
@@ -3847,7 +3602,7 @@ class MainScene extends Phaser.Scene {
   }
 
   _mkEngine(x, y, mark, color) {
-    const c = this.add.container(x,y).setSize(80,80);
+    const c = this.add.container(x,y).setSize(80,80).setScale(_carZoom(1.55));
     c.initialX=x; c.initialY=y;
     c.add(createPhaserMotor(this, mark, color, { animate: mark !== 'ْ' }));
     c.setInteractive({draggable:true, useHandCursor:true});
@@ -3859,7 +3614,7 @@ class MainScene extends Phaser.Scene {
   }
 
   _handleDrop(engine) {
-    if (this.mainCar.enginePart) return;
+    if (this.mainCar.enginePart) this._stopGame();   // the new motor takes the place of the old one
     engine.setVisible(false); engine.dropped=true;
     const clone = createPhaserMotor(this, engine.mark, engine.color, { animate: engine.mark !== 'ْ' });
     this.mainCar.addEngine(clone,engine.mark);
@@ -3869,7 +3624,7 @@ class MainScene extends Phaser.Scene {
     } else {
       this.playing=true; this.env.start();
       try{addStars(2);playTone(800,'triangle',0.2);}catch(e){}
-      _readGateLater(this.mainCar.letterText && this.mainCar.letterText.text, 1400);
+      _readGateLater(this.mainCar.letterText && this.mainCar.letterText.text, 1400, this.game.canvas);
     }
   }
 
@@ -3938,7 +3693,7 @@ class SukoonScene extends Phaser.Scene {
     this.input.on('drop', (_, obj) => this.handleDrop(obj));
 
     // ── زر إعادة التشغيل ─────────────────────────────────
-    const sBtn = this.add.container(W - 70, 60).setSize(60, 60).setInteractive({ useHandCursor: true });
+    const sBtn = this.add.container(W - 70, 60).setScale(_carZoom(1.35)).setSize(60, 60).setInteractive({ useHandCursor: true });
     sBtn.add([
       this.add.circle(0, 0, 28, 0xe74c3c),
       this.add.text(0, 0, '⏹', { fontSize: '28px', color: '#fff' }).setOrigin(0.5),
@@ -3990,7 +3745,7 @@ class SukoonScene extends Phaser.Scene {
      _mkEngine — إنشاء محرك قابل للسحب
      ---------------------------------------------------------- */
   _mkEngine(x, y, mark, color) {
-    const c = this.add.container(x, y).setSize(90, 90);
+    const c = this.add.container(x, y).setSize(90, 90).setScale(_carZoom(1.18));
     c.initialX = x; c.initialY = y;
     c.add(createPhaserMotor(this, mark, color, { animate: true }));
     c.setInteractive({ draggable: true, useHandCursor: true });
@@ -4099,7 +3854,7 @@ class SukoonScene extends Phaser.Scene {
     this.tweens.add({ targets: bigText, scale: 1, duration: 800, ease: 'Back.out' });
 
     try { setTimeout(() => playVictorySound(), 300); } catch (e) {}
-    _readGateLater(fullWord, 1800);
+    _readGateLater(fullWord, 1800, this.game.canvas);
   }
 }
 
@@ -4137,19 +3892,19 @@ class SukoonScene extends Phaser.Scene {
       this.rightZone = this.add.zone(this.rightCar.x, this.rightCar.y, 250, 200).setRectangleDropZone(250, 200);
       this.rightZone.owner = 'right';
 
-      const sBtn = this.add.container(W - 70, 60).setSize(60, 60).setInteractive({ useHandCursor:true });
+      const sBtn = this.add.container(W - 70, 60).setScale(_carZoom(1.35)).setSize(60, 60).setInteractive({ useHandCursor:true });
       sBtn.add([
         this.add.circle(0, 0, 28, 0xe74c3c),
         this.add.text(0, 0, '⏹', { fontSize:'28px', color:'#fff' }).setOrigin(0.5)
       ]);
       sBtn.on('pointerdown', () => this.scene.restart());
 
-      this.equationText = this.add.text(W / 2, 40, 'Drag Long Vowel first, then matching short motor!', {
+      this.equationText = this.add.text(W / 2, 40, 'اسحب حرف المد للسيارة اليسرى، ثم حركته للسيارة اليمنى', {
         fontFamily: 'Tajawal', fontSize: '24px', color: '#f1c40f', stroke: '#000', strokeThickness: 4
       }).setOrigin(0.5);
 
       this.items = [];
-      const topY = 110;
+      const topY = _carZoom(1.6) * 110;
 
       // حروف المد (يسار أفقياً)
       this.mkItem(120, topY, 'ا', 0xee5337, 'cargo');
@@ -4178,7 +3933,7 @@ class SukoonScene extends Phaser.Scene {
     }
 
 mkItem(x, y, mark, color, type) {
-      const c = this.add.container(x, y).setSize(90, 90);
+      const c = this.add.container(x, y).setSize(90, 90).setScale(_carZoom(1.18));
       c.initialX = x; c.initialY = y;
 
       if (type === 'engine') {
@@ -4302,12 +4057,12 @@ startFusion() {
           this.time.delayedCall(1500, () => {
             this.playing = true;
             this.env.start();
-            this.equationText.setText(`Great! The syllable is: ${this.targetLetter}${this.currentShortVowel}${this.currentLongVowel}`);
+            this.equationText.setText(`أحسنت! المقطع: ${this.targetLetter}${this.currentShortVowel}${this.currentLongVowel}`);
             try { playTone(800, 'triangle', 0.2); setTimeout(() => playTone(1200, 'triangle', 0.4), 200); } catch(e) {}
 
             // ====== الإضافة الجديدة: ظهور المقطع بخط كبير في منتصف الشاشة ======
             const fullWord = this.targetLetter + this.currentShortVowel + this.currentLongVowel;
-            _readGateLater(fullWord, 1800);
+            _readGateLater(fullWord, 1800, this.game.canvas);
             const winText = this.add.text(this.scale.width / 2, this.scale.height / 2 - 50, fullWord, {
                 fontSize: '150px',
                 fontFamily: '"Noto Naskh Arabic", sans-serif',
@@ -4372,13 +4127,13 @@ class ShaddaScene extends Phaser.Scene {
 
     this.input.on('drop', (_, obj, zone) => this.handleDrop(obj, zone));
 
-    const sBtn = this.add.container(W - 70, 60).setSize(60, 60).setInteractive({ useHandCursor: true });
+    const sBtn = this.add.container(W - 70, 60).setScale(_carZoom(1.35)).setSize(60, 60).setInteractive({ useHandCursor: true });
     sBtn.add([this.add.circle(0, 0, 28, 0xe74c3c), this.add.text(0, 0, '⏹', { fontSize: '28px', color: '#fff' }).setOrigin(0.5)]);
     sBtn.on('pointerdown', () => this.scene.restart());
 
-    this.equationText = this.add.text(W / 2, 38, `ركّب المحركات: القائدة تتصل بالساكنة، والثالثة تتبعهما!`, { fontFamily: 'Tajawal', fontSize: '20px', color: '#f1c40f', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5);
+    this.equationText = this.add.text(W / 2, 38, `اسحب حركة من اليمين للسيارة الأولى، ثم حركة من اليسار للسيارة الأخيرة`, { fontFamily: 'Tajawal', fontSize: '20px', color: '#f1c40f', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5);
 
-    const topY = 110;
+    const topY = _carZoom(1.6) * 110;
     // حركات السيارة الثالثة (ليست شدة)
     this._mkEngine(120, topY, 'َ', 0xee5337, 'fathaLeft', true);
     this._mkEngine(230, topY, 'ُ', 0x27ae60, 'dammaLeft', true);
@@ -4423,7 +4178,7 @@ class ShaddaScene extends Phaser.Scene {
   }
 
   _mkEngine(x, y, mark, color, type, isLeft) {
-    const c = this.add.container(x, y).setSize(90, 90);
+    const c = this.add.container(x, y).setSize(90, 90).setScale(_carZoom(1.18));
     c.initialX = x; c.initialY = y;
     const g = this.add.graphics();
     g.fillStyle(color, 1); g.fillCircle(0, 0, 38);
@@ -4534,7 +4289,7 @@ class ShaddaScene extends Phaser.Scene {
 
     this.tweens.add({ targets: bigTxt, scale: 1, duration: 800, ease: 'Back.out' });
     try { setTimeout(() => playVictorySound(), 200); addStars(5); } catch (e) {}
-    _readGateLater(finalWord, 1800);
+    _readGateLater(finalWord, 1800, this.game.canvas);
   }
 
 }
@@ -4561,7 +4316,7 @@ class TanweenScene extends Phaser.Scene {
     this.dropZone = this.add.zone(this.mainCar.x,this.mainCar.y,300,200).setRectangleDropZone(300,200);
     this.input.on('drop',(_,obj)=>this.handleDrop(obj));
 
-    const sBtn = this.add.container(W-70,60).setSize(60,60).setInteractive({useHandCursor:true});
+    const sBtn = this.add.container(W-70,60).setScale(_carZoom(1.35)).setSize(60,60).setInteractive({useHandCursor:true});
     sBtn.add([this.add.circle(0,0,28,0xe74c3c), this.add.text(0,0,'⏹',{fontSize:'28px',color:'#fff'}).setOrigin(0.5)]);
     sBtn.on('pointerdown',()=>this.scene.restart());
 
@@ -4598,7 +4353,7 @@ _buildEngine(color, mark) {
   }
 
   _mkTanween(x, y, tanweenMark, baseVowel, color, labelText) {
-    const c = this.add.container(x, y).setSize(120, 130);
+    const c = this.add.container(x, y).setSize(120, 130).setScale(_carZoom(1.2));
     c.initialX=x; c.initialY=y;
     const g1 = this.add.graphics(); g1.fillStyle(color,1); g1.fillCircle(-15,0,32);
     for(let i=0;i<8;i++) g1.fillRect(Math.cos(i*45*Math.PI/180)*32-8+(-15),Math.sin(i*45*Math.PI/180)*32-8,16,16);
@@ -4639,7 +4394,7 @@ _buildEngine(color, mark) {
       const bigTxt = this.add.text(this.scale.width/2, this.scale.height/2-160, finalWord, { fontSize:'150px', fontFamily:'"Noto Naskh Arabic",sans-serif', color:'#ee5337', stroke:'#fff', strokeThickness:12, padding:{left:40,right:40,top:40,bottom:40} }).setOrigin(0.5).setScale(0).setDepth(100);
       this.tweens.add({targets:bigTxt,scale:1,duration:800,ease:'Back.out'});
       try { setTimeout(()=>playVictorySound(),200); addStars(5); } catch(e){}
-      _readGateLater(finalWord, 1800);
+      _readGateLater(finalWord, 1800, this.game.canvas);
     });
   }
 }
@@ -4854,12 +4609,12 @@ let currentTanweenLetter = 'ب';
 // بيانات ألعاب المفقود لكل مستوى
 const SUKOON_DATA = {
   missing: [
-    { display: 'مَكْـ<span class="missing-gap"></span>ـبُ',  correct: 0, opts: ['تَ', 'تْ', 'تُ'] },
-    { display: 'يَقْـ<span class="missing-gap"></span>َأُ',  correct: 0, opts: ['رْ', 'رَ', 'رِ'] },
-    { display: 'مَسْـ<span class="missing-gap"></span>ـدُ',  correct: 2, opts: ['جَ', 'جْ', 'جِ'] },
-    { display: 'فَصْـ<span class="missing-gap"></span>',    correct: 0, opts: ['لُ', 'لْ', 'لِ'] },
-    { display: 'قَلْـ<span class="missing-gap"></span>',    correct: 1, opts: ['بَ', 'بُ', 'بِ'] },
-    { display: 'نَهْـ<span class="missing-gap"></span>',    correct: 0, opts: ['رُ', 'رْ', 'رِ'] },
+    { display: 'مَـ<span class="missing-gap"></span>ـتَبُ', correct: 0, opts: ['كْ', 'كَ', 'كِ'] },
+    { display: 'شَـ<span class="missing-gap"></span>ـسُ', correct: 1, opts: ['مَ', 'مْ', 'مُ'] },
+    { display: 'بَـ<span class="missing-gap"></span>ـتُ', correct: 2, opts: ['يَ', 'يُ', 'يْ'] },
+    { display: 'قَـ<span class="missing-gap"></span>ـبُ', correct: 0, opts: ['لْ', 'لِ', 'لَ'] },
+    { display: 'مَـ<span class="missing-gap"></span>ـجِدُ', correct: 2, opts: ['سِ', 'سَ', 'سْ'] },
+    { display: 'نَـ<span class="missing-gap"></span>ـرُ', correct: 1, opts: ['هُ', 'هْ', 'هَ'] },
   ],
   cards: [
     { l1: 'بَ', l2: 'يْ', l3: 'تُ' },
@@ -4874,7 +4629,7 @@ const SUKOON_DATA = {
   ],
   wordBank: ['بَيْتُ','مَكْتَبُ','شَمْسُ','فَصْلُ','نَمْلُ','ثَلْجُ','بَحْرُ','كَلْبُ','أَهْلُ','نَهْرُ','يَقْرَأُ','مَسْجِدُ','نَلْعَبُ','تَكْتُبُ','مَلْعَبُ'],
   xoWords:   ['يَقْرَأُ','مَكْتَبُ','مَسْجِدُ','يَذْهَبُ','أَحْمَدُ','فَصْلُ','نَلْعَبُ','تَكْتُبُ','مَلْعَبُ'],
-  storyText: 'ذَهَبَ أَحْمَدُ إِلَى المَكْتَبِ القَرِيبِ. رَأَى الشَّمْسَ، ثُمَّ جَلَسَ فِي الفَصْلِ الهَادِئِ، وَقَرَأَ الكَلِمَاتِ فِيهَا السُّكُونُ مِثْلُ البَيْتِ وَالنَّهْرِ وَالقَلْبِ وَالشَّمْسِ وَالمَكْتَبِ.',
+  storyText: 'ذَهَبَ أَحْمَدُ إِلَى الْمَكْتَبِ الْقَرِيبِ. رَأَى الشَّمْسَ، ثُمَّ جَلَسَ فِي الْفَصْلِ الْهَادِئِ، وَقَرَأَ الْكَلِمَاتِ فِيهَا السُّكُونُ مِثْلُ الْبَيْتِ وَالنَّهْرِ وَالْقَلْبِ وَالشَّمْسِ وَالْمَكْتَبِ.',
   quranText: '﴿ أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنكَ وِزْرَكَ ۝ الَّذِي أَنقَضَ ظَهْرَكَ ﴾',
 };
 
@@ -4934,8 +4689,8 @@ function renderQuestionTools(containerId) {
   host.innerHTML = `
     <div class="qtool-intro">
       <div class="qtool-intro-icon">❓</div>
-      <div class="qtool-intro-title">أدوات الاستفهام — Question Tools</div>
-      <div class="qtool-intro-sub">Tap each word to hear it. Use them to start questions in Arabic.</div>
+      <div class="qtool-intro-title">أدوات الاستفهام · Question tools</div>
+      <div class="qtool-intro-sub">اقرأ كل أداة، ثم اسأل بها سؤالًا من عندك · Read each word, then ask a question with it.</div>
     </div>
     <div class="qtool-grid">${cards}</div>
     <div class="qtool-tip">
@@ -5007,7 +4762,7 @@ window.renderAdvancedMotors = renderAdvancedMotors;
    🎯 ADVANCED_LEVELS_DB — Centralized Word Bank for Mini-Games
    ════════════════════════════════════════════════════════════
    Linguistically-verified Arabic words for the 4 advanced levels.
-   These are injected into every mini-game (Wheel, Memory, Speed
+   These are injected into every mini-game (Wheel, Speed
    Reading, Tricky Cups, XO) via the levelKey parameter.
 
    Each level key ('sukoon', 'madd', 'shadda', 'tanween') exposes:
@@ -5089,7 +4844,7 @@ function _launchPhaser(parentId, scenes, h = 400) {
    ============================================================ */
 const ALL_SCREENS = [
   'home-screen','letter-screen','revision-screen','sukoon-screen',
-  'madd-screen','shadda-screen','tanween-screen','verb-lab-screen','english-screen',
+  'madd-screen','shadda-screen','tanween-screen','verb-lab-screen','english-screen','english-letter-screen',
 ];
 
 function _showScreen(id) {
@@ -5144,6 +4899,20 @@ function goHome() {
   _showScreen('home-screen');
   _pushRoute('#arabic');
   setTimeout(alignMapPointer, 100);
+}
+
+/**
+ * goMainPage — زر الرئيسية: الصفحة التي تظهر بعد تسجيل الدخول (اختر رحلتك)
+ */
+function goMainPage() {
+  window.removeEventListener('scroll', updateScrollProgress);
+  document.getElementById('letter-progress-bar').style.display = 'none';
+  document.getElementById('letter-progress-fill').style.width  = '0%';
+  window.activeAdvancedLevel = null;
+  if (typeof _srState !== 'undefined') _srState.levelKey = null;
+  if (typeof _tcState !== 'undefined') _tcState.levelKey = null;
+  window.backToDashboard();
+  if (typeof window.setDashTrack === 'function') window.setDashTrack('choose');
 }
 
 /**
@@ -5373,27 +5142,43 @@ function backToDashboard() {
 }
 
 /**
- * openQuranJourney — فتح لعبة لغز القرآن
+ * openQuranJourney — مسار القرآن (quran-track.js)
  */
 function openQuranJourney() {
-  if (typeof toggleQuranPuzzle === 'function') {
-    toggleQuranPuzzle();
-  } else {
-    showToast('Quran module is coming soon!', 3000);
-  }
+  JameaLearn.openTrack('quran');
 }
 
 /**
- * openIslamicsJourney — مستقبلي
+ * openIslamicsJourney — مسار الإسلاميات (islamic-track.js)
  */
 function openIslamicsJourney() {
-  showToast('Islamic Studies module is coming soon! 📚', 3000);
+  JameaLearn.openTrack('islamic');
 }
 
 
 /* ============================================================
    5. شاشة الحرف الرئيسية
    ============================================================ */
+
+/**
+ * renderLetterSound — بطاقة الصوت: الصوت ومخرجه وحكايته وحركته، بلغة الواجهة
+ */
+function renderLetterSound(key) {
+  const data = lettersDB[key];
+  if (!data) return;
+  const english = (typeof currentLang !== 'undefined') && currentLang === 'en';
+  const put = (id, html) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = html;
+    el.dir = english ? 'ltr' : 'rtl';
+  };
+  put('ui-jolly-sound', english ? data.jollyRawSound
+    : `${data.soundText}<span class="sound-card-where">${data.soundHint}</span>`);
+  put('ui-jolly-story', english ? data.jollyStory : data.soundStory);
+  put('ui-jolly-action', english ? data.jollyAction : data.soundAction);
+}
+window.renderLetterSound = renderLetterSound;
 
 /**
  * openLetter — فتح شاشة تعلم حرف معين
@@ -5474,18 +5259,7 @@ function openLetter(key) {
   document.getElementById('ui-hero-letter').textContent = data.symbol;
   updateHeroCarLottie(key, data);
 
-  const storyEl  = document.getElementById('ui-jolly-story');
-  const actionEl = document.getElementById('ui-jolly-action');
-  if (storyEl) {
-    storyEl.innerHTML = data.jollyStory;
-    storyEl.style.direction = data.jollyArabic ? 'rtl' : 'ltr';
-  }
-  if (actionEl) {
-    actionEl.innerHTML = data.jollyAction;
-    actionEl.style.direction = data.jollyArabic ? 'rtl' : 'ltr';
-  }
-  const soundEl = document.getElementById('ui-jolly-sound');
-  if (soundEl) soundEl.innerHTML = data.jollyRawSound;
+  renderLetterSound(key);
 
   // ── قسم المحركات ──────────────────────────────────────
   // ✅ إصلاح: نعرض الحركات الثلاث دائماً لجميع الحروف
@@ -6663,12 +6437,16 @@ window.footballMoveRod = footballMoveRod;
     if (window.JameaReadCard) {
       // 📖 the clock runs on the card (see the penalty mode above)
       const shot = _footballState.shotIndex;
-      setTimeout(() => _readGate(_footballState.shotWord, null, { timerMs: _footballTimerMs() }).then(ok => {
+      setTimeout(() => {
         if (_footballState.shotIndex !== shot || _footballState.phase !== 'reading') return;
-        if (ok === true) singleResolveShot(true);
-        else if (ok === false) singleResolveShot(false, 'judge');
-        else if (ok === 'timeout') singleResolveShot(false, 'timeout');
-      }), 500);
+        if (!_onScreen(document.getElementById('football-field'))) { singlePrepareReady(_footballState.key); return; }   // the child left
+        _readGate(_footballState.shotWord, null, { timerMs: _footballTimerMs() }).then(ok => {
+          if (_footballState.shotIndex !== shot || _footballState.phase !== 'reading') return;
+          if (ok === true) singleResolveShot(true);
+          else if (ok === false) singleResolveShot(false, 'judge');
+          else if (ok === 'timeout') singleResolveShot(false, 'timeout');
+        });
+      }, 500);
       return;
     }
     singleStartTimer();
@@ -6980,7 +6758,6 @@ function openSukoonLevel(front = null, back = null) {
   try { initLevelPuzzleXO('sukoon-cards'); }     catch (e) { console.warn('levelXO(sukoon-cards):', e); }
   try { initLevelPuzzleXO('sukoon-words'); }     catch (e) { console.warn('levelXO(sukoon-words):', e); }
   try { renderWheel(null, 'sukoon'); }           catch (e) { console.warn('wheel(sukoon):', e); }
-  try { initMemoryGame(null, 'sukoon'); }        catch (e) { console.warn('memory(sukoon):', e); }
   try { speedReadRestart('sukoon'); }            catch (e) { console.warn('speedRead(sukoon):', e); }
   try { trickyCupsRestart('sukoon'); }           catch (e) { console.warn('trickyCups(sukoon):', e); }
   try { renderSukoonSpot(); }                    catch (e) { console.warn('sukoonSpot:', e); }
@@ -7955,6 +7732,7 @@ function _stsUpdateBest() {
 function sukoonIntroPlay(btn) {
   if (!btn) return;
   const tone = parseInt(btn.dataset.tone || '550', 10);
+  speakAr(btn.textContent);
   btn.classList.remove('is-played');
   void btn.offsetWidth;
   btn.classList.add('is-played');
@@ -7964,6 +7742,7 @@ function sukoonIntroPlay(btn) {
 
 function sukoonIntroPlaySymbol(btn) {
   if (!btn) return;
+  speakAr(btn.textContent);
   btn.classList.remove('is-played');
   void btn.offsetWidth;
   btn.classList.add('is-played');
@@ -8003,6 +7782,7 @@ function sukoonIntroPlayAll() {
  */
 function openMaddLevel(mod) {
   currentMaddModule = mod;
+  window.currentMaddChar = mod.char;
   window.currentPhaserLetter = currentMaddTargetLetter;
   window.activeAdvancedLevel = 'madd';
 
@@ -8031,8 +7811,12 @@ function openMaddLevel(mod) {
 
   // ── المقاطع ───────────────────────────────────────────
   let syllables = '';
-  for (let i = 0; i < 12; i++) {
-    const randLetter = ARABIC_LETTERS[Math.floor(Math.random() * ARABIC_LETTERS.length)];
+  // The chosen letter first, then eleven different ones. «أ» + «ا» is written «آ», so it sits out here.
+  const maddPool = ARABIC_LETTERS.filter(l => l !== currentMaddTargetLetter && l !== 'أ').sort(() => Math.random() - 0.5);
+  const maddLetters = [currentMaddTargetLetter === 'أ' && mod.id === 'madd_a' ? 'ب' : currentMaddTargetLetter, ...maddPool]
+    .filter((l, i, all) => all.indexOf(l) === i).slice(0, 12);
+  for (const maddLetter of maddLetters) {
+    const randLetter = maddLetter === 'أ' && mod.id === 'madd_y' ? 'إ' : maddLetter;
     const p1Class    = 'piece no-nub '  + (RAFISA.includes(randLetter) ? 'no-hole' : '');
     const p2Class    = 'piece no-hole ' + (RAFISA.includes(randLetter) ? 'no-nub' : '');
     syllables += `<div class="puzzle-wrap" onmouseenter="playTone(450,'sine',0.1,0.02)">
@@ -8044,10 +7828,10 @@ function openMaddLevel(mod) {
 
   // ── كلمات حقيقية لكل نوع مد ──────────────────────────
   const sampleWords = mod.id === 'madd_a'
-    ? ['بَاب','تَاج','دَار','نَار','عَام','قَالَ']
+    ? ['بَابُ','تَاجُ','دَارُ','نَارُ','عَامُ','قَالَ']
     : mod.id === 'madd_w'
-    ? ['تُوت','حُوت','نُور','سُور','دُود','عُود']
-    : ['تِين','فِيل','طِين','دِين','سَرِير','كَبِير'];
+    ? ['تُوتُ','حُوتُ','نُورُ','سُورُ','دُودُ','عُودُ']
+    : ['تِينُ','فِيلُ','طِينُ','دِينُ','رِيحُ','عِيدُ'];
 
   document.getElementById('ui-madd-words').innerHTML = sampleWords.map(w => {
     const p = formatSplitWord(w);
@@ -8095,9 +7879,9 @@ function openMaddLevel(mod) {
 
   // ── آيات المد القرآنية ────────────────────────────────
   const maddVerses = {
-    'ا': '﴿ قَالُوا يَا مُوسَىٰ إِنَّا لَن نَّدْخُلَهَا أَبَدًا مَّا دَامُوا فِيهَا ﴾',
-    'و': '﴿ يُؤْمِنُونَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ وَيَأْمُرُونَ بِالْمَعْرُوفِ ﴾',
-    'ي': '﴿ إِنَّ الَّذِينَ آمَنُوا يَهْدِيهِمْ رَبُّهُم بِإِيمَانِهِمْ ﴾',
+    'ا': '﴿ وَالشَّمْسِ وَضُحَاهَا ۝ وَالْقَمَرِ إِذَا تَلَاهَا ۝ وَالنَّهَارِ إِذَا جَلَّاهَا ۝ وَاللَّيْلِ إِذَا يَغْشَاهَا ﴾',
+    'و': '﴿ قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ ﴾',
+    'ي': '﴿ وَالتِّينِ وَالزَّيْتُونِ ۝ وَطُورِ سِينِينَ ۝ وَهَٰذَا الْبَلَدِ الْأَمِينِ ﴾',
   };
   const maddStories = {
     'ا': 'قَالَ سَامِي: هَذَا البَابُ الكَبِيرُ، وَهُنَا الدَّارُ وَالنَّارُ. قَرَأَ كَلِمَاتِ المَدِّ بِالأَلِفِ بِالصَّوْتِ الطَّوِيلِ.',
@@ -8106,8 +7890,8 @@ function openMaddLevel(mod) {
   };
   const storyIcon = document.getElementById('madd-story-icon');
   if (storyIcon) storyIcon.textContent = mod.char;
-  renderNumberedText(maddStories[mod.char], mod.char, 'ui-madd-story-text', 'madd_story');
-  renderNumberedText(maddVerses[mod.char], mod.char, 'ui-madd-quran-text', 'madd_quran');
+  renderNumberedText(maddStories[mod.char], 'madd_' + mod.char, 'ui-madd-story-text', 'madd_story');
+  renderNumberedText(maddVerses[mod.char], 'madd_' + mod.char, 'ui-madd-quran-text', 'madd_quran');
 
   // ── Title text: keep the dynamic game_title updated ──
   const mTitleText = document.getElementById('madd-title-text');
@@ -8117,7 +7901,6 @@ function openMaddLevel(mod) {
   try { initLevelPuzzleXO('madd-syllables'); } catch (e) { console.warn('levelXO(madd-syllables):', e); }
   try { initLevelPuzzleXO('madd-words'); }     catch (e) { console.warn('levelXO(madd-words):', e); }
   try { renderWheel(null, 'madd'); }      catch (e) { console.warn('wheel(madd):', e); }
-  try { initMemoryGame(null, 'madd'); }   catch (e) { console.warn('memory(madd):', e); }
   try { speedReadRestart('madd'); }       catch (e) { console.warn('speedRead(madd):', e); }
   try { trickyCupsRestart('madd'); }      catch (e) { console.warn('trickyCups(madd):', e); }
   try { renderAdvancedMotors('ui-madd-motors', 'madd'); } catch (e) { console.warn('motors(madd):', e); }
@@ -8186,13 +7969,13 @@ function openShaddaLevel(shaddaL = null, helperL = null) {
   document.getElementById('ui-shadda-syllables').innerHTML = syllHtml;
 
   // ── الكلمات ───────────────────────────────────────────
-  const allWords = [...SHADDA_DATA.words_fatha, ...SHADDA_DATA.words_damma, ...SHADDA_DATA.words_kasra];
+  const allWords = SHADDA_DATA.words;
   document.getElementById('ui-shadda-words').innerHTML = allWords.slice(0, 9).map(w => {
     const p = formatSplitWord(w);
     return `<div class="split-box" onmouseenter="playTone(500,'sine',0.1,0.02)">
       <div class="split-cell s-red">${p.w1}</div>
       <div class="split-cell s-blue">${p.w2}</div>
-      <div class="split-cell s-dark">${p.w3 || '—'}</div>
+      ${p.w3 ? `<div class="split-cell s-dark">${p.w3}</div>` : ''}
     </div>`;
   }).join('');
 
@@ -8207,9 +7990,9 @@ function openShaddaLevel(shaddaL = null, helperL = null) {
   try { initLevelPuzzleXO('shadda-syllables'); } catch (e) { console.warn('levelXO(shadda-syllables):', e); }
   try { initLevelPuzzleXO('shadda-words'); }     catch (e) { console.warn('levelXO(shadda-words):', e); }
   try { renderWheel(null, 'shadda'); }      catch (e) { console.warn('wheel(shadda):', e); }
-  try { initMemoryGame(null, 'shadda'); }   catch (e) { console.warn('memory(shadda):', e); }
   try { speedReadRestart('shadda'); }       catch (e) { console.warn('speedRead(shadda):', e); }
   try { trickyCupsRestart('shadda'); }      catch (e) { console.warn('trickyCups(shadda):', e); }
+  try { renderAdvancedMotors('ui-shadda-motors', 'shadda'); } catch (e) { console.warn('motors(shadda):', e); }
   try { renderQuestionTools('ui-shadda-questions'); } catch (e) { console.warn('questionTools(shadda):', e); }
 
   // ── Phaser ────────────────────────────────────────────
@@ -8244,8 +8027,15 @@ function openTanweenLevel(letter = null) {
 
   // ── المقاطع (أمثلة التنوين) ───────────────────────────
   let syllHtml = '';
+  // The chosen letter with each tanween («بًا بٌ بٍ»), then whole words.
   TANWEEN_DATA.syllables.forEach(s => {
-    s.words.slice(0, 4).forEach(w => {
+    const alef = s.mark === 'ً' && currentTanweenLetter !== 'أ' ? 'ا' : '';
+    syllHtml += `<div class="puzzle-wrap" onmouseenter="playTone(450,'sine',0.1,0.02)">
+      <div class="piece no-nub no-hole">${currentTanweenLetter.charAt(0)}${s.mark}${alef}</div>
+    </div>`;
+  });
+  TANWEEN_DATA.syllables.forEach(s => {
+    s.words.slice(0, 2).forEach(w => {
       syllHtml += `<div class="puzzle-wrap" onmouseenter="playTone(450,'sine',0.1,0.02)">
         <div class="piece no-nub no-hole" style="font-size:1.6rem;">${w}</div>
       </div>`;
@@ -8254,7 +8044,7 @@ function openTanweenLevel(letter = null) {
   document.getElementById('ui-tanween-syllables').innerHTML = syllHtml;
 
   // ── الكلمات ───────────────────────────────────────────
-  const allTW = TANWEEN_DATA.syllables.flatMap(s => s.words);
+  const allTW = [0, 1, 2, 3, 4, 5].flatMap(i => TANWEEN_DATA.syllables.map(s => s.words[i]));
   document.getElementById('ui-tanween-words').innerHTML = allTW.slice(0, 9).map(w => {
     const p = formatSplitWord(w);
     return `<div class="split-box" onmouseenter="playTone(500,'sine',0.1,0.02)">
@@ -8266,7 +8056,7 @@ function openTanweenLevel(letter = null) {
 
   // ── الألعاب الفرعية ───────────────────────────────────
   setAdvancedLevelWords('tanween', allTW);
-  initTanweenMissing(TANWEEN_DATA.missing, ['نْ', 'مْ', 'لْ']);
+  initTanweenMissing(TANWEEN_DATA.missing, ['ً', 'ٌ', 'ٍ']);
   initTanweenXO(TANWEEN_DATA.xoWords);
   renderNumberedText(TANWEEN_DATA.storyText, 'tanween', 'ui-tanween-story-text', 'tanween_story');
   renderNumberedText(TANWEEN_DATA.quranText, 'tanween', 'ui-tanween-quran-text', 'tanween_quran');
@@ -8275,9 +8065,9 @@ function openTanweenLevel(letter = null) {
   try { initLevelPuzzleXO('tanween-syllables'); } catch (e) { console.warn('levelXO(tanween-syllables):', e); }
   try { initLevelPuzzleXO('tanween-words'); }     catch (e) { console.warn('levelXO(tanween-words):', e); }
   try { renderWheel(null, 'tanween'); }      catch (e) { console.warn('wheel(tanween):', e); }
-  try { initMemoryGame(null, 'tanween'); }   catch (e) { console.warn('memory(tanween):', e); }
   try { speedReadRestart('tanween'); }       catch (e) { console.warn('speedRead(tanween):', e); }
   try { trickyCupsRestart('tanween'); }      catch (e) { console.warn('trickyCups(tanween):', e); }
+  try { renderAdvancedMotors('ui-tanween-motors', 'tanween'); } catch (e) { console.warn('motors(tanween):', e); }
   try { renderQuestionTools('ui-tanween-questions'); } catch (e) { console.warn('questionTools(tanween):', e); }
 
   // ── Phaser ────────────────────────────────────────────
@@ -9684,7 +9474,6 @@ function renderEngineCarRule(containerId, type) {
    ENHANCEMENTS.JS — الإصدار النهائي مع كل التحسينات
    ============================================================
    1. Victory Overlay — Lottie Fireworks (بديل showReadingFeedback)
-   2. Memory Game
    3. Spinning Wheel
    4. Puzzle as XO (سكشنات 3، 4، 6 + XO الأصلي)
    5. XO diagonals — checkPuzzleXoWin يدعم الصفوف/الأعمدة/الأقطار
@@ -9804,7 +9593,9 @@ function showVictory(word, subtitle) {
     document.body.appendChild(overlay);
   }
 
-  // word/sub elements removed — no card to populate
+  // Who won, or the score: «اللي فاز» in words under the fireworks
+  const line = overlay.querySelector('.victory-text');
+  if (line) line.textContent = subtitle || '';
   overlay.style.display = 'flex';
 
   const lottieBox = document.getElementById('victory-lottie');
@@ -9857,6 +9648,7 @@ function _buildVictoryOverlay() {
   // Fireworks only - no word card
   ov.innerHTML = `
     <div id="victory-lottie"></div>
+    <div class="victory-text" role="status"></div>
   `;
   return ov;
 }
@@ -9900,237 +9692,6 @@ function _showQuickError() {
   document.body.appendChild(ov);
   try { playErrorPro(); } catch(e) {}
   setTimeout(() => { if (ov.parentNode) ov.remove(); }, 2200);
-}
-
-
-/* ============================================================
-   2. 🧠 MEMORY GAME
-============================================================ */
-let _memCards = [], _memFirst = null, _memSecond = null;
-let _memLock = false, _memFlipped = false;
-let _memMatchedCount = 0, _memTotalPairs = 0;
-let _memPlayTimerId = null, _memPlaySecondsLeft = 0, _memPlayDuration = 120, _memTimerLevelKey = null;
-let _memTimerStarted = false, _memPendingLevelKey = null, _memPendingDuration = 120;
-
-function initMemoryGame(words, levelKey) {
-  // Resolve grid element: prefer per-level grid when levelKey provided
-  const gridId = levelKey ? `${levelKey}-memory-grid` : 'memory-grid';
-  let grid = document.getElementById(gridId);
-  if (!grid && levelKey) grid = document.getElementById('memory-grid'); // safety fallback
-  if (!grid) return;
-
-  if (!words) {
-    // Priority: explicit levelKey → ADVANCED_LEVELS_DB → active advanced level → letter DB
-    const advKey = levelKey || window.activeAdvancedLevel;
-    let source = null;
-    if (advKey && ADVANCED_LEVELS_DB[advKey]) {
-      source = ADVANCED_LEVELS_DB[advKey].words;
-    } else {
-      const data = (typeof lettersDB !== 'undefined' && activeLetterKey)
-        ? lettersDB[activeLetterKey] : null;
-      if (!data) return;
-      source = (data.splitWords && data.splitWords.length)
-        ? data.splitWords : (data.xoWords || []);
-    }
-    const unique = [...new Set(source)].slice(0, 6);
-    while (unique.length < 6 && source.length) {
-      unique.push(source[unique.length % source.length]);
-    }
-    words = unique.slice(0, 6);
-  }
-
-  _memTotalPairs   = words.length;
-  _memMatchedCount = 0;
-
-  const deck = [...words, ...words].sort(() => 0.5 - Math.random());
-  _memCards = deck;
-
-  grid.innerHTML = '';
-  deck.forEach((w, i) => {
-    const card = document.createElement('div');
-    card.className = 'mem-card';
-    card.dataset.word = w;
-    card.dataset.idx  = i;
-    card.innerHTML = `
-      <div class="mem-face mem-back">
-        <div class="mem-num">${i + 1}</div>
-        <i class="fas fa-star"></i>
-      </div>
-      <div class="mem-face mem-front" style="font-family:'Noto Naskh Arabic',serif;">${w}</div>
-    `;
-    card.addEventListener('click', () => _memFlipCard(card));
-    grid.appendChild(card);
-  });
-
-  _memFirst = _memSecond = null;
-  _memLock    = false;
-  _memFlipped = false;
-
-  // Peek button: per-level or default
-  const peekBtnId = levelKey ? `${levelKey}-memory-peek-btn` : 'memory-peek-btn';
-  const peekBtn = document.getElementById(peekBtnId) || document.getElementById('memory-peek-btn');
-  if (peekBtn) {
-    const peekSec = _memGetPeekSec(levelKey);
-    peekBtn.disabled = false;
-    peekBtn.innerHTML = `<i class="fas fa-eye"></i> Peek (${peekSec}s)`;
-  }
-  // Remember which grid is active for memoryPeek
-  window._activeMemoryGridId = gridId;
-
-  // Store timer config — starts on first card flip
-  _memStopPlayTimer();
-  _memTimerStarted  = false;
-  _memPendingLevelKey = levelKey;
-  _memPendingDuration = _memGetPlaySec(levelKey);
-}
-
-function _memFlipCard(card) {
-  if (_memLock) return;
-  if (card === _memFirst) return;
-  if (card.classList.contains('matched')) return;
-  if (card.classList.contains('flip') && !_memFlipped) return;
-
-  try { playClickPro ? playClickPro() : playTone(600, 'sine', 0.1, 0.08); } catch (e) {}
-  card.classList.add('flip');
-
-  if (!_memFlipped) {
-    if (!_memTimerStarted) {
-      _memTimerStarted = true;
-      _memStartPlayTimer(_memPendingLevelKey, _memPendingDuration);
-    }
-    _memFlipped = true;
-    _memFirst   = card;
-    return;
-  }
-  _memSecond = card;
-  _memLock   = true;
-
-  const match = _memFirst.dataset.word === _memSecond.dataset.word;
-  if (match) {
-    try { playMatchPro ? playMatchPro() : playTone(800, 'triangle', 0.1, 0.1); } catch (e) {}
-    _memFirst.classList.add('matched');
-    _memSecond.classList.add('matched');
-    const matchedWord = _memFirst.dataset.word;
-    _memFirst = _memSecond = null;
-    _memFlipped = false;
-    _memLock    = false;
-    _memMatchedCount++;
-
-    setTimeout(() => {
-      if (window.JameaReadCard) { _readGate(matchedWord); return; }   // 📖 read the pair's word
-      showVictory(
-        matchedWord,
-        `Pair matched! — زوج متطابق! (${_memMatchedCount}/${_memTotalPairs})`
-      );
-    }, 400);
-
-    if (_memMatchedCount === _memTotalPairs) {
-      _memStopPlayTimer();
-      _memHideSandTimer(_memTimerLevelKey);
-      try { addStars(10); } catch (e) {}
-    }
-  } else {
-    try { playErrorPro ? playErrorPro() : playTone(250, 'sawtooth', 0.2, 0.1); } catch (e) {}
-    setTimeout(() => {
-      if (_memFirst)  _memFirst.classList.remove('flip');
-      if (_memSecond) _memSecond.classList.remove('flip');
-      _memFirst = _memSecond = null;
-      _memFlipped = false;
-      _memLock    = false;
-    }, 900);
-  }
-}
-
-function memoryPeek(levelKey) {
-  if (_memLock) return;
-  // Find the active grid
-  const gridId = levelKey
-    ? `${levelKey}-memory-grid`
-    : (window._activeMemoryGridId || 'memory-grid');
-  const grid = document.getElementById(gridId) || document.getElementById('memory-grid');
-  if (!grid) return;
-  const peekBtnId = levelKey ? `${levelKey}-memory-peek-btn` : 'memory-peek-btn';
-  const peekBtn = document.getElementById(peekBtnId) || document.getElementById('memory-peek-btn');
-  const all = grid.querySelectorAll('.mem-card');
-  const peekSec = _memGetPeekSec(levelKey);
-  all.forEach(c => c.classList.add('flip'));
-  _memLock = true;
-  if (peekBtn) {
-    peekBtn.disabled = true;
-    peekBtn.innerHTML = `<i class="fas fa-clock"></i> Memorize... (${peekSec}s)`;
-  }
-  setTimeout(() => {
-    all.forEach(c => { if (!c.classList.contains('matched')) c.classList.remove('flip'); });
-    _memLock = false;
-    if (peekBtn) {
-      peekBtn.disabled = false;
-      peekBtn.innerHTML = '<i class="fas fa-check"></i> Done!';
-    }
-  }, peekSec * 1000);
-}
-
-function _memGetPeekSec(levelKey) {
-  const id = levelKey ? `${levelKey}-peek-time` : 'memory-peek-time';
-  const el = document.getElementById(id);
-  return el ? Math.max(1, parseInt(el.value) || 4) : 4;
-}
-
-function _memGetPlaySec(levelKey) {
-  const id = levelKey ? `${levelKey}-play-time` : 'memory-play-time';
-  const el = document.getElementById(id);
-  return el ? Math.max(10, parseInt(el.value) || 120) : 120;
-}
-
-function _memStartPlayTimer(levelKey, duration) {
-  _memStopPlayTimer();
-  _memTimerLevelKey = levelKey;
-  _memPlayDuration  = duration;
-  _memPlaySecondsLeft = duration;
-
-  const fillId      = levelKey ? `${levelKey}-sand-fill`  : 'memory-sand-fill';
-  const labelId     = levelKey ? `${levelKey}-sand-label` : 'memory-sand-label';
-  const containerId = levelKey ? `${levelKey}-sand-timer` : 'memory-sand-timer';
-  const fill      = document.getElementById(fillId);
-  const label     = document.getElementById(labelId);
-  const container = document.getElementById(containerId);
-
-  if (container) container.style.visibility = 'visible';
-  if (fill)  { fill.classList.remove('sand-danger'); fill.style.transition = 'none'; fill.style.height = '100%'; }
-  if (label) label.textContent = duration;
-
-  setTimeout(() => { if (fill) fill.style.transition = 'height 1s linear'; }, 50);
-
-  _memPlayTimerId = setInterval(() => {
-    _memPlaySecondsLeft--;
-    const pct = (_memPlaySecondsLeft / _memPlayDuration) * 100;
-    if (fill)  fill.style.height = Math.max(0, pct) + '%';
-    if (label) label.textContent = _memPlaySecondsLeft;
-    if (pct <= 20 && fill) fill.classList.add('sand-danger');
-    if (_memPlaySecondsLeft <= 0) _memTimeUp(levelKey);
-  }, 1000);
-}
-
-function _memStopPlayTimer() {
-  if (_memPlayTimerId) { clearInterval(_memPlayTimerId); _memPlayTimerId = null; }
-}
-
-function _memHideSandTimer(levelKey) {
-  const id = levelKey ? `${levelKey}-sand-timer` : 'memory-sand-timer';
-  const el = document.getElementById(id);
-  if (el) el.style.visibility = 'hidden';
-}
-
-function _memTimeUp(levelKey) {
-  _memStopPlayTimer();
-  _memLock = true;
-  const gridId = levelKey ? `${levelKey}-memory-grid` : 'memory-grid';
-  const grid = document.getElementById(gridId);
-  if (grid) { grid.style.opacity = '0.4'; grid.style.pointerEvents = 'none'; }
-  setTimeout(() => {
-    if (typeof showVictory === 'function') showVictory('⏰', 'انتهى الوقت! — Time\'s Up!');
-    if (grid) { grid.style.opacity = ''; grid.style.pointerEvents = ''; }
-    _memLock = false;
-  }, 300);
 }
 
 
@@ -10223,7 +9784,7 @@ function spinWheel() {
   if (btn) btn.disabled = true;
   if (resultEl) {
     resultEl.className   = 'wheel-result empty';
-    resultEl.textContent = 'Spinning...';
+    resultEl.textContent = 'تدور · Spinning';
   }
 
   // ── Exciting wheel sound: fast ratchet ticks that slow down (like a real wheel) ──
@@ -10302,6 +9863,11 @@ function spinWheel() {
  * _computeGrid — يحسب الصفوف/الأعمدة من الـ DOM positions
  */
 function _computeGrid(pieces) {
+  // A board of nine is always 3×3. Measuring it on screen went wrong when it was built while hidden:
+  // every tile then has the same place, and three neighbours in one long row counted as a win.
+  if (pieces.length === 9) {
+    return { rows: 3, cols: 3, rowOf: [0, 0, 0, 1, 1, 1, 2, 2, 2], colOf: [0, 1, 2, 0, 1, 2, 0, 1, 2] };
+  }
   if (!pieces.length) return { rows: 1, cols: 1, rowOf: [], colOf: [] };
   const rects = Array.from(pieces).map(p => p.getBoundingClientRect());
   const rowTops = [];
@@ -10390,7 +9956,7 @@ let _splitWordsXO  = { turn: 'x', claimed: [], active: false, grid: null };
 function initTwoLetterXO() {
   const container = document.getElementById('ui-two-letter-container');
   if (!container) return;
-  const pieces = container.querySelectorAll('.puzzle-wrap');
+  const pieces = _orderTiles(container, '.puzzle-wrap', '.piece');
   if (!pieces.length) return;
   const gridInfo = _computeGrid(pieces);
   _twoLetterXO = { turn: 'x', claimed: Array(pieces.length).fill(null), active: true, grid: gridInfo };
@@ -10409,7 +9975,7 @@ function initTwoLetterXO() {
 function initThreeLetterXO() {
   const container = document.getElementById('ui-cards-container');
   if (!container) return;
-  const pieces = container.querySelectorAll('.puzzle-wrap');
+  const pieces = _orderTiles(container, '.puzzle-wrap', '.piece');
   if (!pieces.length) return;
   const gridInfo = _computeGrid(pieces);
   _threeLetterXO = { turn: 'x', claimed: Array(pieces.length).fill(null), active: true, grid: gridInfo };
@@ -10428,7 +9994,7 @@ function initThreeLetterXO() {
 function initSplitWordsXO() {
   const container = document.getElementById('ui-split-words');
   if (!container) return;
-  const pieces = container.querySelectorAll('.split-box');
+  const pieces = _orderTiles(container, '.split-box', '.split-cell');
   if (!pieces.length) return;
   const gridInfo = _computeGrid(pieces);
   _splitWordsXO = { turn: 'x', claimed: Array(pieces.length).fill(null), active: true, grid: gridInfo };
@@ -10442,6 +10008,31 @@ function initSplitWordsXO() {
   });
   _coverPuzzleTiles(pieces, '.split-cell');
   _updatePuzzleXoTurnUI('split-words-turn', 'x');
+}
+
+// The style sheet sizes the letters of a board by its longest word.
+function _boardLength(board, texts) {
+  board.style.setProperty('--len', Math.max(2, ...texts.map(t => t.replace(/[\u064B-\u0655\u0670]/g, '').length)));
+}
+
+// Every tile XO is a real 3×3 board: a short list repeats its tiles, a long one keeps nine.
+// The easiest word carries number 1, so the tiles stand in that order: 1, 2, 3… along the rows.
+function _orderTiles(container, pieceSelector, cellSelector) {
+  const drawn = Array.from(container.querySelectorAll(pieceSelector));
+  if (drawn.length && drawn.every(t => t.parentNode === drawn[0].parentNode)) {
+    const board = drawn[0].parentNode;
+    for (let i = drawn.length; i < 9; i++) board.appendChild(drawn[i % drawn.length].cloneNode(true));
+    drawn.slice(9).forEach(t => t.remove());
+    board.classList.add('xo-nine');
+    _xoClearResult(board);
+    _boardLength(board, drawn.map(t => _tileText(t, cellSelector)));
+  }
+  const tiles = Array.from(container.querySelectorAll(pieceSelector));
+  const nums = _numbersByDifficulty(tiles.map(t => _tileText(t, cellSelector)));
+  if (tiles.every(t => t.parentNode === tiles[0].parentNode)) {
+    tiles.map((t, i) => [t, nums[i]]).sort((a, b) => a[1] - b[1]).forEach(([t]) => t.parentNode.appendChild(t));
+  }
+  return container.querySelectorAll(pieceSelector);
 }
 
 function _coverPuzzleTiles(pieces, cellSelector) {
@@ -10470,25 +10061,28 @@ function _updatePuzzleXoTurnUI(elId, turn) {
   const el = document.getElementById(elId);
   if (!el) return;
   el.className = turn === 'x' ? 'turn-x' : 'turn-o';
-  el.textContent = turn === 'x' ? '❌ X' : '⭕ O';
+  el.textContent = turn === 'x' ? '✕ X' : '◯ O';
 }
 
 function _puzzleXoClick(which, idx) {
-  let state, containerId, pieceSelector, turnUIId, cellSelector;
+  let state, containerId, pieceSelector, turnUIId, cellSelector, restart;
   if (which === 'two') {
     state = _twoLetterXO;
+    restart = initTwoLetterXO;
     containerId = 'ui-two-letter-container';
     pieceSelector = '.puzzle-wrap';
     turnUIId = 'two-letter-turn';
     cellSelector = '.piece';
   } else if (which === 'three') {
     state = _threeLetterXO;
+    restart = initThreeLetterXO;
     containerId = 'ui-cards-container';
     pieceSelector = '.puzzle-wrap';
     turnUIId = 'three-letter-turn';
     cellSelector = '.piece';
   } else if (which === 'split') {
     state = _splitWordsXO;
+    restart = initSplitWordsXO;
     containerId = 'ui-split-words';
     pieceSelector = '.split-box';
     turnUIId = 'split-words-turn';
@@ -10525,6 +10119,7 @@ function _puzzleXoClick(which, idx) {
         winningWords.join(' · '),
         `${state.turn.toUpperCase()} WINS! — فاز ${state.turn.toUpperCase()}!`
       );
+      _xoResult(piece.parentElement, state.turn, restart);
       try { addStars(5); } catch (e) {}
     }, 400);
     return;
@@ -10532,9 +10127,7 @@ function _puzzleXoClick(which, idx) {
 
   if (state.claimed.every(c => c !== null)) {
     state.active = false;
-    setTimeout(() => {
-      try { showToast('Draw! — تعادل!', 2000); } catch (e) {}
-    }, 300);
+    _xoResult(piece.parentElement, null, restart);
     return;
   }
 
@@ -10553,7 +10146,7 @@ const LETTER_PHASE_STATE = {
 };
 const LETTER_PHASE_SECTIONS = {
   1: ['2-motors', '2', '3', '4', '5', '6'],
-  2: ['6.5', '6.75', '6.89', '6.91'],
+  2: ['6.5', '6.89', '6.91'],
   3: ['7', '8', '9', '10', 'football-review', 'colors', 'final'],
 };
 const LETTER_PHASE_LOTTIES = {
@@ -10812,8 +10405,14 @@ function _applyLetterPhaseDemo() {
     return;
   }
 
-  if (LETTER_PHASES_ENABLED) _ensureLetterLevelGates();
-  else document.querySelectorAll('.letter-level-gate').forEach(gate => gate.remove());
+  // Phases off: nothing on the letter page is held back.
+  if (!LETTER_PHASES_ENABLED) {
+    _restoreLetterPhaseDemo();
+    if (typeof initSectionDots === 'function') initSectionDots();
+    if (typeof window._installFsButtons === 'function') setTimeout(() => window._installFsButtons(), 0);
+    return;
+  }
+  _ensureLetterLevelGates();
 
   const maxPhase = Math.max(1, Math.min(3, LETTER_PHASE_STATE.phase || 1));
   _getLetterPhaseSections().forEach(section => {
@@ -10918,7 +10517,7 @@ function initLevelPuzzleXO(key) {
   if (!cfg) return;
   const container = document.getElementById(cfg.containerId);
   if (!container) return;
-  const pieces = container.querySelectorAll(cfg.pieceSelector);
+  const pieces = _orderTiles(container, cfg.pieceSelector, cfg.cellSelector);
   if (!pieces.length) return;
   _levelPuzzleXOState[key] = {
     turn: 'x',
@@ -10976,6 +10575,7 @@ function _levelPuzzleXoClick(key, idx) {
       .map(x => x.textContent).join('').replace(/ـ/g, ''));
     setTimeout(() => {
       showVictory(winningWords.join(' · '), `${state.turn.toUpperCase()} WINS! — فاز ${state.turn.toUpperCase()}!`);
+      _xoResult(piece.parentElement, state.turn, () => initLevelPuzzleXO(key));
       try { addStars(5); } catch (e) {}
     }, 400);
     return;
@@ -10983,9 +10583,7 @@ function _levelPuzzleXoClick(key, idx) {
 
   if (state.claimed.every(c => c !== null)) {
     state.active = false;
-    setTimeout(() => {
-      try { showToast('Draw! — تعادل!', 2000); } catch (e) {}
-    }, 300);
+    _xoResult(piece.parentElement, null, () => initLevelPuzzleXO(key));
     return;
   }
 
@@ -11006,7 +10604,6 @@ function _levelPuzzleXoClick(key, idx) {
       setTimeout(() => {
         document.querySelectorAll('.pz-checks').forEach(el => el.remove());
         try { _enhanceMotorsSection(key); } catch(e) { console.warn('motors:', e); }
-        try { initMemoryGame(); }           catch (e) { console.warn('memory:', e); }
         try { renderWheel(); }               catch (e) { console.warn('wheel:', e); }
         try { initTwoLetterXO(); }           catch (e) { console.warn('twoXO:', e); }
         try { initThreeLetterXO(); }         catch (e) { console.warn('threeXO:', e); }
@@ -11197,8 +10794,9 @@ function _enhanceMotorsSection(key) {
     if (typeof dictionary !== 'undefined') dictionary[key] = { en: pair[0], ar: pair[1] };
     return `<span data-i18n="${key}">${_i18nText(key, pair[0])}</span>`;
   };
+  const MARKS = { fatha: '\u064e', kasra: '\u0650', damma: '\u064f' };   // the teacher's recording of the letter with it
   const html = MOTORS.filter(m => m.show).map((m, i) => `
-    <div class="motor-item" dir="auto" style="margin-bottom:15px;${i ? 'border-top:1px solid var(--border);padding-top:15px;' : ''}">
+    <div class="motor-item" dir="auto" data-voice="${key.charAt(0) + MARKS[m.id] + (key.length > 1 ? 'ـ' : '')}" style="margin-bottom:15px;${i ? 'border-top:1px solid var(--border);padding-top:15px;' : ''}">
       <div class="motor-label" style="color:${m.css};font-size:1.2rem;">
         <span class="motor-lottie" data-motor-color="${m.color}" style="--motor-color:${m.color};"></span>
         ${tr('motor_' + m.id + '_name', m.name)}
@@ -12069,7 +11667,10 @@ function _patchAlefFinalPage(key) {
   }
 
   function _buildBreakModal() {
-    if (document.getElementById('break-modal')) return;
+    // built on every opening, in the language of the page
+    const old = document.getElementById('break-modal');
+    if (old) old.remove();
+    const T = (ar, en) => (typeof currentLang !== 'undefined' && currentLang === 'en' ? en : ar);
     const saved = _loadPomoSettings() || {};
     const sMin = saved.sessionMin || 15;
     const bMin = saved.breakMin   || 1;
@@ -12077,32 +11678,32 @@ function _patchAlefFinalPage(key) {
     m.id = 'break-modal';
     m.innerHTML = `
       <div class="break-modal-inner" onclick="event.stopPropagation()">
-        <button class="break-close-btn" onclick="window._closeBreakMenu()" aria-label="Close">
+        <button class="break-close-btn" onclick="window._closeBreakMenu()" aria-label="${T('إغلاق', 'Close')}">
           <i class="fas fa-times"></i>
         </button>
-        <div class="break-modal-title">⏸️ Take a Break — وقت استراحة</div>
-        <div class="break-modal-sub">How many minutes? — كم دقيقة؟</div>
+        <div class="break-modal-title">⏸️ ${T('وقت استراحة', 'Take a break')}</div>
+        <div class="break-modal-sub">${T('كم دقيقة؟', 'How many minutes?')}</div>
         <div class="break-preset-grid">
-          <button class="break-preset" data-min="1">1<span>min</span></button>
-          <button class="break-preset" data-min="2">2<span>min</span></button>
-          <button class="break-preset" data-min="5">5<span>min</span></button>
-          <button class="break-preset" data-min="10">10<span>min</span></button>
-          <button class="break-preset" data-min="15">15<span>min</span></button>
-          <button class="break-preset" data-min="20">20<span>min</span></button>
+          <button class="break-preset" data-min="1">1<span>${T('دقيقة', 'min')}</span></button>
+          <button class="break-preset" data-min="2">2<span>${T('دقيقة', 'min')}</span></button>
+          <button class="break-preset" data-min="5">5<span>${T('دقيقة', 'min')}</span></button>
+          <button class="break-preset" data-min="10">10<span>${T('دقيقة', 'min')}</span></button>
+          <button class="break-preset" data-min="15">15<span>${T('دقيقة', 'min')}</span></button>
+          <button class="break-preset" data-min="20">20<span>${T('دقيقة', 'min')}</span></button>
         </div>
         <div class="break-custom">
-          <label>Custom / مخصص:</label>
+          <label>${T('وقت آخر:', 'Custom:')}</label>
           <input type="number" id="break-custom-input" min="1" max="120" value="3" />
-          <span>min</span>
-          <button class="break-custom-go" onclick="window._startBreakCustom()">Go!</button>
+          <span>${T('دقيقة', 'min')}</span>
+          <button class="break-custom-go" onclick="window._startBreakCustom()">${T('ابدأ', 'Go')}</button>
         </div>
         <div class="break-custom break-custom-pomo">
-          <label>🍅 Pomodoro:</label>
-          <input type="number" id="pomo-session-min" min="1" max="120" value="${sMin}" title="Study session minutes" />
+          <label>🍅 ${T('مذاكرة + راحة:', 'Study + break:')}</label>
+          <input type="number" id="pomo-session-min" min="1" max="120" value="${sMin}" title="${T('دقائق المذاكرة', 'Study session minutes')}" />
           <span>+</span>
-          <input type="number" id="pomo-break-min" min="1" max="30" value="${bMin}" title="Break minutes" />
-          <span>min</span>
-          <button class="break-custom-go" onclick="window._startPomodoro()">Go!</button>
+          <input type="number" id="pomo-break-min" min="1" max="30" value="${bMin}" title="${T('دقائق الراحة', 'Break minutes')}" />
+          <span>${T('دقيقة', 'min')}</span>
+          <button class="break-custom-go" onclick="window._startPomodoro()">${T('ابدأ', 'Go')}</button>
         </div>
       </div>
     `;
@@ -13073,6 +12674,7 @@ function _srNextWord() {
   clearInterval(_srState.timerInterval);
 
   const idx = _srState.currentIdx;
+  if (idx > 0 && !_onScreen(_srResolve('sr-playing'))) { speedReadRestart(); return; }   // the child left the game
   if (idx >= _srState.words.length) {
     _srShowResults();
     return;
@@ -13160,7 +12762,7 @@ function speedReadAnswer(didRead, isTimeout) {
 
   _srState.currentIdx++;
   // Short delay before next word
-  setTimeout(_srNextWord, 500);
+  _srState.autoAdvanceTimeout = setTimeout(_srNextWord, 500);   // a restart cancels it
 }
 
 function _srShowResults() {
@@ -13450,8 +13052,10 @@ function trickyCupsStart(numCups, numShuffles, shuffleSpeed, levelKey) {
   _tcStartRound();
 }
 
+const TC_ROUNDS = 5;
 function _tcStartRound() {
   _tcState.round++;
+  _tcState.run = (_tcState.run || 0) + 1;      // the timers of an older round see that it is over
   _tcState.busy = false;
   _tcUpdateHUD();
 
@@ -13498,9 +13102,9 @@ function _tcStartRound() {
     fill.style.width = '0%';
   }
   clearTimeout(_tcState.revealTimer);
-  const round = _tcState.round;
+  const run = _tcState.run;
   _tcState.revealTimer = setTimeout(() => {
-    if (_tcState.round === round) trickyCupsCover();
+    if (_tcState.run === run) trickyCupsCover();
   }, revealMs);
 }
 
@@ -13514,7 +13118,8 @@ function trickyCupsCover() {
   _tcCoverCups();
   _tcUpdateStatus('🔀 الأكواب بتتحرك… عينك على الكلمة! · Keep your eyes on it');
   _tcState.phase = 'shuffle';
-  setTimeout(() => _tcDoShuffle(), 500);
+  const run = _tcState.run;
+  setTimeout(() => { if (_tcState.run === run) _tcDoShuffle(); }, 500);
 }
 
 function _tcRender() {
@@ -13549,7 +13154,8 @@ function _tcPositionCup(el, slot) {
   if (!stage) return;
   const stageWidth = stage.offsetWidth;
   const n = _tcState.numCups;
-  const cupWidth = 100;  // fixed cup width
+  const cupWidth = Math.min(100, Math.floor((stageWidth - 4) / n) - 3);   // five cups fit a phone
+  stage.style.setProperty('--cup', cupWidth + 'px');
   const gap = (stageWidth - cupWidth * n) / (n + 1);
   const x = gap + slot * (cupWidth + gap);
   el.style.left = x + 'px';
@@ -13567,7 +13173,9 @@ function _tcCoverCups() {
 
 function _tcDoShuffle() {
   let shufflesLeft = _tcState.numShuffles;
+  const run = _tcState.run;
   const doNext = () => {
+    if (_tcState.run !== run) return;
     if (shufflesLeft <= 0) {
       _tcState.phase = 'waiting';
       _tcUpdateStatus('🎯 فين الكلمة؟ اضغط على الكوب · Tap the cup with the word');
@@ -13665,15 +13273,26 @@ function _tcShowContinueButton(word) {
     // 📖 the word under the cup fills the screen; after the check the next round starts,
     // so no separate «continue» button is needed here.
     inst.innerHTML = `<div class="tc-reveal-word" style="font-family:'Noto Naskh Arabic',serif;">${word}</div>`;
-    setTimeout(() => _readGate(word).then(ok => {
+    const run = _tcState.run;
+    const next = () => { if (_tcState.run === run) trickyCupsNextRound(); };
+    setTimeout(() => {
+      if (_tcState.run !== run) return;
+      if (!_onScreen(inst)) {      // the child left: the round waits behind a button
+        inst.innerHTML += '<button class="tc-continue-btn">كمّل · Continue</button>';
+        inst.querySelector('button').onclick = next;
+        return;
+      }
+      _readGate(word).then(ok => {
+      if (_tcState.run !== run) return;
       // A missed cup is about attention; a word the teacher marks ↺ is about reading.
       if (ok === false) {
         _jmNoteMissed(_tcState.missed, word);
         const playing = _tcResolve('tc-playing');
         if (playing) _jmRenderReview(playing, _tcState.missed);
       }
-      if (_tcState.phase === 'post-correct' || _tcState.phase === 'post-wrong') trickyCupsNextRound();
-    }), 900);
+      next();
+      });
+    }, 900);
     return;
   }
   inst.innerHTML = `
@@ -13688,7 +13307,24 @@ function trickyCupsNextRound() {
   const inst = _tcResolve('tc-instruction');
   if (inst) inst.innerHTML = '';
   _tcState.busy = false;
+  if (_tcState.round >= TC_ROUNDS) { _tcShowEnd(); return; }
   _tcStartRound();
+}
+
+function _tcShowEnd() {
+  _tcState.phase = 'idle';
+  _tcState.run++;
+  const stage = _tcResolve('tc-stage');
+  const n = _tcState.score;
+  _tcUpdateStatus('');
+  if (stage) {
+    stage.innerHTML = `<div class="xo-result tc-end"><b>${n >= 3 ? '🏆 برافو!' : '💪 شاطر، كمّل!'} لقيت ${n} من ${TC_ROUNDS}</b><small dir="ltr">You found ${n} of ${TC_ROUNDS}</small>
+      <span><button type="button" class="xg-go">العب تاني · Again</button> <button type="button" class="xg-soft">غيّر المستوى · Levels</button></span></div>`;
+    const t = TC_TIERS[_tcState.tier] || { cups: _tcState.numCups, shuffles: _tcState.numShuffles, speed: _tcState.shuffleSpeed };
+    stage.querySelector('.xg-go').onclick = () => trickyCupsStart(t.cups, t.shuffles, t.speed, _tcState.levelKey || undefined);
+    stage.querySelector('.xg-soft').onclick = () => trickyCupsRestart();
+  }
+  try { addStars(3); if (n >= 3) { playVictorySound(); fireConfetti(); } } catch (e) {}
 }
 
 function _tcUpdateHUD() {
@@ -13697,7 +13333,7 @@ function _tcUpdateHUD() {
   const r = _tcResolve('tc-round');
   if (s) s.textContent = _tcState.score;
   if (st) st.textContent = _tcState.streak;
-  if (r) r.textContent = _tcState.round;
+  if (r) r.textContent = _tcState.round + ' / ' + TC_ROUNDS;
 }
 
 function _tcUpdateStatus(msg) {
@@ -13728,6 +13364,7 @@ function _tcLoadBest() {
 function trickyCupsRestart(levelKey) {
   if (levelKey) _tcState.levelKey = levelKey;
   clearTimeout(_tcState.revealTimer);
+  _tcState.run = (_tcState.run || 0) + 1;
   _tcState.phase = 'idle';
   const playing = _tcResolve('tc-playing');
   const start   = _tcResolve('tc-start');
@@ -13783,7 +13420,6 @@ function trickyCupsRestart(levelKey) {
     '5',
     '6',
     '6.5',
-    '6.75',
     '6.89',
     '6.91',
     '7',
@@ -14125,7 +13761,7 @@ function trickyCupsRestart(levelKey) {
     'dna',
     '2-motors', // سكشن تعريف الموتورات الجديد
     '2',        // سكشن لعبة السيارة
-    '3', '4', '5', '6', '6.5', '6.75', '6.89', '6.91', '7', '8', '9', '10',
+    '3', '4', '5', '6', '6.5', '6.89', '6.91', '7', '8', '9', '10',
     'football-review', 'colors', 'detective-twin-1', 'detective-twin-2', 'final'
   ];
   // advanced-level screens (Sukoon/Madd/Shadda/Tanween)
@@ -14134,22 +13770,22 @@ function trickyCupsRestart(levelKey) {
   const GAME_SECTIONS_ADVANCED = {
     sukoon: [
       'sukoon-2', 'sukoon-3', 'sukoon-4-cards', 'sukoon-5', 'sukoon-4',
-      'sukoon-wheel', 'sukoon-memory', 'sukoon-speed', 'sukoon-cups',
+      'sukoon-wheel', 'sukoon-speed', 'sukoon-cups',
       'sukoon-missing', 'sukoon-story', 'sukoon-xo', 'sukoon-quran', 'sukoon-detective',
     ],
     madd: [
       'madd-2-motors', 'madd-2', 'madd-3', 'madd-4',
-      'madd-wheel', 'madd-memory', 'madd-speed', 'madd-cups',
+      'madd-wheel', 'madd-speed', 'madd-cups',
       'madd-missing', 'madd-story', 'madd-xo', 'madd-quran',
     ],
     shadda: [
       'shadda-2-motors', 'shadda-2', 'shadda-3', 'shadda-4',
-      'shadda-wheel', 'shadda-memory', 'shadda-speed', 'shadda-cups',
+      'shadda-wheel', 'shadda-speed', 'shadda-cups',
       'shadda-missing', 'shadda-story', 'shadda-xo', 'shadda-quran',
     ],
     tanween: [
       'tanween-2-motors', 'tanween-2', 'tanween-3', 'tanween-4',
-      'tanween-wheel', 'tanween-memory', 'tanween-speed', 'tanween-cups',
+      'tanween-wheel', 'tanween-speed', 'tanween-cups',
       'tanween-missing', 'tanween-story', 'tanween-xo', 'tanween-quran',
     ],
   };
@@ -14418,10 +14054,6 @@ function _exitFullscreen(section, keepFs) {
       ar: { title: 'كيف تلعب عجلة الكلمات؟', steps: ['اضغط لتدوير العجلة.', 'عندما تتوقف، اقرأ الكلمة مع الطالب.', 'اطلب منه تحديد الصوت المطلوب داخل الكلمة.', 'كرر الدوران لكلمات جديدة.'] },
       en: { title: 'How to play the word wheel', steps: ['Tap to spin the wheel.', 'When it stops, read the selected word together.', 'Ask the student to identify the target sound.', 'Spin again for more practice.'] }
     },
-    memory: {
-      ar: { title: 'كيف تلعب الذاكرة؟', steps: ['اقلب بطاقتين في كل مرة.', 'اقرأ كل بطاقة بصوت واضح.', 'لو تطابقت البطاقتان اتركهما مكشوفتين.', 'لو لم تتطابقا أعد المحاولة وتذكر مكانهما.'] },
-      en: { title: 'How to play memory', steps: ['Flip two cards at a time.', 'Read each card aloud.', 'If they match, keep them face up.', 'If they do not match, try again and remember their positions.'] }
-    },
     cups: {
       ar: { title: 'كيف تلعب لعبة الأكواب؟', steps: ['اقرأ الكلمة المستهدفة قبل الخلط.', 'راقبوا الكوب الذي يخفي الكلمة أثناء الحركة.', 'بعد توقف الأكواب، اطلب من الطالب اختيار الكوب الصحيح.', 'اقرأوا الكلمة مرة أخرى بعد الكشف.'] },
       en: { title: 'How to play tricky cups', steps: ['Read the target word before the shuffle.', 'Watch the cup hiding the word as it moves.', 'When the cups stop, ask the student to pick the correct cup.', 'Read the word again after the reveal.'] }
@@ -14438,7 +14070,6 @@ function _exitFullscreen(section, keepFs) {
     if (section.classList.contains('letter-hero') || sec.includes('dna')) return 'dna';
     if (sec === '2' || /-2$/.test(sec) || section.querySelector('[id$="game-container"]')) return 'car';
     if (sec.includes('wheel') || section.querySelector('.wheel-stage, #wheel-svg')) return 'wheel';
-    if (sec.includes('memory') || section.querySelector('.memory-grid')) return 'memory';
     if (sec.includes('cups') || section.querySelector('.tc-wrap')) return 'cups';
     if (sec.includes('xo') || section.querySelector('.xo-board, .two-letter-grid, .cards-grid, .split-grid')) return 'xo';
     return 'default';
@@ -14757,7 +14388,7 @@ function renderDetectiveSection(key) {
     if (shapesContainer) shapesContainer.innerHTML = '';
 
     if (!detArray.length) {
-        dynContainer.innerHTML = '';
+        sec.style.display = 'none';
         return;
     }
 
@@ -14766,22 +14397,22 @@ function renderDetectiveSection(key) {
 
     detArray.forEach((det, index) => {
         const subTitle = det.type === 'visual'
-            ? 'Differences in dots and drawing — الفرق في النقاط والرسوم'
-            : 'Differences in pronunciation — الفرق في طريقة النطق والمخرج';
+            ? 'الفرق في النقاط والرسم · Differences in dots and drawing'
+            : 'الفرق في النطق والمخرج · Differences in pronunciation';
 
         const twinTypeTitle = det.type === 'visual'
-            ? 'Visual Twins — شكل التوائم'
-            : 'Sound Twins — التوائم الصوتية';
+            ? 'توائم في الشكل · Visual twins'
+            : 'توائم في الصوت · Sound twins';
 
         const twinSec = `detective-twin-${index + 1}`;
         let html = `
             <div class="step-section det-twin-block" data-section="${twinSec}" id="${twinSec}">
                 <div class="section-heading" style="color:var(--green);">
-                    <span class="section-badge">🔍</span> The Letter Detective — محقق الحروف (${index + 1})
+                    <span class="section-badge">🔍</span> محقق الحروف${detArray.length > 1 ? ' ' + (index + 1) : ''} · The Letter Detective
                 </div>
                 <div class="detective-wrap">
-                <div class="det-header-sub" style="color:var(--green); font-weight:900; direction:ltr;">${twinTypeTitle}</div>
-                <div class="det-header-sub" style="font-size:0.95rem; direction:ltr;">${subTitle}</div>
+                <div class="det-header-sub" style="color:var(--green); font-weight:900;">${twinTypeTitle}</div>
+                <div class="det-header-sub" style="font-size:0.95rem;">${subTitle}</div>
         `;
 
         if (det.type === 'visual') {
@@ -15385,8 +15016,7 @@ window._tabMe = function() {
   }
   window._tabGoHome = function() {
     _setActiveTab('tab-home');
-    if (typeof goHome === 'function') goHome();
-    else if (typeof openArabicJourney === 'function') openArabicJourney();
+    goMainPage();
   };
   window._tabProgress = function() { _setActiveTab('tab-progress'); };
   window._tabTools    = function() { _openMobileDrawer(); };

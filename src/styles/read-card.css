@@ -176,16 +176,19 @@ html.jr-open body { overflow: hidden; }
 
 .jr-puzzle-row {
   --pz-count: 2;
-  --pz-size: clamp(104px, min(25vh, calc(76vw / var(--pz-count))), 192px);
+  /* a long word shrinks to fit the screen, and past that goes on to a second line */
+  --pz-gap: min(clamp(12px, 3.4vw, 52px), calc(34vw / var(--pz-count)));
+  --pz-size: clamp(50px, min(25vh, calc((min(100vw, 1080px) - 64px) / var(--pz-count) - var(--pz-gap))), 192px);
   --pz-nub: calc(var(--pz-size) * 0.22);
   display: inline-flex;
   flex-direction: row; /* inside dir="rtl", item 1 is RIGHT, item 2 is LEFT */
   align-items: center;
   justify-content: center;
-  --pz-gap: clamp(26px, 4.4vw, 52px);
-  --pz-motor: clamp(26px, calc(var(--pz-size) * 0.2), 36px);
-  gap: var(--pz-gap);
-  padding: calc(var(--pz-motor) + 8px) 20px;
+  --pz-motor: clamp(22px, calc(var(--pz-size) * 0.2), 36px);
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: calc(var(--pz-motor) * 2 + 16px) var(--pz-gap);
+  padding: calc(var(--pz-motor) + 8px) 0;
   transition: gap 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -230,14 +233,15 @@ html.jr-open body { overflow: hidden; }
 /* Step index dot at top-right of each piece (١، ٢، ٣) */
 .jr-pz-step {
   position: absolute;
-  top: 8px;
-  right: 10px;
-  width: 24px;
-  height: 24px;
+  --step: clamp(15px, calc(var(--pz-size) * 0.17), 24px);
+  top: calc(var(--pz-size) * 0.05);
+  right: calc(var(--pz-size) * 0.06);
+  width: var(--step);
+  height: var(--step);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  font: 800 0.82rem/24px 'Tajawal', sans-serif;
+  font: 800 calc(var(--step) * 0.56)/var(--step) 'Tajawal', sans-serif;
   text-align: center;
   pointer-events: none;
   transition: opacity 0.28s ease;
@@ -300,6 +304,10 @@ html.jr-open body { overflow: hidden; }
   transition: opacity 0.28s ease, transform 0.35s ease;
   pointer-events: none;
 }
+
+/* English reads left to right: the tab points right and the socket opens on the left */
+.is-en .jr-pz-piece:not(:last-child)::after { left: auto; right: calc(var(--pz-nub) * -0.62); }
+.is-en .jr-pz-piece:not(:first-child)::before { right: auto; left: calc(var(--pz-nub) * -0.38); }
 
 /* ✨ SNAP-LOCK ASSEMBLED STATE ("مسكوا في بعض!") ✨ */
 .jr-puzzle-area.is-assembled .jr-puzzle-row {

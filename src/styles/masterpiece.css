@@ -2102,14 +2102,6 @@ body.nav-open {
   border-left: 1px dashed var(--card-ring) !important;
 }
 
-/* Section 09: Memory Toolbar */
-.mem-toolbar-cluster {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
 /* Section 10 & 11: Speed Reading & Tricky Cups Tier Cards */
 .sr-start-icon,
 .tc-start-icon {
@@ -2200,7 +2192,7 @@ body.nav-open {
 }
 .mushaf-box::before {
   font-family: var(--font-arabic-art) !important;
-  font-size: 2.3rem !important;
+  font-size: min(2.3rem, 6.2vw) !important;   /* one wide glyph: it must fit a phone whole */
   color: var(--gold) !important;
 }
 .w-chip {

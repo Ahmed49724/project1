@@ -4,7 +4,7 @@
    Groups follow the Jolly Phonics order the teachers use in class:
    s a t i p n → c k e h r m d → … Each group page uses only the
    sounds learned so far, so every word is decodable.
-   The same Jamea games (wheel, memory, speed reading, tricky cups,
+   The same Jamea games (wheel, speed reading, tricky cups,
    XO, word hunt, read card) run on the group's words through the
    level key 'english'. The extra games come from Arabic–English
    contrastive analysis, and each appears when its sounds arrive:
@@ -26,8 +26,8 @@
     a: ['ant', '🐜', 'قريب من الفتحة، بس افتح بقك أوسع: cat «كات».'],
     t: ['tent', '⛺', 'زي «ت» مع نفَس خفيف طالع.'],
     i: ['insect', '🐞', 'كسرة قصيرة، مش «إي» الطويلة: ship مش sheep.'],
-    p: ['pig', '🐷', 'مش موجود في العربي! اقفل شفايفك وطلّع نفَس قوي: pin مش bin.'],
-    n: ['nest', '🪺', 'زي «ن».'],
+    p: ['penguin', '🐧', 'مش موجود في العربي! اقفل شفايفك وطلّع نفَس قوي: pin مش bin.'],
+    n: ['net', '🥅', 'زي «ن».'],
     c: ['cat', '🐱', 'زي «ك».'],
     k: ['kite', '🪁', 'زي «ك» برضه: c و k نفس الصوت.'],
     e: ['egg', '🥚', 'مش موجود عندنا بالظبط: بين الفتحة والكسرة، زي «إ» في «إيه».'],
@@ -42,7 +42,7 @@
     f: ['fish', '🐟', 'زي «ف».'],
     b: ['ball', '⚽', 'زي «ب». قارنه بـ p: في p بيطلع نفَس.'],
     ai: ['rain', '🌧️', 'حرفين وصوت واحد: زي «اي» في «ايه».'],
-    j: ['jam', '🍯', 'زي الجيم العربي «جـ».'],
+    j: ['jam', '🍓', 'زي الجيم العربي «جـ».'],
     oa: ['boat', '⛵', 'حرفين وصوت واحد: «أو» طويلة.'],
     ie: ['pie', '🥧', 'حرفين وصوت واحد: «آي».'],
     ee: ['bee', '🐝', 'حرفين وصوت واحد: «ي» طويلة: sheep مش ship.'],
@@ -59,7 +59,7 @@
     th: ['thumb', '👍', '«ث» في thumb، و«ذ» في this. اللسان بين السنان.'],
     qu: ['queen', '👸', 'حرفين: «كو».'],
     ou: ['cloud', '☁️', 'حرفين وصوت واحد: «آو».'],
-    oi: ['coin', '🪙', 'حرفين وصوت واحد: «أوي».'],
+    oi: ['oil', '🛢️', 'حرفين وصوت واحد: «أوي».'],
     ue: ['blue', '🔵', 'حرفين وصوت واحد: «و» طويلة.'],
     er: ['letter', '✉️', 'صوت قصير خفيف زي آخر letter.'],
     ar: ['car', '🚗', 'حرفين وصوت واحد: «آر» طويلة.'],
@@ -75,28 +75,30 @@
       words: [['cat', '🐱'], ['hen', '🐔'], ['red', '🔴'], ['map', '🗺️'], ['pen', '🖊️'], ['ten', '🔟'], ['net', '🥅'], ['hat', '🎩'], ['kid', '🧒'], ['ram', '🐏']],
       story: 'Ten red hens sit in a pen. Kim has a cat. It naps in a red hat. Dad pats it.' },
     { sounds: ['g', 'o', 'u', 'l', 'f', 'b'],
-      words: [['dog', '🐶'], ['bug', '🐛'], ['bat', '🦇'], ['sun', '☀️'], ['cup', '☕'], ['fan', '🪭'], ['log', '🪵'], ['bus', '🚌'], ['pot', '🍲'], ['leg', '🦵']],
+      words: [['dog', '🐶'], ['bug', '🐛'], ['bat', '🦇'], ['sun', '☀️'], ['cup', '☕'], ['frog', '🐸'], ['bag', '👜'], ['bus', '🚌'], ['pot', '🍲'], ['leg', '🦵']],
       story: 'Gus is a big dog. A fat bug sat on a log. Gus ran, but it hid in a cup.' },
     { sounds: ['ai', 'j', 'oa', 'ie', 'ee', 'or'],
-      words: [['rain', '🌧️'], ['snail', '🐌'], ['jam', '🍯'], ['jet', '✈️'], ['boat', '⛵'], ['goat', '🐐'], ['pie', '🥧'], ['bee', '🐝'], ['tree', '🌳'], ['corn', '🌽']],
+      words: [['rain', '🌧️'], ['snail', '🐌'], ['jam', '🍓'], ['jet', '✈️'], ['boat', '⛵'], ['goat', '🐐'], ['pie', '🥧'], ['bee', '🐝'], ['tree', '🌳'], ['corn', '🌽']],
       story: 'A goat in a red coat sat on a boat. Rain fell, and it got damp. A bee had a jam pie and corn.' },
     { sounds: ['z', 'w', 'ng', 'v', 'oo'],
-      words: [['zip', '🤐'], ['web', '🕸️'], ['king', '👑'], ['ring', '💍'], ['van', '🚐'], ['moon', '🌙'], ['book', '📖'], ['foot', '🦶'], ['wing', '🪽'], ['zoo', '🦒']],
+      words: [['zip', '🤐'], ['web', '🕸️'], ['king', '👑'], ['ring', '💍'], ['van', '🚐'], ['moon', '🌙'], ['book', '📖'], ['foot', '🦶'], ['song', '🎵'], ['zoo', '🦒']],
       story: 'A king sang in his van. Zoom! His van went up and up, past a pink moon. Look, a wing!' },
     { sounds: ['y', 'x', 'ch', 'sh', 'th'],
       words: [['fox', '🦊'], ['box', '📦'], ['six', '6️⃣'], ['ship', '🚢'], ['fish', '🐟'], ['shop', '🏪'], ['chick', '🐥'], ['chop', '🪓'], ['bath', '🛁'], ['yes', '✅']],
       story: 'A fox in a box sat on a ship. Six fish went past. Chop, chop! Then the fox had a bath. Yes!' },
     { sounds: ['qu', 'ou', 'oi', 'ue', 'er', 'ar'],
-      words: [['queen', '👸'], ['cloud', '☁️'], ['mouth', '👄'], ['coin', '🪙'], ['oil', '🛢️'], ['car', '🚗'], ['star', '⭐'], ['farm', '🚜'], ['shark', '🦈'], ['letter', '✉️']],
+      words: [['queen', '👸'], ['cloud', '☁️'], ['mouth', '👄'], ['point', '👉'], ['oil', '🛢️'], ['car', '🚗'], ['star', '⭐'], ['farm', '🚜'], ['shark', '🦈'], ['letter', '✉️']],
       story: 'The queen got in her car and went far out to a farm. Look! A coin in the soil, and a blue star in the dark.' },
   ];
   const VOWEL_SOUNDS = ['a', 'e', 'i', 'o', 'u', 'ai', 'oa', 'ie', 'ee', 'or', 'oo', 'ou', 'oi', 'ue', 'er', 'ar'];
   // Minimal pairs: each shows once both words are decodable.
-  const PAIRS = [['pin', 'pan'], ['tap', 'tip'], ['sit', 'sat'], ['tin', 'tan'], ['nap', 'nip'], ['pen', 'pin'], ['pet', 'pit'], ['ten', 'tin'], ['hen', 'hat'],
-    ['pin', 'bin'], ['pig', 'big'], ['pat', 'bat'], ['cap', 'cab'], ['pet', 'bet'], ['cup', 'cop'], ['hat', 'hut'], ['bed', 'bad'], ['pan', 'pun'],
+  const PAIRS = [['pin', 'pan'], ['tap', 'tip'], ['sit', 'sat'], ['tin', 'tan'], ['nap', 'nip'], ['pen', 'pin'], ['pet', 'pit'], ['ten', 'tin'], ['men', 'man'],
+    ['pin', 'bin'], ['pad', 'bad'], ['pat', 'bat'], ['cap', 'cab'], ['pet', 'bet'], ['cut', 'cot'], ['hat', 'hut'], ['bed', 'bad'], ['pan', 'pun'],
     ['fan', 'van'], ['fast', 'vast'], ['ship', 'sheep'], ['fit', 'feet'], ['chip', 'ship'], ['sock', 'shock']];
   // [word, picture, tiles with the extra vowel an Arabic speaker adds, index of that vowel]
-  const CLUSTERS = [['spin', '🌀', ['i', 's', 'p', 'i', 'n'], 0], ['snap', '🫰', ['i', 's', 'n', 'a', 'p'], 0], ['step', '🪜', ['i', 's', 't', 'e', 'p'], 0],
+  const CLUSTERS = [['snap', '🫰', ['i', 's', 'n', 'a', 'p'], 0], ['snip', '✂️', ['i', 's', 'n', 'i', 'p'], 0], ['spit', '💦', ['i', 's', 'p', 'i', 't'], 0],
+    ['skip', '🤸', ['i', 's', 'k', 'i', 'p'], 0], ['trip', '🧳', ['t', 'i', 'r', 'i', 'p'], 1], ['drip', '💧', ['d', 'i', 'r', 'i', 'p'], 1], ['crisp', '🍟', ['c', 'i', 'r', 'i', 's', 'p'], 1], ['trap', '🪤', ['t', 'i', 'r', 'a', 'p'], 1],
+    ['spin', '🌀', ['i', 's', 'p', 'i', 'n'], 0], ['clap', '👏', ['c', 'i', 'l', 'a', 'p'], 1], ['step', '👣', ['i', 's', 't', 'e', 'p'], 0],
     ['drum', '🥁', ['d', 'i', 'r', 'u', 'm'], 1], ['stop', '🛑', ['i', 's', 't', 'o', 'p'], 0], ['swim', '🏊', ['i', 's', 'w', 'i', 'm'], 0],
     ['frog', '🐸', ['f', 'i', 'r', 'o', 'g'], 1], ['flag', '🚩', ['f', 'i', 'l', 'a', 'g'], 1], ['plan', '📝', ['p', 'i', 'l', 'a', 'n'], 1], ['crab', '🦀', ['c', 'i', 'r', 'a', 'b'], 1]];
   // g = first group whose sounds make the sentence readable ("the", "I" are taught as tricky words)
@@ -105,21 +107,46 @@
     { g: 6, ar: 'أنا عندي ست سنين.', en: ['I', 'six.'], ans: 'am', opts: ['is', 'am', 'are'] },
     { g: 7, ar: 'الكلاب في الشمس.', en: ['The dogs', 'in the sun.'], ans: 'are', opts: ['is', 'am', 'are'] },
     { g: 3, ar: 'الشنطة حمرا.', en: ['The bag', 'red.'], ans: 'is', opts: ['is', 'am', 'are'] },
-    { g: 3, ar: 'قطة كبيرة', en: ['a', 'cat'], ans: 'big', opts: ['big', 'cat', 'a'], note: 'الصفة قبل الاسم' },
-    { g: 3, ar: 'شنطة حمرا', en: ['a', 'bag'], ans: 'red', opts: ['bag', 'red', 'a'], note: 'الصفة قبل الاسم' },
-    { g: 3, ar: 'حلّة سخنة', en: ['a', 'pot'], ans: 'hot', opts: ['pot', 'hot', 'a'], note: 'الصفة قبل الاسم' },
+    { g: 3, ar: 'قطة كبيرة', en: ['a', 'cat'], ans: 'big', opts: ['big', 'cat', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 3, ar: 'شنطة حمرا', en: ['a', 'bag'], ans: 'red', opts: ['bag', 'red', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 3, ar: 'حلّة سخنة', en: ['a', 'pot'], ans: 'hot', opts: ['pot', 'hot', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 3, ar: 'أنا حرّان.', en: ['I', 'hot.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'القطط تخينة.', en: ['The cats', 'fat.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'الكوبايات على الدكة.', en: ['The cups', 'on the desk.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 4, ar: 'المركب خضرا.', en: ['The boat', 'green.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 4, ar: 'شجرة خضرا', en: ['a', 'tree'], ans: 'green', opts: ['green', 'tree', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 5, ar: 'الملك في العربية.', en: ['The king', 'in the van.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 5, ar: 'أنا في جنينة الحيوان.', en: ['I', 'at the zoo.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 6, ar: 'السمك في المركب.', en: ['The fish', 'in the ship.'], ans: 'are', opts: ['am', 'are', 'a'] },
+    { g: 7, ar: 'عربية زرقا', en: ['a', 'car'], ans: 'blue', opts: ['blue', 'car', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 7, ar: 'النجوم في الضلمة.', en: ['The stars', 'in the dark.'], ans: 'are', opts: ['is', 'am', 'are'] },
   ];
   const SENTENCE_FROM = 3;
+  // The hunt needs enough to find: when a sound is rare in the island's story, these lines
+  // join it (same rule: only sounds learned so far).
+  const STORY_MORE = {
+    c: 'A cat can nap in a cap.', k: 'A kid kicks. Kit skips.', h: 'A hen hid.', r: 'A red rat ran.', m: 'Mad men met a ram.', d: 'Dad had a red hen.',
+    o: 'A dog got on top.', l: 'A lad let Lil hop on a log.', f: 'A fat frog had fun.', b: 'Ben bit a bun.',
+    ai: 'A snail got paint on its tail. It sat on a nail.', j: 'Jed jogs and Jan jumps.', oa: 'A toad sat on the road.', ie: 'Ted cried. He tied a red tie and had pie.', ee: 'I see a deep green tree.', or: 'A fork and a horn fell in the storm.',
+    z: 'Zip! Zap! Zig and Zag buzz.', w: 'A wet wig hung in the wind.', ng: 'Sing a long song.', v: 'A vet had a velvet vest.', oo: 'A spoon is in the food. Look!',
+    y: 'A yak can yell. Yap, yap!', ch: 'The chick had chips and much lunch.', sh: 'A fish dish is in the shop.', th: 'This path is thin.',
+    qu: 'The quick queen had a quilt. Quack!', ou: 'A loud shout! A round cloud is out.', oi: 'Boil the oil. Join us.', ue: 'The glue is blue. It is true.', er: 'Her sister got a letter at dinner.',
+  };
+  const storyFor = (g, s) => GROUPS[g].story + (STORY_MORE[s] ? ' ' + STORY_MORE[s] : '');
   // Spelling pieces: two-letter sounds first, so "sh" beats "s" and "ee" beats "e".
   const DIGRAPHS = ['sh', 'ch', 'th', 'ng', 'qu', 'ck', 'll', 'ss', 'ff', 'ai', 'oa', 'ie', 'ee', 'or', 'oo', 'ou', 'oi', 'ue', 'er', 'ar'];
   // One group = 5 short stations in lesson order (new sounds → read → say → play → review).
   const STATIONS = [
-    { icon: '👂', name: 'الأصوات الجديدة', secs: ['english-dna', 'english-selectors'] },
-    { icon: '🧩', name: 'ركّب واقرا', secs: ['english-blend', 'english-missing'] },
-    { icon: '🗣️', name: 'اسمع وانطق', secs: ['english-listen', 'english-cluster'] },
-    { icon: '🎮', name: 'العب', secs: ['english-wheel', 'english-memory', 'english-cups', 'english-xo'] },
-    { icon: '📖', name: 'اقرا وراجع', secs: ['english-speed', 'english-sentence', 'english-story'] },
+    { icon: '👂', name: 'الأصوات الجديدة', en: 'New sounds', secs: ['english-dna', 'english-selectors'] },
+    { icon: '🧩', name: 'ركّب واقرا', en: 'Blend & read', secs: ['english-blend', 'english-missing'] },
+    { icon: '🗣️', name: 'اسمع وانطق', en: 'Listen & say', secs: ['english-listen', 'english-cluster'] },
+    { icon: '🎮', name: 'العب', en: 'Play', pick: true, secs: ['english-wheel', 'english-cups', 'english-xo'] },
+    { icon: '📖', name: 'اقرا وراجع', en: 'Read & review', pick: true, secs: ['english-speed', 'english-sentence', 'english-story'] },
+    // for fun: it never counts in the group's progress
+    { icon: '🕹️', name: 'ألعاب إضافية', en: 'Extra games', secs: ['english-extra'] },
   ];
+  const CORE = STATIONS.length - 1;
+  let extraGame = '';
 
   // The adventure: each group is an island with a guide; each station is a scene on it.
   const ISLANDS = [
@@ -138,6 +165,7 @@
     { img: 'scene-cave.jpg', ar: () => 'ده كهف الصدى 🔊 اسمع كويس، وقول زيي بالظبط.', en: () => 'Listen well, then say it back.' },
     { img: 'scene-festival.jpg', ar: () => 'النهارده مهرجان الجزيرة 🎉 العب واجمع نجوم!', en: () => 'Play the games and win stars!' },
     { img: 'scene-scroll.jpg', ar: () => 'آخر محطة: اقرا اللفافة، وخد قطعة خريطة الكنز 🗺️', en: () => 'Read the scroll to win a map piece!' },
+    { img: 'scene-festival.jpg', ar: () => 'اختار أي لعبة تعجبك 🕹️', en: () => 'Pick any game you like!' },
   ];
   // Art lives in public/adventure: Vite serves it at /adventure/, a plain file server at /public/adventure/.
   let ADV = '/adventure/';
@@ -151,9 +179,13 @@
   setArtVars();
   { const probe = new Image(); probe.onerror = () => { ADV = '/public/adventure/'; setArtVars(); }; probe.src = ADV + 'sea-plain.jpg'; }
 
+  // the page's language: Arabic, or English when the site is switched to it
+  const T = (ar, en) => (typeof currentLang !== 'undefined' && currentLang === 'en' ? en : ar);
   const $ = id => document.getElementById(id);
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  // a full 3×3 board: a short list repeats from its start
+  const nine = a => (a.length ? Array.from({ length: 9 }, (_, i) => a[i % a.length]) : []);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let group = 0, sound = 's', station = 0;
 
@@ -178,17 +210,26 @@
 
   // A young, lively recorded voice when there is a clip; the browser's voice otherwise.
   const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  let clip = null;
+  // Only these words have a recorded clip; asking for others would be a failed request per word.
+  const CLIPS = new Set(['apple', 'bat', 'cat', 'the-cat-is-big']);
+  let clip = null, speaking = 0;
   function speakEn(text) {
     if (!text) return;
+    const turn = ++speaking;                      // a newer word cancels the fallback of an older one
     try { speechSynthesis.cancel(); } catch (e) {}
     if (clip) clip.pause();
-    const name = slug(text) + '.wav';
-    clip = new Audio('/audio/en/' + name);
-    clip.play().catch(() => {
-      clip = new Audio('/public/audio/en/' + name);
-      clip.play().catch(() => browserVoice(text));
-    });
+    clip = null;
+    const voice = window.JameaVoice;
+    if (voice && voice.has && voice.has('en:' + slug(text))) { voice.play('en:' + slug(text)); return; }
+    const name = slug(text);
+    if (!CLIPS.has(name)) { browserVoice(text); return; }
+    const tryPlay = (bases) => {
+      if (turn !== speaking) return;
+      if (!bases.length) { browserVoice(text); return; }
+      clip = new Audio(bases[0] + name + '.wav');
+      clip.play().catch(() => tryPlay(bases.slice(1)));
+    };
+    tryPlay(['/audio/en/', '/public/audio/en/']);
   }
   function browserVoice(text) {
     try {
@@ -229,7 +270,7 @@
   // Progress on this device, per student: { st: {group: [station done…]}, done: [groups], last, open }
   const progKey = () => 'jamea_en_progress_' + (window.studentCode || 'guest');
   function prog() { try { return JSON.parse(localStorage.getItem(progKey())) || {}; } catch (e) { return {}; } }
-  function saveProg(p) { try { localStorage.setItem(progKey(), JSON.stringify(p)); } catch (e) {} }
+  function saveProg(p) { try { localStorage.setItem(progKey(), JSON.stringify(p)); } catch (e) {} window.JameaSync.touch(); }
   const stationsDone = (p, g) => (p.st && p.st[g]) || [];
   const groupDone = (p, g) => (p.done || []).includes(g);
   const unlocked = (p, g) => g === 0 || !!p.open || groupDone(p, g - 1);
@@ -252,18 +293,18 @@
         <button type="button" class="en-stop-node" onclick="openEnglishGroup(${i})" aria-label="${isl.name}, group ${i + 1}: ${gr.sounds.join(' ')}${open ? '' : ' (locked)'}">
           ${artImg(`island-${i + 1}.png`, 'en-stop-island', '')}
           <span class="en-stop-num">${done ? '✓' : open ? i + 1 : '🔒'}</span>
-          ${open && !done && st ? `<span class="en-stop-prog">${st}/${STATIONS.length}</span>` : ''}
+          ${open && !done && st ? `<span class="en-stop-prog">${Math.min(st, CORE)}/${CORE}</span>` : ''}
           ${i === cur ? artImg('ship.png', 'en-stop-ship', '') : ''}
         </button>
         <div class="en-stop-label">
-          <span class="en-stop-name">${isl.ar} <span class="en-font" dir="ltr">· ${esc(isl.name)}</span></span>
+          <span class="en-stop-name">${T(isl.ar + ' · ', '')}<span class="en-font" dir="ltr">${esc(isl.name)}</span></span>
           <span class="en-stop-sounds en-font" dir="ltr">${gr.sounds.join(' ')}</span>
-          ${i === cur ? '<span class="en-path-here">⛵ مركبك هنا · ابدأ</span>' : ''}
+          ${i === cur ? `<span class="en-path-here">⛵ ${T('مركبك هنا · ابدأ', 'You are here · Start')}</span>` : ''}
         </div>
       </div>`;
     }).join('');
     const t = $('english-teacher-open');
-    if (t) t.textContent = p.open ? '🔒 ارجع اقفل المجموعات (بالترتيب)' : '🔓 افتح كل المجموعات (للمعلم)';
+    if (t) t.textContent = p.open ? T('🔒 ارجع اقفل المجموعات (بالترتيب)', '🔒 Lock the groups again') : T('🔓 افتح كل المجموعات (للمعلم)', '🔓 Open all groups (teacher)');
     drawMapLine();
   }
   // The road between the stops: drawn once the map has a size (it may render while hidden).
@@ -316,7 +357,7 @@
     setAdvancedLevelWords('english', words);
 
     $('english-nav-label').textContent = `English · Group ${group + 1} of ${GROUPS.length}: ${gr.sounds.join(' ')}`;
-    $('english-title-text').textContent = `${ISLANDS[group].ar} · ${ISLANDS[group].name}`;
+    $('english-title-text').textContent = T(ISLANDS[group].ar + ' · ', '') + ISLANDS[group].name;
     $('english-group-prev').disabled = group === 0;
     $('english-group-next').disabled = group === GROUPS.length - 1 || !unlocked(p, group + 1);
     $('english-group-count').textContent = `${group + 1} / ${GROUPS.length}`;
@@ -325,18 +366,75 @@
     renderMissing(gr.words);
     englishXO.init(words.slice(0, 9));
     try { renderWheel(null, 'english'); } catch (e) { console.warn('wheel(english):', e); }
-    try { initMemoryGame(null, 'english'); } catch (e) { console.warn('memory(english):', e); }
     try { speedReadRestart('english'); } catch (e) { console.warn('speed(english):', e); }
     try { trickyCupsRestart('english'); } catch (e) { console.warn('cups(english):', e); }
-    newPair(true); newCluster();
-    if (group + 1 >= SENTENCE_FROM) newSentence();
+    visit++;
+    newPair(true); newCluster(true);
+    if (group + 1 >= SENTENCE_FROM) newSentence(true);
     pickSound(gr.sounds[0], true);
     _showScreen('english-screen');
-    const d = stationsDone(p, group), first = STATIONS.findIndex((s, j) => !d[j]);
+    const d = stationsDone(p, group), first = STATIONS.findIndex((s, j) => j < CORE && !d[j]);
+    attachExtra();
     showStation(first < 0 ? 0 : first);
   }
 
   /* ---------- stations: show one stop at a time ---------- */
+  // The returned games play with one sound of the group: the one most of its words have.
+  function attachExtra() {
+    if (!window.JameaExtra) return;
+    const gr = GROUPS[group], all = gr.words.map(w => w[0]);
+    const having = s => all.filter(w => enPieces(w).includes(s));
+    const s = gr.sounds.filter(x => all.length - having(x).length > 1).sort((a, b) => having(b).length - having(a).length)[0] || gr.sounds[0];
+    const known = WORD_BANK.filter(w => decodable(w, group));
+    window.jameaEnGroup = { letter: s, words: [...having(s), ...known.filter(w => enPieces(w).includes(s))].slice(0, 12), others: known.filter(w => !w.includes(s)).slice(0, 40) };
+    const layout = document.querySelector('#english-screen .letter-layout');
+    window.JameaExtra.attach('english-screen', layout);
+    if (!$('english-extra')) {
+      const chips = document.createElement('div');
+      chips.id = 'english-extra'; chips.className = 'lj-pick'; chips.dataset.section = 'english-extra';
+      chips.onclick = e => { const b = e.target.closest('[data-x]'); if (b) { extraGame = b.dataset.x; showStation(CORE); } };
+      layout.insertBefore(chips, layout.querySelector('[data-section="x-spot"]'));
+    }
+  }
+  function showExtra() {
+    const games = [...document.querySelectorAll('#english-screen .xg:not(.stage-hidden)')];
+    if (!games.length) return;
+    if (!games.some(g => g.dataset.section === extraGame)) extraGame = games[0].dataset.section;
+    $('english-extra').innerHTML = games.map(g => {
+      const on = g.dataset.section === extraGame;
+      return `<button type="button" class="lj-chip${on ? ' is-on' : ''}" data-x="${g.dataset.section}" aria-pressed="${on}">${g.querySelector('.stage-title').textContent}</button>`;
+    }).join('');
+    games.forEach(g => g.classList.toggle('en-off', g.dataset.section !== extraGame));
+    window.JameaExtra.start(extraGame);
+  }
+  document.addEventListener('jamea:lang', () => {
+    renderEnglishPath();
+    if (!onEnglish()) { if ($('english-letter-screen').offsetParent) doneLabel(); return; }
+    $('english-title-text').textContent = T(ISLANDS[group].ar + ' · ', '') + ISLANDS[group].name;
+    attachExtra(); pickSound(sound, true); showStation(station); newPair(false); newCluster(); if (group + 1 >= SENTENCE_FROM) newSentence();
+  });
+
+  // On a phone a station with several games shows one, with chips for the rest (english.css hides .en-unpicked).
+  const PICK_NAMES = { 'english-wheel': ['🎡 العجلة', '🎡 Wheel'], 'english-cups': ['🥤 الأكواب', '🥤 Cups'], 'english-xo': ['❌ إكس أو', '❌ XO'],
+    'english-speed': ['⚡ قراءة سريعة', '⚡ Speed'], 'english-sentence': ['🧱 كمّل الجملة', '🧱 Sentence'], 'english-story': ['📖 القصة', '📖 Story'] };
+  const picked = {};
+  function showPick() {
+    let host = $('english-pick');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'english-pick'; host.className = 'lj-pick';
+      host.onclick = e => { const b = e.target.closest('[data-p]'); if (b) { picked[station] = b.dataset.p; showPick(); } };
+      const first = document.querySelector('#english-screen [data-section]');
+      first.parentElement.insertBefore(host, first);
+    }
+    const on = STATIONS[station].pick ? [...document.querySelectorAll('#english-screen [data-section]:not(.en-off)')] : [];
+    if (on.length && !on.some(s => s.dataset.section === picked[station])) picked[station] = on[0].dataset.section;
+    host.hidden = on.length < 2;
+    host.innerHTML = on.map(s => { const name = s.dataset.section, is = name === picked[station];
+      return `<button type="button" class="lj-chip${is ? ' is-on' : ''}" data-p="${name}" aria-pressed="${is}">${T(...PICK_NAMES[name])}</button>`; }).join('');
+    document.querySelectorAll('#english-screen [data-section]').forEach(s => s.classList.toggle('en-unpicked', on.includes(s) && s.dataset.section !== picked[station]));
+  }
+
   function showStation(i, scroll) {
     station = Math.max(0, Math.min(STATIONS.length - 1, +i || 0));
     const sentenceOn = group + 1 >= SENTENCE_FROM;
@@ -346,14 +444,17 @@
       const on = STATIONS[station].secs.includes(name) && (name !== 'english-sentence' || sentenceOn);
       sec.classList.toggle('en-off', !on);
     });
+    if (station === CORE) showExtra();
+    showPick();
     let n = 0;
     document.querySelectorAll('#english-screen [data-section]:not(.en-off) .section-badge').forEach(b => { b.textContent = String(++n); });
     $('english-stations').innerHTML = STATIONS.map((s, j) =>
       `<button type="button" class="en-station${j === station ? ' is-on' : ''}${done[j] ? ' is-done' : ''}" onclick="englishStation(${j})" aria-current="${j === station ? 'step' : 'false'}">
-        <span class="en-station-dot" aria-hidden="true">${done[j] && j !== station ? '✓' : s.icon}</span><span class="en-station-name">${s.name}</span>
+        <span class="en-station-dot" aria-hidden="true">${done[j] && j !== station ? '✓' : s.icon}</span><span class="en-station-name">${T(s.name, s.en)}</span>
       </button>`).join('');
     renderScene();
     renderNextBtn();
+    document.querySelector('#english-screen .en-map-back').textContent = T('🗺️ ارجع للخريطة', '🗺️ Back to the map');
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   // The station's scene: the island's guide, the place, and what to do here.
@@ -365,26 +466,30 @@
     host.innerHTML = `
       ${artImg(`guide-${group + 1}.png`, 'en-scene-guide', isl.guideAr)}
       <div class="en-scene-bubble">
-        <span class="en-scene-place">${isl.ar} · <span class="en-font" dir="ltr">${esc(isl.name)}</span></span>
-        <p class="en-scene-say">${sc.ar(isl)}</p>
+        <span class="en-scene-place">${T(isl.ar + ' · ', '')}<span class="en-font" dir="ltr">${esc(isl.name)}</span></span>
+        ${T(`<p class="en-scene-say">${sc.ar(isl)}</p>`, '')}
         <button type="button" class="en-scene-en en-font" dir="ltr" onclick="speakEn(this.textContent)">${esc(sc.en(isl))}</button>
       </div>`;
   }
+  const two = (ar, en) => T(`<span>${ar}</span><small>${en}</small>`, `<span>${en}</span>`);
   function renderNextBtn() {
     const btn = $('english-station-next');
     if (!btn) return;
-    const ready = canLeave();
-    const last = station === STATIONS.length - 1;
+    const ready = station === CORE || canLeave();
+    const last = station === CORE - 1;
     const nx = STATIONS[station + 1];
     btn.classList.toggle('is-waiting', !ready);
     btn.setAttribute('aria-disabled', String(!ready));
     btn.innerHTML = !ready
-      ? '<span>جرّب نشاط واحد الأول 👆</span><small>Try one activity first</small>'
+      ? two('جرّب نشاط واحد الأول 👆', 'Try one activity first')
+      : station === CORE
+        ? two('ارجع لآخر محطة 📖', 'Back to the last station')
       : last
-        ? '<span>خلّصت المجموعة 🎉</span><small>Finish the group</small>'
-        : `<span>المحطة الجاية: ${nx.icon} ${nx.name}</span><small>Next station · ${station + 2} / ${STATIONS.length}</small>`;
+        ? two('خلّصت المجموعة 🎉', 'Finish the group')
+        : two(`المحطة الجاية: ${nx.icon} ${nx.name}`, `Next station: ${nx.en} · ${station + 2} / ${CORE}`);
   }
   function stationNext() {
+    if (station === CORE) { showStation(CORE - 1, true); return; }
     if (!canLeave()) {
       try { showToast('👆 جرّب نشاط واحد في المحطة دي الأول · Try one activity first'); } catch (e) {}
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -395,7 +500,7 @@
     const d = p.st[group] = stationsDone(p, group).slice();
     const firstTime = !d[station];
     d[station] = true;
-    if (station < STATIONS.length - 1) { saveProg(p); if (firstTime) stars(2); showStation(station + 1, true); return; }
+    if (station < CORE - 1) { saveProg(p); if (firstTime) stars(2); showStation(station + 1, true); return; }
     p.done = [...new Set([...(p.done || []), group])];
     saveProg(p);
     sectionComplete(`Group ${group + 1}`);
@@ -414,14 +519,21 @@
     const gr = GROUPS[group];
     sound = gr.sounds.includes(s) ? s : gr.sounds[0];
     const [key, pic, bridge] = SOUNDS[sound];
-    $('english-sound-selector').innerHTML = gr.sounds.map(k =>
-      `<button type="button" class="madd-letter-pill en-font ${k === sound ? 'active' : ''}" aria-pressed="${k === sound}" onclick="englishPickSound('${k}')">${k}</button>`).join('');
+    const doneL = lettersDone(prog(), group);
+    $('english-sound-selector').innerHTML = gr.sounds.map(k => {
+      const [kw, kp] = SOUNDS[k], ok = doneL.includes(k);
+      return `<button type="button" class="en-letter-card${ok ? ' is-done' : ''}" onclick="openEnglishLetter('${k}')" aria-label="Open the letter ${k}">
+        <span class="en-letter-glyph en-font" dir="ltr">${k}</span>
+        <span class="en-letter-key"><span aria-hidden="true">${kp}</span> <span class="en-font" dir="ltr">${kw}</span></span>
+        <span class="en-letter-go">${ok ? T('✓ خلص', '✓ Done') : T('افتح الحرف ←', 'Open →')}</span>
+      </button>`;
+    }).join('');
     $('ui-hero-english').textContent = sound;
     $('english-key-word').textContent = `${sound} · ${key} ${pic}`;
     $('english-bridge').textContent = bridge;
     // single letters match both cases (P in "Pip"); pairs match as written or capitalised
     const rx = sound.length === 1 ? `[${sound}${sound.toUpperCase()}]` : `(?:${sound}|${sound[0].toUpperCase()}${sound.slice(1)})`;
-    renderNumberedText(gr.story, rx, 'ui-english-story-text', 'english_story');
+    renderNumberedText(storyFor(group, sound), rx, 'ui-english-story-text', 'english_story');
     $('english-story-sound').textContent = sound;
     if (!quiet) { speakEn(key); markTried(); }
   }
@@ -430,7 +542,7 @@
 
   /* ---------- 1. Blend it: phonics pieces, left to right ---------- */
   function renderBlend(words) {
-    $('ui-english-blend').innerHTML = words.slice(0, 8).map((w, i) => {
+    $('ui-english-blend').innerHTML = words.slice(0, 9).map((w, i) => {
       const cells = enPieces(w).map((p, j) => `<div class="split-cell ${['s-red', 's-blue', 's-dark'][j % 3]}">${p}</div>`).join('');
       return `<button type="button" class="split-box en-blend" data-word="${esc(w)}" aria-label="${esc(w)}"><span class="en-blend-num">${i + 1}</span>${cells}</button>`;
     }).join('');
@@ -450,7 +562,7 @@
   function renderMissing(list) {
     const known = [...learned(group)].filter(s => VOWEL_SOUNDS.includes(s));
     const mine = GROUPS[group].sounds;
-    const cards = shuffle(list).slice(0, 4);
+    const cards = shuffle(list).slice(0, 6);
     $('english-missing-found').textContent = '0';
     $('english-missing-total').textContent = cards.length;
     $('ui-english-missing-grid').innerHTML = cards.map(([w, p], i) => {
@@ -467,7 +579,7 @@
     }).join('');
   }
   document.addEventListener('click', e => {
-    const btn = e.target.closest('.en-missing .missing-opt');
+    const btn = e.target.closest('.en-missing:not(.enl-missing) .missing-opt');
     if (!btn) return;
     const card = btn.closest('.en-missing');
     if (card.classList.contains('solved')) return;
@@ -478,7 +590,7 @@
       const found = +$('english-missing-found').textContent + 1;
       $('english-missing-found').textContent = found;
       if (found >= +$('english-missing-total').textContent) setTimeout(() => sectionComplete('Missing Sound'), 400);
-      _readGateLater(card.dataset.word, 700);
+      _readGateLater(card.dataset.word, 700, card);
     } else {
       btn.classList.add('shake'); speakEn(card.dataset.word);
       try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (err) {}
@@ -490,8 +602,51 @@
   const englishXO = createXOEngine('english-xoBoard', 'english-winLine');
   window.initEnglishXO = () => englishXO.init(GROUPS[group].words.map(w => w[0]).slice(0, 9));
 
+  /* ---------- a round: some cards, then the result and "play again" ---------- */
+  const ROUND = 8;
+  const boxOf = cls => document.querySelector('#english-screen .' + cls);
+  function clearEnd(cls) {
+    const box = boxOf(cls), old = box.querySelector('.en-over');
+    if (old) old.remove();
+    box.classList.remove('is-over');
+  }
+  function showEnd(cls, text, again) {
+    clearEnd(cls);
+    const box = boxOf(cls), d = document.createElement('div');
+    d.className = 'xg-end en-over';
+    d.innerHTML = `<span aria-hidden="true">🏆</span><b>${T('أحسنت!', 'Well done!')}</b><p>${text}</p><button type="button" class="xg-go">${T('العب مرة أخرى', 'Play again')}</button>`;
+    d.querySelector('button').onclick = again;
+    box.append(d); box.classList.add('is-over');
+    stars(3);
+    try { playVictorySound(); } catch (e) {}
+  }
+  // the next card comes after a pause, unless the child opened another group meanwhile
+  let visit = 0;
+  const later = (ms, fn) => { const mine = visit; setTimeout(() => { if (mine === visit) fn(); }, ms); };
+  const firstTry = (n, of) => T(`${n} من ${of} من أول محاولة`, `${n} of ${of} on the first try`);
+
   /* ---------- 4. Listen & choose: e/i, p/b, f/v, i/ee ---------- */
-  let pairNow = null, pairAns = '', pairScore = 0;
+  let pairNow = null, pairAns = '', pairScore = 0, pairAt = 0, pairClean = true;
+  // Is there anything to play this word with: the teacher's recording, a clip, or an English voice?
+  function canSay(w) {
+    if (window.JameaVoice && JameaVoice.has('en:' + slug(w)) || CLIPS.has(slug(w))) return true;
+    try { return speechSynthesis.getVoices().some(v => /^en/i.test(v.lang)); } catch (e) { return false; }
+  }
+  function pairHelp() {
+    const say = !pairNow || canSay(pairNow[0]) && canSay(pairNow[1]);
+    boxOf('en-listen-btn').hidden = !say;
+    let help = $('english-listen-peek');
+    if (!help) {
+      help = document.createElement('div');
+      help.id = 'english-listen-peek'; help.className = 'xg-row';
+      boxOf('en-listen-btn').after(help);
+    }
+    help.hidden = say;
+    help.innerHTML = say ? '' : `<button type="button" class="xg-soft">${T('للمعلم: اضغط مطولًا لترى الكلمة وقُلها', 'Teacher: hold to see the word, then say it')}</button><span class="xg-peek en-font" dir="ltr" aria-live="polite"></span>`;
+    if (!say) window.JameaExtra.peek(help.firstChild, help.lastChild, () => esc(pairAns));
+    $('english-listen-msg').textContent = say ? T('اضغط 🔊 واسمع، ثم اختار الكلمة', 'Tap 🔊, listen, then choose') : T('اسمع المعلم، ثم اختار الكلمة', 'Listen to your teacher, then choose');
+  }
+  try { speechSynthesis.addEventListener('voiceschanged', () => { if (pairNow && pairAns) pairHelp(); }); } catch (e) {}
   function pairsNow() {
     const ok = PAIRS.filter(p => p.every(w => decodable(w, group)));
     // pairs that use a sound of this group come first
@@ -499,11 +654,14 @@
     return mine.length && Math.random() < 0.6 ? mine : ok;
   }
   function newPair(reset) {
-    if (reset) { pairScore = 0; $('english-listen-score').textContent = '0'; }
+    if (reset) { pairScore = 0; pairAt = 0; $('english-listen-score').textContent = '0'; }
+    clearEnd('en-listen');
+    if (pairAt >= ROUND) { showEnd('en-listen', firstTry(pairScore, ROUND), () => newPair(true)); return; }
+    pairClean = true;
     const list = pairsNow();
     pairNow = shuffle(pick(list.filter(p => p !== pairNow)) || list[0]); pairAns = pick(pairNow);
     $('english-listen-pair').innerHTML = pairNow.map(w => `<button type="button" class="en-pair-btn en-font" data-w="${esc(w)}">${esc(w)}</button>`).join('');
-    $('english-listen-msg').textContent = 'اضغط 🔊 واسمع، أو المعلم يقول الكلمة بصوته · Listen';
+    pairHelp();
   }
   window.englishListenPlay = () => speakEn(pairAns);
   document.addEventListener('click', e => {
@@ -511,23 +669,26 @@
     if (!b || !pairAns) return;
     if (b.dataset.w === pairAns) {
       b.classList.add('right'); pairAns = '';
-      pairScore++; $('english-listen-score').textContent = String(pairScore);
-      $('english-listen-msg').textContent = 'ودن ذهب! 👂 · Great listening!';
-      stars(1); setTimeout(() => newPair(false), 1300);
+      pairAt++; if (pairClean) pairScore++;
+      $('english-listen-score').textContent = String(pairScore);
+      $('english-listen-msg').textContent = `${T('ودن ذهب! 👂', 'Great listening! 👂')} ${pairAt}/${ROUND}`;
+      stars(1); later(1300, () => newPair(false));
     } else {
-      b.classList.add('wrong');
-      $('english-listen-msg').textContent = 'اسمع تاني 🔊 · Listen again';
+      b.classList.add('wrong'); pairClean = false;
+      $('english-listen-msg').textContent = T('اسمع تاني 👂', 'Listen again 👂');
       try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (err) {}
     }
   });
 
   /* ---------- 5. Fix the extra vowel (consonant clusters) ---------- */
-  let cl = null;
-  function newCluster() {
-    const list = CLUSTERS.filter(c => decodable(c[0], group));
-    cl = pick(list.filter(c => c !== cl)) || list[0];
+  let cl = null, clDeck = [], clAt = 0, clGood = 0, clClean = true;
+  function newCluster(reset) {
+    if (reset === true) { clDeck = shuffle(CLUSTERS.filter(c => decodable(c[0], group))).slice(0, ROUND); clAt = 0; clGood = 0; }
+    clearEnd('en-cluster');
+    if (clAt >= clDeck.length) { cl = null; showEnd('en-cluster', firstTry(clGood, clDeck.length), () => newCluster(true)); return; }
+    cl = clDeck[clAt]; clClean = true;
     $('english-cluster-pic').textContent = cl[1];
-    $('english-cluster-msg').textContent = 'في صوت زيادة احنا بنزوّده بالعربي، دوس عليه · Tap the extra sound';
+    $('english-cluster-msg').textContent = T('في صوت زيادة احنا بنزوّده بالعربي، دوس عليه', 'One sound is extra. Tap it!') + ` ${clAt + 1}/${clDeck.length}`;
     $('english-cluster-tiles').innerHTML = cl[2].map((c, i) =>
       `<button type="button" class="en-tile en-font${'aeiou'.includes(c) ? ' is-vowel' : ''}" data-i="${i}">${c}</button>`).join('');
   }
@@ -537,42 +698,427 @@
     if (+t.dataset.i === cl[3]) {
       t.classList.add('gone');
       const c = cl; cl = null;
-      $('english-cluster-msg').textContent = `كده صح: ${c[0]}`;
+      if (clClean) clGood++;
+      clAt++;
+      $('english-cluster-msg').textContent = `${T('كده صح:', 'Right:')} ${c[0]}`;
+      const mine = visit;
       read(c[0], { pieces: enPieces(c[0]) }).then(ok => {
         if (ok === true) { speakEn(c[0]); stars(1); }
-        cl = c; setTimeout(newCluster, 500);
+        if (mine === visit) later(500, () => newCluster());
       });
     } else {
-      t.classList.add('shake'); setTimeout(() => t.classList.remove('shake'), 400);
-      $('english-cluster-msg').textContent = 'ده من الكلمة. دوّر على الصوت اللي احنا زوّدناه';
+      t.classList.add('shake'); setTimeout(() => t.classList.remove('shake'), 400); clClean = false;
+      $('english-cluster-msg').textContent = T('ده من الكلمة. دوّر على الصوت اللي احنا زوّدناه', 'That one belongs. Find the sound we added');
     }
   });
-  window.englishClusterNext = newCluster;
+  window.englishClusterNext = () => { if (cl) { clAt++; newCluster(); } else if (boxOf('en-cluster').classList.contains('is-over')) newCluster(true); };
 
   /* ---------- 6. Build the sentence (from group 3) ---------- */
-  let sNow = null;
-  function newSentence() {
-    const list = SENTENCES.filter(s => s.g <= group + 1);
-    sNow = pick(list.filter(s => s !== sNow)) || list[0];
+  let sNow = null, sDeck = [], sAt = 0, sGood = 0, sClean = true;
+  function newSentence(reset) {
+    if (reset === true) {
+      // this island's own sentences first, then a mix from the ones before
+      sDeck = shuffle(shuffle(SENTENCES.filter(s => s.g <= group + 1)).sort((a, b) => (b.g === group + 1) - (a.g === group + 1)).slice(0, 6)); sAt = 0; sGood = 0;
+    }
+    clearEnd('en-sentence');
+    if (sAt >= sDeck.length) { sNow = null; showEnd('en-sentence', firstTry(sGood, sDeck.length), () => newSentence(true)); return; }
+    sNow = sDeck[sAt]; sClean = true;
     $('english-sentence-ar').textContent = sNow.ar + (sNow.note ? ' · ' + sNow.note : '');
     $('english-sentence-en').innerHTML = `${esc(sNow.en[0])} <span class="en-blank">&nbsp;</span> ${esc(sNow.en[1])}`;
     $('english-sentence-opts').innerHTML = shuffle(sNow.opts).map(o => `<button type="button" class="en-chip en-font" data-o="${o}">${o}</button>`).join('');
-    $('english-sentence-msg').textContent = '';
+    $('english-sentence-msg').textContent = `${sAt + 1}/${sDeck.length}`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('#english-sentence-opts .en-chip');
     if (!b || !sNow) return;
     if (b.dataset.o === sNow.ans) {
-      $('english-sentence-en').querySelector('.en-blank').textContent = sNow.ans;
-      $('english-sentence-msg').textContent = 'جملة كاملة! · Well done!';
-      const full = `${sNow.en[0]} ${sNow.ans} ${sNow.en[1]}`;
-      speakEn(full); stars(1); setTimeout(newSentence, 2200);
+      const s = sNow;
+      sNow = null;                        // solved: more taps do nothing until the next one
+      b.classList.add('right'); sAt++; if (sClean) sGood++;
+      $('english-sentence-en').querySelector('.en-blank').textContent = s.ans;
+      $('english-sentence-msg').textContent = T('جملة كاملة!', 'Well done!');
+      const full = `${s.en[0]} ${s.ans} ${s.en[1]}`;
+      speakEn(full); stars(1); later(2200, () => newSentence());
     } else {
-      b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400);
-      $('english-sentence-msg').textContent = sNow.note ? 'فكّر: في الإنجليزي الصفة بتيجي قبل الاسم' : 'فكّر: مين؟ واحد ولا كتير؟ ولا «أنا»؟';
+      b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); sClean = false;
+      $('english-sentence-msg').textContent = sNow.note ? T('فكّر: في الإنجليزي الصفة بتيجي قبل الاسم', 'Think: the describing word comes first') : T('فكّر: مين؟ واحد ولا كتير؟ ولا «أنا»؟', 'Think: one, many, or I?');
     }
   });
-  window.englishSentenceNext = newSentence;
+  window.englishSentenceNext = () => { if (sNow) { sAt++; newSentence(); } else if (boxOf('en-sentence').classList.contains('is-over')) newSentence(true); };
+
+  /* ============================================================
+     LETTER PAGE: the Arabic letter games, on one English sound
+     ------------------------------------------------------------
+     Opened from the island's letter cards. Every word on the page
+     holds the sound and uses only the sounds learned so far.
+     ============================================================ */
+  // Decodable words; each letter page keeps the ones that hold its sound.
+  const WORD_BANK = (
+    'sat sit sip sap spin snap spit pin pan pat pit tap tip tin tan nap nip ant pant pants pins naps taps tips pats sits spat at an as it in is ' +
+    'cat cats cap caps can scan camp crisp kid kids kit kits kin skip skin kick hat hit hen him hip hid had hand hint red rat ran rip rim rid ram rest trip drip ' +
+    'man map mat met men mad mid dim mist dad did den sad pad dip pen ten net set pet nest step end desk tent ' +
+    'dog dig bug bus big bag bat bed bin bun bib cab tub rub gap leg log hug rug gum got fog hop hot pot top mop not lot rod cot on sun cup nut mud run hut fun but up ' +
+    'lip lid lap let lab flag clap slip lamp fan fit fig fat fed fin frog gift lift belt bell doll hill fill puff off golf ' +
+    'rain snail tail sail mail nail paint train pain jam jet jog jug jump jab jig boat goat coat road soap toad loaf foam pie tie lie cried fried tried ' +
+    'bee tree feet see seed deep keep green sleep need feel corn fork horn sort torn born storm port ' +
+    'zip zap zag buzz fizz zoo zest web wet win wig wag swim twin wind king ring wing sing long song bang hang swing van vans vet vets vest visit velvet ' +
+    'moon book foot food cook look soon spoon hook wood boot roof yes yet yam yak yell yap yum fox box six mix fix wax ox ' +
+    'chick chip chop chin chat much rich lunch bench chest ship shop fish dish shed shell rush cash wish shut bath moth path thin thick with this that then them ' +
+    'queen quit quick quack quiz quilt out cloud mouth shout loud proud found round sound coin oil boil soil foil join point ' +
+    'blue glue clue true due rescue value argue statue her letter sister hammer dinner better butter summer car star farm shark park dark jar arm card cart'
+  ).split(' ');
+  const PICS = Object.assign({}, ...GROUPS.map(gr => Object.fromEntries(gr.words)), {
+    sun: '☀️', bed: '🛏️', bag: '👜', bus: '🚌', hat: '🎩', hen: '🐔', map: '🗺️', van: '🚐', fish: '🐟', ship: '🚢', box: '📦',
+    frog: '🐸', flag: '🚩', lamp: '💡', drum: '🥁', tent: '⛺', bell: '🔔', hill: '⛰️', train: '🚆', nail: '💅',
+    boat: '⛵', goat: '🐐', soap: '🧼', fork: '🍴', horn: '📯', storm: '⛈️', ring: '💍', sing: '🎤', swim: '🏊',
+    spoon: '🥄', food: '🍲', boot: '👢', chin: '🧔', chip: '🍟', dish: '🍽️', shell: '🐚', path: '🛤️',
+    quilt: '🛏️', quiz: '❓', duck: '🦆', oil: '🛢️', point: '👉', glue: '🧴', star: '⭐', jar: '🏺', arm: '💪', card: '🃏',
+    six: '6️⃣', ten: '🔟', cup: '☕', dog: '🐶', cat: '🐱', bat: '🦇', jam: '🍓', jet: '✈️', web: '🕸️',
+  });
+  const SHORT_VOWELS = ['a', 'e', 'i', 'o', 'u'];
+  const isVowel = s => VOWEL_SOUNDS.includes(s);
+  let letter = 's';
+
+  // Only words that hold the sound: a short list repeats its words (the games do that themselves).
+  const letterWords = (s, g) => [...new Set(WORD_BANK.filter(w => enPieces(w).includes(s) && decodable(w, g)))];
+  // A syllable tile must sound the way it is taught: c is /k/ only before a, o, u; an r or a c after
+  // a vowel changes it; and he, go, the… are read with another vowel.
+  const NOT_A_BEAT = new Set(['he', 'me', 'we', 'be', 'she', 'ye', 'the', 'go', 'no', 'so', 'do', 'to', 'lo', 'ho', 'yo', 'who', 'you', 'thou', 'war', 'wor', 'wa', 'of', 'quu', 'que', 'quo']);
+  const goodBeat = x => !NOT_A_BEAT.has(x) && !/^(c[ei]|gee|gie)/.test(x) && !/^[aeiou][rc]$/.test(x);
+  // Two-sound syllables with the letter: s+a, a+s (a consonant); t+a, a+t (a vowel).
+  function syllablesFor(s, g) {
+    const k = learned(g);
+    const vowels = SHORT_VOWELS.filter(v => k.has(v));
+    const noEnd = ['h', 'w', 'y', 'j', 'qu', 'v'], noStart = ['ng', 'x', 'ck'];
+    let front = [], back = [];
+    if (isVowel(s)) {
+      const cons = [...k].filter(c => !isVowel(c) && !['ck', 'll', 'ss', 'ff', 'qu', 'ng', 'x'].includes(c));
+      // beats that start a word they can read come last, so the slice keeps them
+      const starts = x => WORD_BANK.some(w => w.startsWith(x) && decodable(w, g) && enPieces(w).includes(s));
+      front = cons.map(c => c + s).filter(goodBeat).sort((p, q) => starts(p) - starts(q)).slice(-6);
+      if (SHORT_VOWELS.includes(s)) back = cons.filter(c => !noEnd.includes(c)).map(c => s + c).filter(goodBeat).slice(-6);
+    } else {
+      if (!noStart.includes(s)) front = vowels.map(v => s + v).filter(goodBeat);
+      if (!noEnd.includes(s)) back = vowels.map(v => v + s).filter(goodBeat);
+    }
+    const out = [];
+    for (let i = 0; i < Math.max(front.length, back.length); i++) { if (front[i]) out.push(front[i]); if (back[i]) out.push(back[i]); }
+    // few beats so far (c has only «ca» on its island): the letter with the rest of a word, c + at
+    if (!isVowel(s) && out.length < 6) letterWords(s, g).filter(w => enPieces(w)[0] === s && w !== s).forEach(w => { if (out.length < 9 && !out.includes(w)) out.push(w); });
+    return out.slice(0, 9);
+  }
+  const lettersDone = (p, g) => (p.lt && p.lt[g]) || [];
+
+  function doneLabel() {
+    const nx = GROUPS[group].sounds[GROUPS[group].sounds.indexOf(letter) + 1];
+    $('enletter-done').innerHTML = nx
+      ? two(`خلّصت الحرف ✓ · الحرف الجاي: <span class="en-font" dir="ltr">${nx}</span>`, `Done ✓ Next letter: ${nx}`)
+      : two('خلّصت حروف الجزيرة ✓', 'Back to the island');
+  }
+
+  /* ---------- open a letter ---------- */
+  function openEnglishLetter(s) {
+    const gr = GROUPS[group];
+    letter = gr.sounds.includes(s) ? s : gr.sounds[0];
+    const [key, pic, bridge] = SOUNDS[letter];
+    const i = gr.sounds.indexOf(letter);
+    window.activeAdvancedLevel = 'enletter';
+    const words = letterWords(letter, group);
+    if (!ADVANCED_LEVELS_DB.enletter) ADVANCED_LEVELS_DB.enletter = { words: [], splitWords: [], xoWords: [] };
+    setAdvancedLevelWords('enletter', words);
+
+    $('enletter-nav-label').textContent = `English · ${ISLANDS[group].name} · ${letter}`;
+    $('ui-hero-enletter').textContent = letter;
+    $('enletter-hero-upper').textContent = letter[0].toUpperCase() + letter.slice(1);
+    $('enletter-key-word').textContent = `${letter} · ${key} ${pic}`;
+    $('enletter-bridge').textContent = bridge;
+    $('enletter-count').textContent = `${i + 1} / ${gr.sounds.length}`;
+    $('enletter-prev').disabled = i === 0;
+    $('enletter-next').disabled = i === gr.sounds.length - 1;
+    doneLabel();
+    document.querySelector('#english-letter-screen .en-map-back').textContent = T('🏝️ ارجع للجزيرة', '🏝️ Back to the island');
+
+    // extra-games.js plays with these: words with the sound, and readable words without it
+    window.jameaEnLetter = { letter, words: words.filter(w => enPieces(w).includes(letter)), others: WORD_BANK.filter(w => decodable(w, group) && !w.includes(letter)) };
+
+    renderMotors(); renderTwo(); renderThree(words); renderShapes(words); renderSplit(words);
+    renderLetterMissing(words);
+    const rx = letter.length === 1 ? `[${letter}${letter.toUpperCase()}]` : `(?:${letter}|${letter[0].toUpperCase()}${letter.slice(1)})`;
+    renderNumberedText(storyFor(group, letter), rx, 'ui-enletter-story-text', 'enletter_story');
+    $('enletter-story-sound').textContent = letter;
+    try { renderWheel(null, 'enletter'); } catch (e) { console.warn('wheel(enletter):', e); }
+    try { speedReadRestart('enletter'); } catch (e) { console.warn('speed(enletter):', e); }
+    try { trickyCupsRestart('enletter'); } catch (e) { console.warn('cups(enletter):', e); }
+    letterXO.init(words.slice(0, 9));
+
+    $('english-screen').style.display = 'none';
+    _showScreen('english-letter-screen');
+    // the tile XOs read the tiles' places on screen, so they start once it shows
+    setTimeout(() => { twoXO.init(); threeXO.init(); splitXO.init(); }, 120);
+    launchCar();
+  }
+
+  // ng and x never start a beat: their vowel comes before them (ing, ox)
+  const endsOnly = () => ['ng', 'x'].includes(letter);
+  /* 🔧 motors: the letter with each vowel it can take */
+  function renderMotors() {
+    const vowelPage = isVowel(letter);
+    $('enletter-motors-lead').textContent = endsOnly()
+      ? T(`الصوت ده بييجي بعد الحرف المتحرك دايماً: i + ${letter} = i${letter}`, `This sound comes after a vowel: i + ${letter} = i${letter}`)
+      : vowelPage
+      ? `الحرف ده صوت متحرك: كل حرف ساكن يركب قبله يعمل مقطع · Each sound before ${letter} makes a new beat`
+      : `الحرف ده محتاج «محرك» صوت متحرك عشان يتنطق: ${letter} + a = ${letter}a`;
+    const colors = ['s-red', 's-blue', 's-dark', 's-red', 's-blue'];
+    const k = learned(group);
+    const parts = vowelPage
+      ? syllablesFor(letter, group).filter(x => x.endsWith(letter)).slice(0, 5).map(x => [x.slice(0, x.length - letter.length), letter])
+      : endsOnly() ? SHORT_VOWELS.filter(v => k.has(v)).map(v => [v, letter])
+      : SHORT_VOWELS.filter(v => k.has(v) && goodBeat(letter + v)).map(v => [letter, v]);
+    $('ui-enletter-motors').innerHTML = parts.map(([a, b], j) =>
+      `<button type="button" class="enl-motor ${colors[j]}" data-say="${esc(a + b)}">
+        <span class="enl-motor-sum en-font">${esc(a)} <b>+</b> ${esc(b)}</span><span class="enl-motor-eq en-font">${esc(a + b)}</span><span class="enl-motor-play" aria-hidden="true">🔊</span>
+      </button>`).join('');
+  }
+  document.addEventListener('click', e => {
+    const m = e.target.closest('#ui-enletter-motors .enl-motor');
+    if (m) { speakEn(m.dataset.say); m.classList.add('is-heard'); }
+  });
+
+  /* 🧩 tile XOs, the same rules as the Arabic letter page: read a tile to claim it */
+  function tileXO(containerId, turnId, pieceSel, cellSel) {
+    const st = { turn: 'x', claimed: [], active: false, grid: null, reading: false };
+    const pieces = () => [...document.querySelectorAll(`#${containerId} ${pieceSel}`)];
+    function init() {
+      if (!pieces().length || !$(containerId).offsetWidth) return;
+      const list = [..._orderTiles($(containerId), pieceSel, cellSel)];
+      Object.assign(st, { turn: 'x', claimed: Array(list.length).fill(null), active: true, grid: _computeGrid(list), reading: false });
+      list.forEach((p, i) => {
+        p.classList.remove('xo-x', 'xo-o', 'xo-win');
+        p.classList.add('xo-clickable');
+        p.onclick = () => click(i);
+      });
+      _coverPuzzleTiles(list, cellSel);
+      _updatePuzzleXoTurnUI(turnId, 'x');
+    }
+    function click(i) {
+      if (!st.active || st.claimed[i] || st.reading) return;
+      const list = pieces(), piece = list[i];
+      if (_puzzleReadThenClaim(st, piece, cellSel, () => click(i),
+        () => { st.turn = st.turn === 'x' ? 'o' : 'x'; _updatePuzzleXoTurnUI(turnId, st.turn); })) return;
+      st.claimed[i] = st.turn;
+      piece.classList.add(st.turn === 'x' ? 'xo-x' : 'xo-o');
+      try { playTone(500, 'sine', 0.1, 0.1); } catch (e) {}
+      const win = _checkGridXoWin(st.claimed, st.turn, st.grid);
+      if (win) {
+        st.active = false;
+        win.forEach(j => list[j].classList.add('xo-win'));
+        const ws = win.map(j => _tileText(list[j], cellSel));
+        _xoResult($(containerId), st.turn, init);
+        setTimeout(() => { showVictory(ws.join(' · '), `${st.turn.toUpperCase()} WINS! — فاز ${st.turn.toUpperCase()}!`); stars(5); }, 400);
+        return;
+      }
+      if (st.claimed.every(Boolean)) { st.active = false; _xoResult($(containerId), null, init); return; }
+      st.turn = st.turn === 'x' ? 'o' : 'x';
+      _updatePuzzleXoTurnUI(turnId, st.turn);
+    }
+    return { init };
+  }
+  const twoXO = tileXO('ui-enletter-two', 'enletter-two-turn', '.puzzle-wrap', '.piece');
+  const threeXO = tileXO('ui-enletter-three', 'enletter-three-turn', '.puzzle-wrap', '.piece');
+  const splitXO = tileXO('ui-enletter-split', 'enletter-split-turn', '.split-box', '.split-cell');
+  window.englishLetterTwoXO = () => twoXO.init();
+  window.englishLetterThreeXO = () => threeXO.init();
+  window.englishLetterSplitXO = () => splitXO.init();
+
+  // Puzzle pieces left to right: the first has no hole, the last no nub.
+  function puzzle(pieces, hl) {
+    return `<div class="puzzle-wrap enl-puzzle">${pieces.map((p, j) => {
+      const cls = 'piece en-font' + (j === 0 ? ' no-hole' : '') + (j === pieces.length - 1 ? ' no-nub' : '') + (hl && p === letter ? ' is-target' : '');
+      return `<div class="${cls}">${esc(p)}</div>`;
+    }).join('')}</div>`;
+  }
+  function renderTwo() {
+    $('ui-enletter-two').innerHTML = nine(syllablesFor(letter, group)).map(x => {
+      const at = x.indexOf(letter);
+      const parts = at === 0 ? [letter, x.slice(letter.length)] : [x.slice(0, at), letter];
+      return puzzle(parts, true);
+    }).join('');
+  }
+  function renderThree(words) {
+    const short = words.filter(w => enPieces(w).length === 3);
+    const own = words.filter(w => enPieces(w).includes(letter));
+    const list = (short.length >= 6 ? short : own.slice().sort((a, b) => enPieces(a).length - enPieces(b).length)).slice(0, 9);
+    $('ui-enletter-three').innerHTML = nine(list).map(w => puzzle(enPieces(w), true)).join('');
+  }
+  function renderSplit(words) {
+    const long = words.filter(w => enPieces(w).length >= 4);
+    const list = (long.length >= 6 ? long : words.slice().sort((a, b) => enPieces(b).length - enPieces(a).length)).slice(0, 9);
+    $('ui-enletter-split').innerHTML = nine(list).map(w =>
+      `<div class="split-box enl-split-box">${enPieces(w).map((p, j) =>
+        `<div class="split-cell ${p === letter ? 's-red' : ['s-blue', 's-dark'][j % 2]}">${esc(p)}</div>`).join('')}</div>`).join('');
+  }
+
+  /* 🔠 big and small, and where the letter sits in a word */
+  function renderShapes(words) {
+    const big = letter[0].toUpperCase() + letter.slice(1);
+    const at = { start: null, middle: null, end: null };
+    words.concat(WORD_BANK.filter(w => decodable(w, group))).forEach(w => {
+      const p = enPieces(w), i = p.indexOf(letter);
+      if (i < 0) return;
+      const where = i === 0 ? 'start' : i === p.length - 1 ? 'end' : 'middle';
+      if (!at[where]) at[where] = w;
+    });
+    const mark = w => enPieces(w).map(p => p === letter ? `<b>${esc(p)}</b>` : esc(p)).join('');
+    const cell = (k, ar, en) => at[k]
+      ? `<button type="button" class="enl-where" data-say="${esc(at[k])}"><span class="enl-where-pos">${ar} · ${en}</span><span class="enl-where-word en-font" dir="ltr">${mark(at[k])}</span><span class="enl-where-pic" aria-hidden="true">${PICS[at[k]] || '🔊'}</span></button>`
+      : `<div class="enl-where is-none"><span class="enl-where-pos">${ar} · ${en}</span><span class="enl-where-word">—</span><span class="enl-where-note">مش بييجي هنا في الكلمات اللي اتعلمناها</span></div>`;
+    $('ui-enletter-shapes').innerHTML = `
+      <div class="enl-cases" dir="ltr">
+        <div class="enl-case"><span class="enl-case-glyph en-font">${esc(big)}</span><span class="enl-case-name">حرف كبير · Capital</span></div>
+        <div class="enl-case"><span class="enl-case-glyph en-font">${esc(letter)}</span><span class="enl-case-name">حرف صغير · small</span></div>
+      </div>
+      <p class="enl-lead">الكبير في أول الجملة وفي الأسماء، والصغير في باقي الكلام.</p>
+      <div class="enl-wheres" dir="ltr">${cell('start', 'في الأول', 'beginning')}${cell('middle', 'في النص', 'middle')}${cell('end', 'في الآخر', 'end')}</div>`;
+  }
+  document.addEventListener('click', e => {
+    const w = e.target.closest('#ui-enletter-shapes .enl-where[data-say]');
+    if (w) speakEn(w.dataset.say);
+  });
+
+  /* ❓ missing letter: the letter is gone, pick it from the island's sounds */
+  function renderLetterMissing(words) {
+    // only words that hold the letter: a topped-up word would have no gap to fill
+    const cards = shuffle(words.filter(w => enPieces(w).includes(letter))).slice(0, 6);
+    // c and k are one sound: with both on the card the ear cannot choose
+    const others = GROUPS[group].sounds.filter(x => x !== letter && x !== (letter === 'k' ? 'c' : 'k'));
+    $('enletter-missing-found').textContent = '0';
+    $('enletter-missing-total').textContent = cards.length;
+    $('ui-enletter-missing-grid').innerHTML = cards.map(w => {
+      const pieces = enPieces(w), at = pieces.indexOf(letter);
+      const shown = pieces.map((c, j) => j === at ? '<span class="missing-gap"></span>' : esc(c)).join('');
+      const opts = shuffle([letter, ...shuffle(others).slice(0, 3)]);
+      return `<div class="missing-card en-missing enl-missing" data-word="${esc(w)}" data-ans="${esc(letter)}">
+        <button type="button" class="en-missing-pic enl-hear" aria-label="Listen">${PICS[w] || '🔊'}</button>
+        <div class="missing-word en-font" dir="ltr">${shown}</div>
+        <div class="missing-opts">${opts.map(o => `<button type="button" class="missing-opt en-font" data-l="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+      </div>`;
+    }).join('');
+  }
+  document.addEventListener('click', e => {
+    const hear = e.target.closest('.enl-missing .enl-hear');
+    if (hear) { speakEn(hear.closest('.enl-missing').dataset.word); return; }
+    const btn = e.target.closest('.enl-missing .missing-opt');
+    if (!btn) return;
+    const card = btn.closest('.enl-missing');
+    if (card.classList.contains('solved')) return;
+    if (btn.dataset.l === card.dataset.ans) {
+      card.classList.add('solved');
+      const gap = card.querySelector('.missing-gap');
+      if (gap) gap.outerHTML = `<span class="missing-solved">${esc(btn.dataset.l)}</span>`;
+      const found = +$('enletter-missing-found').textContent + 1;
+      $('enletter-missing-found').textContent = found;
+      if (found >= +$('enletter-missing-total').textContent) setTimeout(() => sectionComplete('Missing Letter'), 400);
+      _readGateLater(card.dataset.word, 700, card);
+    } else {
+      btn.classList.add('shake'); speakEn(card.dataset.word);
+      try { playTone(200, 'sawtooth', 0.2, 0.1); } catch (err) {}
+      setTimeout(() => btn.classList.remove('shake'), 400);
+    }
+  });
+
+  /* ❌⭕ XO on the letter's words */
+  const letterXO = createXOEngine('enletter-xoBoard', 'enletter-winLine');
+  window.englishLetterXO = () => letterXO.init(letterWords(letter, group).slice(0, 9));
+
+  /* 🚗 the car: drag a vowel motor onto the letter (or a sound onto a vowel) */
+  let CarScene = null;
+  function carScene() {
+    if (CarScene || typeof MainScene !== 'function') return CarScene;
+    const font = t => { try { t.setFontFamily('"Baloo 2", Tajawal, sans-serif'); } catch (e) {} };
+    CarScene = class extends MainScene {
+      create() {
+        const W = this.scale.width, H = this.scale.height;
+        this.env = new Environment(this, W, H);
+        this.mainCar = new Car(this, W * 0.28, H - 115, window.currentPhaserLetter || 's');
+        font(this.mainCar.letterText);
+        this.engines = [];
+        const marks = window.jameaEnCarMarks || ['a'];
+        const colors = [0xee5337, 0x27ae60, 0x0369a1, 0x8e44ad, 0xf39c12];
+        const zoom = _carZoom(marks.length > 4 ? 1.4 : 1.55), spacing = 115 * zoom, startX = W / 2 - (spacing * (marks.length - 1)) / 2;
+        marks.forEach((m, i) => this._mkEngine(startX + spacing * i, 50 * zoom, m, colors[i % colors.length]));
+        this.engines.forEach(c => font(c.list[0] && c.list[0].list && c.list[0].list[1]));
+        this.dropZone = this.add.zone(this.mainCar.x, this.mainCar.y, 280, 210).setRectangleDropZone(280, 210);
+        this.input.on('drop', (_, obj) => this._handleDrop(obj));
+        const sBtn = this.add.container(W - 52 * zoom, 50 * zoom).setScale(zoom).setSize(46, 46).setInteractive({ useHandCursor: true });
+        sBtn.add([this.add.circle(0, 0, 22, 0xe74c3c), this.add.text(0, 0, '⏹', { fontSize: '20px', color: '#fff' }).setOrigin(0.5)]);
+        sBtn.on('pointerdown', () => this._stopGame());
+        this.playing = false;
+      }
+      _handleDrop(engine) {
+        super._handleDrop(engine);
+        const part = this.mainCar.enginePart;
+        // the motor drives in front of the sound: b + ee = bee, i + ng = ing
+        if (part && (isVowel(letter) || endsOnly())) this.mainCar.letterText.setText(engine.mark + letter);
+        font(this.mainCar.letterText);
+        if (part && part.list) font(part.list[1]);
+      }
+    };
+    return CarScene;
+  }
+  function launchCar() {
+    const S = carScene();
+    const host = $('enletter-game-container');
+    if (!S || !host || typeof _launchPhaser !== 'function') { if (host) host.innerHTML = ''; return; }
+    const k = learned(group);
+    window.jameaEnCarMarks = isVowel(letter)
+      ? syllablesFor(letter, group).filter(x => !x.startsWith(letter)).map(x => x.slice(0, x.length - letter.length)).slice(0, 5)
+      : SHORT_VOWELS.filter(v => k.has(v) && (endsOnly() || goodBeat(letter + v)));
+    // a vowel page drives the sound in front: the car carries the vowel, the motors are sounds before it
+    window.currentPhaserLetter = letter;
+    _launchPhaser('enletter-game-container', [S], 600);
+  }
+  function stopCar() {
+    try { if (phaserGame) { phaserGame.destroy(true); phaserGame = null; } } catch (e) {}
+    const host = $('enletter-game-container');
+    if (host) host.innerHTML = '';
+  }
+
+  /* ---------- leave, step, finish ---------- */
+  function englishLetterBack(toStation) {
+    stopCar();
+    $('english-letter-screen').style.display = 'none';
+    tried.add(group + ':0');
+    openEnglishGroup(group);
+    showStation(toStation == null ? 0 : toStation, true);
+  }
+  function englishLetterStep(d) {
+    const s = GROUPS[group].sounds, i = s.indexOf(letter) + d;
+    if (i < 0 || i >= s.length) return;
+    stopCar();
+    openEnglishLetter(s[i]);
+  }
+  function englishLetterDone() {
+    const p = prog();
+    p.lt = p.lt || {};
+    const first = !lettersDone(p, group).includes(letter);
+    p.lt[group] = [...new Set([...lettersDone(p, group), letter])];
+    saveProg(p);
+    if (first) stars(3);
+    const s = GROUPS[group].sounds, i = s.indexOf(letter);
+    if (i < s.length - 1) { try { showToast(`✓ ${letter} · الحرف الجاي ${s[i + 1]}`); } catch (e) {} englishLetterStep(1); return; }
+    try { playVictorySound(); fireConfetti(); } catch (e) {}
+    englishLetterBack(1);
+  }
+  window.openEnglishLetter = openEnglishLetter;
+  window.englishLetterBack = () => englishLetterBack(0);
+  window.englishLetterStep = englishLetterStep;
+  window.englishLetterDone = englishLetterDone;
+  // The teacher's own recording of the sound wins; the key word is the fallback.
+  window.englishLetterSpeakKey = () => {
+    const voice = window.JameaVoice, own = 'en:' + letter;
+    if (voice && voice.has(own)) voice.play(own); else speakEn(SOUNDS[letter][0]);
+  };
+  window.jameaEnLetterWords = letterWords;
 
   window.openEnglishStage = openEnglishStage;
   window.openEnglishGroup = openEnglishGroup;

@@ -1,0 +1,193 @@
+/* ============================================================
+   WORLD HOME — the home page and the teacher's page
+   ------------------------------------------------------------
+   Home: three tracks in the language of the interface, how far the
+   child has come, and one clear next step.
+   Teacher (#teacher): what the child has mastered, what needs help,
+   what is due for review, a ready plan for today's session, where to
+   start by age, and a short report to copy for the family.
+   Everything is read from this device; nothing is sent anywhere.
+   ============================================================ */
+(function () {
+  'use strict';
+  var L = window.JameaLearn, t = L.t;
+  var LEARN = ['math', 'quran', 'islamic'];
+  function $(sel) { return document.querySelector(sel); }
+
+  function arabic() {
+    var done = typeof playerProgress !== 'undefined' && playerProgress.completed ? playerProgress.completed.length : 0;
+    return { done: Math.min(done, 28), total: 28 };
+  }
+  function english() {
+    var p = {};
+    try { p = JSON.parse(localStorage.getItem('jamea_en_progress_' + (window.studentCode || 'guest'))) || {}; } catch (e) {}
+    return { done: (p.done || []).length, total: 7 };
+  }
+  function pct(s) { return s.total ? Math.round(s.done / s.total * 100) : 0; }
+  function bar(s, unit) {
+    return '<span class="wh-bar"><i style="width:' + pct(s) + '%"></i></span><span class="wh-count"><bdi dir="ltr">' + s.done + ' / ' + s.total + '</bdi> ' + unit + '</span>';
+  }
+
+  /* ---------- home ---------- */
+  var CARDS = {
+    ar: ['العربي · القرآن · الإسلاميات', 'Arabic · Quran · Islamic Studies', 'العربي والقرآن والإسلاميات', 'Arabic, Quran and Islamic Studies', 'الحروف والقراءة، وجزء عمّ، والعبادات والأخلاق', 'Letters and reading, Juz ‘Amma, worship and manners'],
+    en: ['نسخة تجريبية', 'Beta', 'اللغة الإنجليزية', 'English', 'أصوات الحروف ثم القراءة، خطوة خطوة', 'Letter sounds, then reading, step by step'],
+    math: ['من العدّ إلى المعادلات', 'From counting to equations', 'الرياضيات', 'Mathematics', 'الأعداد والكسور والجبر بمواد منتسوري', 'Numbers, fractions and algebra with Montessori materials']
+  };
+  function card(sel, key, status) {
+    var el = $(sel), c = CARDS[key];
+    if (!el) return;
+    el.querySelector('.dash-card-tag').textContent = t(c[0], c[1]);
+    el.querySelector('h2').textContent = t(c[2], c[3]);
+    el.querySelector('p').textContent = t(c[4], c[5]);
+    el.querySelector('.dash-card-cta > span').textContent = t('ادخل المسار', 'Open');
+    el.setAttribute('aria-label', t(c[2], c[3]));
+    progress(el, status);
+  }
+  function progress(el, html) {
+    var p = el.querySelector('.wh-prog');
+    if (!p) { p = document.createElement('div'); p.className = 'wh-prog'; el.querySelector('.dash-card-cta').before(p); }
+    p.innerHTML = html;
+  }
+  function sum(list) { return list.reduce(function (a, s) { return { done: a.done + s.done, total: a.total + s.total }; }, { done: 0, total: 0 }); }
+
+  // The step to offer: the last track worked in, else nothing (the child chooses).
+  function lastTrack() {
+    var best = null, at = 0;
+    LEARN.forEach(function (id) {
+      var data = L.load(id).lessons;
+      Object.keys(data).forEach(function (k) { if (data[k].at > at) { at = data[k].at; best = id; } });
+    });
+    return best;
+  }
+  function drawHome() {
+    var dash = document.getElementById('dashboard-screen');
+    if (!dash || !L.tracks.math || !window.studentCode) return;
+    var dir = t('rtl', 'ltr');
+    dash.querySelectorAll('.dashboard-grid').forEach(function (g) { g.dir = dir; });
+    var lesson = t('درسًا', 'lessons');
+    card('.dash-view-choose .dash-card[onclick*="\'ar\'"]', 'ar', bar(sum([arabic(), L.summary('quran'), L.summary('islamic')]), lesson));
+    card('.dash-card-english', 'en', bar(english(), t('محطات', 'stops')));
+    card('.dash-card-math', 'math', bar(L.summary('math'), lesson));
+    var inner = [['openArabicJourney', arabic(), t('حرفًا', 'letters')], ['openQuranJourney', L.summary('quran'), lesson], ['openIslamicsJourney', L.summary('islamic'), lesson]];
+    inner.forEach(function (x) {
+      var el = $('.dash-view-ar .dash-card[onclick*="' + x[0] + '"]');
+      if (el) { progress(el, bar(x[1], x[2])); el.querySelector('.dash-card-cta > span').textContent = t('ادخل', 'Open'); }
+    });
+
+    var strip = document.getElementById('wh-today');
+    if (!strip) {
+      strip = document.createElement('div');
+      strip.id = 'wh-today'; strip.className = 'wh-today dash-view-choose';
+      $('.dash-choose-grid').before(strip);
+      strip.onclick = function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.review) { L.openTrack(b.dataset.review); L.startReview(b.dataset.review); }
+        else if (b.dataset.go) { var p = b.dataset.go.split('/'); L.openLesson(p[0], p[1]); }
+        else L.openTrack('teacher');
+      };
+    }
+    strip.dir = dir;
+    var last = lastTrack(), next = last && L.nextLesson(last), html = '';
+    if (next) html += '<button type="button" class="wh-go" data-go="' + last + '/' + next.id + '"><small>' + t('أكمل في ' + L.tracks[last].ar, 'Continue in ' + L.tracks[last].en) + '</small>' + t(next.ar, next.en) + '</button>';
+    LEARN.forEach(function (id) {
+      var due = L.dueLessons(id).length;
+      if (due) html += '<button type="button" class="wh-soft" data-review="' + id + '">🔁 ' + t('راجع ' + L.tracks[id].ar, 'Review ' + L.tracks[id].en) + ' · ' + due + '</button>';
+    });
+    strip.innerHTML = html + '<button type="button" class="wh-soft">📋 ' + t('للمعلم والأهل', 'Teacher and family') + '</button>';
+  }
+
+  /* ---------- the teacher's page ---------- */
+  function stuck() {                 // tried and not yet mastered, latest first
+    var out = [];
+    LEARN.forEach(function (id) {
+      var data = L.load(id).lessons;
+      L.lessons(id).forEach(function (l) { var p = data[l.id]; if (p && !p.mastered) out.push({ track: id, lesson: l, p: p }); });
+    });
+    return out.sort(function (a, b) { return b.p.at - a.p.at; });
+  }
+  function overview() {
+    return [[t('اللغة العربية', 'Arabic'), arabic(), t('حرفًا', 'letters')], [t('القرآن الكريم', 'Quran'), L.summary('quran'), t('درسًا', 'lessons')], [t('الدراسات الإسلامية', 'Islamic Studies'), L.summary('islamic'), t('درسًا', 'lessons')],
+      [t('الرياضيات', 'Mathematics'), L.summary('math'), t('درسًا', 'lessons')], [t('الإنجليزية', 'English'), english(), t('محطات', 'stops')]];
+  }
+  function plan() {
+    var due = LEARN.filter(function (id) { return L.dueLessons(id).length; }), help = stuck()[0], out = [];
+    if (due.length) out.push(['5', t('مراجعة: ', 'Review: ') + due.map(function (id) { return t(L.tracks[id].ar, L.tracks[id].en); }).join(t('، ', ', ')), due[0], null, true]);
+    else out.push(['5', t('تهيئة: اسأله عمّا تعلمه آخر مرة، ودعه يعلّمك هو', 'Warm-up: ask what was learned last time and let the child teach you')]);
+    if (help) out.push(['8', t('أعد بالمادة: ', 'Again, with the material: ') + t(help.lesson.ar, help.lesson.en), help.track, help.lesson.id]);
+    LEARN.filter(function (id) { return !help || id !== help.track; }).slice(0, help ? 1 : 2).forEach(function (id) {
+      var n = L.nextLesson(id);
+      if (n) out.push(['8', t(L.tracks[id].ar, L.tracks[id].en) + ': ' + t(n.ar, n.en), id, n.id]);
+    });
+    out.push(['4', t('لعبة من صفحة الحرف، ثم يختار الطفل كيف يختم', 'A game from the letter page, then the child chooses how to finish')]);
+    return out;
+  }
+  function report() {
+    var list = stuck().slice(0, 3).map(function (x) { return t(x.lesson.ar, x.lesson.en); });
+    return t('تقرير جامع · ', 'Jamea report · ') + (window.studentCode || '') + '\n' + overview().map(function (r) { return '• ' + r[0] + ': ' + r[1].done + ' / ' + r[1].total; }).join('\n') +
+      (list.length ? '\n' + t('نعمل الآن على: ', 'Working on: ') + list.join(t('، ', ', ')) : '');
+  }
+  var AGES = [
+    ['3–4', 'أصوات الحروف باللمس والحكاية، العدّ حتى 5، سورة الفاتحة والإخلاص سماعًا', 'Letter sounds by touch and story, counting to 5, listening to al-Fatiha and al-Ikhlas'],
+    ['5–6', 'قراءة كلمات قصيرة، أصدقاء العشرة، قصار السور، الوضوء، أول مجموعة إنجليزية', 'Short words, friends of ten, short surahs, wudu, the first English group'],
+    ['7–8', 'المد والشدة والتنوين، الجمع والطرح بالاستبدال، الضرب، الصلاة والسيرة', 'Madd, shadda, tanween; exchange in + and −; multiplication; prayer and seerah'],
+    ['9–10', 'القسمة والكسور، إتمام جزء عمّ، التجويد المبسّط', 'Division and fractions, completing Juz ‘Amma, first tajweed'],
+    ['11–12', 'السالب والميزان: المعادلات الأولى', 'Negatives and the balance: first equations'],
+    ['13+', 'معادلتان معًا، التحليل، القانون العام', 'Simultaneous equations, factorising, the quadratic formula']
+  ];
+  var RULES = [
+    ['اعرض ببطء وبكلمات قليلة، ثم اترك المادة للطفل.', 'Show slowly with few words, then leave the material to the child.'],
+    ['«هذا…»، ثم «أعطني…»، ثم «ما هذا؟». لا تنتقل إلى السؤال الثالث قبل أن ينجح الثاني.', '“This is…”, “Give me…”, “What is this?”. Do not reach the third before the second succeeds.'],
+    ['الخطأ معلومة لك: يقول أي درس نعيد، لا أي طفل أضعف.', 'A mistake is information: it tells you which lesson to repeat.'],
+    ['امدح الجهد والطريقة: «أعجبني أنك راجعت بنفسك»، لا «أنت عبقري».', 'Praise effort and method: “I like how you checked it yourself.”'],
+    ['توقف وهو ما زال راغبًا في المزيد. عشرون دقيقة تكفي الصغير.', 'Stop while the child still wants more. Twenty minutes is enough for a young one.']
+  ];
+  function drawTeacher(host) {
+    var help = stuck().slice(0, 6), mins = plan();
+    host.innerHTML = '<header class="jw-head"><div><h1>' + t('للمعلم والأهل', 'Teacher and family') + '</h1><p>' + t('تقدّم الطالب ', 'Progress of ') + '<bdi>' + L.esc(window.studentCode || '') + '</bdi>' + t(' كما هو محفوظ على هذا الجهاز.', ' as saved on this device.') + '</p></div>' +
+      '<button type="button" class="jw-soft" data-report>' + t('انسخ تقريرًا', 'Copy a report') + '</button></header>' +
+      '<section class="wh-sec"><h2>' + t('حصة اليوم', 'Today’s session') + '</h2><ol class="wh-plan">' + mins.map(function (x) {
+        return '<li><b>' + x[0] + ' ' + t('د', 'min') + '</b><span>' + x[1] + '</span>' + (x[2] ? '<button type="button" class="jw-soft" data-open="' + x[2] + (x[3] ? '/' + x[3] : '') + '">' + t('افتح', 'Open') + '</button>' : '') + '</li>';
+      }).join('') + '</ol></section>' +
+      '<section class="wh-sec"><h2>' + t('أين وصل؟', 'How far so far?') + '</h2><div class="wh-over">' + overview().map(function (r) { return '<div><b>' + r[0] + '</b>' + bar(r[1], r[2]) + '</div>'; }).join('') + '</div></section>' +
+      '<section class="wh-sec"><h2>' + t('يحتاج إلى إعادة', 'Needs another go') + '</h2>' + (help.length ? '<div class="wh-help">' + help.map(function (x) {
+        return '<button type="button" class="jw-lesson" data-open="' + x.track + '/' + x.lesson.id + '"><span class="jw-lesson-n"><bdi dir="ltr">' + Math.round(x.p.last * 100) + '%</bdi></span><span>' + t(x.lesson.ar, x.lesson.en) + '<small>' + t(L.tracks[x.track].ar, L.tracks[x.track].en) + '</small></span></button>';
+      }).join('') + '</div>' : '<p class="jw-small">' + t('لا شيء الآن. ستظهر هنا الدروس التي جرّبها الطفل ولم يتقنها بعد.', 'Nothing now. Lessons tried but not yet mastered will show here.') + '</p>') + '</section>' +
+      '<section class="wh-sec"><h2>' + t('من أين أبدأ؟', 'Where to start?') + '</h2><p class="jw-small">' + t('العمر تقريبي. ابدأ من حيث ينجح الطفل بسهولة، لا من حيث «يجب» أن يكون.', 'Ages are rough. Start where the child succeeds with ease, not where they “should” be.') + '</p><dl class="wh-ages">' +
+        AGES.map(function (a) { return '<div><dt><bdi dir="ltr">' + a[0] + '</bdi></dt><dd>' + t(a[1], a[2]) + '</dd></div>'; }).join('') + '</dl></section>' +
+      '<section class="wh-sec"><h2>' + t('أدوات المعلم', 'Teacher tools') + '</h2><p class="jw-small">' + t('سجّل أصوات الحروف مرة واحدة فيسمعها الطفل بصوتك في كل الألعاب. وانقل تقدّم الطالب إلى جهاز آخر بملف: ما أتقنه على الجهازين يبقى كله.', 'Record the letter sounds once and the child hears your voice in every game. Move progress to another device with a file: what was mastered on either device is kept.') + '</p>' +
+        '<div class="vs-row"><button type="button" class="jw-soft" data-voice-page>🎙️ ' + t('سجّل صوتك', 'Record your voice') + '</button><button type="button" class="jw-soft" data-save>' + t('احفظ التقدّم في ملف', 'Save progress to a file') + '</button><button type="button" class="jw-soft" data-load>' + t('افتح ملف تقدّم', 'Open a progress file') + '</button></div></section>' +
+      '<section class="wh-sec"><h2>' + t('خمس قواعد في الحصة', 'Five rules for the session') + '</h2><ul class="wh-rules">' + RULES.map(function (r) { return '<li>' + t(r[0], r[1]) + '</li>'; }).join('') + '</ul></section>';
+    host.onclick = function (e) {
+      if (host.dataset.track !== 'teacher') return;
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.open) { var p = b.dataset.open.split('/'); if (p[1]) L.openLesson(p[0], p[1]); else { L.openTrack(p[0]); L.startReview(p[0]); } }
+      else if ('voicePage' in b.dataset) L.openTrack('voice');
+      else if ('save' in b.dataset) exportPlatformBackup();
+      else if ('load' in b.dataset) triggerPlatformImport();
+      else if ('report' in b.dataset) {
+        var ok = function () { showToast(t('نُسخ التقرير', 'Report copied'), 2000); }, no = function () { window.prompt(t('انسخ التقرير', 'Copy the report'), report()); };
+        if (navigator.clipboard) navigator.clipboard.writeText(report()).then(ok, no); else no();
+      }
+    };
+  }
+  L.add({ id: 'teacher', ar: 'للمعلم والأهل', en: 'Teacher and family', units: [], page: drawTeacher });
+
+  /* ---------- keep the home page fresh ---------- */
+  var _set = window.setDashTrack;
+  window.setDashTrack = function () { var r = _set.apply(this, arguments); drawHome(); return r; };
+  var _back = window.backToDashboard;
+  window.backToDashboard = function () { var r = _back.apply(this, arguments); drawHome(); return r; };
+  document.addEventListener('jamea:lang', drawHome);
+
+  // Works without internet after the first visit (public/sw.js). Needs https or localhost.
+  if ('serviceWorker' in navigator && window.isSecureContext) window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      var used = performance.getEntriesByType('resource').filter(function (r) { return /^(script|link|css|img)$/.test(r.initiatorType); }).map(function (r) { return r.name; });
+      reg.active.postMessage({ keep: [window.location.origin + '/'].concat(used) });
+    }).catch(function (e) { console.warn('Offline copy not available:', e); });
+  });
+  window.JameaHome = { draw: drawHome, plan: plan, report: report };
+})();

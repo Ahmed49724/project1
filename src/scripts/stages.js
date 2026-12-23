@@ -5,12 +5,11 @@
    order, numbered 1…N with no gaps:
 
      ١ تعرّف   — the hero card, the letters, the new mark, the car
-     ٢ اقرأ    — syllables → words → wheel → memory → cups → speed
+     ٢ اقرأ    — syllables → words → wheel → cups → speed
      ٣ تحدّى   — missing part → XO → story → Quran → detective
 
-   Removed from these stages: the repeated "Discover the Motors"
-   card (it belongs to the letter pages) and "Question Tools"
-   (a grammar lesson, not part of reading the mark).
+   The golden-rule card stands before the car it explains; the
+   question words come last, among the extra games.
 
    The page is reorganised in place when a stage opens; the games
    themselves are not changed.
@@ -19,11 +18,10 @@
   'use strict';
 
   const STEPS = [
-    { num: '١', title: 'تعرّف', sub: 'شوف العلامة الجديدة واسمع صوتها', parts: ['dna', 'selectors', 'motors', '2'] },
-    { num: '٢', title: 'اقرأ', sub: 'من المقطع للكلمة، خطوة خطوة', parts: ['3', '4-cards', '5', '4', 'wheel', 'memory', 'cups', 'speed'] },
-    { num: '٣', title: 'تحدّى', sub: 'العب واقرأ لوحدك', parts: ['missing', 'xo', 'story', 'quran', 'detective'] },
+    { num: '١', title: 'تعرّف', sub: 'شوف العلامة الجديدة واسمع صوتها', parts: ['dna', 'selectors', 'motors', '2-motors', '2'] },
+    { num: '٢', title: 'اقرأ', sub: 'من المقطع للكلمة، خطوة خطوة', parts: ['3', '4-cards', '5', '4', 'wheel', 'cups', 'speed'] },
+    { num: '٣', title: 'تحدّى', sub: 'العب واقرأ لوحدك', parts: ['missing', 'xo', 'story', 'quran', 'detective', 'questions'] },
   ];
-  const HIDDEN = ['2-motors', 'questions'];
 
   // Arabic first; the English name stays small for teachers who use it.
   const TITLES = {
@@ -32,7 +30,6 @@
     '4-cards': ['اقرأ الكلمات', 'Read the Words'],
     '4': ['اقرأ الكلمات الموصولة', 'Connected Words'],
     'wheel': ['دوّر واقرأ', 'Spin & Read'],
-    'memory': ['طابق واقرأ', 'Memory'],
     'cups': ['اتبع الكلمة', 'Tricky Cups'],
     'speed': ['القراءة السريعة', 'Speed Reading'],
     'missing': ['كمّل الناقص', 'Missing Part'],
@@ -40,6 +37,9 @@
     'story': ['دوّر في القصة', 'Story Hunt'],
     'quran': ['من القرآن الكريم', 'From the Quran'],
     'detective': ['المحقق', 'Detective Quest'],
+    '2-motors': ['القاعدة الذهبية', 'The Golden Rule'],
+    'questions': ['أدوات الاستفهام', 'Question Words'],
+    'madd:2-motors': ['كيف تشغّل السيارة', 'How to Start the Car'],
     // per stage
     'madd:motors': ['اكتشف حروف المد', 'Long Vowels'],
     'tanween:motors': ['اكتشف أنواع التنوين', 'Tanween Types'],
@@ -65,7 +65,7 @@
     // game-icons.js may already sit right after the badge: keep it, replace the text after it.
     const anchor = badge.nextElementSibling && badge.nextElementSibling.classList.contains('gi') ? badge.nextElementSibling : badge;
     let n = anchor.nextSibling;
-    while (n && n.nodeType === 3) { const next = n.nextSibling; n.remove(); n = next; }
+    while (n && (n.nodeType === 3 || n.classList.contains('en-part') || n.classList.contains('ar-only'))) { const next = n.nextSibling; n.remove(); n = next; }
     const label = document.createElement('span');
     label.className = 'stage-title';
     label.innerHTML = t[0] + ' <small class="stage-title-en">' + t[1] + '</small>';
@@ -81,7 +81,6 @@
     const byPart = {};
     layout.querySelectorAll(':scope > [data-section]').forEach(s => { byPart[partOf(s, level)] = s; });
 
-    HIDDEN.forEach(p => { if (byPart[p]) byPart[p].classList.add('stage-hidden'); });
     layout.querySelectorAll(':scope > .stage-step').forEach(d => d.remove());
 
     let n = 0;
@@ -106,7 +105,7 @@
     // anything not in the plan (future sections) stays at the end, still reachable
     layout.querySelectorAll(':scope > [data-section]').forEach(sec => {
       const p = partOf(sec, level);
-      if (!STEPS.some(s => s.parts.includes(p)) && !HIDDEN.includes(p)) layout.appendChild(sec);
+      if (!STEPS.some(s => s.parts.includes(p))) layout.appendChild(sec);
     });
     screen.dataset.stageOrganized = '1';
   }

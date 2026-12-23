@@ -90,6 +90,11 @@
         setTimeout(done, 4000);
         return;
       }
+      if (isLatin(word)) {
+        if (typeof window.speakEn === 'function') window.speakEn(word);
+        setTimeout(done, 1200);
+        return;
+      }
       const voice = arabicVoice();
       if (!voice || !word) { done(); return; }
       try {
@@ -112,6 +117,8 @@
   }
 
   /* ---------- does what was heard match the word? ---------- */
+  const isLatin = s => /[A-Za-z]/.test(s || '') && !/[\u0600-\u06FF]/.test(s);
+  const normalizeLatin = s => (s || '').toLowerCase().replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim();
   function normalizeArabic(s) {
     return (s || '')
       .replace(/[\u064B-\u0652\u0670\u0640]/g, '')   // harakat, dagger alef, tatweel
@@ -137,8 +144,9 @@
   // words (6+ letters). Short words stay exact: «احمر» must not pass for «احمد»
   // (د/ر is exactly the kind of mix-up we want to catch).
   function judgeHeard(alternatives, word) {
-    const target = normalizeArabic(word).replace(/\s/g, '');
-    const heard = alternatives.map(a => normalizeArabic(a)).filter(Boolean);
+    const clean = isLatin(word) ? normalizeLatin : normalizeArabic;
+    const target = clean(word).replace(/\s/g, '');
+    const heard = alternatives.map(a => clean(a)).filter(Boolean);
     const candidates = [];
     heard.forEach(h => { candidates.push(h.replace(/\s/g, '')); h.split(' ').forEach(w => candidates.push(w)); });
     const ok = !!target && candidates.some(c =>
@@ -289,7 +297,7 @@
   function startRecognition(word) {
     const Ctor = speechRecognitionCtor();
     const r = new Ctor();
-    r.lang = 'ar-SA';
+    r.lang = isLatin(word) ? 'en-US' : 'ar-SA';
     r.interimResults = false;
     r.continuous = false;
     r.maxAlternatives = 5;
@@ -375,6 +383,7 @@
     const s = sr();
     if (!s || busy) return;
     busy = true;
+    const words = s.words;
     cancelRecording();
     stopTimer();
     results[s.currentIdx] = correct;
@@ -384,6 +393,7 @@
     activeEl && activeEl.querySelectorAll('.jf-judge').forEach(b => b.disabled = true);
     await playModel(currentWord());              // the child hears the right reading either way
     await wait(250);
+    if (!activeEl || s.words !== words) return;   // closed or restarted while the word was playing
     flash(null);
     activeEl && activeEl.querySelectorAll('.jf-judge').forEach(b => b.disabled = false);
     busy = false;

@@ -45,7 +45,7 @@
 
   /* ── 1. Remove Color Mixer & Following Final Panel Everywhere ─ */
   function purgeRemovedLetterGames() {
-    document.querySelectorAll('#letter-screen [data-section="colors"], #letter-final-panel, #letter-screen .whatsapp-final-section, #section-detective').forEach((el) => {
+    document.querySelectorAll('#letter-screen [data-section="colors"], #letter-final-panel, #letter-screen .whatsapp-final-section').forEach((el) => {
       el.remove();
     });
   }
@@ -161,6 +161,8 @@
 
       svg.innerHTML = paths + labels;
       svg.style.transform = 'rotate(0deg)';
+      window._jameaWheelRun = (window._jameaWheelRun || 0) + 1;
+      window._jameaWheelBusy = false;
       window._jameaWheelDone = new Set(); // numbers read correctly this round
 
       if (resultEl) {
@@ -193,6 +195,8 @@
       } catch (e) {}
       if (window._jameaWheelBusy || !words || !words.length) return;
       window._jameaWheelBusy = true;
+      const run = window._jameaWheelRun;
+      const here = () => run === window._jameaWheelRun && svg && svg.getBoundingClientRect().width > 0;
 
       const svgId = window._activeWheelSvgId || 'wheel-svg';
       const resultId = window._activeWheelResultId || 'wheel-result';
@@ -217,6 +221,7 @@
         tickInterval = 45 + eased * (maxInterval - 45);
         const thisT = t;
         setTimeout(() => {
+          if (!here()) return;
           try {
             const freqBase = 1400 - (thisT / totalDuration) * 800;
             if (typeof window.playToneEnhanced === 'function') {
@@ -250,7 +255,9 @@
       if (svg) svg.style.transform = 'rotate(' + finalRot + 'deg)';
 
       setTimeout(() => {
+        if (run !== window._jameaWheelRun) return;   // another wheel was drawn meanwhile
         window._jameaWheelBusy = false;
+        if (!here()) { if (btn) btn.disabled = false; if (resultEl) { resultEl.className = 'wheel-result empty'; resultEl.textContent = 'دوّر العجلة لاختيار رقم!'; } return; }
         const winningWord = words[winnerIdx];
         const chosenNum = winnerIdx + 1;
         if (resultEl) {
@@ -267,6 +274,7 @@
 
         // Open full-screen Jigsaw Puzzle Read Card for the chosen number!
         setTimeout(() => {
+          if (!here()) return;
           window._readGate(winningWord, null, { wheelNumber: chosenNum, puzzle: true }).then((ok) => {
             if (ok !== true) return;
             done.add(winnerIdx);

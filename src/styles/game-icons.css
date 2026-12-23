@@ -79,7 +79,6 @@
 .gi-word     .gi-glyph { animation-name: giPop; }
 .gi-shapes   .gi-glyph { animation-name: giWrite; }
 .gi-link     .gi-glyph { animation-name: giSwing; }
-.gi-memory   .gi-glyph { animation-name: giFlip; }
 .gi-speed    .gi-glyph { animation-name: giFlash; }
 .gi-cups     .gi-glyph { animation-name: giShuffle; }
 .gi-missing  .gi-glyph { animation-name: giHop; }
@@ -168,11 +167,9 @@
   .gi .gi-glyph { animation: none !important; }
 }
 
-/* More in-game pictures: letter-story icon, football, memory card star */
+/* More in-game pictures: letter-story icon, football */
 .hunt-icon.ge-anim { width: 84px; height: 84px; margin-inline: auto; }
 .football-ball.ge-anim { padding: 2px; }
-.mem-star-art { display: inline-grid; width: 30px; height: 30px; font-size: 1.4rem; line-height: 1; }
 @media (max-width: 600px) {
   .hunt-icon.ge-anim { width: 64px; height: 64px; }
-  .mem-star-art { width: 24px; height: 24px; font-size: 1.1rem; }
 }

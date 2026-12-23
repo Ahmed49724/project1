@@ -18,12 +18,11 @@
     intro:     ['💡', '#f59e0b', 'تعرّف على العلامة'],
     motors:    ['⚙️', '#f97316', 'محركات الصوت'],
     car:       ['🚗', '#ef4444', 'السيارة'],
-    syllable:  ['🪄', '#8b5cf6', 'المقاطع'],
+    syllable:  ['🧩', '#8b5cf6', 'المقاطع'],
     word:      ['💬', '#0ea5e9', 'الكلمات'],
     shapes:    ['✍️', '#f59e0b', 'أشكال الحرف'],
     link:      ['🤝', '#14b8a6', 'الكلمات المتصلة'],
     wheel:     ['🎡', '#ec4899', 'العجلة'],
-    memory:    ['🧠', '#6366f1', 'الذاكرة'],
     speed:     ['⚡', '#eab308', 'القراءة السريعة'],
     cups:      ['🥤', '#06b6d4', 'الأكواب'],
     missing:   ['❓', '#f43f5e', 'الناقص'],
@@ -43,17 +42,17 @@
   // version in public/lottie/icons/emoji, named by code point.
   const EMOJI_FILES = new Set(['1f423', '1f422', '1f697', '1f680', '26a1', '1f3c6', '1f389', '1f44d', '1f4aa',
     '1f949', '1f948', '1f947', '1f9cb', '1f440', '1fae3', '1f973',
-    // memory card star, football, and the letter-story pictures
+    // football, and the letter-story pictures
     '2b50', '26bd', '1f43e', '1f40a', '2744', '1f40e', '1f6b2', '1f331', '1f438', '2708', '1f347',
     '1f426_200d_2b1b', '1f98b', '1f415', '1f34b', '1f41d', '1f381', '1f339', '1f54a', '1f31e', '1f31b']);
   // Emoji with no animated version borrow a close one.
   const EMOJI_ALIAS = { '🥤': '1f9cb', '☀️': '1f31e', '☀': '1f31e', '🌙': '1f31b' };
   const EMOJI_HOSTS = '.sr-start-icon, .sr-level-icon, .sr-result-icon, .tc-start-icon, .tc-level-icon, .tc-cup-art,' +
-    ' .hunt-icon, .football-ball, .mem-star-art';
+    ' .hunt-icon, .football-ball';
   // Play once, then only on hover/tap. The cups stay still while they shuffle,
-  // so the child's eyes can follow the right one; a whole grid of memory stars
+  // so the child's eyes can follow the right one; a whole grid of stars
   // or the ball looping would pull the eyes away from the words.
-  const CALM_HOSTS = '.sr-level-icon, .tc-level-icon, .tc-cup-art, .football-ball, .mem-star-art';
+  const CALM_HOSTS = '.sr-level-icon, .tc-level-icon, .tc-cup-art, .football-ball';
   const emojiCode = t => [...t].map(c => c.codePointAt(0)).filter(cp => cp !== 0xfe0f).map(cp => cp.toString(16)).join('_');
   const dataCache = {};
 
@@ -103,17 +102,19 @@
   // Letter pages use fixed section ids; the stage pages use «<stage>-<part>».
   const LETTER_TYPES = {
     '2-motors': 'motors', '2': 'car', '3': 'syllable', '4': 'word', '5': 'shapes', '6': 'link',
-    '6.5': 'wheel', '6.75': 'memory', '6.89': 'speed', '6.91': 'cups',
+    '6.5': 'wheel', '6.89': 'speed', '6.91': 'cups',
     '7': 'missing', '8': 'story', '9': 'xo', '10': 'quran', 'football-review': 'ball',
   };
   const STAGE_TYPES = {
     'selectors': 'intro', 'motors': 'motors', '2': 'car', '3': 'syllable', '4-cards': 'word', '4': 'link', '5': 'shapes',
-    'wheel': 'wheel', 'memory': 'memory', 'speed': 'speed', 'cups': 'cups', 'missing': 'missing',
+    'wheel': 'wheel', 'speed': 'speed', 'cups': 'cups', 'missing': 'missing',
     'story': 'story', 'xo': 'xo', 'quran': 'quran', 'detective': 'detective',
     // English stage
     'blend': 'syllable', 'listen': 'word', 'cluster': 'link', 'sentence': 'shapes',
+    // English letter page
+    'car': 'car', 'two': 'syllable', 'three': 'word', 'split': 'link', 'shapes': 'shapes',
   };
-  const STAGES = ['sukoon', 'madd', 'shadda', 'tanween', 'english'];
+  const STAGES = ['sukoon', 'madd', 'shadda', 'tanween', 'english', 'enletter'];
 
   function typeOf(section) {
     const id = section.dataset.section || '';
@@ -200,7 +201,7 @@
     el.innerHTML = '<span class="gi-glyph" aria-hidden="true">' + txt + '</span>';
     if (el.matches(CALM_HOSTS)) {
       el.dataset.calm = '1';
-      const host = el.closest('button, .mem-card') || el;
+      const host = el.closest('button') || el;
       if (!host.dataset.geHover) {
         host.dataset.geHover = '1';
         host.addEventListener('pointerenter', () => replay(el));
@@ -212,14 +213,6 @@
 
   function decorateAll() {
     document.querySelectorAll('.step-section[data-section]:not([data-gi])').forEach(decorate);
-    // Memory card backs carry a Font Awesome star: give them the animated star.
-    document.querySelectorAll('.mem-back > i.fa-star').forEach(i => {
-      const star = document.createElement('span');
-      star.className = 'mem-star-art';
-      star.setAttribute('aria-hidden', 'true');
-      star.textContent = '⭐';
-      i.replaceWith(star);
-    });
     document.querySelectorAll(EMOJI_HOSTS).forEach(animateEmoji);
   }
 

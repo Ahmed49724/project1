@@ -29,6 +29,7 @@
 
   const pick = list => list[Math.floor(Math.random() * list.length)];
   const toAr = n => String(n).replace(/\d/g, d => AR_DIGITS[Number(d)]);
+  const num = n => (session && isLatin(session.word) ? String(n) : toAr(n));   // English pieces count 1 2 3
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   function el(tag, cls, html) {
@@ -43,7 +44,8 @@
     const out = [];
     for (const ch of String(word || '')) {
       if (/[\u064B-\u0655\u0670]/.test(ch) && out.length) out[out.length - 1] += ch;
-      else if (ch === 'ـ' || /\s/.test(ch)) continue;
+      else if (ch === 'ـ' || /[\s:،؛؟.!«»﴾﴿]/.test(ch)) continue;
+      else if (/[اى]/.test(ch) && out.length && out[out.length - 1].includes('\u064B')) out[out.length - 1] += ch;   // «بًا»: written, not read
       else out.push(ch);
     }
     return out;
@@ -196,7 +198,7 @@
         ? '<span class="jr-pz-motor is-' + motor + '" role="img" aria-label="' + MOTORS[motor].label + '" title="' + MOTORS[motor].label + '">' + MOTORS[motor].svg + '</span>'
         : '';
       piece.innerHTML =
-        '<span class="jr-pz-step">' + toAr(idx + 1) + '</span>' +
+        '<span class="jr-pz-step">' + num(idx + 1) + '</span>' +
         '<span class="jr-pz-glyph">' + unit + '</span>' + motorHtml;
       piece.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -228,7 +230,7 @@
       void piece.offsetWidth;
       piece.classList.add('is-wrong');
       setTimeout(() => piece.classList.remove('is-wrong'), 450);
-      setHint('ابدأ بالقطعة رقم ' + toAr(s.joined + 1), 'info');
+      setHint('ابدأ بالقطعة رقم ' + num(s.joined + 1), 'info');
       return;
     }
     s.joined++;
@@ -241,7 +243,7 @@
     }
     if (s.joined >= 2) setTimeout(playSnapSound, 120);
     syncAssembleUI(false);
-    setHint('استهجِ القطعة رقم ' + toAr(s.joined + 1) + ' واضغط عليها', 'info');
+    setHint('استهجِ القطعة رقم ' + num(s.joined + 1) + ' واضغط عليها', 'info');
   }
 
   function syncAssembleUI(withSound) {
@@ -484,7 +486,7 @@
       root.querySelector('.jr-model').hidden = !hasModel();
       renderStage();
       setMic('idle');
-      setHint(units.length >= 2 ? 'استهجِ القطعة رقم ١ واضغط عليها، وبعدين اللي بعدها' : '');
+      setHint(units.length >= 2 ? 'استهجِ القطعة رقم ' + num(1) + ' واضغط عليها، وبعدين اللي بعدها' : '');
       root.classList.add('is-open');
       document.documentElement.classList.add('jr-open');
       if (opts && opts.timerMs > 0) startCountdown(opts.timerMs);

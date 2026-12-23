@@ -10,13 +10,15 @@
      • ⚡ speed reading → the model reading after each word / 🔊
      • football, colour mixer, Quran tools… (everything that calls speakAr)
 
-   How: teacher menu → «للمعلم: سجّل صوتك للكلمات». A panel opens;
+   Two ways to record: #voice (voice-studio.js) goes through the letters
+   one after another; and inside any game,
+   teacher menu → «للمعلم: سجّل صوتك للكلمات». A panel opens;
    tap any letter or word in a game, then ● سجّل. Tapping in this mode
    selects the word and does not play the game.
 
    Storage: IndexedDB on this device only (it is the teacher's voice,
-   not the child's, and nothing is uploaded). Until the platform has a
-   database again, recordings do not move to other devices.
+   not the child's, and nothing is uploaded). exportFile / importFile
+   move the recordings to another device in a file.
    ============================================================ */
 (function () {
   'use strict';
@@ -61,7 +63,9 @@
 
   // Keep harakat: «بَ» and «بُ» are different recordings.
   function keyFor(text) {
-    return String(text || '').replace(/[\u200c-\u200f\u0640]/g, '').replace(/\s+/g, ' ').trim();
+    const key = String(text || '').replace(/[\u200c-\u200f\u0640]/g, '').replace(/\s+/g, ' ').trim();
+    // English words are kept as «en:word», whoever asks for them
+    return /^[A-Za-z][A-Za-z' .,!?-]*$/.test(key) ? 'en:' + key.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : key;
   }
   function has(text) { return keys.has(keyFor(text)); }
 
@@ -92,11 +96,56 @@
   function remove(key) {
     return tx('readwrite', s => s.delete(key)).then(() => { keys.delete(key); updatePanel(); });
   }
+  function report(detail) { document.dispatchEvent(new CustomEvent('jamea:voice', { detail: detail || {} })); }
+
+  /* ---------- a file, to move the recordings to another device ---------- */
+  function asDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+  async function exportFile() {
+    const clips = {};
+    for (const key of keys) clips[key] = await asDataUrl(await tx('readonly', s => s.get(key)));
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'jamea-voice', version: 1, clips })], { type: 'application/json' }));
+    link.download = 'jamea-teacher-voice-' + new Date().toISOString().slice(0, 10) + '.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  }
+  async function importFile(file) {
+    const data = JSON.parse(await file.text());
+    if (data.app !== 'jamea-voice' || !data.clips) throw new Error('not a recordings file');
+    let count = 0;
+    for (const [key, url] of Object.entries(data.clips)) {
+      const parts = /^data:(audio\/[^,]*);base64,([A-Za-z0-9+/=]+)$/.exec(url);
+      if (!parts || key.length > 60) continue;
+      const bytes = Uint8Array.from(atob(parts[2]), c => c.charCodeAt(0));
+      await save(key, new Blob([bytes], { type: parts[1] }));
+      count++;
+    }
+    return count;
+  }
 
   /* ---------- the game speaks → the teacher's voice ---------- */
   function currentLetter() {
     const el = document.getElementById('ui-hero-letter');
     return el ? keyFor(el.textContent) : '';
+  }
+
+  // A card that says «listen» must answer the tap: with no recording yet, it says so.
+  const LISTEN_CARDS = '.adv-motor-card, .advanced-hero-mark, .advanced-hero .sound-card, .sukoon-intro-word, .sukoon-intro-symbol, .qtool-card, .sound-play-btn';
+  let lastTap = null, saidAt = 0;
+  function sayMissing() {
+    const now = Date.now();
+    if (!lastTap || now - lastTap.at > 400 || !lastTap.el.closest(LISTEN_CARDS) || now - saidAt < 6000) return;
+    saidAt = now;
+    if (typeof showToast === 'function') showToast(typeof currentLang !== 'undefined' && currentLang === 'en'
+      ? 'No recording yet. Say it yourself, or record it from “Record your voice”.'
+      : 'لا يوجد تسجيل بعد. قُلها بصوتك، أو سجّلها من «سجّل صوتك» في صفحة المعلم.', 4000);
   }
 
   function hookGame() {
@@ -105,6 +154,7 @@
       const wrapped = function (text) {
         if (mode && text) { select(keyFor(text), keyFor(text)); return; }
         if (has(text)) { play(text); return; }
+        sayMissing();
         return speak.apply(this, arguments);
       };
       wrapped._jvWrapped = true;
@@ -136,6 +186,15 @@
 
   // The smallest element around the tap that holds a short Arabic text.
   function pickTarget(node) {
+    const english = node && node.closest && node.closest('.english-stage');
+    if (english) {
+      // English clips are kept as «en:word»; the big letter is the sound itself («en:s»).
+      for (let n = node, i = 0; n && i < 5 && n !== english; i++, n = n.parentElement) {
+        const text = (n.dataset && (n.dataset.say || n.dataset.word || n.dataset.w)) || textOf(n);
+        if (/^[a-z][a-z .!?']{0,39}$/i.test(text)) return { key: 'en:' + text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), label: text };
+      }
+      return null;
+    }
     if (node && node.closest && node.closest('.sound-card')) {
       const letter = currentLetter();
       return letter ? { key: SOUND_PREFIX + letter, label: 'صوت الحرف ' + letter } : null;
@@ -150,6 +209,10 @@
   }
 
   function onTapCapture(e) {
+    if (e.target.closest) lastTap = { el: e.target, at: Date.now() };
+    // a card that names its recording (the harakat of a letter) plays it
+    const card = !mode && e.target.closest && e.target.closest('[data-voice]');
+    if (card && has(card.dataset.voice)) play(card.dataset.voice);
     if (!mode) return;
     const node = e.target;
     if (!node || !node.closest) return;
@@ -174,11 +237,12 @@
     if (!target || rec) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
       setNote('الميكروفون مش متاح هنا (محتاج https أو localhost)', 'warn');
+      report({ text: 'الميكروفون غير متاح في هذا المتصفح', kind: 'warn' });
       return;
     }
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    catch (e) { setNote('محتاجين إذن الميكروفون', 'warn'); return; }
+    catch (e) { setNote('محتاجين إذن الميكروفون', 'warn'); report({ text: 'اسمح باستخدام الميكروفون من المتصفح، ثم حاول مرة ثانية', kind: 'warn' }); return; }
     stopPlaying();
     const key = target.key;
     const chunks = [];
@@ -189,13 +253,14 @@
       if (!chunks.length) { updatePanel(); return; }
       const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
       save(key, blob)
-        .then(() => { setNote('✓ اتسجّل', 'ok'); play(key); })
-        .catch(() => setNote('ما قدرناش نحفظ التسجيل', 'warn'));
+        .then(() => { setNote('✓ اتسجّل', 'ok'); if (mode) play(key); report({ saved: key }); })
+        .catch(() => { setNote('ما قدرناش نحفظ التسجيل', 'warn'); report({ text: 'تعذّر حفظ التسجيل', kind: 'warn' }); });
     };
     rec = { recorder, stream, timer: setTimeout(stopRecording, MAX_MS) };
     recorder.start();
     updatePanel();
     setNote('بسجّل… اقرا «' + target.label + '»', 'rec');
+    report();
   }
 
   function stopRecording() {
@@ -291,5 +356,9 @@
   else install();
 
   window.toggleTeacherVoice = toggleTeacherVoice;
-  window.JameaVoice = { has, play, keyFor, setMode, _keys: keys };
+  window.JameaVoice = {
+    has, play, keyFor, setMode, exportFile, importFile, _keys: keys,
+    ready: loadKeys, count: () => keys.size, recording: () => !!rec, stop: stopRecording,
+    record: (key, label) => { target = { key: keyFor(key), label }; startRecording(); }
+  };
 })();

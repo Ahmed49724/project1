@@ -9,32 +9,19 @@
   <!-- ── Google Fonts (Amiri calligraphy + Tajawal UI + Noto Naskh) ── -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- ── Phaser (محرك اللعبة) ─────────────────────────────── -->
-  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
-  <!-- ── Supabase (online student progress storage) ────────── -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- ── Lottie (للاحتفالات) ─────────────────────────────── -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 
   <!-- ── ملفات الأنماط ──────────────────────────────────── -->
 
-
-  
-
-
-
-
-
-  <!-- ── Space theme styles ───────────────────────────────── -->
-  <link rel="stylesheet" href="/src/styles/main.css?v=20261220c">
-  <link rel="stylesheet" href="/src/styles/focus-mode.css?v=20261220c">
-  <link rel="stylesheet" href="/src/styles/read-card.css?v=20261220c">
-  <link rel="stylesheet" href="/src/styles/masterpiece.css?v=20261220c">
-  <link rel="stylesheet" href="/src/styles/game-icons.css?v=20261220c">
-  <link rel="stylesheet" href="/src/styles/english.css?v=20261220f">
+  <link rel="stylesheet" href="/src/styles/main.css?v=20261224w">
+  <link rel="stylesheet" href="/src/styles/focus-mode.css?v=20261224w">
+  <link rel="stylesheet" href="/src/styles/read-card.css?v=20261224w">
+  <link rel="stylesheet" href="/src/styles/masterpiece.css?v=20261224w">
+  <link rel="stylesheet" href="/src/styles/game-icons.css?v=20261224w">
+  <link rel="stylesheet" href="/src/styles/english.css?v=20261224w">
+  <link rel="stylesheet" href="/src/styles/world.css?v=20261224w">
+  <link rel="stylesheet" href="/src/styles/learn.css?v=20261224w">
 </head>
 <body>
 
@@ -64,7 +51,7 @@
           <path d="m9 18 6-6-6-6"/>
         </svg>
       </button>
-      <div class="nav-brand-pill has-logo" onclick="goHome()" role="button" tabindex="0" aria-label="جَامِع">
+      <div class="nav-brand-pill has-logo" onclick="goMainPage()" role="button" tabindex="0" aria-label="جَامِع">
         <img class="nav-brand-logo" src="/logo-mark.png" alt="" width="221" height="121" decoding="async" onerror="this.onerror=null;this.src='/public/logo-mark.png'">
       </div>
       <nav id="nav-breadcrumb" aria-label="Breadcrumb">
@@ -120,7 +107,7 @@
 
       <!-- Segmented Studio Action Dock -->
       <div class="nav-action-dock" role="toolbar" aria-label="أدوات التحكم">
-        <button class="nav-icon-btn" onclick="goHome()" aria-label="الرئيسية" title="الرئيسية">
+        <button class="nav-icon-btn" onclick="goMainPage()" aria-label="الرئيسية" title="الرئيسية">
           <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 10.5 12 3l9 7.5"/>
             <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/>
@@ -241,6 +228,10 @@
       <button class="tool-btn t-focus" onclick="_closeMobileDrawer();window.JameaGameFocus&&window.JameaGameFocus.toggleFromNav(event)">
         <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></svg>
         <span>وضع التركيز</span>
+      </button>
+      <button class="tool-btn t-break" onclick="_closeMobileDrawer();document.getElementById('break-fab').click()">
+        <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+        <span>استراحة ومؤقت</span>
       </button>
       <button class="tool-btn t-quran" onclick="_closeMobileDrawer();toggleQuranPuzzle()">
         <svg class="tool-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>
@@ -391,7 +382,7 @@
         <div class="wb-board-section" id="quran-target-area" style="min-height:100px;justify-content:center;border-color:#27ae60;background:var(--surface);"></div>
       </div>
       <div class="wb-kbd-section" style="margin-top:20px;border-color:#27ae60;">
-        <div class="wb-kbd-header" style="background:#eaf3de;color:#27500A;">Available Words — الكلمات المتاحة</div>
+        <div class="wb-kbd-header" style="background:#eaf3de;color:#27500A;">الكلمات المتاحة · Available Words</div>
         <div class="wb-kbd-body" id="quran-pieces-area" style="justify-content:center;padding:25px;"></div>
       </div>
     </div>
@@ -603,6 +594,23 @@
           </span>
         </span>
       </button>
+
+      <button type="button" class="dash-card dash-card-math dash-track-card" onclick="JameaLearn.openTrack('math')" aria-label="Mathematics track">
+        <span class="dash-card-tag">من العدّ إلى المعادلات</span>
+        <div class="dash-icon dash-icon-math">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v16"/><path d="M8 20h8"/><path d="M4 7h16"/><path d="M4 7l-2.5 6a3 3 0 0 0 5 0z"/><path d="M20 7l-2.5 6a3 3 0 0 0 5 0z"/>
+          </svg>
+        </div>
+        <h2>الرياضيات</h2>
+        <p>الأعداد والعمليات والكسور والجبر بمواد منتسوري</p>
+        <span class="dash-card-cta">
+          <span>ادخل المسار</span>
+          <span class="dash-cta-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+          </span>
+        </span>
+      </button>
     </div>
 
     <!-- Arabic, Quran and Islamic Studies track -->
@@ -797,7 +805,7 @@
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
     </svg>
-    <span>اضغط على الحرف لسماع اسمه · Tap to listen</span>
+    <span>اضغط على الحرف واسمع صوته · Tap to listen</span>
   </button>
 
   <div class="sound-card-shell">
@@ -812,10 +820,14 @@
       </div>
       <div class="sound-card-val" id="ui-jolly-sound">uh - uh - uh</div>
       <div class="sound-card-hint">
-        <span>استمع لصوت الحرف الخام</span>
+        <span>اسمع الصوت · Listen</span>
         <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
       </div>
     </div>
+  </div>
+  <div class="sound-story">
+    <div><b>حكاية الصوت · Sound story</b><p id="ui-jolly-story"></p></div>
+    <div><b>حركة الصوت · Do it</b><p id="ui-jolly-action"></p></div>
   </div>
 </div>
 
@@ -966,39 +978,6 @@
         </div>
       </div>
 
-      <!-- القسم 9: تطابق الذاكرة -->
-      <div class="step-section" data-section="6.75">
-        <div class="section-head-row">
-          <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">09</span>
-            <span class="sec-title-group">
-              <span class="sec-title-ar">تحدي الذاكرة البصرية</span>
-              <span class="sec-title-en">Memory Pairs</span>
-            </span>
-          </div>
-          <div class="mem-toolbar-cluster">
-            <label class="mem-timer-pill"><span class="pill-label">كشف</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="memory-peek-time" value="4" min="1" max="30" dir="ltr" lang="en"><span class="pill-unit">ث</span></label>
-            <label class="mem-timer-pill"><span class="pill-label">وقت</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="memory-play-time" value="120" min="10" max="600" dir="ltr" lang="en"><span class="pill-unit">ث</span></label>
-            <button class="btn-secondary btn-studio-action" id="memory-peek-btn" onclick="memoryPeek()">
-              <svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span>نظرة</span>
-            </button>
-            <button class="btn-secondary btn-studio-action" onclick="initMemoryGame()">
-              <svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-              <span>إعادة</span>
-            </button>
-          </div>
-        </div>
-        <p class="sec-instruction-line">اعثر على البطاقات المتطابقة واقرأ كل كلمة بصوت مسموع — Match &amp; read aloud</p>
-        <div class="mem-game-area">
-          <div class="sand-timer-container" id="memory-sand-timer">
-            <div class="sand-timer-fill" id="memory-sand-fill"></div>
-            <div class="sand-timer-label" id="memory-sand-label"></div>
-          </div>
-          <div class="memory-grid" id="memory-grid"></div>
-        </div>
-      </div>
-
       <!-- القسم 10: تحدي القراءة السريعة -->
       <div class="step-section" data-section="6.89">
         <div class="section-head-row">
@@ -1019,23 +998,23 @@
           <!-- Start screen -->
           <div class="sr-start" id="sr-start">
             <div class="sr-start-icon" aria-hidden="true">⚡</div>
-            <div class="sr-start-title">مستعد للقراءة السريعة؟ · Ready to Read?</div>
+            <div class="sr-start-title">مستعد للقراءة السريعة؟ · جاهز للقراءة؟ · Ready to read?</div>
             <div class="sr-start-sub">اختار سرعتك: سلحفاة، سيارة، ولا صاروخ؟</div>
             <div class="sr-level-grid">
               <button class="sr-level-btn" data-ms="4000" onclick="speedReadStart(4000, 'Easy')">
                 <div class="sr-level-icon" aria-hidden="true">🐢</div>
                 <div class="sr-level-name">سلحفاة · Easy</div>
-                <div class="sr-level-time">4 sec</div>
+                <div class="sr-level-time">4 ثوانٍ</div>
               </button>
               <button class="sr-level-btn" data-ms="2500" onclick="speedReadStart(2500, 'Medium')">
                 <div class="sr-level-icon" aria-hidden="true">🚗</div>
                 <div class="sr-level-name">سيارة · Medium</div>
-                <div class="sr-level-time">2.5 sec</div>
+                <div class="sr-level-time">ثانيتان ونصف</div>
               </button>
               <button class="sr-level-btn" data-ms="1500" onclick="speedReadStart(1500, 'Hard')">
                 <div class="sr-level-icon" aria-hidden="true">🚀</div>
                 <div class="sr-level-name">صاروخ · Hard</div>
-                <div class="sr-level-time">1.5 sec</div>
+                <div class="sr-level-time">ثانية ونصف</div>
               </button>
             </div>
             <!-- Custom time option -->
@@ -1055,16 +1034,16 @@
           <div class="sr-playing" id="sr-playing" style="display:none;">
             <div class="sr-hud">
               <div class="sr-hud-item">
-                <div class="sr-hud-label">WORD</div>
+                <div class="sr-hud-label">الكلمة · WORD</div>
                 <div class="sr-hud-value"><span id="sr-word-num">0</span>/10</div>
               </div>
               <div class="sr-hud-item sr-hud-score">
-                <div class="sr-hud-label">SCORE</div>
+                <div class="sr-hud-label">النقاط · SCORE</div>
                 <div class="sr-hud-value"><span id="sr-score">0</span></div>
               </div>
               <div class="sr-hud-item sr-hud-level">
-                <div class="sr-hud-label">LEVEL</div>
-                <div class="sr-hud-value" id="sr-level-name">Medium</div>
+                <div class="sr-hud-label">المستوى · LEVEL</div>
+                <div class="sr-hud-value" id="sr-level-name">متوسط · Medium</div>
               </div>
             </div>
             <div class="sr-timer-bar">
@@ -1131,7 +1110,7 @@
               </button>
             </div>
             <div class="tc-best">
-              🔥 أطول سلسلة · Best Streak: <span id="tc-best-streak">0</span>
+              🔥 أطول سلسلة · أطول سلسلة · Best streak: <span id="tc-best-streak">0</span>
             </div>
           </div>
 
@@ -1266,15 +1245,15 @@
 
       <!-- 🧬 DNA Hero — sukoon mark + sound card -->
       <div class="hero-box advanced-hero sukoon-hero animate-up" data-section="sukoon-dna" data-theme="vibrant">
-        <div class="hero-badge">🧬 SUKOON DNA — جينات السكون</div>
-        <div class="hero-root advanced-hero-mark" id="ui-hero-sukoon" onclick="playBeep();speakAr('سُكُون')" role="button" tabindex="0" aria-label="Play sukoon sound">بْ</div>
-        <div class="hero-tap-hint">👆 Tap to listen — اضغط للاستماع</div>
-        <div class="sound-card" onclick="speakAr('بْ، تْ، ثْ - الحرف الساكن لا يُنطق وحده')" role="button" tabindex="0" aria-label="Play sukoon rule">
+        <div class="hero-badge">🧬 جينات السكون · SUKOON DNA</div>
+        <div class="hero-root advanced-hero-mark" id="ui-hero-sukoon" onclick="playBeep();speakAr('بْ')" role="button" tabindex="0" aria-label="Play sukoon sound">بْ</div>
+        <div class="hero-tap-hint">👆 اضغط للاستماع · Tap to listen</div>
+        <div class="sound-card" onclick="speakAr('بْ')" role="button" tabindex="0" aria-label="Play sukoon rule">
           <div class="sound-card-head">
             <span class="sound-card-icon">🔇</span>
-            <span class="sound-card-label">Silent · لا حركة</span>
+            <span class="sound-card-label">لا حركة · Silent</span>
           </div>
-          <div class="sound-card-val">no fatha · no damma · no kasra</div>
+          <div class="sound-card-val">بلا فتحة ولا ضمة ولا كسرة</div>
           <div class="sound-card-hint">يُنطق متصلاً بالحرف الذي قبله</div>
         </div>
       </div>
@@ -1332,11 +1311,11 @@
       <div class="step-section" data-section="sukoon-3">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">3</span> 🧩 Connect The Sukoon Syllables — وصّل مقاطع السكون</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('sukoon-syllables')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('sukoon-syllables')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="sukoon-syllable-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a syllable, read it, claim it! — اضغط مقطعًا واقرأه!</div>
+          <div class="puzzle-xo-status">الدور: <span id="sukoon-syllable-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط مقطعًا واقرأه · Click a syllable, read it, claim it</div>
         </div>
         <div class="two-letter-grid" id="ui-sukoon-syllables"></div>
       </div>
@@ -1345,11 +1324,11 @@
       <div class="step-section" data-section="sukoon-4-cards">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">4</span> 🧩 Read Sukoon Words — اقرأ كلمات السكون!</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('sukoon-cards')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('sukoon-cards')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="sukoon-card-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a word, read it, claim it! — اضغط كلمة واقرأها!</div>
+          <div class="puzzle-xo-status">الدور: <span id="sukoon-card-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط كلمة واقرأها · Click a word, read it, claim it</div>
         </div>
         <div class="cards-grid" id="ui-sukoon-cards-container"></div>
       </div>
@@ -1364,11 +1343,11 @@
       <div class="step-section" data-section="sukoon-4">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">6</span> 🧩 Read Connected Sukoon Words — اقرأ كلمات السكون</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('sukoon-words')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('sukoon-words')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="sukoon-word-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a word, read it, claim it! — اضغط كلمة واقرأها!</div>
+          <div class="puzzle-xo-status">الدور: <span id="sukoon-word-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط كلمة واقرأها · Click a word, read it, claim it</div>
         </div>
         <div class="split-grid" id="ui-sukoon-words"></div>
       </div>
@@ -1376,10 +1355,10 @@
       <!-- 🎡 Spinning Wheel -->
       <div class="step-section" data-section="sukoon-wheel">
         <div class="section-heading">
-          <span class="section-badge">🎡</span> Spin &amp; Read — دوّر واقرأ!
+          <span class="section-badge">🎡</span> دوّر واقرأ · Spin &amp; Read
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Spin the wheel and read the word the arrow points to! — دوّر العجلة واقرأ الكلمة التي يشير إليها السهم!
+          دوّر العجلة واقرأ الكلمة التي يشير إليها السهم · Spin the wheel and read the word the arrow points to
         </div>
         <div class="wheel-wrap">
           <div class="wheel-stage">
@@ -1389,45 +1368,12 @@
           </div>
           <div class="wheel-controls">
             <button class="wheel-spin-btn" id="sukoon-wheel-spin-btn" onclick="spinWheel()">
-              <i class="fas fa-rotate"></i> SPIN! / دوّر!
+              <i class="fas fa-rotate"></i> دوّر · Spin
             </button>
             <div class="wheel-result empty" id="sukoon-wheel-result">
-              Spin to reveal a word
+              دوّر العجلة لتظهر كلمة · Spin to reveal a word
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- 🧠 Memory Game -->
-      <div class="step-section" data-section="sukoon-memory">
-        <div class="section-head-row">
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="_navSection(-1)" title="السابق"><i class="fas fa-arrow-left"></i></button>
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="goHome()" title="الرئيسية"><i class="fas fa-home"></i></button>
-            <div class="section-heading" style="margin-bottom:0;">
-              <span class="section-badge">🧠</span> Memory Game — Match the pairs!
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <label class="mem-timer-pill"><i class="fas fa-eye pill-icon"></i><span class="pill-label">Peek</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="sukoon-peek-time" value="4" min="1" max="30" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <label class="mem-timer-pill"><i class="fas fa-hourglass-half pill-icon"></i><span class="pill-label">Play</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="sukoon-play-time" value="120" min="10" max="600" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <button class="btn-secondary" id="sukoon-memory-peek-btn" onclick="memoryPeek('sukoon')">
-              <i class="fas fa-eye"></i> Peek (4s)
-            </button>
-            <button class="btn-secondary" onclick="initMemoryGame(null, 'sukoon')">
-              <i class="fas fa-rotate-right"></i> Restart
-            </button>
-          </div>
-        </div>
-        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Find the matching pairs and read each word aloud! — اعثر على الأزواج المتطابقة!
-        </div>
-        <div class="mem-game-area">
-          <div class="sand-timer-container" id="sukoon-sand-timer">
-            <div class="sand-timer-fill" id="sukoon-sand-fill"></div>
-            <div class="sand-timer-label" id="sukoon-sand-label"></div>
-          </div>
-          <div class="memory-grid" id="sukoon-memory-grid"></div>
         </div>
       </div>
 
@@ -1435,10 +1381,10 @@
       <div class="step-section" data-section="sukoon-speed">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">⚡</span> Speed Reading — تحدي القراءة السريعة!
+            <span class="section-badge">⚡</span> تحدي القراءة السريعة · Speed Reading
           </div>
           <button class="btn-secondary" onclick="speedReadRestart('sukoon')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
@@ -1448,23 +1394,23 @@
         <div class="sr-wrap" id="sukoon-sr-wrap">
           <div class="sr-start" id="sukoon-sr-start">
             <div class="sr-start-icon">⚡</div>
-            <div class="sr-start-title">Ready to Read?</div>
-            <div class="sr-start-sub">Choose your speed level:</div>
+            <div class="sr-start-title">جاهز للقراءة؟ · Ready to read?</div>
+            <div class="sr-start-sub">اختر السرعة · Choose your speed</div>
             <div class="sr-level-grid">
               <button class="sr-level-btn" data-ms="4000" onclick="speedReadStart(4000, 'Easy', 'sukoon')">
                 <div class="sr-level-icon">🐢</div>
-                <div class="sr-level-name">Easy</div>
-                <div class="sr-level-time">4 sec</div>
+                <div class="sr-level-name">سهل · Easy</div>
+                <div class="sr-level-time">4 ثوانٍ</div>
               </button>
               <button class="sr-level-btn" data-ms="2500" onclick="speedReadStart(2500, 'Medium', 'sukoon')">
                 <div class="sr-level-icon">🚗</div>
-                <div class="sr-level-name">Medium</div>
-                <div class="sr-level-time">2.5 sec</div>
+                <div class="sr-level-name">متوسط · Medium</div>
+                <div class="sr-level-time">ثانيتان ونصف</div>
               </button>
               <button class="sr-level-btn" data-ms="1500" onclick="speedReadStart(1500, 'Hard', 'sukoon')">
                 <div class="sr-level-icon">🚀</div>
-                <div class="sr-level-name">Hard</div>
-                <div class="sr-level-time">1.5 sec</div>
+                <div class="sr-level-name">صعب · Hard</div>
+                <div class="sr-level-time">ثانية ونصف</div>
               </button>
             </div>
             <div class="sr-custom-box">
@@ -1480,22 +1426,22 @@
               </div>
             </div>
             <div class="sr-best">
-              🏆 Best Score: <span id="sukoon-sr-best-score">0</span>/10
+              🏆 أفضل نتيجة · Best score: <span id="sukoon-sr-best-score">0</span>/10
             </div>
           </div>
           <div class="sr-playing" id="sukoon-sr-playing" style="display:none;">
             <div class="sr-hud">
               <div class="sr-hud-item">
-                <div class="sr-hud-label">WORD</div>
+                <div class="sr-hud-label">الكلمة · WORD</div>
                 <div class="sr-hud-value"><span id="sukoon-sr-word-num">0</span>/10</div>
               </div>
               <div class="sr-hud-item sr-hud-score">
-                <div class="sr-hud-label">SCORE</div>
+                <div class="sr-hud-label">النقاط · SCORE</div>
                 <div class="sr-hud-value">⭐ <span id="sukoon-sr-score">0</span></div>
               </div>
               <div class="sr-hud-item sr-hud-level">
-                <div class="sr-hud-label">LEVEL</div>
-                <div class="sr-hud-value" id="sukoon-sr-level-name">Medium</div>
+                <div class="sr-hud-label">المستوى · LEVEL</div>
+                <div class="sr-hud-value" id="sukoon-sr-level-name">متوسط · Medium</div>
               </div>
             </div>
             <div class="sr-timer-bar">
@@ -1504,10 +1450,10 @@
             <div class="sr-word-display" id="sukoon-sr-word-display" style="font-family:'Noto Naskh Arabic',serif;">—</div>
             <div class="sr-answer-btns">
               <button class="sr-btn sr-btn-yes" onclick="speedReadAnswer(true)">
-                <i class="fas fa-check"></i> I Read It! / قرأتها
+                <i class="fas fa-check"></i> قرأتها · I read it
               </button>
               <button class="sr-btn sr-btn-no" onclick="speedReadAnswer(false)">
-                <i class="fas fa-times"></i> Too Fast! / سريعة جداً
+                <i class="fas fa-times"></i> سريعة جدًا · Too fast
               </button>
             </div>
           </div>
@@ -1517,10 +1463,10 @@
             <div class="sr-result-score">
               <span id="sukoon-sr-final-score">0</span><span class="sr-result-divider">/</span>10
             </div>
-            <div class="sr-result-sub" id="sukoon-sr-result-sub">words read correctly</div>
+            <div class="sr-result-sub" id="sukoon-sr-result-sub">كلمة صحيحة · words read correctly</div>
             <div class="sr-result-actions">
               <button class="btn-secondary" onclick="speedReadRestart('sukoon')">
-                <i class="fas fa-rotate-right"></i> Try Again
+                <i class="fas fa-rotate-right"></i> مرة أخرى · Try again
               </button>
             </div>
           </div>
@@ -1531,39 +1477,39 @@
       <div class="step-section" data-section="sukoon-cups">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">🥤</span> Tricky Cups — اتبع الكلمة!
+            <span class="section-badge">🥤</span> اتبع الكلمة · Tricky Cups
           </div>
           <button class="btn-secondary" onclick="trickyCupsRestart('sukoon')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Read the word, then follow it as the cups shuffle! — اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس!
+          اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس · Read the word, then follow it as the cups shuffle
         </div>
         <div class="tc-wrap" id="sukoon-tc-wrap">
           <div class="tc-start" id="sukoon-tc-start">
             <div class="tc-start-icon">🥤</div>
-            <div class="tc-start-title">Follow the Word!</div>
-            <div class="tc-start-sub">Pick difficulty level:</div>
+            <div class="tc-start-title">تابع الكلمة · Follow the word</div>
+            <div class="tc-start-sub">اختر المستوى · Pick a level</div>
             <div class="tc-level-grid">
               <button class="tc-level-btn" onclick="trickyCupsStart(3, 3, 1200, 'sukoon')">
                 <div class="tc-level-icon">🥉</div>
-                <div class="tc-level-name">Easy</div>
-                <div class="tc-level-info">3 cups<br>3 shuffles</div>
+                <div class="tc-level-name">سهل · Easy</div>
+                <div class="tc-level-info">3 أكواب<br>3 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(4, 5, 900, 'sukoon')">
                 <div class="tc-level-icon">🥈</div>
-                <div class="tc-level-name">Medium</div>
-                <div class="tc-level-info">4 cups<br>5 shuffles</div>
+                <div class="tc-level-name">متوسط · Medium</div>
+                <div class="tc-level-info">4 أكواب<br>5 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(5, 8, 650, 'sukoon')">
                 <div class="tc-level-icon">🥇</div>
-                <div class="tc-level-name">Hard</div>
-                <div class="tc-level-info">5 cups<br>8 shuffles</div>
+                <div class="tc-level-name">صعب · Hard</div>
+                <div class="tc-level-info">5 أكواب<br>8 حركات</div>
               </button>
             </div>
             <div class="tc-best">
-              🏆 Best Streak: <span id="sukoon-tc-best-streak">0</span>
+              🏆 أطول سلسلة · Best streak: <span id="sukoon-tc-best-streak">0</span>
             </div>
           </div>
           <div class="tc-playing" id="sukoon-tc-playing" style="display:none;">
@@ -1581,7 +1527,7 @@
                 <div class="tc-hud-value"><span id="sukoon-tc-round">1</span></div>
               </div>
             </div>
-            <div class="tc-status" id="sukoon-tc-status">Watch carefully! — راقب بعناية!</div>
+            <div class="tc-status" id="sukoon-tc-status">راقب بعناية · Watch carefully</div>
             <div class="tc-stage" id="sukoon-tc-stage"></div>
             <div class="tc-instruction" id="sukoon-tc-instruction"></div>
           </div>
@@ -1595,7 +1541,7 @@
       <div class="step-section" data-section="sukoon-story"><div class="section-heading"><span class="section-badge">10</span> Letter Story — Find Sukoon Words!</div><div class="story-box"><div class="hunt-icon">ْ</div><div class="interactive-words" id="ui-sukoon-story-text"></div><div class="hunt-progress" id="sukoon_story-progress">Progress: 0 / 0</div></div></div>
 
       <!-- ❌⭕ XO -->
-      <div class="step-section" data-section="sukoon-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initSukoonXO()"><i class="fas fa-rotate-right"></i> Restart</button></div><div class="xo-wrap"><div class="xo-board" id="sukoon-xoBoard"></div><div class="win-line" id="sukoon-winLine"></div></div></div>
+      <div class="step-section" data-section="sukoon-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initSukoonXO()"><i class="fas fa-rotate-right"></i> إعادة · Restart</button></div><div class="xo-wrap"><div class="xo-board" id="sukoon-xoBoard"></div><div class="win-line" id="sukoon-winLine"></div></div></div>
 
       <!-- 🕌 Quran -->
       <div class="step-section" data-section="sukoon-quran"><div class="section-heading"><span class="section-badge">12</span> 🕌 Find Sukoon in Quran — استخرج السكون من القرآن</div><div class="mushaf-box"><div class="interactive-words" id="ui-sukoon-quran-text"></div><div class="hunt-progress" id="sukoon_quran-progress">Progress: 0 / 0</div></div></div>
@@ -1631,13 +1577,13 @@
 
       <!-- 🧬 DNA Hero — madd letters + sound card -->
       <div class="hero-box advanced-hero madd-hero animate-up" data-section="madd-dna" data-theme="vibrant">
-        <div class="hero-badge">🧬 MADD DNA — جينات المد</div>
-        <div class="hero-root advanced-hero-mark" id="ui-hero-madd" onclick="playBeep();speakAr('مَد')" role="button" tabindex="0" aria-label="Play madd sound">ا · و · ي</div>
-        <div class="hero-tap-hint">👆 Tap to listen — اضغط للاستماع</div>
-        <div class="sound-card" onclick="speakAr('با، بو، بي - حروف المد تطيل الصوت')" role="button" tabindex="0" aria-label="Play madd rule">
+        <div class="hero-badge">🧬 جينات المد · MADD DNA</div>
+        <div class="hero-root advanced-hero-mark" id="ui-hero-madd" onclick="playBeep();speakAr(this.textContent)" role="button" tabindex="0" aria-label="Play madd sound">ا · و · ي</div>
+        <div class="hero-tap-hint">👆 اضغط للاستماع · Tap to listen</div>
+        <div class="sound-card" onclick="speakAr(document.getElementById('ui-hero-madd').textContent)" role="button" tabindex="0" aria-label="Play madd rule">
           <div class="sound-card-head">
             <span class="sound-card-icon">🔊</span>
-            <span class="sound-card-label">Stretch · مَدّ الصوت</span>
+            <span class="sound-card-label">مَدّ الصوت · Stretch</span>
           </div>
           <div class="sound-card-val">ا = aaa · و = ooo · ي = eee</div>
           <div class="sound-card-hint">يُمدّ الصوت حركتين على الأقل</div>
@@ -1675,11 +1621,11 @@
       <div class="step-section" data-section="madd-3">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">4</span> 🧩 Connect The Madd Syllables — وصّل مقاطع المد</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('madd-syllables')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('madd-syllables')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="madd-syllable-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a syllable, read it, claim it! — اضغط مقطعًا واقرأه!</div>
+          <div class="puzzle-xo-status">الدور: <span id="madd-syllable-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط مقطعًا واقرأه · Click a syllable, read it, claim it</div>
         </div>
         <div class="two-letter-grid" id="ui-madd-syllables"></div>
       </div>
@@ -1688,11 +1634,11 @@
       <div class="step-section" data-section="madd-4">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">5</span> 🧩 Read Connected Madd Words — اقرأ كلمات المد</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('madd-words')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('madd-words')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="madd-word-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a word, read it, claim it! — اضغط كلمة واقرأها!</div>
+          <div class="puzzle-xo-status">الدور: <span id="madd-word-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط كلمة واقرأها · Click a word, read it, claim it</div>
         </div>
         <div class="split-grid" id="ui-madd-words"></div>
       </div>
@@ -1700,10 +1646,10 @@
       <!-- 🎡 Spinning Wheel -->
       <div class="step-section" data-section="madd-wheel">
         <div class="section-heading">
-          <span class="section-badge">🎡</span> Spin &amp; Read — دوّر واقرأ!
+          <span class="section-badge">🎡</span> دوّر واقرأ · Spin &amp; Read
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Spin the wheel and read the word the arrow points to! — دوّر العجلة واقرأ الكلمة التي يشير إليها السهم!
+          دوّر العجلة واقرأ الكلمة التي يشير إليها السهم · Spin the wheel and read the word the arrow points to
         </div>
         <div class="wheel-wrap">
           <div class="wheel-stage">
@@ -1713,45 +1659,12 @@
           </div>
           <div class="wheel-controls">
             <button class="wheel-spin-btn" id="madd-wheel-spin-btn" onclick="spinWheel()">
-              <i class="fas fa-rotate"></i> SPIN! / دوّر!
+              <i class="fas fa-rotate"></i> دوّر · Spin
             </button>
             <div class="wheel-result empty" id="madd-wheel-result">
-              Spin to reveal a word
+              دوّر العجلة لتظهر كلمة · Spin to reveal a word
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- 🧠 Memory Game -->
-      <div class="step-section" data-section="madd-memory">
-        <div class="section-head-row">
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="_navSection(-1)" title="السابق"><i class="fas fa-arrow-left"></i></button>
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="goHome()" title="الرئيسية"><i class="fas fa-home"></i></button>
-            <div class="section-heading" style="margin-bottom:0;">
-              <span class="section-badge">🧠</span> Memory Game — Match the pairs!
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <label class="mem-timer-pill"><i class="fas fa-eye pill-icon"></i><span class="pill-label">Peek</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="madd-peek-time" value="4" min="1" max="30" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <label class="mem-timer-pill"><i class="fas fa-hourglass-half pill-icon"></i><span class="pill-label">Play</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="madd-play-time" value="120" min="10" max="600" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <button class="btn-secondary" id="madd-memory-peek-btn" onclick="memoryPeek('madd')">
-              <i class="fas fa-eye"></i> Peek (4s)
-            </button>
-            <button class="btn-secondary" onclick="initMemoryGame(null, 'madd')">
-              <i class="fas fa-rotate-right"></i> Restart
-            </button>
-          </div>
-        </div>
-        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Find the matching pairs and read each word aloud! — اعثر على الأزواج المتطابقة!
-        </div>
-        <div class="mem-game-area">
-          <div class="sand-timer-container" id="madd-sand-timer">
-            <div class="sand-timer-fill" id="madd-sand-fill"></div>
-            <div class="sand-timer-label" id="madd-sand-label"></div>
-          </div>
-          <div class="memory-grid" id="madd-memory-grid"></div>
         </div>
       </div>
 
@@ -1759,10 +1672,10 @@
       <div class="step-section" data-section="madd-speed">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">⚡</span> Speed Reading — تحدي القراءة السريعة!
+            <span class="section-badge">⚡</span> تحدي القراءة السريعة · Speed Reading
           </div>
           <button class="btn-secondary" onclick="speedReadRestart('madd')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
@@ -1772,23 +1685,23 @@
         <div class="sr-wrap" id="madd-sr-wrap">
           <div class="sr-start" id="madd-sr-start">
             <div class="sr-start-icon">⚡</div>
-            <div class="sr-start-title">Ready to Read?</div>
-            <div class="sr-start-sub">Choose your speed level:</div>
+            <div class="sr-start-title">جاهز للقراءة؟ · Ready to read?</div>
+            <div class="sr-start-sub">اختر السرعة · Choose your speed</div>
             <div class="sr-level-grid">
               <button class="sr-level-btn" data-ms="4000" onclick="speedReadStart(4000, 'Easy', 'madd')">
                 <div class="sr-level-icon">🐢</div>
-                <div class="sr-level-name">Easy</div>
-                <div class="sr-level-time">4 sec</div>
+                <div class="sr-level-name">سهل · Easy</div>
+                <div class="sr-level-time">4 ثوانٍ</div>
               </button>
               <button class="sr-level-btn" data-ms="2500" onclick="speedReadStart(2500, 'Medium', 'madd')">
                 <div class="sr-level-icon">🚗</div>
-                <div class="sr-level-name">Medium</div>
-                <div class="sr-level-time">2.5 sec</div>
+                <div class="sr-level-name">متوسط · Medium</div>
+                <div class="sr-level-time">ثانيتان ونصف</div>
               </button>
               <button class="sr-level-btn" data-ms="1500" onclick="speedReadStart(1500, 'Hard', 'madd')">
                 <div class="sr-level-icon">🚀</div>
-                <div class="sr-level-name">Hard</div>
-                <div class="sr-level-time">1.5 sec</div>
+                <div class="sr-level-name">صعب · Hard</div>
+                <div class="sr-level-time">ثانية ونصف</div>
               </button>
             </div>
             <div class="sr-custom-box">
@@ -1804,22 +1717,22 @@
               </div>
             </div>
             <div class="sr-best">
-              🏆 Best Score: <span id="madd-sr-best-score">0</span>/10
+              🏆 أفضل نتيجة · Best score: <span id="madd-sr-best-score">0</span>/10
             </div>
           </div>
           <div class="sr-playing" id="madd-sr-playing" style="display:none;">
             <div class="sr-hud">
               <div class="sr-hud-item">
-                <div class="sr-hud-label">WORD</div>
+                <div class="sr-hud-label">الكلمة · WORD</div>
                 <div class="sr-hud-value"><span id="madd-sr-word-num">0</span>/10</div>
               </div>
               <div class="sr-hud-item sr-hud-score">
-                <div class="sr-hud-label">SCORE</div>
+                <div class="sr-hud-label">النقاط · SCORE</div>
                 <div class="sr-hud-value">⭐ <span id="madd-sr-score">0</span></div>
               </div>
               <div class="sr-hud-item sr-hud-level">
-                <div class="sr-hud-label">LEVEL</div>
-                <div class="sr-hud-value" id="madd-sr-level-name">Medium</div>
+                <div class="sr-hud-label">المستوى · LEVEL</div>
+                <div class="sr-hud-value" id="madd-sr-level-name">متوسط · Medium</div>
               </div>
             </div>
             <div class="sr-timer-bar">
@@ -1828,10 +1741,10 @@
             <div class="sr-word-display" id="madd-sr-word-display" style="font-family:'Noto Naskh Arabic',serif;">—</div>
             <div class="sr-answer-btns">
               <button class="sr-btn sr-btn-yes" onclick="speedReadAnswer(true)">
-                <i class="fas fa-check"></i> I Read It! / قرأتها
+                <i class="fas fa-check"></i> قرأتها · I read it
               </button>
               <button class="sr-btn sr-btn-no" onclick="speedReadAnswer(false)">
-                <i class="fas fa-times"></i> Too Fast! / سريعة جداً
+                <i class="fas fa-times"></i> سريعة جدًا · Too fast
               </button>
             </div>
           </div>
@@ -1841,10 +1754,10 @@
             <div class="sr-result-score">
               <span id="madd-sr-final-score">0</span><span class="sr-result-divider">/</span>10
             </div>
-            <div class="sr-result-sub" id="madd-sr-result-sub">words read correctly</div>
+            <div class="sr-result-sub" id="madd-sr-result-sub">كلمة صحيحة · words read correctly</div>
             <div class="sr-result-actions">
               <button class="btn-secondary" onclick="speedReadRestart('madd')">
-                <i class="fas fa-rotate-right"></i> Try Again
+                <i class="fas fa-rotate-right"></i> مرة أخرى · Try again
               </button>
             </div>
           </div>
@@ -1855,39 +1768,39 @@
       <div class="step-section" data-section="madd-cups">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">🥤</span> Tricky Cups — اتبع الكلمة!
+            <span class="section-badge">🥤</span> اتبع الكلمة · Tricky Cups
           </div>
           <button class="btn-secondary" onclick="trickyCupsRestart('madd')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Read the word, then follow it as the cups shuffle! — اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس!
+          اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس · Read the word, then follow it as the cups shuffle
         </div>
         <div class="tc-wrap" id="madd-tc-wrap">
           <div class="tc-start" id="madd-tc-start">
             <div class="tc-start-icon">🥤</div>
-            <div class="tc-start-title">Follow the Word!</div>
-            <div class="tc-start-sub">Pick difficulty level:</div>
+            <div class="tc-start-title">تابع الكلمة · Follow the word</div>
+            <div class="tc-start-sub">اختر المستوى · Pick a level</div>
             <div class="tc-level-grid">
               <button class="tc-level-btn" onclick="trickyCupsStart(3, 3, 1200, 'madd')">
                 <div class="tc-level-icon">🥉</div>
-                <div class="tc-level-name">Easy</div>
-                <div class="tc-level-info">3 cups<br>3 shuffles</div>
+                <div class="tc-level-name">سهل · Easy</div>
+                <div class="tc-level-info">3 أكواب<br>3 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(4, 5, 900, 'madd')">
                 <div class="tc-level-icon">🥈</div>
-                <div class="tc-level-name">Medium</div>
-                <div class="tc-level-info">4 cups<br>5 shuffles</div>
+                <div class="tc-level-name">متوسط · Medium</div>
+                <div class="tc-level-info">4 أكواب<br>5 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(5, 8, 650, 'madd')">
                 <div class="tc-level-icon">🥇</div>
-                <div class="tc-level-name">Hard</div>
-                <div class="tc-level-info">5 cups<br>8 shuffles</div>
+                <div class="tc-level-name">صعب · Hard</div>
+                <div class="tc-level-info">5 أكواب<br>8 حركات</div>
               </button>
             </div>
             <div class="tc-best">
-              🏆 Best Streak: <span id="madd-tc-best-streak">0</span>
+              🏆 أطول سلسلة · Best streak: <span id="madd-tc-best-streak">0</span>
             </div>
           </div>
           <div class="tc-playing" id="madd-tc-playing" style="display:none;">
@@ -1905,7 +1818,7 @@
                 <div class="tc-hud-value"><span id="madd-tc-round">1</span></div>
               </div>
             </div>
-            <div class="tc-status" id="madd-tc-status">Watch carefully! — راقب بعناية!</div>
+            <div class="tc-status" id="madd-tc-status">راقب بعناية · Watch carefully</div>
             <div class="tc-stage" id="madd-tc-stage"></div>
             <div class="tc-instruction" id="madd-tc-instruction"></div>
           </div>
@@ -1919,7 +1832,7 @@
       <div class="step-section" data-section="madd-story"><div class="section-heading"><span class="section-badge">10</span> Letter Story — Find Long Vowels!</div><div class="story-box"><div class="hunt-icon" id="madd-story-icon">ا</div><div class="interactive-words" id="ui-madd-story-text"></div><div class="hunt-progress" id="madd_story-progress">Progress: 0 / 0</div></div></div>
 
       <!-- ❌⭕ XO -->
-      <div class="step-section" data-section="madd-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initMaddXO()"><i class="fas fa-rotate-right"></i> Restart</button></div><div class="xo-wrap"><div class="xo-board" id="madd-xoBoard"></div><div class="win-line" id="madd-winLine"></div></div></div>
+      <div class="step-section" data-section="madd-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initMaddXO()"><i class="fas fa-rotate-right"></i> إعادة · Restart</button></div><div class="xo-wrap"><div class="xo-board" id="madd-xoBoard"></div><div class="win-line" id="madd-winLine"></div></div></div>
 
       <!-- 🕌 Quran -->
       <div class="step-section" data-section="madd-quran"><div class="section-heading"><span class="section-badge">12</span> 🕌 Find the Long Vowel in the Quran — استخرج حرف المد</div><div class="mushaf-box"><div class="interactive-words" id="ui-madd-quran-text"></div><div class="hunt-progress" id="madd_quran-progress">Progress: 0 / 0</div></div></div>
@@ -1954,13 +1867,13 @@
 
       <!-- 🧬 Vowel DNA -->
       <div class="hero-box advanced-hero english-hero animate-up" data-section="english-dna" data-theme="vibrant">
-        <div class="hero-badge">🧬 SOUND DNA — جينات الصوت</div>
+        <div class="hero-badge">🧬 جينات الصوت · SOUND DNA</div>
         <div class="hero-root advanced-hero-mark en-font" id="ui-hero-english" onclick="englishSpeakKey()" role="button" tabindex="0" aria-label="Play the key word">a</div>
-        <div class="hero-tap-hint">👆 Tap to listen — اضغط للاستماع</div>
+        <div class="hero-tap-hint">👆 اضغط للاستماع · Tap to listen</div>
         <div class="sound-card" onclick="englishSpeakKey()" role="button" tabindex="0" aria-label="Play the key word">
           <div class="sound-card-head">
             <span class="sound-card-icon">🔊</span>
-            <span class="sound-card-label">Key word · كلمة المفتاح</span>
+            <span class="sound-card-label">كلمة المفتاح · Key word</span>
           </div>
           <div class="sound-card-val en-font" id="english-key-word" dir="ltr">a · apple</div>
           <div class="sound-card-hint" id="english-bridge"></div>
@@ -1976,7 +1889,7 @@
           <button type="button" class="btn-secondary" id="english-group-next" onclick="englishGroupStep(1)" aria-label="Next group">Next ›</button>
         </div>
         <div class="madd-letter-selector" id="english-sound-selector" dir="ltr"></div>
-        <div class="en-direction">اضغط على الصوت تسمع كلمته · Tap a sound</div>
+        <div class="en-direction">اختار حرف وادخل صفحته فيها كل الألعاب · Pick a letter</div>
       </div>
 
       <!-- 🧩 Blend it -->
@@ -1990,10 +1903,10 @@
       <!-- 🎡 Spinning Wheel -->
       <div class="step-section" data-section="english-wheel">
         <div class="section-heading">
-          <span class="section-badge">🎡</span> Spin &amp; Read — دوّر واقرأ!
+          <span class="section-badge">🎡</span> دوّر واقرأ · Spin &amp; Read
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Spin the wheel and read the word the arrow points to! — دوّر العجلة واقرأ الكلمة التي يشير إليها السهم!
+          دوّر العجلة واقرأ الكلمة التي يشير إليها السهم · Spin the wheel and read the word the arrow points to
         </div>
         <div class="wheel-wrap">
           <div class="wheel-stage">
@@ -2003,45 +1916,12 @@
           </div>
           <div class="wheel-controls">
             <button class="wheel-spin-btn" id="english-wheel-spin-btn" onclick="spinWheel()">
-              <i class="fas fa-rotate"></i> SPIN! / دوّر!
+              <i class="fas fa-rotate"></i> دوّر · Spin
             </button>
             <div class="wheel-result empty" id="english-wheel-result">
-              Spin to reveal a word
+              دوّر العجلة لتظهر كلمة · Spin to reveal a word
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- 🧠 Memory Game -->
-      <div class="step-section" data-section="english-memory">
-        <div class="section-head-row">
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="_navSection(-1)" title="السابق"><i class="fas fa-arrow-left"></i></button>
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="goHome()" title="الرئيسية"><i class="fas fa-home"></i></button>
-            <div class="section-heading" style="margin-bottom:0;">
-              <span class="section-badge">🧠</span> Memory Game — Match the pairs!
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <label class="mem-timer-pill"><i class="fas fa-eye pill-icon"></i><span class="pill-label">Peek</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="english-peek-time" value="4" min="1" max="30" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <label class="mem-timer-pill"><i class="fas fa-hourglass-half pill-icon"></i><span class="pill-label">Play</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="english-play-time" value="120" min="10" max="600" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <button class="btn-secondary" id="english-memory-peek-btn" onclick="memoryPeek('english')">
-              <i class="fas fa-eye"></i> Peek (4s)
-            </button>
-            <button class="btn-secondary" onclick="initMemoryGame(null, 'english')">
-              <i class="fas fa-rotate-right"></i> Restart
-            </button>
-          </div>
-        </div>
-        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Find the matching pairs and read each word aloud! — اعثر على الأزواج المتطابقة!
-        </div>
-        <div class="mem-game-area">
-          <div class="sand-timer-container" id="english-sand-timer">
-            <div class="sand-timer-fill" id="english-sand-fill"></div>
-            <div class="sand-timer-label" id="english-sand-label"></div>
-          </div>
-          <div class="memory-grid" id="english-memory-grid"></div>
         </div>
       </div>
 
@@ -2049,10 +1929,10 @@
       <div class="step-section" data-section="english-speed">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">⚡</span> Speed Reading — تحدي القراءة السريعة!
+            <span class="section-badge">⚡</span> تحدي القراءة السريعة · Speed Reading
           </div>
           <button class="btn-secondary" onclick="speedReadRestart('english')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
@@ -2062,23 +1942,23 @@
         <div class="sr-wrap" id="english-sr-wrap">
           <div class="sr-start" id="english-sr-start">
             <div class="sr-start-icon">⚡</div>
-            <div class="sr-start-title">Ready to Read?</div>
-            <div class="sr-start-sub">Choose your speed level:</div>
+            <div class="sr-start-title">جاهز للقراءة؟ · Ready to read?</div>
+            <div class="sr-start-sub">اختر السرعة · Choose your speed</div>
             <div class="sr-level-grid">
               <button class="sr-level-btn" data-ms="4000" onclick="speedReadStart(4000, 'Easy', 'english')">
                 <div class="sr-level-icon">🐢</div>
-                <div class="sr-level-name">Easy</div>
-                <div class="sr-level-time">4 sec</div>
+                <div class="sr-level-name">سهل · Easy</div>
+                <div class="sr-level-time">4 ثوانٍ</div>
               </button>
               <button class="sr-level-btn" data-ms="2500" onclick="speedReadStart(2500, 'Medium', 'english')">
                 <div class="sr-level-icon">🚗</div>
-                <div class="sr-level-name">Medium</div>
-                <div class="sr-level-time">2.5 sec</div>
+                <div class="sr-level-name">متوسط · Medium</div>
+                <div class="sr-level-time">ثانيتان ونصف</div>
               </button>
               <button class="sr-level-btn" data-ms="1500" onclick="speedReadStart(1500, 'Hard', 'english')">
                 <div class="sr-level-icon">🚀</div>
-                <div class="sr-level-name">Hard</div>
-                <div class="sr-level-time">1.5 sec</div>
+                <div class="sr-level-name">صعب · Hard</div>
+                <div class="sr-level-time">ثانية ونصف</div>
               </button>
             </div>
             <div class="sr-custom-box">
@@ -2094,22 +1974,22 @@
               </div>
             </div>
             <div class="sr-best">
-              🏆 Best Score: <span id="english-sr-best-score">0</span>/10
+              🏆 أفضل نتيجة · Best score: <span id="english-sr-best-score">0</span>/10
             </div>
           </div>
           <div class="sr-playing" id="english-sr-playing" style="display:none;">
             <div class="sr-hud">
               <div class="sr-hud-item">
-                <div class="sr-hud-label">WORD</div>
+                <div class="sr-hud-label">الكلمة · WORD</div>
                 <div class="sr-hud-value"><span id="english-sr-word-num">0</span>/10</div>
               </div>
               <div class="sr-hud-item sr-hud-score">
-                <div class="sr-hud-label">SCORE</div>
+                <div class="sr-hud-label">النقاط · SCORE</div>
                 <div class="sr-hud-value">⭐ <span id="english-sr-score">0</span></div>
               </div>
               <div class="sr-hud-item sr-hud-level">
-                <div class="sr-hud-label">LEVEL</div>
-                <div class="sr-hud-value" id="english-sr-level-name">Medium</div>
+                <div class="sr-hud-label">المستوى · LEVEL</div>
+                <div class="sr-hud-value" id="english-sr-level-name">متوسط · Medium</div>
               </div>
             </div>
             <div class="sr-timer-bar">
@@ -2118,10 +1998,10 @@
             <div class="sr-word-display" id="english-sr-word-display">—</div>
             <div class="sr-answer-btns">
               <button class="sr-btn sr-btn-yes" onclick="speedReadAnswer(true)">
-                <i class="fas fa-check"></i> I Read It! / قرأتها
+                <i class="fas fa-check"></i> قرأتها · I read it
               </button>
               <button class="sr-btn sr-btn-no" onclick="speedReadAnswer(false)">
-                <i class="fas fa-times"></i> Too Fast! / سريعة جداً
+                <i class="fas fa-times"></i> سريعة جدًا · Too fast
               </button>
             </div>
           </div>
@@ -2131,10 +2011,10 @@
             <div class="sr-result-score">
               <span id="english-sr-final-score">0</span><span class="sr-result-divider">/</span>10
             </div>
-            <div class="sr-result-sub" id="english-sr-result-sub">words read correctly</div>
+            <div class="sr-result-sub" id="english-sr-result-sub">كلمة صحيحة · words read correctly</div>
             <div class="sr-result-actions">
               <button class="btn-secondary" onclick="speedReadRestart('english')">
-                <i class="fas fa-rotate-right"></i> Try Again
+                <i class="fas fa-rotate-right"></i> مرة أخرى · Try again
               </button>
             </div>
           </div>
@@ -2145,39 +2025,39 @@
       <div class="step-section" data-section="english-cups">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">🥤</span> Tricky Cups — اتبع الكلمة!
+            <span class="section-badge">🥤</span> اتبع الكلمة · Tricky Cups
           </div>
           <button class="btn-secondary" onclick="trickyCupsRestart('english')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Read the word, then follow it as the cups shuffle! — اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس!
+          اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس · Read the word, then follow it as the cups shuffle
         </div>
         <div class="tc-wrap" id="english-tc-wrap">
           <div class="tc-start" id="english-tc-start">
             <div class="tc-start-icon">🥤</div>
-            <div class="tc-start-title">Follow the Word!</div>
-            <div class="tc-start-sub">Pick difficulty level:</div>
+            <div class="tc-start-title">تابع الكلمة · Follow the word</div>
+            <div class="tc-start-sub">اختر المستوى · Pick a level</div>
             <div class="tc-level-grid">
               <button class="tc-level-btn" onclick="trickyCupsStart(3, 3, 1200, 'english')">
                 <div class="tc-level-icon">🥉</div>
-                <div class="tc-level-name">Easy</div>
-                <div class="tc-level-info">3 cups<br>3 shuffles</div>
+                <div class="tc-level-name">سهل · Easy</div>
+                <div class="tc-level-info">3 أكواب<br>3 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(4, 5, 900, 'english')">
                 <div class="tc-level-icon">🥈</div>
-                <div class="tc-level-name">Medium</div>
-                <div class="tc-level-info">4 cups<br>5 shuffles</div>
+                <div class="tc-level-name">متوسط · Medium</div>
+                <div class="tc-level-info">4 أكواب<br>5 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(5, 8, 650, 'english')">
                 <div class="tc-level-icon">🥇</div>
-                <div class="tc-level-name">Hard</div>
-                <div class="tc-level-info">5 cups<br>8 shuffles</div>
+                <div class="tc-level-name">صعب · Hard</div>
+                <div class="tc-level-info">5 أكواب<br>8 حركات</div>
               </button>
             </div>
             <div class="tc-best">
-              🏆 Best Streak: <span id="english-tc-best-streak">0</span>
+              🏆 أطول سلسلة · Best streak: <span id="english-tc-best-streak">0</span>
             </div>
           </div>
           <div class="tc-playing" id="english-tc-playing" style="display:none;">
@@ -2195,7 +2075,7 @@
                 <div class="tc-hud-value"><span id="english-tc-round">1</span></div>
               </div>
             </div>
-            <div class="tc-status" id="english-tc-status">Watch carefully! — راقب بعناية!</div>
+            <div class="tc-status" id="english-tc-status">راقب بعناية · Watch carefully</div>
             <div class="tc-stage" id="english-tc-stage"></div>
             <div class="tc-instruction" id="english-tc-instruction"></div>
           </div>
@@ -2255,7 +2135,7 @@
       <div class="step-section" data-section="english-story"><div class="section-heading"><span class="section-badge">11</span> 📖 Story Hunt — لاقي الكلمات اللي فيها صوت <span class="en-font" id="english-story-sound" dir="ltr">s</span></div><div class="story-box" dir="ltr"><div class="interactive-words en-font" id="ui-english-story-text"></div><div class="hunt-progress" id="english_story-progress" dir="rtl">Progress: 0 / 0</div></div></div>
 
       <!-- ❌⭕ XO -->
-      <div class="step-section" data-section="english-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">12</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initEnglishXO()"><i class="fas fa-rotate-right"></i> Restart</button></div><div class="xo-wrap en-font" dir="ltr"><div class="xo-board" id="english-xoBoard"></div><div class="win-line" id="english-winLine"></div></div></div>
+      <div class="step-section" data-section="english-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">12</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initEnglishXO()"><i class="fas fa-rotate-right"></i> إعادة · Restart</button></div><div class="xo-wrap en-font" dir="ltr"><div class="xo-board" id="english-xoBoard"></div><div class="win-line" id="english-winLine"></div></div></div>
 
       <div class="en-station-foot">
         <button type="button" class="en-next-btn" id="english-station-next" onclick="englishStationNext()"></button>
@@ -2264,6 +2144,335 @@
     </div>
   </div>
 
+
+  <!-- ================================================================
+       English letter page: the Arabic letter games, on one English sound
+  ================================================================ -->
+  <div id="english-letter-screen" class="english-stage english-letter-stage" style="display:none;min-height:100vh;padding:20px;opacity:0;transition:opacity 0.4s;">
+    <div class="letter-layout">
+      <div class="letter-nav" role="navigation" aria-label="English letter">
+        <button class="back-btn" onclick="englishLetterBack()" aria-label="Back to the island">
+          <i class="fas fa-arrow-right" aria-hidden="true"></i> رجوع للجزيرة
+        </button>
+        <div class="nav-section-label" dir="ltr" id="enletter-nav-label">English</div>
+      </div>
+
+      <!-- 🧬 Letter DNA -->
+      <div class="hero-box advanced-hero english-hero animate-up" data-section="enletter-dna" data-theme="vibrant">
+        <div class="hero-badge">🧬 جينات الحرف · LETTER DNA</div>
+        <div class="enl-hero-pair en-font" dir="ltr" aria-hidden="true"><span id="enletter-hero-upper">S</span></div>
+        <div class="hero-root advanced-hero-mark en-font" id="ui-hero-enletter" onclick="englishLetterSpeakKey()" role="button" tabindex="0" aria-label="Play the key word">s</div>
+        <div class="hero-tap-hint">👆 اضغط للاستماع · Tap to listen</div>
+        <div class="sound-card" onclick="englishLetterSpeakKey()" role="button" tabindex="0" aria-label="Play the key word">
+          <div class="sound-card-head"><span class="sound-card-icon">🔊</span><span class="sound-card-label">كلمة المفتاح · Key word</span></div>
+          <div class="sound-card-val en-font" id="enletter-key-word" dir="ltr"></div>
+          <div class="sound-card-hint" id="enletter-bridge"></div>
+        </div>
+        <div class="enl-letter-steps" dir="ltr">
+          <button type="button" class="btn-secondary" id="enletter-prev" onclick="englishLetterStep(-1)" aria-label="Previous letter">‹</button>
+          <span class="en-group-count" id="enletter-count">1 / 6</span>
+          <button type="button" class="btn-secondary" id="enletter-next" onclick="englishLetterStep(1)" aria-label="Next letter">›</button>
+        </div>
+      </div>
+
+      <!-- 🔧 Sound motors -->
+      <div class="step-section" data-section="enletter-motors">
+        <div class="section-heading">
+          <span class="section-badge">02</span>
+          <span class="sec-title-group"><span class="sec-title-ar">محركات الصوت</span><span class="sec-title-en">Sound Motors</span></span>
+        </div>
+        <p class="enl-lead" id="enletter-motors-lead"></p>
+        <div class="enl-motors" id="ui-enletter-motors" dir="ltr"></div>
+      </div>
+
+      <!-- 🚗 Start the car -->
+      <div class="step-section" data-section="enletter-car">
+        <div class="section-heading">
+          <span class="section-badge">03</span>
+          <span class="sec-title-group"><span class="sec-title-ar">انطلق بمحرك الصوت</span><span class="sec-title-en">Start the Car</span></span>
+        </div>
+        <p class="enl-lead">اسحب محرك وحطّه على العربية، واقرا الصوت اللي طلع · Drag a motor onto the car</p>
+        <div id="enletter-game-container"></div>
+      </div>
+
+      <!-- 🧩 Two-letter syllables -->
+      <div class="step-section" data-section="enletter-two">
+        <div class="section-head-row">
+          <div class="section-heading" style="margin-bottom:0;">
+          <span class="section-badge">04</span>
+          <span class="sec-title-group"><span class="sec-title-ar">تركيب مقطع من حرفين</span><span class="sec-title-en">Two-Letter Syllables</span></span>
+        </div>
+          <button class="btn-secondary btn-studio-action" onclick="englishLetterTwoXO()"><i class="fas fa-rotate-right" aria-hidden="true"></i> <span>إعادة</span></button>
+        </div>
+        <div class="puzzle-xo-header">
+          <div class="puzzle-xo-status">الدور: <span id="enletter-two-turn" class="turn-x">X</span></div>
+          <div class="puzzle-xo-hint">اضغط قطعة واقرأ المقطع بوضوح — Tap a tile &amp; read aloud</div>
+        </div>
+        <div class="two-letter-grid enl-tiles" id="ui-enletter-two" dir="ltr"></div>
+      </div>
+
+      <!-- 🧩 Three-letter words -->
+      <div class="step-section" data-section="enletter-three">
+        <div class="section-head-row">
+          <div class="section-heading" style="margin-bottom:0;">
+          <span class="section-badge">05</span>
+          <span class="sec-title-group"><span class="sec-title-ar">تركيب كلمة من ٣ حروف</span><span class="sec-title-en">Three-Letter Words</span></span>
+        </div>
+          <button class="btn-secondary btn-studio-action" onclick="englishLetterThreeXO()"><i class="fas fa-rotate-right" aria-hidden="true"></i> <span>إعادة</span></button>
+        </div>
+        <div class="puzzle-xo-header">
+          <div class="puzzle-xo-status">الدور: <span id="enletter-three-turn" class="turn-x">X</span></div>
+          <div class="puzzle-xo-hint">اضغط البطاقة واقرأ الكلمة كاملة — Tap a card &amp; read the word</div>
+        </div>
+        <div class="cards-grid enl-tiles" id="ui-enletter-three" dir="ltr"></div>
+      </div>
+
+      <!-- 🔠 Big and small, and where it sits -->
+      <div class="step-section" data-section="enletter-shapes">
+        <div class="section-heading">
+          <span class="section-badge">06</span>
+          <span class="sec-title-group"><span class="sec-title-ar">شكل الحرف ومكانه في الكلمة</span><span class="sec-title-en">Big, Small &amp; Where It Sits</span></span>
+        </div>
+        <div id="ui-enletter-shapes"></div>
+      </div>
+
+      <!-- 📚 Longer words -->
+      <div class="step-section" data-section="enletter-split">
+        <div class="section-head-row">
+          <div class="section-heading" style="margin-bottom:0;">
+          <span class="section-badge">07</span>
+          <span class="sec-title-group"><span class="sec-title-ar">قراءة الكلمات المتصلة</span><span class="sec-title-en">Connected Words Reading</span></span>
+        </div>
+          <button class="btn-secondary btn-studio-action" onclick="englishLetterSplitXO()"><i class="fas fa-rotate-right" aria-hidden="true"></i> <span>إعادة</span></button>
+        </div>
+        <div class="puzzle-xo-header">
+          <div class="puzzle-xo-status">الدور: <span id="enletter-split-turn" class="turn-x">X</span></div>
+          <div class="puzzle-xo-hint">تتبّع الأصوات الملوّنة واقرأ الكلمة — Follow the sounds &amp; read</div>
+        </div>
+        <div class="split-grid enl-split" id="ui-enletter-split" dir="ltr"></div>
+      </div>
+
+      <!-- 🎡 Spinning Wheel -->
+      <div class="step-section" data-section="enletter-wheel">
+        <div class="section-heading">
+          <span class="section-badge">08</span> دوّر واقرأ · Spin &amp; Read
+        </div>
+        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
+          دوّر العجلة واقرأ الكلمة التي يشير إليها السهم · Spin the wheel and read the word the arrow points to
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <svg id="enletter-wheel-svg" viewBox="0 0 400 400"></svg>
+            <div class="wheel-center"><i class="fas fa-star"></i></div>
+          </div>
+          <div class="wheel-controls">
+            <button class="wheel-spin-btn" id="enletter-wheel-spin-btn" onclick="spinWheel()">
+              <i class="fas fa-rotate"></i> دوّر · Spin
+            </button>
+            <div class="wheel-result empty" id="enletter-wheel-result">
+              دوّر العجلة لتظهر كلمة · Spin to reveal a word
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⚡ Speed Reading -->
+      <div class="step-section" data-section="enletter-speed">
+        <div class="section-head-row">
+          <div class="section-heading" style="margin-bottom:0;">
+            <span class="section-badge">10</span> تحدي القراءة السريعة · Speed Reading
+          </div>
+          <button class="btn-secondary" onclick="speedReadRestart('enletter')">
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
+          </button>
+        </div>
+        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
+          Read each word quickly — then choose ✓ if you read it or ✗ if you didn't!<br>
+          اقرأ كل كلمة بسرعة — ثم اختر ✓ إذا قرأتها أو ✗ إذا لم تقرأها!
+        </div>
+        <div class="sr-wrap" id="enletter-sr-wrap">
+          <div class="sr-start" id="enletter-sr-start">
+            <div class="sr-start-icon">⚡</div>
+            <div class="sr-start-title">جاهز للقراءة؟ · Ready to read?</div>
+            <div class="sr-start-sub">اختر السرعة · Choose your speed</div>
+            <div class="sr-level-grid">
+              <button class="sr-level-btn" data-ms="4000" onclick="speedReadStart(4000, 'Easy', 'enletter')">
+                <div class="sr-level-icon">🐢</div>
+                <div class="sr-level-name">سهل · Easy</div>
+                <div class="sr-level-time">4 ثوانٍ</div>
+              </button>
+              <button class="sr-level-btn" data-ms="2500" onclick="speedReadStart(2500, 'Medium', 'enletter')">
+                <div class="sr-level-icon">🚗</div>
+                <div class="sr-level-name">متوسط · Medium</div>
+                <div class="sr-level-time">ثانيتان ونصف</div>
+              </button>
+              <button class="sr-level-btn" data-ms="1500" onclick="speedReadStart(1500, 'Hard', 'enletter')">
+                <div class="sr-level-icon">🚀</div>
+                <div class="sr-level-name">صعب · Hard</div>
+                <div class="sr-level-time">ثانية ونصف</div>
+              </button>
+            </div>
+            <div class="sr-custom-box">
+              <div class="sr-custom-label">
+                <i class="fas fa-stopwatch"></i> Custom — مخصص:
+              </div>
+              <div class="sr-custom-controls">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" id="enletter-sr-custom-input" min="1" max="30" step="0.5" value="3" />
+                <span class="sr-custom-unit">sec</span>
+                <button class="sr-custom-go" onclick="speedReadStartCustom('enletter')">
+                  <i class="fas fa-play"></i> Start!
+                </button>
+              </div>
+            </div>
+            <div class="sr-best">
+              🏆 أفضل نتيجة · Best score: <span id="enletter-sr-best-score">0</span>/10
+            </div>
+          </div>
+          <div class="sr-playing" id="enletter-sr-playing" style="display:none;">
+            <div class="sr-hud">
+              <div class="sr-hud-item">
+                <div class="sr-hud-label">الكلمة · WORD</div>
+                <div class="sr-hud-value"><span id="enletter-sr-word-num">0</span>/10</div>
+              </div>
+              <div class="sr-hud-item sr-hud-score">
+                <div class="sr-hud-label">النقاط · SCORE</div>
+                <div class="sr-hud-value">⭐ <span id="enletter-sr-score">0</span></div>
+              </div>
+              <div class="sr-hud-item sr-hud-level">
+                <div class="sr-hud-label">المستوى · LEVEL</div>
+                <div class="sr-hud-value" id="enletter-sr-level-name">متوسط · Medium</div>
+              </div>
+            </div>
+            <div class="sr-timer-bar">
+              <div class="sr-timer-fill" id="enletter-sr-timer-fill"></div>
+            </div>
+            <div class="sr-word-display" id="enletter-sr-word-display">—</div>
+            <div class="sr-answer-btns">
+              <button class="sr-btn sr-btn-yes" onclick="speedReadAnswer(true)">
+                <i class="fas fa-check"></i> قرأتها · I read it
+              </button>
+              <button class="sr-btn sr-btn-no" onclick="speedReadAnswer(false)">
+                <i class="fas fa-times"></i> سريعة جدًا · Too fast
+              </button>
+            </div>
+          </div>
+          <div class="sr-results" id="enletter-sr-results" style="display:none;">
+            <div class="sr-result-icon" id="enletter-sr-result-icon">🎉</div>
+            <div class="sr-result-title" id="enletter-sr-result-title">Great Job!</div>
+            <div class="sr-result-score">
+              <span id="enletter-sr-final-score">0</span><span class="sr-result-divider">/</span>10
+            </div>
+            <div class="sr-result-sub" id="enletter-sr-result-sub">كلمة صحيحة · words read correctly</div>
+            <div class="sr-result-actions">
+              <button class="btn-secondary" onclick="speedReadRestart('enletter')">
+                <i class="fas fa-rotate-right"></i> مرة أخرى · Try again
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🥤 Tricky Cups -->
+      <div class="step-section" data-section="enletter-cups">
+        <div class="section-head-row">
+          <div class="section-heading" style="margin-bottom:0;">
+            <span class="section-badge">11</span> اتبع الكلمة · Tricky Cups
+          </div>
+          <button class="btn-secondary" onclick="trickyCupsRestart('enletter')">
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
+          </button>
+        </div>
+        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
+          اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس · Read the word, then follow it as the cups shuffle
+        </div>
+        <div class="tc-wrap" id="enletter-tc-wrap">
+          <div class="tc-start" id="enletter-tc-start">
+            <div class="tc-start-icon">🥤</div>
+            <div class="tc-start-title">تابع الكلمة · Follow the word</div>
+            <div class="tc-start-sub">اختر المستوى · Pick a level</div>
+            <div class="tc-level-grid">
+              <button class="tc-level-btn" onclick="trickyCupsStart(3, 3, 1200, 'enletter')">
+                <div class="tc-level-icon">🥉</div>
+                <div class="tc-level-name">سهل · Easy</div>
+                <div class="tc-level-info">3 أكواب<br>3 حركات</div>
+              </button>
+              <button class="tc-level-btn" onclick="trickyCupsStart(4, 5, 900, 'enletter')">
+                <div class="tc-level-icon">🥈</div>
+                <div class="tc-level-name">متوسط · Medium</div>
+                <div class="tc-level-info">4 أكواب<br>5 حركات</div>
+              </button>
+              <button class="tc-level-btn" onclick="trickyCupsStart(5, 8, 650, 'enletter')">
+                <div class="tc-level-icon">🥇</div>
+                <div class="tc-level-name">صعب · Hard</div>
+                <div class="tc-level-info">5 أكواب<br>8 حركات</div>
+              </button>
+            </div>
+            <div class="tc-best">
+              🏆 أطول سلسلة · Best streak: <span id="enletter-tc-best-streak">0</span>
+            </div>
+          </div>
+          <div class="tc-playing" id="enletter-tc-playing" style="display:none;">
+            <div class="tc-hud">
+              <div class="tc-hud-item">
+                <div class="tc-hud-label">⭐ النقاط · SCORE</div>
+                <div class="tc-hud-value">⭐ <span id="enletter-tc-score">0</span></div>
+              </div>
+              <div class="tc-hud-item tc-hud-streak">
+                <div class="tc-hud-label">🔥 السلسلة · STREAK</div>
+                <div class="tc-hud-value">🔥 <span id="enletter-tc-streak">0</span></div>
+              </div>
+              <div class="tc-hud-item">
+                <div class="tc-hud-label">الجولة · ROUND</div>
+                <div class="tc-hud-value"><span id="enletter-tc-round">1</span></div>
+              </div>
+            </div>
+            <div class="tc-status" id="enletter-tc-status">راقب بعناية · Watch carefully</div>
+            <div class="tc-stage" id="enletter-tc-stage"></div>
+            <div class="tc-instruction" id="enletter-tc-instruction"></div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- ❓ Missing letter -->
+      <div class="step-section" data-section="enletter-missing">
+        <div class="section-heading">
+          <span class="section-badge">12</span>
+          <span class="sec-title-group"><span class="sec-title-ar">الحرف الناقص</span><span class="sec-title-en">Missing Letter</span></span>
+        </div>
+        <div class="missing-wrap"><div class="missing-grid" id="ui-enletter-missing-grid"></div>
+          <div class="missing-progress">Progress: <span id="enletter-missing-found">0</span> / <span id="enletter-missing-total">4</span></div></div>
+      </div>
+
+      <!-- 📖 Story hunt -->
+      <div class="step-section" data-section="enletter-story">
+        <div class="section-heading">
+          <span class="section-badge">13</span>
+          <span class="sec-title-group"><span class="sec-title-ar">قصة الحرف · لاقي الكلمات اللي فيها <span class="en-font" id="enletter-story-sound" dir="ltr">s</span></span><span class="sec-title-en">Letter Story Hunt</span></span>
+        </div>
+        <div class="story-box" dir="ltr"><div class="interactive-words en-font" id="ui-enletter-story-text"></div><div class="hunt-progress" id="enletter_story-progress" dir="rtl">Progress: 0 / 0</div></div>
+      </div>
+
+      <!-- ❌⭕ XO -->
+      <div class="step-section" data-section="enletter-xo">
+        <div class="section-head-row">
+          <div class="section-heading" style="margin-bottom:0;">
+          <span class="section-badge">14</span>
+          <span class="sec-title-group"><span class="sec-title-ar">تحدي XO</span><span class="sec-title-en">Tic-Tac-Toe</span></span>
+        </div>
+          <button class="btn-secondary btn-studio-action" onclick="englishLetterXO()"><i class="fas fa-rotate-right" aria-hidden="true"></i> <span>إعادة</span></button>
+        </div>
+        <div class="xo-wrap en-font" dir="ltr"><div class="xo-board" id="enletter-xoBoard"></div><div class="win-line" id="enletter-winLine"></div></div>
+      </div>
+
+      <div class="en-station-foot">
+        <button type="button" class="en-next-btn" id="enletter-done" onclick="englishLetterDone()"></button>
+        <button type="button" class="en-map-back" onclick="englishLetterBack()">🏝️ ارجع للجزيرة · Island</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ================================================================
        شاشة الشدة
@@ -2279,13 +2488,13 @@
 
       <!-- 🧬 DNA Hero — shadda mark + sound card -->
       <div class="hero-box advanced-hero shadda-hero animate-up" data-section="shadda-dna" data-theme="vibrant">
-        <div class="hero-badge">🧬 SHADDA DNA — جينات الشدة</div>
-        <div class="hero-root advanced-hero-mark" id="ui-hero-shadda" onclick="playBeep();speakAr('شَدَّة')" role="button" tabindex="0" aria-label="Play shadda sound">بّ</div>
-        <div class="hero-tap-hint">👆 Tap to listen — اضغط للاستماع</div>
-        <div class="sound-card" onclick="speakAr('بَبّ، حرفان في حرف واحد مشدد')" role="button" tabindex="0" aria-label="Play shadda rule">
+        <div class="hero-badge">🧬 جينات الشدة · SHADDA DNA</div>
+        <div class="hero-root advanced-hero-mark" id="ui-hero-shadda" onclick="playBeep();speakAr('بَّ')" role="button" tabindex="0" aria-label="Play shadda sound">بّ</div>
+        <div class="hero-tap-hint">👆 اضغط للاستماع · Tap to listen</div>
+        <div class="sound-card" onclick="speakAr('بَّ')" role="button" tabindex="0" aria-label="Play shadda rule">
           <div class="sound-card-head">
             <span class="sound-card-icon">💥</span>
-            <span class="sound-card-label">Doubled · حرفان في واحد</span>
+            <span class="sound-card-label">حرفان في واحد · Doubled</span>
           </div>
           <div class="sound-card-val">silent + voweled fused into one strong sound</div>
           <div class="sound-card-hint">يُنطق الحرف بضغط وقوة</div>
@@ -2300,7 +2509,7 @@
 
       <!-- Letter selectors -->
       <div class="step-section" data-section="shadda-selectors" style="min-height:auto;">
-        <div class="section-heading"><span class="section-badge">1</span> Shadda — الشدة: حرفان في لباس واحد!</div>
+        <div class="section-heading"><span class="section-badge">1</span> الشدة: حرفان في حرف واحد</div>
         <div style="display:flex;gap:20px;margin-bottom:15px;flex-wrap:wrap;direction:rtl;"><div style="flex:1;min-width:250px;"><label style="font-family:'Tajawal',sans-serif;font-size:15px;font-weight:900;color:var(--text-muted);">الحرف المشدد:</label><div class="madd-letter-selector" id="shadda-letter-selector" style="margin-bottom:0;padding-top:10px;"></div></div><div style="flex:1;min-width:250px;"><label style="font-family:'Tajawal',sans-serif;font-size:15px;font-weight:900;color:var(--text-muted);">الحرف المتحرك قبله:</label><div class="madd-letter-selector" id="shadda-helper-selector" style="margin-bottom:0;padding-top:10px;"></div></div></div>
       </div>
 
@@ -2323,11 +2532,11 @@
       <div class="step-section" data-section="shadda-3">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">4</span> 🧩 Connect The Shadda Syllables — وصّل مقاطع الشدة</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('shadda-syllables')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('shadda-syllables')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="shadda-syllable-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a syllable, read it, claim it! — اضغط مقطعًا واقرأه!</div>
+          <div class="puzzle-xo-status">الدور: <span id="shadda-syllable-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط مقطعًا واقرأه · Click a syllable, read it, claim it</div>
         </div>
         <div class="two-letter-grid" id="ui-shadda-syllables"></div>
       </div>
@@ -2336,11 +2545,11 @@
       <div class="step-section" data-section="shadda-4">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">5</span> 🧩 Read Connected Shadda Words — اقرأ كلمات الشدة</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('shadda-words')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('shadda-words')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="shadda-word-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a word, read it, claim it! — اضغط كلمة واقرأها!</div>
+          <div class="puzzle-xo-status">الدور: <span id="shadda-word-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط كلمة واقرأها · Click a word, read it, claim it</div>
         </div>
         <div class="split-grid" id="ui-shadda-words"></div>
       </div>
@@ -2348,10 +2557,10 @@
       <!-- 🎡 Spinning Wheel -->
       <div class="step-section" data-section="shadda-wheel">
         <div class="section-heading">
-          <span class="section-badge">🎡</span> Spin &amp; Read — دوّر واقرأ!
+          <span class="section-badge">🎡</span> دوّر واقرأ · Spin &amp; Read
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Spin the wheel and read the word the arrow points to! — دوّر العجلة واقرأ الكلمة التي يشير إليها السهم!
+          دوّر العجلة واقرأ الكلمة التي يشير إليها السهم · Spin the wheel and read the word the arrow points to
         </div>
         <div class="wheel-wrap">
           <div class="wheel-stage">
@@ -2361,45 +2570,12 @@
           </div>
           <div class="wheel-controls">
             <button class="wheel-spin-btn" id="shadda-wheel-spin-btn" onclick="spinWheel()">
-              <i class="fas fa-rotate"></i> SPIN! / دوّر!
+              <i class="fas fa-rotate"></i> دوّر · Spin
             </button>
             <div class="wheel-result empty" id="shadda-wheel-result">
-              Spin to reveal a word
+              دوّر العجلة لتظهر كلمة · Spin to reveal a word
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- 🧠 Memory Game -->
-      <div class="step-section" data-section="shadda-memory">
-        <div class="section-head-row">
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="_navSection(-1)" title="السابق"><i class="fas fa-arrow-left"></i></button>
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="goHome()" title="الرئيسية"><i class="fas fa-home"></i></button>
-            <div class="section-heading" style="margin-bottom:0;">
-              <span class="section-badge">🧠</span> Memory Game — Match the pairs!
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <label class="mem-timer-pill"><i class="fas fa-eye pill-icon"></i><span class="pill-label">Peek</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="shadda-peek-time" value="4" min="1" max="30" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <label class="mem-timer-pill"><i class="fas fa-hourglass-half pill-icon"></i><span class="pill-label">Play</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="shadda-play-time" value="120" min="10" max="600" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <button class="btn-secondary" id="shadda-memory-peek-btn" onclick="memoryPeek('shadda')">
-              <i class="fas fa-eye"></i> Peek (4s)
-            </button>
-            <button class="btn-secondary" onclick="initMemoryGame(null, 'shadda')">
-              <i class="fas fa-rotate-right"></i> Restart
-            </button>
-          </div>
-        </div>
-        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Find the matching pairs and read each word aloud! — اعثر على الأزواج المتطابقة!
-        </div>
-        <div class="mem-game-area">
-          <div class="sand-timer-container" id="shadda-sand-timer">
-            <div class="sand-timer-fill" id="shadda-sand-fill"></div>
-            <div class="sand-timer-label" id="shadda-sand-label"></div>
-          </div>
-          <div class="memory-grid" id="shadda-memory-grid"></div>
         </div>
       </div>
 
@@ -2407,10 +2583,10 @@
       <div class="step-section" data-section="shadda-speed">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">⚡</span> Speed Reading — تحدي القراءة السريعة!
+            <span class="section-badge">⚡</span> تحدي القراءة السريعة · Speed Reading
           </div>
           <button class="btn-secondary" onclick="speedReadRestart('shadda')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
@@ -2420,23 +2596,23 @@
         <div class="sr-wrap" id="shadda-sr-wrap">
           <div class="sr-start" id="shadda-sr-start">
             <div class="sr-start-icon">⚡</div>
-            <div class="sr-start-title">Ready to Read?</div>
-            <div class="sr-start-sub">Choose your speed level:</div>
+            <div class="sr-start-title">جاهز للقراءة؟ · Ready to read?</div>
+            <div class="sr-start-sub">اختر السرعة · Choose your speed</div>
             <div class="sr-level-grid">
               <button class="sr-level-btn" data-ms="4000" onclick="speedReadStart(4000, 'Easy', 'shadda')">
                 <div class="sr-level-icon">🐢</div>
-                <div class="sr-level-name">Easy</div>
-                <div class="sr-level-time">4 sec</div>
+                <div class="sr-level-name">سهل · Easy</div>
+                <div class="sr-level-time">4 ثوانٍ</div>
               </button>
               <button class="sr-level-btn" data-ms="2500" onclick="speedReadStart(2500, 'Medium', 'shadda')">
                 <div class="sr-level-icon">🚗</div>
-                <div class="sr-level-name">Medium</div>
-                <div class="sr-level-time">2.5 sec</div>
+                <div class="sr-level-name">متوسط · Medium</div>
+                <div class="sr-level-time">ثانيتان ونصف</div>
               </button>
               <button class="sr-level-btn" data-ms="1500" onclick="speedReadStart(1500, 'Hard', 'shadda')">
                 <div class="sr-level-icon">🚀</div>
-                <div class="sr-level-name">Hard</div>
-                <div class="sr-level-time">1.5 sec</div>
+                <div class="sr-level-name">صعب · Hard</div>
+                <div class="sr-level-time">ثانية ونصف</div>
               </button>
             </div>
             <div class="sr-custom-box">
@@ -2452,22 +2628,22 @@
               </div>
             </div>
             <div class="sr-best">
-              🏆 Best Score: <span id="shadda-sr-best-score">0</span>/10
+              🏆 أفضل نتيجة · Best score: <span id="shadda-sr-best-score">0</span>/10
             </div>
           </div>
           <div class="sr-playing" id="shadda-sr-playing" style="display:none;">
             <div class="sr-hud">
               <div class="sr-hud-item">
-                <div class="sr-hud-label">WORD</div>
+                <div class="sr-hud-label">الكلمة · WORD</div>
                 <div class="sr-hud-value"><span id="shadda-sr-word-num">0</span>/10</div>
               </div>
               <div class="sr-hud-item sr-hud-score">
-                <div class="sr-hud-label">SCORE</div>
+                <div class="sr-hud-label">النقاط · SCORE</div>
                 <div class="sr-hud-value">⭐ <span id="shadda-sr-score">0</span></div>
               </div>
               <div class="sr-hud-item sr-hud-level">
-                <div class="sr-hud-label">LEVEL</div>
-                <div class="sr-hud-value" id="shadda-sr-level-name">Medium</div>
+                <div class="sr-hud-label">المستوى · LEVEL</div>
+                <div class="sr-hud-value" id="shadda-sr-level-name">متوسط · Medium</div>
               </div>
             </div>
             <div class="sr-timer-bar">
@@ -2476,10 +2652,10 @@
             <div class="sr-word-display" id="shadda-sr-word-display" style="font-family:'Noto Naskh Arabic',serif;">—</div>
             <div class="sr-answer-btns">
               <button class="sr-btn sr-btn-yes" onclick="speedReadAnswer(true)">
-                <i class="fas fa-check"></i> I Read It! / قرأتها
+                <i class="fas fa-check"></i> قرأتها · I read it
               </button>
               <button class="sr-btn sr-btn-no" onclick="speedReadAnswer(false)">
-                <i class="fas fa-times"></i> Too Fast! / سريعة جداً
+                <i class="fas fa-times"></i> سريعة جدًا · Too fast
               </button>
             </div>
           </div>
@@ -2489,10 +2665,10 @@
             <div class="sr-result-score">
               <span id="shadda-sr-final-score">0</span><span class="sr-result-divider">/</span>10
             </div>
-            <div class="sr-result-sub" id="shadda-sr-result-sub">words read correctly</div>
+            <div class="sr-result-sub" id="shadda-sr-result-sub">كلمة صحيحة · words read correctly</div>
             <div class="sr-result-actions">
               <button class="btn-secondary" onclick="speedReadRestart('shadda')">
-                <i class="fas fa-rotate-right"></i> Try Again
+                <i class="fas fa-rotate-right"></i> مرة أخرى · Try again
               </button>
             </div>
           </div>
@@ -2503,39 +2679,39 @@
       <div class="step-section" data-section="shadda-cups">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">🥤</span> Tricky Cups — اتبع الكلمة!
+            <span class="section-badge">🥤</span> اتبع الكلمة · Tricky Cups
           </div>
           <button class="btn-secondary" onclick="trickyCupsRestart('shadda')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Read the word, then follow it as the cups shuffle! — اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس!
+          اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس · Read the word, then follow it as the cups shuffle
         </div>
         <div class="tc-wrap" id="shadda-tc-wrap">
           <div class="tc-start" id="shadda-tc-start">
             <div class="tc-start-icon">🥤</div>
-            <div class="tc-start-title">Follow the Word!</div>
-            <div class="tc-start-sub">Pick difficulty level:</div>
+            <div class="tc-start-title">تابع الكلمة · Follow the word</div>
+            <div class="tc-start-sub">اختر المستوى · Pick a level</div>
             <div class="tc-level-grid">
               <button class="tc-level-btn" onclick="trickyCupsStart(3, 3, 1200, 'shadda')">
                 <div class="tc-level-icon">🥉</div>
-                <div class="tc-level-name">Easy</div>
-                <div class="tc-level-info">3 cups<br>3 shuffles</div>
+                <div class="tc-level-name">سهل · Easy</div>
+                <div class="tc-level-info">3 أكواب<br>3 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(4, 5, 900, 'shadda')">
                 <div class="tc-level-icon">🥈</div>
-                <div class="tc-level-name">Medium</div>
-                <div class="tc-level-info">4 cups<br>5 shuffles</div>
+                <div class="tc-level-name">متوسط · Medium</div>
+                <div class="tc-level-info">4 أكواب<br>5 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(5, 8, 650, 'shadda')">
                 <div class="tc-level-icon">🥇</div>
-                <div class="tc-level-name">Hard</div>
-                <div class="tc-level-info">5 cups<br>8 shuffles</div>
+                <div class="tc-level-name">صعب · Hard</div>
+                <div class="tc-level-info">5 أكواب<br>8 حركات</div>
               </button>
             </div>
             <div class="tc-best">
-              🏆 Best Streak: <span id="shadda-tc-best-streak">0</span>
+              🏆 أطول سلسلة · Best streak: <span id="shadda-tc-best-streak">0</span>
             </div>
           </div>
           <div class="tc-playing" id="shadda-tc-playing" style="display:none;">
@@ -2553,7 +2729,7 @@
                 <div class="tc-hud-value"><span id="shadda-tc-round">1</span></div>
               </div>
             </div>
-            <div class="tc-status" id="shadda-tc-status">Watch carefully! — راقب بعناية!</div>
+            <div class="tc-status" id="shadda-tc-status">راقب بعناية · Watch carefully</div>
             <div class="tc-stage" id="shadda-tc-stage"></div>
             <div class="tc-instruction" id="shadda-tc-instruction"></div>
           </div>
@@ -2567,7 +2743,7 @@
       <div class="step-section" data-section="shadda-story"><div class="section-heading"><span class="section-badge">10</span> Letter Story — Find Shadda Words!</div><div class="story-box"><div class="hunt-icon">ّ</div><div class="interactive-words" id="ui-shadda-story-text"></div><div class="hunt-progress" id="shadda_story-progress">Progress: 0 / 0</div></div></div>
 
       <!-- ❌⭕ XO -->
-      <div class="step-section" data-section="shadda-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initShaddaXO()"><i class="fas fa-rotate-right"></i> Restart</button></div><div class="xo-wrap"><div class="xo-board" id="shadda-xoBoard"></div><div class="win-line" id="shadda-winLine"></div></div></div>
+      <div class="step-section" data-section="shadda-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initShaddaXO()"><i class="fas fa-rotate-right"></i> إعادة · Restart</button></div><div class="xo-wrap"><div class="xo-board" id="shadda-xoBoard"></div><div class="win-line" id="shadda-winLine"></div></div></div>
 
       <!-- 🕌 Quran -->
       <div class="step-section" data-section="shadda-quran"><div class="section-heading"><span class="section-badge">12</span> 🕌 Find the Shadda in Quran</div><div class="mushaf-box"><div class="interactive-words" id="ui-shadda-quran-text"></div><div class="hunt-progress" id="shadda_quran-progress">Progress: 0 / 0</div></div></div>
@@ -2596,13 +2772,13 @@
 
       <!-- 🧬 DNA Hero — tanween marks + sound card -->
       <div class="hero-box advanced-hero tanween-hero animate-up" data-section="tanween-dna" data-theme="vibrant">
-        <div class="hero-badge">🧬 TANWEEN DNA — جينات التنوين</div>
-        <div class="hero-root advanced-hero-mark" id="ui-hero-tanween" onclick="playBeep();speakAr('تَنوِين')" role="button" tabindex="0" aria-label="Play tanween sound">ـً ـٌ ـٍ</div>
-        <div class="hero-tap-hint">👆 Tap to listen — اضغط للاستماع</div>
-        <div class="sound-card" onclick="speakAr('بَنْ، بُنْ، بِنْ - تنوين الفتح والضم والكسر')" role="button" tabindex="0" aria-label="Play tanween rule">
+        <div class="hero-badge">🧬 جينات التنوين · TANWEEN DNA</div>
+        <div class="hero-root advanced-hero-mark" id="ui-hero-tanween" onclick="playBeep();speakAr('بَنْ')" role="button" tabindex="0" aria-label="Play tanween sound">ـً ـٌ ـٍ</div>
+        <div class="hero-tap-hint">👆 اضغط للاستماع · Tap to listen</div>
+        <div class="sound-card" onclick="speakAr('بَنْ')" role="button" tabindex="0" aria-label="Play tanween rule">
           <div class="sound-card-head">
             <span class="sound-card-icon">🔁</span>
-            <span class="sound-card-label">Hidden Noon · نون مخفية</span>
+            <span class="sound-card-label">نون مخفية · Hidden Noon</span>
           </div>
           <div class="sound-card-val">ـً = an · ـٌ = un · ـٍ = in</div>
           <div class="sound-card-hint">حركة مضاعفة = نون ساكنة في الآخر</div>
@@ -2617,7 +2793,7 @@
 
       <!-- Letter selectors -->
       <div class="step-section" data-section="tanween-selectors" style="min-height:auto;">
-        <div class="section-heading"><span class="section-badge">1</span> Tanween — التنوين: النون الخفية!</div>
+        <div class="section-heading"><span class="section-badge">1</span> التنوين: النون الخفية</div>
         <div class="madd-letter-selector" id="tanween-letter-selector"></div>
       </div>
 
@@ -2640,11 +2816,11 @@
       <div class="step-section" data-section="tanween-3">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">4</span> 🧩 Connect The Tanween Cards — وصّل بطاقات التنوين</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('tanween-syllables')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('tanween-syllables')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="tanween-syllable-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a card, read it, claim it! — اضغط بطاقة واقرأها!</div>
+          <div class="puzzle-xo-status">الدور: <span id="tanween-syllable-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط بطاقة واقرأها · Click a card, read it, claim it</div>
         </div>
         <div class="two-letter-grid" id="ui-tanween-syllables"></div>
       </div>
@@ -2653,11 +2829,11 @@
       <div class="step-section" data-section="tanween-4">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;"><span class="section-badge">5</span> 🧩 Read Connected Tanween Words — اقرأ كلمات التنوين</div>
-          <button class="btn-secondary" onclick="initLevelPuzzleXO('tanween-words')"><i class="fas fa-rotate-right"></i> Restart XO</button>
+          <button class="btn-secondary" onclick="initLevelPuzzleXO('tanween-words')"><i class="fas fa-rotate-right"></i> إعادة · Restart</button>
         </div>
         <div class="puzzle-xo-header">
-          <div class="puzzle-xo-status">Turn: <span id="tanween-word-turn" class="turn-x">❌ X</span></div>
-          <div class="puzzle-xo-hint">Click a word, read it, claim it! — اضغط كلمة واقرأها!</div>
+          <div class="puzzle-xo-status">الدور: <span id="tanween-word-turn" class="turn-x">✕ X</span></div>
+          <div class="puzzle-xo-hint">اضغط كلمة واقرأها · Click a word, read it, claim it</div>
         </div>
         <div class="split-grid" id="ui-tanween-words"></div>
       </div>
@@ -2665,10 +2841,10 @@
       <!-- 🎡 Spinning Wheel -->
       <div class="step-section" data-section="tanween-wheel">
         <div class="section-heading">
-          <span class="section-badge">🎡</span> Spin &amp; Read — دوّر واقرأ!
+          <span class="section-badge">🎡</span> دوّر واقرأ · Spin &amp; Read
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Spin the wheel and read the word the arrow points to! — دوّر العجلة واقرأ الكلمة التي يشير إليها السهم!
+          دوّر العجلة واقرأ الكلمة التي يشير إليها السهم · Spin the wheel and read the word the arrow points to
         </div>
         <div class="wheel-wrap">
           <div class="wheel-stage">
@@ -2678,45 +2854,12 @@
           </div>
           <div class="wheel-controls">
             <button class="wheel-spin-btn" id="tanween-wheel-spin-btn" onclick="spinWheel()">
-              <i class="fas fa-rotate"></i> SPIN! / دوّر!
+              <i class="fas fa-rotate"></i> دوّر · Spin
             </button>
             <div class="wheel-result empty" id="tanween-wheel-result">
-              Spin to reveal a word
+              دوّر العجلة لتظهر كلمة · Spin to reveal a word
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- 🧠 Memory Game -->
-      <div class="step-section" data-section="tanween-memory">
-        <div class="section-head-row">
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="_navSection(-1)" title="السابق"><i class="fas fa-arrow-left"></i></button>
-            <button class="btn-secondary" style="padding:9px 12px;" onclick="goHome()" title="الرئيسية"><i class="fas fa-home"></i></button>
-            <div class="section-heading" style="margin-bottom:0;">
-              <span class="section-badge">🧠</span> Memory Game — Match the pairs!
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <label class="mem-timer-pill"><i class="fas fa-eye pill-icon"></i><span class="pill-label">Peek</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="tanween-peek-time" value="4" min="1" max="30" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <label class="mem-timer-pill"><i class="fas fa-hourglass-half pill-icon"></i><span class="pill-label">Play</span><input type="text" inputmode="numeric" pattern="[0-9]*" id="tanween-play-time" value="120" min="10" max="600" dir="ltr" lang="en"><span class="pill-unit">s</span></label>
-            <button class="btn-secondary" id="tanween-memory-peek-btn" onclick="memoryPeek('tanween')">
-              <i class="fas fa-eye"></i> Peek (4s)
-            </button>
-            <button class="btn-secondary" onclick="initMemoryGame(null, 'tanween')">
-              <i class="fas fa-rotate-right"></i> Restart
-            </button>
-          </div>
-        </div>
-        <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Find the matching pairs and read each word aloud! — اعثر على الأزواج المتطابقة!
-        </div>
-        <div class="mem-game-area">
-          <div class="sand-timer-container" id="tanween-sand-timer">
-            <div class="sand-timer-fill" id="tanween-sand-fill"></div>
-            <div class="sand-timer-label" id="tanween-sand-label"></div>
-          </div>
-          <div class="memory-grid" id="tanween-memory-grid"></div>
         </div>
       </div>
 
@@ -2724,10 +2867,10 @@
       <div class="step-section" data-section="tanween-speed">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">⚡</span> Speed Reading — تحدي القراءة السريعة!
+            <span class="section-badge">⚡</span> تحدي القراءة السريعة · Speed Reading
           </div>
           <button class="btn-secondary" onclick="speedReadRestart('tanween')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
@@ -2737,23 +2880,23 @@
         <div class="sr-wrap" id="tanween-sr-wrap">
           <div class="sr-start" id="tanween-sr-start">
             <div class="sr-start-icon">⚡</div>
-            <div class="sr-start-title">Ready to Read?</div>
-            <div class="sr-start-sub">Choose your speed level:</div>
+            <div class="sr-start-title">جاهز للقراءة؟ · Ready to read?</div>
+            <div class="sr-start-sub">اختر السرعة · Choose your speed</div>
             <div class="sr-level-grid">
               <button class="sr-level-btn" data-ms="4000" onclick="speedReadStart(4000, 'Easy', 'tanween')">
                 <div class="sr-level-icon">🐢</div>
-                <div class="sr-level-name">Easy</div>
-                <div class="sr-level-time">4 sec</div>
+                <div class="sr-level-name">سهل · Easy</div>
+                <div class="sr-level-time">4 ثوانٍ</div>
               </button>
               <button class="sr-level-btn" data-ms="2500" onclick="speedReadStart(2500, 'Medium', 'tanween')">
                 <div class="sr-level-icon">🚗</div>
-                <div class="sr-level-name">Medium</div>
-                <div class="sr-level-time">2.5 sec</div>
+                <div class="sr-level-name">متوسط · Medium</div>
+                <div class="sr-level-time">ثانيتان ونصف</div>
               </button>
               <button class="sr-level-btn" data-ms="1500" onclick="speedReadStart(1500, 'Hard', 'tanween')">
                 <div class="sr-level-icon">🚀</div>
-                <div class="sr-level-name">Hard</div>
-                <div class="sr-level-time">1.5 sec</div>
+                <div class="sr-level-name">صعب · Hard</div>
+                <div class="sr-level-time">ثانية ونصف</div>
               </button>
             </div>
             <div class="sr-custom-box">
@@ -2769,22 +2912,22 @@
               </div>
             </div>
             <div class="sr-best">
-              🏆 Best Score: <span id="tanween-sr-best-score">0</span>/10
+              🏆 أفضل نتيجة · Best score: <span id="tanween-sr-best-score">0</span>/10
             </div>
           </div>
           <div class="sr-playing" id="tanween-sr-playing" style="display:none;">
             <div class="sr-hud">
               <div class="sr-hud-item">
-                <div class="sr-hud-label">WORD</div>
+                <div class="sr-hud-label">الكلمة · WORD</div>
                 <div class="sr-hud-value"><span id="tanween-sr-word-num">0</span>/10</div>
               </div>
               <div class="sr-hud-item sr-hud-score">
-                <div class="sr-hud-label">SCORE</div>
+                <div class="sr-hud-label">النقاط · SCORE</div>
                 <div class="sr-hud-value">⭐ <span id="tanween-sr-score">0</span></div>
               </div>
               <div class="sr-hud-item sr-hud-level">
-                <div class="sr-hud-label">LEVEL</div>
-                <div class="sr-hud-value" id="tanween-sr-level-name">Medium</div>
+                <div class="sr-hud-label">المستوى · LEVEL</div>
+                <div class="sr-hud-value" id="tanween-sr-level-name">متوسط · Medium</div>
               </div>
             </div>
             <div class="sr-timer-bar">
@@ -2793,10 +2936,10 @@
             <div class="sr-word-display" id="tanween-sr-word-display" style="font-family:'Noto Naskh Arabic',serif;">—</div>
             <div class="sr-answer-btns">
               <button class="sr-btn sr-btn-yes" onclick="speedReadAnswer(true)">
-                <i class="fas fa-check"></i> I Read It! / قرأتها
+                <i class="fas fa-check"></i> قرأتها · I read it
               </button>
               <button class="sr-btn sr-btn-no" onclick="speedReadAnswer(false)">
-                <i class="fas fa-times"></i> Too Fast! / سريعة جداً
+                <i class="fas fa-times"></i> سريعة جدًا · Too fast
               </button>
             </div>
           </div>
@@ -2806,10 +2949,10 @@
             <div class="sr-result-score">
               <span id="tanween-sr-final-score">0</span><span class="sr-result-divider">/</span>10
             </div>
-            <div class="sr-result-sub" id="tanween-sr-result-sub">words read correctly</div>
+            <div class="sr-result-sub" id="tanween-sr-result-sub">كلمة صحيحة · words read correctly</div>
             <div class="sr-result-actions">
               <button class="btn-secondary" onclick="speedReadRestart('tanween')">
-                <i class="fas fa-rotate-right"></i> Try Again
+                <i class="fas fa-rotate-right"></i> مرة أخرى · Try again
               </button>
             </div>
           </div>
@@ -2820,39 +2963,39 @@
       <div class="step-section" data-section="tanween-cups">
         <div class="section-head-row">
           <div class="section-heading" style="margin-bottom:0;">
-            <span class="section-badge">🥤</span> Tricky Cups — اتبع الكلمة!
+            <span class="section-badge">🥤</span> اتبع الكلمة · Tricky Cups
           </div>
           <button class="btn-secondary" onclick="trickyCupsRestart('tanween')">
-            <i class="fas fa-rotate-right"></i> Restart
+            <i class="fas fa-rotate-right"></i> إعادة · Restart
           </button>
         </div>
         <div style="font-family:'Tajawal',sans-serif;font-size:0.95rem;color:var(--text-muted);text-align:center;margin-bottom:15px;">
-          Read the word, then follow it as the cups shuffle! — اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس!
+          اقرأ الكلمة ثم اتبعها عندما تتحرك الكؤوس · Read the word, then follow it as the cups shuffle
         </div>
         <div class="tc-wrap" id="tanween-tc-wrap">
           <div class="tc-start" id="tanween-tc-start">
             <div class="tc-start-icon">🥤</div>
-            <div class="tc-start-title">Follow the Word!</div>
-            <div class="tc-start-sub">Pick difficulty level:</div>
+            <div class="tc-start-title">تابع الكلمة · Follow the word</div>
+            <div class="tc-start-sub">اختر المستوى · Pick a level</div>
             <div class="tc-level-grid">
               <button class="tc-level-btn" onclick="trickyCupsStart(3, 3, 1200, 'tanween')">
                 <div class="tc-level-icon">🥉</div>
-                <div class="tc-level-name">Easy</div>
-                <div class="tc-level-info">3 cups<br>3 shuffles</div>
+                <div class="tc-level-name">سهل · Easy</div>
+                <div class="tc-level-info">3 أكواب<br>3 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(4, 5, 900, 'tanween')">
                 <div class="tc-level-icon">🥈</div>
-                <div class="tc-level-name">Medium</div>
-                <div class="tc-level-info">4 cups<br>5 shuffles</div>
+                <div class="tc-level-name">متوسط · Medium</div>
+                <div class="tc-level-info">4 أكواب<br>5 حركات</div>
               </button>
               <button class="tc-level-btn" onclick="trickyCupsStart(5, 8, 650, 'tanween')">
                 <div class="tc-level-icon">🥇</div>
-                <div class="tc-level-name">Hard</div>
-                <div class="tc-level-info">5 cups<br>8 shuffles</div>
+                <div class="tc-level-name">صعب · Hard</div>
+                <div class="tc-level-info">5 أكواب<br>8 حركات</div>
               </button>
             </div>
             <div class="tc-best">
-              🏆 Best Streak: <span id="tanween-tc-best-streak">0</span>
+              🏆 أطول سلسلة · Best streak: <span id="tanween-tc-best-streak">0</span>
             </div>
           </div>
           <div class="tc-playing" id="tanween-tc-playing" style="display:none;">
@@ -2870,7 +3013,7 @@
                 <div class="tc-hud-value"><span id="tanween-tc-round">1</span></div>
               </div>
             </div>
-            <div class="tc-status" id="tanween-tc-status">Watch carefully! — راقب بعناية!</div>
+            <div class="tc-status" id="tanween-tc-status">راقب بعناية · Watch carefully</div>
             <div class="tc-stage" id="tanween-tc-stage"></div>
             <div class="tc-instruction" id="tanween-tc-instruction"></div>
           </div>
@@ -2881,10 +3024,10 @@
       <div class="step-section" data-section="tanween-missing"><div class="section-heading"><span class="section-badge">9</span> ❓ Missing Noon — What made this Tanween?</div><div class="missing-wrap"><div class="missing-shapes-bar" id="ui-tanween-missing-shapes-top"></div><div class="missing-grid" id="ui-tanween-missing-grid"></div><div class="missing-progress" id="tanween-missing-progress">Progress: <span id="tanween-missing-found">0</span> / <span id="tanween-missing-total">4</span></div></div></div>
 
       <!-- Story Hunt -->
-      <div class="step-section" data-section="tanween-story"><div class="section-heading"><span class="section-badge">10</span> Letter Story — Find Tanween Words!</div><div class="story-box"><div class="hunt-icon">ً ٌ ٍ</div><div class="interactive-words" id="ui-tanween-story-text"></div><div class="hunt-progress" id="tanween_story-progress">Progress: 0 / 0</div></div></div>
+      <div class="step-section" data-section="tanween-story"><div class="section-heading"><span class="section-badge">10</span> Letter Story — Find Tanween Words!</div><div class="story-box"><div class="hunt-icon">ـً ـٌ ـٍ</div><div class="interactive-words" id="ui-tanween-story-text"></div><div class="hunt-progress" id="tanween_story-progress">Progress: 0 / 0</div></div></div>
 
       <!-- ❌⭕ XO -->
-      <div class="step-section" data-section="tanween-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initTanweenXO()"><i class="fas fa-rotate-right"></i> Restart</button></div><div class="xo-wrap"><div class="xo-board" id="tanween-xoBoard"></div><div class="win-line" id="tanween-winLine"></div></div></div>
+      <div class="step-section" data-section="tanween-xo"><div class="section-heading" style="justify-content:space-between;width:100%;"><div style="display:flex;align-items:center;gap:10px;"><span class="section-badge">11</span> ❌⭕ Tic-Tac-Toe</div><button class="btn-secondary" onclick="initTanweenXO()"><i class="fas fa-rotate-right"></i> إعادة · Restart</button></div><div class="xo-wrap"><div class="xo-board" id="tanween-xoBoard"></div><div class="win-line" id="tanween-winLine"></div></div></div>
 
       <!-- 🕌 Quran -->
       <div class="step-section" data-section="tanween-quran"><div class="section-heading"><span class="section-badge">12</span> 🕌 Find Tanween in Quran</div><div class="mushaf-box"><div class="interactive-words" id="ui-tanween-quran-text"></div><div class="hunt-progress" id="tanween_quran-progress">Progress: 0 / 0</div></div></div>
@@ -2922,19 +3065,35 @@ window.__BREAK_LOTTIES__ = {
        Embedded here so the platform is one website without a separate
        verb-lab.html page or second login gate.
   ================================================================ -->
-  <script type="application/json" id="verb-lab-srcdoc-json">"<!DOCTYPE html>\r\n<html lang=\"ar\" dir=\"rtl\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>The Verb Lab — مختبر الأفعال<\/title>\r\n  <link href=\"https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap\" rel=\"stylesheet\">\r\n  <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap\" rel=\"stylesheet\">\r\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n  <script src=\"https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js\"><\/script>\r\n<link rel=\"stylesheet\" href=\"/src/styles/verb-lab.css\">\r\n\r\n\r\n\n<\/head>\r\n<body>\r\n\r\n<div id=\"verb-progress-bar\"><div id=\"verb-progress-fill\"><\/div><\/div>\r\n<div id=\"toast\"><\/div>\r\n<!-- ================================================================\r\n     APP NAV v3 — verb lab top bar\r\n================================================================ -->\r\n<nav id=\"app-nav\" role=\"navigation\" aria-label=\"Main navigation\">\r\n\r\n  <div class=\"nav-start\">\r\n    <button id=\"nav-back-btn\" onclick=\"goHome()\" aria-label=\"خريطة الأفعال\">\r\n      <i class=\"fas fa-chevron-right\" aria-hidden=\"true\"><\/i>\r\n      <span>رجوع<\/span>\r\n    <\/button>\r\n    <nav id=\"nav-breadcrumb\" aria-label=\"Breadcrumb\">\r\n      <span class=\"bc-crumb active\">جامع<\/span>\r\n    <\/nav>\r\n  <\/div>\r\n\r\n  <div class=\"nav-mid\">\r\n    <span class=\"nav-logo\" aria-label=\"جَامِع\">جامع<\/span>\r\n  <\/div>\r\n\r\n  <div class=\"nav-end\">\r\n    <div class=\"nav-chip nav-chip-stars\" aria-label=\"النجوم\">\r\n      <i class=\"fas fa-star\" aria-hidden=\"true\"><\/i>\r\n      <span id=\"nav-stars-count\">0<\/span>\r\n      <span id=\"starsCount\" style=\"display:none;\">0<\/span>\r\n    <\/div>\r\n    <div class=\"nav-chip nav-chip-student\" aria-label=\"الطالب\">\r\n      <i class=\"fas fa-user-circle\" aria-hidden=\"true\"><\/i>\r\n      <span id=\"nav-student-name\">—<\/span>\r\n      <span id=\"studentName\" style=\"display:none;\">—<\/span>\r\n    <\/div>\r\n    <div class=\"nav-account-wrap\">\r\n      <button class=\"nav-account-btn\" onclick=\"_toggleAccountMenu(event)\" aria-label=\"Account\">\r\n        <i class=\"fas fa-user-circle\" aria-hidden=\"true\"><\/i>\r\n        <span class=\"nav-account-email\" id=\"nav-account-email\">—<\/span>\r\n        <i class=\"fas fa-chevron-down\" aria-hidden=\"true\"><\/i>\r\n      <\/button>\r\n      <div class=\"nav-account-menu\" id=\"nav-account-menu\" aria-label=\"Account menu\">\r\n        <div class=\"account-label\">Signed in as<\/div>\r\n        <div class=\"account-email\" id=\"account-menu-email\">—<\/div>\r\n        <div class=\"account-label\">Student code / كود الطالب<\/div>\r\n        <div class=\"account-code-row\">\r\n          <input class=\"account-input\" id=\"studentCodeNavInput\" type=\"text\" placeholder=\"Optional\" onkeydown=\"if(event.key==='Enter') updateStudentCode()\">\r\n          <button class=\"account-save-btn\" onclick=\"updateStudentCode()\"><i class=\"fas fa-check\"><\/i> Save<\/button>\r\n        <\/div>\r\n        <button class=\"account-logout-btn\" onclick=\"logoutStudent()\"><i class=\"fas fa-right-from-bracket\"><\/i> Logout<\/button>\r\n      <\/div>\r\n    <\/div>\r\n    <button class=\"nav-icon-btn\" onclick=\"toggleTheme()\" aria-label=\"Toggle theme\">\r\n      <i id=\"theme-icon\" class=\"fas fa-moon\" aria-hidden=\"true\"><\/i>\r\n    <\/button>\r\n  <\/div>\r\n<\/nav>\r\n\r\n<!-- Mobile bottom tab bar -->\r\n<nav id=\"bottom-tab-bar\" role=\"navigation\" aria-label=\"Bottom navigation\">\r\n  <button class=\"tab-item active\" id=\"tab-home\" onclick=\"_tabGoHome()\" aria-label=\"الخريطة\">\r\n    <i class=\"fas fa-map-marked-alt\" aria-hidden=\"true\"><\/i>\r\n    <span>الخريطة<\/span>\r\n  <\/button>\r\n  <button class=\"tab-item\" id=\"tab-progress\" onclick=\"_tabProgress()\" aria-label=\"التقدم\">\r\n    <i class=\"fas fa-chart-line\" aria-hidden=\"true\"><\/i>\r\n    <span>التقدم<\/span>\r\n  <\/button>\r\n  <button class=\"tab-item\" id=\"tab-me\" onclick=\"_tabMe()\" aria-label=\"حسابي\">\r\n    <i class=\"fas fa-user\" aria-hidden=\"true\"><\/i>\r\n    <span id=\"tab-name\">أنا<\/span>\r\n  <\/button>\r\n<\/nav>\r\n<div id=\"reading-check-btns\">\r\n  <button class=\"read-check-btn correct-btn\" onclick=\"showReadingFeedback(true)\">✓<\/button>\r\n  <button class=\"read-check-btn wrong-btn\" onclick=\"showReadingFeedback(false)\">✗<\/button>\r\n<\/div>\r\n<div id=\"victory-overlay\">\r\n  <div class=\"victory-box\" onclick=\"closeVictory()\">\r\n    <div style=\"font-size:5rem;margin-bottom:15px;\">🎉<\/div>\r\n    <div style=\"font-family:var(--font-ar);font-size:5.5rem;font-weight:900;color:var(--verb-d);line-height:1;\" id=\"victory-word\">—<\/div>\r\n    <div style=\"font-size:1.4rem;color:var(--text-muted);margin-top:25px;font-weight:900;\">Tap anywhere to continue<\/div>\r\n  <\/div>\r\n<\/div>\r\n<button id=\"break-fab\" onclick=\"alert('Take a 5-minute break! 🌿')\">⏸️<\/button>\r\n\n<div id=\"home-screen\">\r\n  <div class=\"home-header animate-up\">\r\n    <span class=\"home-emoji\">🧪<\/span>\r\n    <div class=\"home-title\">The <span>Verb<\/span> Lab<\/div>\r\n    <div class=\"progress-strip\">\r\n      <div class=\"label\">Overall Progress<\/div>\r\n      <div class=\"progress-bar-wrap\"><div id=\"home-progress-fill\"><\/div><\/div>\r\n      <div class=\"pct\" id=\"home-progress-pct\">0%<\/div>\r\n    <\/div>\r\n  <\/div>\r\n  <div class=\"learning-journey\">\r\n    <div class=\"journey-phase animate-up\"><i class=\"fas fa-user\"><\/i> Phase 1 — He (هُوَ) Verbs<\/div>\r\n    <div class=\"journey-line animate-up\"><\/div>\r\n    <div class=\"dna-verb-grid animate-up\" id=\"phase1-nodes\"><\/div>\r\n\r\n    <div class=\"journey-line animate-up\"><\/div>\r\n    <div class=\"journey-phase animate-up\" style=\"opacity:0.7;background:var(--surface2);border-color:var(--text-muted);color:var(--text-muted);\">\r\n      <i class=\"fas fa-lock\"><\/i> Phase 2 — I (أَنَا) Verbs\r\n    <\/div>\r\n    <div class=\"journey-line animate-up\" style=\"opacity:0.4;background:var(--text-muted);\"><\/div>\r\n    <div class=\"dna-verb-grid animate-up\" id=\"phase2-nodes\"><\/div>\r\n  <\/div>\r\n<\/div>\r\n\r\n<div id=\"verb-screen\">\r\n  <div class=\"verb-layout\">\r\n    <div class=\"verb-nav\">\r\n      <button class=\"back-btn\" onclick=\"goHome()\"><i class=\"fas fa-arrow-left\"><\/i> Back<\/button>\r\n      <div class=\"section-dots\" id=\"verbSectionDots\"><\/div>\r\n      <div style=\"font-size:1.1rem;font-weight:900;color:var(--text-muted);direction:ltr;\"><span id=\"verbNavLabel\">Section 1 / 9<\/span><\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"0\">\r\n      <div class=\"hero-box animate-up\">\r\n        <div class=\"hero-badge\">🧬 The Verb DNA - جينات الفعل<\/div>\r\n        <div class=\"hero-lottie\" id=\"ui-verb-lottie\"><\/div>\r\n        <div class=\"hero-root\" id=\"ui-verb-root\" onclick=\"speakAr(this.textContent)\">—<\/div>\r\n        <div class=\"hero-en\" id=\"ui-verb-en\">—<\/div>\r\n        <div class=\"dna-traits\">\r\n          <div class=\"trait-box\"><div class=\"trait-box-icon\">🎬<\/div><div class=\"trait-box-label\">Action / الحدث<\/div><div class=\"trait-box-val\" id=\"ui-trait-action\">—<\/div><\/div>\r\n          <div class=\"trait-box\"><div class=\"trait-box-icon\">⏱️<\/div><div class=\"trait-box-label\">Time / الزمن<\/div><div class=\"trait-box-val\" id=\"ui-trait-time\">—<\/div><\/div>\r\n          <div class=\"trait-box\"><div class=\"trait-box-icon\">👤<\/div><div class=\"trait-box-label\">Doer / الفاعل<\/div><div class=\"trait-box-val\" id=\"ui-trait-doer\">—<\/div><\/div>\r\n        <\/div>\r\n      <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"1\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">1<\/span> 🧩 Verb Affixes — إضافات الفعل<\/div>\r\n      <div class=\"affix-grid\" id=\"ui-affix-grid\"><\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"2\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">2<\/span> ⚙️ Conjugation Tenses — تصريف الفعل<\/div>\r\n<div class=\"tenses-list\" id=\"ui-tenses-list\"><\/div>    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"3\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">3<\/span> ❓ Missing Prefix — أكمل البادئة!<\/div>\r\n      <div class=\"missing-wrap\"><div class=\"missing-grid\" id=\"ui-missing-grid\"><\/div><\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"4\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">4<\/span> ❌⭕ Tic-Tac-Toe<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"initXO()\"><i class=\"fas fa-rotate-right\"><\/i> Restart<\/button>\r\n      <\/div>\r\n      <div class=\"xo-status\" id=\"xo-turn-status\">Turn: ❌ X<\/div>\r\n      <div class=\"xo-wrap\"><div class=\"xo-board\" id=\"xo-board\"><\/div><div class=\"win-line\" id=\"xo-win-line\"><\/div><\/div>\r\n    <\/div>\r\n\r\n\r\n\r\n<div class=\"step-section\" data-section=\"6\">\r\n      <div class=\"section-head-row\" style=\"flex-direction: row-reverse;\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0; flex-direction: row-reverse;\">\r\n          <span class=\"section-badge\" style=\"background:var(--verb-d);\">6<\/span> 🧠 Memory Match\r\n        <\/div>\r\n        <div style=\"display:flex; gap:10px; flex-wrap:wrap;\">\r\n          <button class=\"btn-secondary\" onclick=\"initMemory()\" style=\"padding:8px 18px;\">\r\n            Restart <i class=\"fas fa-rotate-right\"><\/i>\r\n          <\/button>\r\n          <button class=\"btn-secondary\" id=\"memory-peek-btn\" onclick=\"memoryPeek()\" style=\"padding:8px 18px;\">\r\n            Peek (4s) <i class=\"fas fa-eye\"><\/i>\r\n          <\/button>\r\n        <\/div>\r\n      <\/div>\r\n      <div style=\"font-family:var(--font-ui); font-size:0.95rem; color:var(--text-muted); text-align:center; margin-bottom:15px; direction:ltr;\">\r\n        Find the matching pairs and read each word aloud! — اعثر على الأزواج المتطابقة!\r\n      <\/div>\r\n      <div class=\"memory-grid\" id=\"memory-grid\"><\/div>\r\n    <\/div>\r\n\r\n<div class=\"step-section\" data-section=\"7\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">7<\/span> ⚡ Speed Reading<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"verbSrRestart()\"><i class=\"fas fa-rotate-right\"><\/i> Restart<\/button>\r\n      <\/div>\r\n      <div class=\"sr-wrap\">\r\n        <div class=\"sr-start\" id=\"sr-start\">\r\n          <div class=\"sr-start-icon\">⚡<\/div>\r\n          <div class=\"sr-start-title\">Ready to Read?<\/div>\r\n          <div class=\"sr-level-grid\">\r\n            <button class=\"sr-level-btn\" onclick=\"verbSrStart(3500,'Easy')\"><div class=\"sr-level-icon\">🐢<\/div><div class=\"sr-level-name\">Easy<\/div><div class=\"sr-level-time\">3.5 sec<\/div><\/button>\r\n            <button class=\"sr-level-btn\" onclick=\"verbSrStart(2000,'Medium')\"><div class=\"sr-level-icon\">🚗<\/div><div class=\"sr-level-name\">Medium<\/div><div class=\"sr-level-time\">2.0 sec<\/div><\/button>\r\n            <button class=\"sr-level-btn\" onclick=\"verbSrStart(1200,'Hard')\"><div class=\"sr-level-icon\">🚀<\/div><div class=\"sr-level-name\">Hard<\/div><div class=\"sr-level-time\">1.2 sec<\/div><\/button>\r\n          <\/div>\r\n          <div class=\"sr-custom-box\">\r\n            <div class=\"sr-custom-label\"><i class=\"fas fa-stopwatch\"><\/i> Custom — مخصص:<\/div>\r\n            <div class=\"sr-custom-controls\">\r\n              <input type=\"number\" id=\"sr-custom-input\" min=\"1\" max=\"30\" step=\"0.5\" value=\"3\" />\r\n              <span class=\"sr-custom-unit\">sec<\/span>\r\n              <button class=\"sr-custom-go\" onclick=\"verbSrStartCustom()\"><i class=\"fas fa-play\"><\/i> Start!<\/button>\r\n            <\/div>\r\n          <\/div>\r\n          <div class=\"sr-best\">🏆 Best Score: <span id=\"sr-best\">0<\/span>/10<\/div>\r\n        <\/div>\r\n        <div class=\"sr-playing\" id=\"sr-playing\" style=\"display:none;\">\r\n          <div class=\"sr-hud\">\r\n            <div class=\"sr-hud-item\"><div class=\"sr-hud-label\">WORD<\/div><div class=\"sr-hud-value\"><span id=\"sr-word-num\">0<\/span>/10<\/div><\/div>\r\n            <div class=\"sr-hud-item sr-hud-score\"><div class=\"sr-hud-label\">SCORE<\/div><div class=\"sr-hud-value\">⭐ <span id=\"sr-score\">0<\/span><\/div><\/div>\r\n            <div class=\"sr-hud-item\"><div class=\"sr-hud-label\">LEVEL<\/div><div class=\"sr-hud-value\" id=\"sr-level-name\">Medium<\/div><\/div>\r\n          <\/div>\r\n          <div class=\"sr-timer-bar\"><div class=\"sr-timer-fill\" id=\"sr-timer\"><\/div><\/div>\r\n          <div class=\"sr-word-display\" id=\"sr-word\">—<\/div>\r\n          <div class=\"sr-answer-btns\">\r\n            <button class=\"sr-btn sr-btn-yes\" onclick=\"verbSrAnswer(true)\"><i class=\"fas fa-check\"><\/i> I Read It<\/button>\r\n            <button class=\"sr-btn sr-btn-no\" onclick=\"verbSrAnswer(false)\"><i class=\"fas fa-times\"><\/i> Too Fast<\/button>\r\n          <\/div>\r\n        <\/div>\r\n        <div class=\"sr-results\" id=\"sr-results\" style=\"display:none;\">\r\n          <div class=\"sr-result-icon\" id=\"sr-result-icon\">🎉<\/div>\r\n          <div class=\"sr-result-title\" id=\"sr-result-title\">Great Job!<\/div>\r\n          <div class=\"sr-result-score\"><span id=\"sr-final\">0<\/span> / 10<\/div>\r\n          <button class=\"btn-secondary\" onclick=\"verbSrRestart()\" style=\"margin-top:20px;\"><i class=\"fas fa-rotate-right\"><\/i> Try Again<\/button>\r\n        <\/div>\r\n      <\/div>\r\n    <\/div>\r\n\r\n\r\n\r\n<div class=\"step-section\" data-section=\"prepositions\" id=\"section-prepositions\" style=\"display:none;\">\r\n      <div class=\"section-heading\">\r\n        <span class=\"section-badge\">🔗<\/span> Verb Connections — روابط الفعل\r\n      <\/div>\r\n      <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n        Learn how this verb connects with different prepositions! — تعلّم كيف يتصل هذا الفعل بحروف الجر!\r\n      <\/div>\r\n      <div class=\"prep-grid\" id=\"ui-prep-grid\"><\/div>\r\n    <\/div>\r\n\r\n\r\n\r\n\r\n    <div class=\"step-section\" data-section=\"review\" id=\"section-review\" style=\"display:none;\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">🔁<\/span> Review Lab — مختبر المراجعة<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"initReviewLab()\"><i class=\"fas fa-rotate-right\"><\/i> New Questions<\/button>\r\n      <\/div>\r\n      <div class=\"review-intro\" id=\"review-intro\">\r\n        Mix of verbs you learned before! Choose the correct tense for each verb shown.<br>\r\n        <span style=\"color:var(--text-muted);\">خليط من الأفعال اللي اتعلمتها — اختار الزمن الصحيح!<\/span>\r\n      <\/div>\r\n      <div class=\"review-progress-bar\"><div class=\"review-progress-fill\" id=\"review-prog-fill\"><\/div><\/div>\r\n      <div class=\"review-hud\">\r\n        <div class=\"review-hud-item\"><span class=\"review-hud-label\">Question<\/span><span class=\"review-hud-val\"><span id=\"review-q-num\">0<\/span>/<span id=\"review-q-total\">5<\/span><\/span><\/div>\r\n        <div class=\"review-hud-item\"><span class=\"review-hud-label\">Score<\/span><span class=\"review-hud-val\">⭐ <span id=\"review-score\">0<\/span><\/span><\/div>\r\n        <div class=\"review-hud-item\"><span class=\"review-hud-label\">Streak<\/span><span class=\"review-hud-val\">🔥 <span id=\"review-streak\">0<\/span><\/span><\/div>\r\n      <\/div>\r\n      <div class=\"review-card\" id=\"review-card\">\r\n        <div class=\"review-prompt\" id=\"review-prompt\">—<\/div>\r\n        <div class=\"review-word\" id=\"review-word\">—<\/div>\r\n        <div class=\"review-hint\" id=\"review-hint\">—<\/div>\r\n        <div class=\"review-opts\" id=\"review-opts\"><\/div>\r\n        <div class=\"review-feedback\" id=\"review-feedback\"><\/div>\r\n      <\/div>\r\n      <div class=\"review-complete\" id=\"review-complete\" style=\"display:none;\">\r\n        <div class=\"review-complete-icon\">🏆<\/div>\r\n        <div class=\"review-complete-title\">Review Complete!<\/div>\r\n        <div class=\"review-complete-score\"><span id=\"review-final-score\">0<\/span> / <span id=\"review-final-total\">5<\/span><\/div>\r\n        <button class=\"btn-primary\" onclick=\"initReviewLab()\">Try More <i class=\"fas fa-redo\"><\/i><\/button>\r\n      <\/div>\r\n    <\/div>\r\n\r\n  <div class=\"step-section\" data-section=\"dna\" id=\"section-dna\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">🧬<\/span> DNA Matcher — طابق الجينات<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"initDnaMatcher()\"><i class=\"fas fa-rotate-right\"><\/i> Restart<\/button>\r\n      <\/div>\r\n      <div class=\"dna-intro\">\r\n        For each verb shown, pick <strong>Action<\/strong> (what?), <strong>Time<\/strong> (when?), and <strong>Doer<\/strong> (who?).<br>\r\n        <span style=\"color:var(--text-muted);\">اختار الحدث (ماذا؟) والزمن (متى؟) والفاعل (مين؟) للفعل!<\/span>\r\n      <\/div>\r\n      <div class=\"dna-stage\" id=\"dna-stage\">\r\n        <div class=\"dna-word-big\" id=\"dna-word\">—<\/div>\r\n        <div class=\"dna-choices\">\r\n          <div class=\"dna-choice-group\">\r\n            <div class=\"dna-choice-label\">🎬 Action / الحدث<\/div>\r\n            <div class=\"dna-choice-btns\" id=\"dna-action-btns\"><\/div>\r\n          <\/div>\r\n          <div class=\"dna-choice-group\">\r\n            <div class=\"dna-choice-label\">⏱️ Time / الزمن<\/div>\r\n            <div class=\"dna-choice-btns\" id=\"dna-time-btns\"><\/div>\r\n          <\/div>\r\n          <div class=\"dna-choice-group\">\r\n            <div class=\"dna-choice-label\">👤 Doer / الفاعل<\/div>\r\n            <div class=\"dna-choice-btns\" id=\"dna-doer-btns\"><\/div>\r\n          <\/div>\r\n        <\/div>\r\n        <button class=\"dna-submit-btn\" id=\"dna-submit\" onclick=\"dnaSubmit()\" disabled>Check / تحقق<\/button>\r\n        <div class=\"dna-feedback\" id=\"dna-feedback\"><\/div>\r\n      <\/div>\r\n      <div class=\"dna-hud\">\r\n        <span>Question <span id=\"dna-q-num\">0<\/span>/<span id=\"dna-q-total\">5<\/span><\/span>\r\n        <span>Correct: <span id=\"dna-score\">0<\/span><\/span>\r\n      <\/div>\r\n    <\/div>\r\n\r\n\r\n    <div class=\"step-section\" data-section=\"final-quiz\" id=\"section-final-quiz\" style=\"display:none;\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">🏆<\/span> Master Quiz — الاختبار النهائي<\/div>\r\n      <div class=\"quiz-intro\">\r\n        <div class=\"quiz-icon\">🎓<\/div>\r\n        <div class=\"quiz-title\" id=\"quiz-title\">Congratulations! All 20 verbs mastered.<\/div>\r\n        <div class=\"quiz-sub\">Let's prove it with the Master Quiz — 10 questions covering everything.<\/div>\r\n        <button class=\"btn-primary quiz-start-btn\" onclick=\"startFinalQuiz()\">Begin Master Quiz <i class=\"fas fa-graduation-cap\"><\/i><\/button>\r\n      <\/div>\r\n      <div class=\"quiz-playing\" id=\"quiz-playing\" style=\"display:none;\">\r\n        <div class=\"review-progress-bar\"><div class=\"review-progress-fill\" id=\"quiz-prog-fill\"><\/div><\/div>\r\n        <div class=\"review-hud\">\r\n          <div class=\"review-hud-item\"><span class=\"review-hud-label\">Question<\/span><span class=\"review-hud-val\"><span id=\"quiz-q-num\">0<\/span>/10<\/span><\/div>\r\n          <div class=\"review-hud-item\"><span class=\"review-hud-label\">Score<\/span><span class=\"review-hud-val\">⭐ <span id=\"quiz-score\">0<\/span><\/span><\/div>\r\n        <\/div>\r\n        <div class=\"review-card\">\r\n          <div class=\"review-prompt\" id=\"quiz-prompt\">—<\/div>\r\n          <div class=\"review-word\" id=\"quiz-word\">—<\/div>\r\n          <div class=\"review-hint\" id=\"quiz-hint\">—<\/div>\r\n          <div class=\"review-opts\" id=\"quiz-opts\"><\/div>\r\n          <div class=\"review-feedback\" id=\"quiz-feedback\"><\/div>\r\n        <\/div>\r\n      <\/div>\r\n      <div class=\"quiz-complete\" id=\"quiz-complete\" style=\"display:none;\">\r\n        <div class=\"quiz-cert\">\r\n          <div class=\"quiz-cert-border\">\r\n            <div class=\"quiz-cert-icon\">🏅<\/div>\r\n            <div class=\"quiz-cert-title\">Certificate of Mastery<\/div>\r\n            <div class=\"quiz-cert-sub\">This certifies that<\/div>\r\n            <div class=\"quiz-cert-name\" id=\"cert-name\">—<\/div>\r\n            <div class=\"quiz-cert-sub\">has successfully completed The Verb Lab<\/div>\r\n            <div class=\"quiz-cert-score\">Final Score: <span id=\"cert-score\">0<\/span> / 10<\/div>\r\n            <div class=\"quiz-cert-stars\" id=\"cert-stars\">⭐⭐⭐⭐⭐<\/div>\r\n          <\/div>\r\n          <button class=\"btn-primary\" onclick=\"downloadCertificate()\">📥 Download Certificate<\/button>\r\n        <\/div>\r\n      <\/div>\r\n    <\/div>\r\n<div class=\"step-section\" data-section=\"summary\" id=\"section-summary\">\r\n    <div class=\"section-heading\">\r\n        <span class=\"section-badge\">🧬<\/span> Pronoun Lab — مختبر الضمائر\r\n    <\/div>\r\n    <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:35px; direction:ltr;\">\r\n        Study one tense at a time, then compare every pronoun inside it. — زمن واحد أولًا، ثم كل الضمائر داخله.\n    <\/div>\r\n\r\n    <div id=\"pronoun-sections-container\"><\/div>\r\n<\/div>\r\n\r\n<div class=\"step-section\" data-section=\"decoder\" id=\"section-decoder\">\r\n    <div class=\"section-heading\">\r\n        <span class=\"section-badge\" style=\"background:#8b5cf6;\">🕵️‍♂️<\/span> Pronoun Decoder — مفكك الشفرات\r\n    <\/div>\r\n    <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:35px; direction:ltr;\">\r\n        Names and pointers are just secret codes for pronouns. Let's decode them! <br>\r\n        <span style=\"color:var(--text-muted);\">الأسماء وأسماء الإشارة هي مجرد شفرات للضمائر الأساسية.. تعال نفكها!<\/span>\r\n    <\/div>\r\n\r\n    <div class=\"decoder-grid\" id=\"ui-decoder-grid\"><\/div>\r\n<\/div>\r\n\r\n\r\n<div class=\"step-section\" data-section=\"decoder-game\" id=\"section-decoder-game\" style=\"display:none;\">\r\n    <div class=\"section-heading\">\r\n        <span class=\"section-badge\" style=\"background:#8b5cf6;\">🎮<\/span> Decoder Game — لعبة الشفرات\r\n    <\/div>\r\n    <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n        Match the word to its hidden pronoun! — طابق الكلمة مع الضمير المناسب لها!\r\n    <\/div>\r\n    <div class=\"decoder-game-wrap\">\r\n        <div class=\"dg-hud\">\r\n            <span>Question <span id=\"dg-q-num\">1<\/span>/5<\/span>\r\n            <span>Score ⭐ <span id=\"dg-score\">0<\/span><\/span>\r\n        <\/div>\r\n        <div class=\"dg-card\">\r\n            <div class=\"dg-question\">أي ضمير يحل محل هذه الكلمة؟<\/div>\r\n            <div class=\"dg-word\" id=\"dg-word\">—<\/div>\r\n            <div class=\"dg-options\" id=\"dg-options\"><\/div>\r\n            <div id=\"dg-feedback\" class=\"dg-feedback\"><\/div>\r\n        <\/div>\r\n        <div id=\"dg-complete\" style=\"display:none; text-align:center;\">\r\n            <div style=\"font-size:4rem; margin-bottom:10px;\">🏆<\/div>\r\n            <div style=\"font-size:1.8rem; font-weight:900; color:var(--verb-d); font-family: var(--font-ui);\">وحش الشفرات!<\/div>\r\n            <button class=\"btn-primary\" onclick=\"_initDecoderGame()\" style=\"margin-top:20px;\">العب مرة أخرى <i class=\"fas fa-redo\"><\/i><\/button>\r\n        <\/div>\r\n    <\/div>\r\n<\/div>\r\n\r\n<div class=\"step-section\" data-section=\"match-review\" data-lesson=\"nouns\" id=\"section-match-review\" style=\"display:none;\">\r\n        <div class=\"section-heading\" style=\"justify-content:center;\">\r\n            <span class=\"section-badge\" style=\"background:#8b5cf6;\">🧠<\/span> Warm-up Review — تسخين ومراجعة\r\n        <\/div>\r\n        <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n            Match the pronoun to the correct verb! — طابق الضمير بالفعل المناسب له!\r\n        <\/div>\r\n\r\n        <div class=\"match-game-wrap\">\r\n            <svg id=\"match-lines-svg\"><\/svg>\r\n            <div class=\"match-columns-container\">\r\n                <div class=\"match-col\" id=\"match-col-right\">\r\n                    <\/div>\r\n                <div class=\"match-col\" id=\"match-col-left\">\r\n                    <\/div>\r\n            <\/div>\r\n        <\/div>\r\n    <\/div>\r\n<div class=\"step-section\" data-section=\"nouns-family\" data-lesson=\"nouns\" id=\"section-nouns-family\" style=\"display:none;\">\r\n        <div class=\"section-heading\" style=\"margin-top: 10px;\">\r\n            <span class=\"section-badge\" style=\"background:#10b981;\">🛒<\/span> Related Words — مفردات متعلقة\r\n        <\/div>\r\n        <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n            Things and objects you use with this verb. — الأشياء والأدوات المستخدمة مع هذا الفعل.\r\n        <\/div>\r\n\r\n        <div class=\"vocab-grid\" id=\"ui-vocab-grid\"><\/div>\r\n\r\n        <div class=\"sentence-builder-wrap\" id=\"ui-vocab-quiz-wrap\" style=\"margin-top: 40px; display:none;\">\r\n            <div class=\"section-heading\" style=\"justify-content:center; margin-bottom: 15px;\">\r\n                <span class=\"section-badge\" style=\"background:#047857;\">🎯<\/span> Vocab Challenge — تحدي المفردات\r\n            <\/div>\r\n            <div style=\"font-family:var(--font-ui); color:var(--text-muted); font-size: 1.1rem; font-weight:900; margin-bottom:20px;\">\r\n                Question <span id=\"vq-q-num\">1<\/span>/4 &nbsp;|&nbsp; Score ⭐ <span id=\"vq-score\">0<\/span>\r\n            <\/div>\r\n            <div style=\"font-family:var(--font-ar); font-size:3rem; font-weight:900; color:var(--verb-d); margin-bottom:20px; padding:20px; background:var(--surface2); border-radius:15px;\" id=\"vq-question\">—<\/div>\r\n            <div class=\"sb-options\" id=\"vq-options\"><\/div>\r\n            <div id=\"vq-feedback\" style=\"margin-top: 20px; font-family: var(--font-ui); font-size: 1.4rem; font-weight: 900; min-height: 40px;\"><\/div>\r\n        <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"sentence-builder\" data-lesson=\"nouns\" id=\"section-sentence-builder\" style=\"display:none;\">\r\n        <div class=\"section-heading\">\r\n            <span class=\"section-badge\" style=\"background:#10b981;\">🧩<\/span> Sentence Builder — بناء الجملة\r\n        <\/div>\r\n        <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n            Click the words in the correct order to build a useful sentence! — اضغط على الكلمات بالترتيب لتكوين جملة مفيدة!\r\n        <\/div>\r\n        <div class=\"sentence-builder-wrap\">\r\n            <div class=\"sb-target\" id=\"sb-target\"><\/div>\r\n            <div class=\"sb-options\" id=\"sb-options\"><\/div>\r\n            <div id=\"sb-feedback\" style=\"margin-top: 25px; font-family: var(--font-ui); font-size: 1.4rem; font-weight: 900; min-height: 40px;\"><\/div>\r\n            <button id=\"sb-reset\" class=\"btn-secondary\" style=\"margin: 20px auto 0; display:none;\" onclick=\"_initSentenceBuilder()\">إعادة المحاولة <i class=\"fas fa-redo\"><\/i><\/button>\r\n        <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" style=\"min-height:auto;border:none;\">\r\n      <button class=\"next-level-btn\" onclick=\"goNextVerb()\">Finish & Next Verb <i class=\"fas fa-arrow-left\"><\/i><\/button>\r\n    <\/div>\r\n  <\/div>\r\n<\/div>\r\n\r\n<script src=\"/src/scripts/verb-lab.js\"><\/script>\n<\/body>\r\n<\/html>\n"</script>
+  <script type="application/json" id="verb-lab-srcdoc-json">"<!DOCTYPE html>\r\n<html lang=\"ar\" dir=\"rtl\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>The Verb Lab — مختبر الأفعال<\/title>\r\n  <link href=\"https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap\" rel=\"stylesheet\">\r\n  <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap\" rel=\"stylesheet\">\r\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\r\n  <script src=\"https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js\"><\/script>\r\n<link rel=\"stylesheet\" href=\"/src/styles/verb-lab.css?v=20261224w\">\r\n\r\n\r\n\n<\/head>\r\n<body>\r\n\r\n<div id=\"verb-progress-bar\"><div id=\"verb-progress-fill\"><\/div><\/div>\r\n<div id=\"toast\"><\/div>\r\n<!-- ================================================================\r\n     APP NAV v3 — verb lab top bar\r\n================================================================ -->\r\n<nav id=\"app-nav\" role=\"navigation\" aria-label=\"Main navigation\">\r\n\r\n  <div class=\"nav-start\">\r\n    <button id=\"nav-back-btn\" onclick=\"goHome()\" aria-label=\"خريطة الأفعال\">\r\n      <i class=\"fas fa-chevron-right\" aria-hidden=\"true\"><\/i>\r\n      <span>رجوع<\/span>\r\n    <\/button>\r\n    <nav id=\"nav-breadcrumb\" aria-label=\"Breadcrumb\">\r\n      <span class=\"bc-crumb active\">جامع<\/span>\r\n    <\/nav>\r\n  <\/div>\r\n\r\n  <div class=\"nav-mid\">\r\n    <span class=\"nav-logo\" aria-label=\"جَامِع\">جامع<\/span>\r\n  <\/div>\r\n\r\n  <div class=\"nav-end\">\r\n    <div class=\"nav-chip nav-chip-stars\" aria-label=\"النجوم\">\r\n      <i class=\"fas fa-star\" aria-hidden=\"true\"><\/i>\r\n      <span id=\"nav-stars-count\">0<\/span>\r\n      <span id=\"starsCount\" style=\"display:none;\">0<\/span>\r\n    <\/div>\r\n    <div class=\"nav-chip nav-chip-student\" aria-label=\"الطالب\">\r\n      <i class=\"fas fa-user-circle\" aria-hidden=\"true\"><\/i>\r\n      <span id=\"nav-student-name\">—<\/span>\r\n      <span id=\"studentName\" style=\"display:none;\">—<\/span>\r\n    <\/div>\r\n    <div class=\"nav-account-wrap\">\r\n      <button class=\"nav-account-btn\" onclick=\"_toggleAccountMenu(event)\" aria-label=\"Account\">\r\n        <i class=\"fas fa-user-circle\" aria-hidden=\"true\"><\/i>\r\n        <span class=\"nav-account-email\" id=\"nav-account-email\">—<\/span>\r\n        <i class=\"fas fa-chevron-down\" aria-hidden=\"true\"><\/i>\r\n      <\/button>\r\n      <div class=\"nav-account-menu\" id=\"nav-account-menu\" aria-label=\"Account menu\">\r\n        <div class=\"account-label\">Signed in as<\/div>\r\n        <div class=\"account-email\" id=\"account-menu-email\">—<\/div>\r\n        <div class=\"account-label\">Student code / كود الطالب<\/div>\r\n        <div class=\"account-code-row\">\r\n          <input class=\"account-input\" id=\"studentCodeNavInput\" type=\"text\" placeholder=\"Optional\" onkeydown=\"if(event.key==='Enter') updateStudentCode()\">\r\n          <button class=\"account-save-btn\" onclick=\"updateStudentCode()\"><i class=\"fas fa-check\"><\/i> Save<\/button>\r\n        <\/div>\r\n        <button class=\"account-logout-btn\" onclick=\"logoutStudent()\"><i class=\"fas fa-right-from-bracket\"><\/i> Logout<\/button>\r\n      <\/div>\r\n    <\/div>\r\n    <button class=\"nav-icon-btn\" onclick=\"toggleTheme()\" aria-label=\"Toggle theme\">\r\n      <i id=\"theme-icon\" class=\"fas fa-moon\" aria-hidden=\"true\"><\/i>\r\n    <\/button>\r\n  <\/div>\r\n<\/nav>\r\n\r\n<!-- Mobile bottom tab bar -->\r\n<nav id=\"bottom-tab-bar\" role=\"navigation\" aria-label=\"Bottom navigation\">\r\n  <button class=\"tab-item active\" id=\"tab-home\" onclick=\"_tabGoHome()\" aria-label=\"الخريطة\">\r\n    <i class=\"fas fa-map-marked-alt\" aria-hidden=\"true\"><\/i>\r\n    <span>الخريطة<\/span>\r\n  <\/button>\r\n  <button class=\"tab-item\" id=\"tab-progress\" onclick=\"_tabProgress()\" aria-label=\"التقدم\">\r\n    <i class=\"fas fa-chart-line\" aria-hidden=\"true\"><\/i>\r\n    <span>التقدم<\/span>\r\n  <\/button>\r\n  <button class=\"tab-item\" id=\"tab-me\" onclick=\"_tabMe()\" aria-label=\"حسابي\">\r\n    <i class=\"fas fa-user\" aria-hidden=\"true\"><\/i>\r\n    <span id=\"tab-name\">أنا<\/span>\r\n  <\/button>\r\n<\/nav>\r\n<div id=\"reading-check-btns\">\r\n  <button class=\"read-check-btn correct-btn\" onclick=\"showReadingFeedback(true)\">✓<\/button>\r\n  <button class=\"read-check-btn wrong-btn\" onclick=\"showReadingFeedback(false)\">✗<\/button>\r\n<\/div>\r\n<div id=\"victory-overlay\">\r\n  <div class=\"victory-box\" onclick=\"closeVictory()\">\r\n    <div style=\"font-size:5rem;margin-bottom:15px;\">🎉<\/div>\r\n    <div style=\"font-family:var(--font-ar);font-size:5.5rem;font-weight:900;color:var(--verb-d);line-height:1;\" id=\"victory-word\">—<\/div>\r\n    <div style=\"font-size:1.4rem;color:var(--text-muted);margin-top:25px;font-weight:900;\">Tap anywhere to continue<\/div>\r\n  <\/div>\r\n<\/div>\r\n<button id=\"break-fab\" onclick=\"alert('Take a 5-minute break! 🌿')\">⏸️<\/button>\r\n\n<div id=\"home-screen\">\r\n  <div class=\"home-header animate-up\">\r\n    <span class=\"home-emoji\">🧪<\/span>\r\n    <div class=\"home-title\">The <span>Verb<\/span> Lab<\/div>\r\n    <div class=\"progress-strip\">\r\n      <div class=\"label\">Overall Progress<\/div>\r\n      <div class=\"progress-bar-wrap\"><div id=\"home-progress-fill\"><\/div><\/div>\r\n      <div class=\"pct\" id=\"home-progress-pct\">0%<\/div>\r\n    <\/div>\r\n  <\/div>\r\n  <div class=\"learning-journey\">\r\n    <div class=\"journey-phase animate-up\"><i class=\"fas fa-user\"><\/i> Phase 1 — He (هُوَ) Verbs<\/div>\r\n    <div class=\"journey-line animate-up\"><\/div>\r\n    <div class=\"dna-verb-grid animate-up\" id=\"phase1-nodes\"><\/div>\r\n\r\n    <div class=\"journey-line animate-up\"><\/div>\r\n    <div class=\"journey-phase animate-up\" style=\"opacity:0.7;background:var(--surface2);border-color:var(--text-muted);color:var(--text-muted);\">\r\n      <i class=\"fas fa-lock\"><\/i> Phase 2 — I (أَنَا) Verbs\r\n    <\/div>\r\n    <div class=\"journey-line animate-up\" style=\"opacity:0.4;background:var(--text-muted);\"><\/div>\r\n    <div class=\"dna-verb-grid animate-up\" id=\"phase2-nodes\"><\/div>\r\n  <\/div>\r\n<\/div>\r\n\r\n<div id=\"verb-screen\">\r\n  <div class=\"verb-layout\">\r\n    <div class=\"verb-nav\">\r\n      <button class=\"back-btn\" onclick=\"goHome()\"><i class=\"fas fa-arrow-left\"><\/i> Back<\/button>\r\n      <div class=\"section-dots\" id=\"verbSectionDots\"><\/div>\r\n      <div style=\"font-size:1.1rem;font-weight:900;color:var(--text-muted);direction:ltr;\"><span id=\"verbNavLabel\">Section 1 / 9<\/span><\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"0\">\r\n      <div class=\"hero-box animate-up\">\r\n        <div class=\"hero-badge\">🧬 The Verb DNA - جينات الفعل<\/div>\r\n        <div class=\"hero-lottie\" id=\"ui-verb-lottie\"><\/div>\r\n        <div class=\"hero-root\" id=\"ui-verb-root\" onclick=\"speakAr(this.textContent)\">—<\/div>\r\n        <div class=\"hero-en\" id=\"ui-verb-en\">—<\/div>\r\n        <div class=\"dna-traits\">\r\n          <div class=\"trait-box\"><div class=\"trait-box-icon\">🎬<\/div><div class=\"trait-box-label\">Action / الحدث<\/div><div class=\"trait-box-val\" id=\"ui-trait-action\">—<\/div><\/div>\r\n          <div class=\"trait-box\"><div class=\"trait-box-icon\">⏱️<\/div><div class=\"trait-box-label\">Time / الزمن<\/div><div class=\"trait-box-val\" id=\"ui-trait-time\">—<\/div><\/div>\r\n          <div class=\"trait-box\"><div class=\"trait-box-icon\">👤<\/div><div class=\"trait-box-label\">Doer / الفاعل<\/div><div class=\"trait-box-val\" id=\"ui-trait-doer\">—<\/div><\/div>\r\n        <\/div>\r\n      <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"1\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">1<\/span> 🧩 Verb Affixes — إضافات الفعل<\/div>\r\n      <div class=\"affix-grid\" id=\"ui-affix-grid\"><\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"2\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">2<\/span> ⚙️ Conjugation Tenses — تصريف الفعل<\/div>\r\n<div class=\"tenses-list\" id=\"ui-tenses-list\"><\/div>    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"3\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">3<\/span> ❓ Missing Prefix — أكمل البادئة!<\/div>\r\n      <div class=\"missing-wrap\"><div class=\"missing-grid\" id=\"ui-missing-grid\"><\/div><\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"4\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">4<\/span> ❌⭕ Tic-Tac-Toe<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"initXO()\"><i class=\"fas fa-rotate-right\"><\/i> Restart<\/button>\r\n      <\/div>\r\n      <div class=\"xo-status\" id=\"xo-turn-status\">Turn: ❌ X<\/div>\r\n      <div class=\"xo-wrap\"><div class=\"xo-board\" id=\"xo-board\"><\/div><div class=\"win-line\" id=\"xo-win-line\"><\/div><\/div>\r\n    <\/div>\r\n\r\n\r\n\r\n\r\n\r\n<div class=\"step-section\" data-section=\"7\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">5<\/span> ⚡ Speed Reading<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"verbSrRestart()\"><i class=\"fas fa-rotate-right\"><\/i> Restart<\/button>\r\n      <\/div>\r\n      <div class=\"sr-wrap\">\r\n        <div class=\"sr-start\" id=\"sr-start\">\r\n          <div class=\"sr-start-icon\">⚡<\/div>\r\n          <div class=\"sr-start-title\">جاهز للقراءة؟ · Ready to read?<\/div>\r\n          <div class=\"sr-level-grid\">\r\n            <button class=\"sr-level-btn\" onclick=\"verbSrStart(3500,'Easy')\"><div class=\"sr-level-icon\">🐢<\/div><div class=\"sr-level-name\">Easy<\/div><div class=\"sr-level-time\">3.5 sec<\/div><\/button>\r\n            <button class=\"sr-level-btn\" onclick=\"verbSrStart(2000,'Medium')\"><div class=\"sr-level-icon\">🚗<\/div><div class=\"sr-level-name\">Medium<\/div><div class=\"sr-level-time\">2.0 sec<\/div><\/button>\r\n            <button class=\"sr-level-btn\" onclick=\"verbSrStart(1200,'Hard')\"><div class=\"sr-level-icon\">🚀<\/div><div class=\"sr-level-name\">Hard<\/div><div class=\"sr-level-time\">1.2 sec<\/div><\/button>\r\n          <\/div>\r\n          <div class=\"sr-custom-box\">\r\n            <div class=\"sr-custom-label\"><i class=\"fas fa-stopwatch\"><\/i> Custom — مخصص:<\/div>\r\n            <div class=\"sr-custom-controls\">\r\n              <input type=\"number\" id=\"sr-custom-input\" min=\"1\" max=\"30\" step=\"0.5\" value=\"3\" />\r\n              <span class=\"sr-custom-unit\">sec<\/span>\r\n              <button class=\"sr-custom-go\" onclick=\"verbSrStartCustom()\"><i class=\"fas fa-play\"><\/i> Start!<\/button>\r\n            <\/div>\r\n          <\/div>\r\n          <div class=\"sr-best\">🏆 أفضل نتيجة · Best score: <span id=\"sr-best\">0<\/span>/10<\/div>\r\n        <\/div>\r\n        <div class=\"sr-playing\" id=\"sr-playing\" style=\"display:none;\">\r\n          <div class=\"sr-hud\">\r\n            <div class=\"sr-hud-item\"><div class=\"sr-hud-label\">WORD<\/div><div class=\"sr-hud-value\"><span id=\"sr-word-num\">0<\/span>/10<\/div><\/div>\r\n            <div class=\"sr-hud-item sr-hud-score\"><div class=\"sr-hud-label\">SCORE<\/div><div class=\"sr-hud-value\">⭐ <span id=\"sr-score\">0<\/span><\/div><\/div>\r\n            <div class=\"sr-hud-item\"><div class=\"sr-hud-label\">LEVEL<\/div><div class=\"sr-hud-value\" id=\"sr-level-name\">Medium<\/div><\/div>\r\n          <\/div>\r\n          <div class=\"sr-timer-bar\"><div class=\"sr-timer-fill\" id=\"sr-timer\"><\/div><\/div>\r\n          <div class=\"sr-word-display\" id=\"sr-word\">—<\/div>\r\n          <div class=\"sr-answer-btns\">\r\n            <button class=\"sr-btn sr-btn-yes\" onclick=\"verbSrAnswer(true)\"><i class=\"fas fa-check\"><\/i> I Read It<\/button>\r\n            <button class=\"sr-btn sr-btn-no\" onclick=\"verbSrAnswer(false)\"><i class=\"fas fa-times\"><\/i> Too Fast<\/button>\r\n          <\/div>\r\n        <\/div>\r\n        <div class=\"sr-results\" id=\"sr-results\" style=\"display:none;\">\r\n          <div class=\"sr-result-icon\" id=\"sr-result-icon\">🎉<\/div>\r\n          <div class=\"sr-result-title\" id=\"sr-result-title\">Great Job!<\/div>\r\n          <div class=\"sr-result-score\"><span id=\"sr-final\">0<\/span> / 10<\/div>\r\n          <button class=\"btn-secondary\" onclick=\"verbSrRestart()\" style=\"margin-top:20px;\"><i class=\"fas fa-rotate-right\"><\/i> Try Again<\/button>\r\n        <\/div>\r\n      <\/div>\r\n    <\/div>\r\n\r\n\r\n\r\n<div class=\"step-section\" data-section=\"prepositions\" id=\"section-prepositions\" style=\"display:none;\">\r\n      <div class=\"section-heading\">\r\n        <span class=\"section-badge\">🔗<\/span> Verb Connections — روابط الفعل\r\n      <\/div>\r\n      <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n        Learn how this verb connects with different prepositions! — تعلّم كيف يتصل هذا الفعل بحروف الجر!\r\n      <\/div>\r\n      <div class=\"prep-grid\" id=\"ui-prep-grid\"><\/div>\r\n    <\/div>\r\n\r\n\r\n\r\n\r\n    <div class=\"step-section\" data-section=\"review\" id=\"section-review\" style=\"display:none;\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">🔁<\/span> Review Lab — مختبر المراجعة<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"initReviewLab()\"><i class=\"fas fa-rotate-right\"><\/i> New Questions<\/button>\r\n      <\/div>\r\n      <div class=\"review-intro\" id=\"review-intro\">\r\n        Mix of verbs you learned before! Choose the correct tense for each verb shown.<br>\r\n        <span style=\"color:var(--text-muted);\">خليط من الأفعال اللي اتعلمتها — اختار الزمن الصحيح!<\/span>\r\n      <\/div>\r\n      <div class=\"review-progress-bar\"><div class=\"review-progress-fill\" id=\"review-prog-fill\"><\/div><\/div>\r\n      <div class=\"review-hud\">\r\n        <div class=\"review-hud-item\"><span class=\"review-hud-label\">Question<\/span><span class=\"review-hud-val\"><span id=\"review-q-num\">0<\/span>/<span id=\"review-q-total\">5<\/span><\/span><\/div>\r\n        <div class=\"review-hud-item\"><span class=\"review-hud-label\">Score<\/span><span class=\"review-hud-val\">⭐ <span id=\"review-score\">0<\/span><\/span><\/div>\r\n        <div class=\"review-hud-item\"><span class=\"review-hud-label\">Streak<\/span><span class=\"review-hud-val\">🔥 <span id=\"review-streak\">0<\/span><\/span><\/div>\r\n      <\/div>\r\n      <div class=\"review-card\" id=\"review-card\">\r\n        <div class=\"review-prompt\" id=\"review-prompt\">—<\/div>\r\n        <div class=\"review-word\" id=\"review-word\">—<\/div>\r\n        <div class=\"review-hint\" id=\"review-hint\">—<\/div>\r\n        <div class=\"review-opts\" id=\"review-opts\"><\/div>\r\n        <div class=\"review-feedback\" id=\"review-feedback\"><\/div>\r\n      <\/div>\r\n      <div class=\"review-complete\" id=\"review-complete\" style=\"display:none;\">\r\n        <div class=\"review-complete-icon\">🏆<\/div>\r\n        <div class=\"review-complete-title\">Review Complete!<\/div>\r\n        <div class=\"review-complete-score\"><span id=\"review-final-score\">0<\/span> / <span id=\"review-final-total\">5<\/span><\/div>\r\n        <button class=\"btn-primary\" onclick=\"initReviewLab()\">Try More <i class=\"fas fa-redo\"><\/i><\/button>\r\n      <\/div>\r\n    <\/div>\r\n\r\n  <div class=\"step-section\" data-section=\"dna\" id=\"section-dna\">\r\n      <div class=\"section-head-row\">\r\n        <div class=\"section-heading\" style=\"margin-bottom:0;\"><span class=\"section-badge\">🧬<\/span> DNA Matcher — طابق الجينات<\/div>\r\n        <button class=\"btn-secondary\" onclick=\"initDnaMatcher()\"><i class=\"fas fa-rotate-right\"><\/i> Restart<\/button>\r\n      <\/div>\r\n      <div class=\"dna-intro\">\r\n        For each verb shown, pick <strong>Action<\/strong> (what?), <strong>Time<\/strong> (when?), and <strong>Doer<\/strong> (who?).<br>\r\n        <span style=\"color:var(--text-muted);\">اختار الحدث (ماذا؟) والزمن (متى؟) والفاعل (مين؟) للفعل!<\/span>\r\n      <\/div>\r\n      <div class=\"dna-stage\" id=\"dna-stage\">\r\n        <div class=\"dna-word-big\" id=\"dna-word\">—<\/div>\r\n        <div class=\"dna-choices\">\r\n          <div class=\"dna-choice-group\">\r\n            <div class=\"dna-choice-label\">🎬 Action / الحدث<\/div>\r\n            <div class=\"dna-choice-btns\" id=\"dna-action-btns\"><\/div>\r\n          <\/div>\r\n          <div class=\"dna-choice-group\">\r\n            <div class=\"dna-choice-label\">⏱️ Time / الزمن<\/div>\r\n            <div class=\"dna-choice-btns\" id=\"dna-time-btns\"><\/div>\r\n          <\/div>\r\n          <div class=\"dna-choice-group\">\r\n            <div class=\"dna-choice-label\">👤 Doer / الفاعل<\/div>\r\n            <div class=\"dna-choice-btns\" id=\"dna-doer-btns\"><\/div>\r\n          <\/div>\r\n        <\/div>\r\n        <button class=\"dna-submit-btn\" id=\"dna-submit\" onclick=\"dnaSubmit()\" disabled>Check / تحقق<\/button>\r\n        <div class=\"dna-feedback\" id=\"dna-feedback\"><\/div>\r\n      <\/div>\r\n      <div class=\"dna-hud\">\r\n        <span>Question <span id=\"dna-q-num\">0<\/span>/<span id=\"dna-q-total\">5<\/span><\/span>\r\n        <span>Correct: <span id=\"dna-score\">0<\/span><\/span>\r\n      <\/div>\r\n    <\/div>\r\n\r\n\r\n    <div class=\"step-section\" data-section=\"final-quiz\" id=\"section-final-quiz\" style=\"display:none;\">\r\n      <div class=\"section-heading\"><span class=\"section-badge\">🏆<\/span> Master Quiz — الاختبار النهائي<\/div>\r\n      <div class=\"quiz-intro\">\r\n        <div class=\"quiz-icon\">🎓<\/div>\r\n        <div class=\"quiz-title\" id=\"quiz-title\">Congratulations! All 20 verbs mastered.<\/div>\r\n        <div class=\"quiz-sub\">Let's prove it with the Master Quiz — 10 questions covering everything.<\/div>\r\n        <button class=\"btn-primary quiz-start-btn\" onclick=\"startFinalQuiz()\">Begin Master Quiz <i class=\"fas fa-graduation-cap\"><\/i><\/button>\r\n      <\/div>\r\n      <div class=\"quiz-playing\" id=\"quiz-playing\" style=\"display:none;\">\r\n        <div class=\"review-progress-bar\"><div class=\"review-progress-fill\" id=\"quiz-prog-fill\"><\/div><\/div>\r\n        <div class=\"review-hud\">\r\n          <div class=\"review-hud-item\"><span class=\"review-hud-label\">Question<\/span><span class=\"review-hud-val\"><span id=\"quiz-q-num\">0<\/span>/10<\/span><\/div>\r\n          <div class=\"review-hud-item\"><span class=\"review-hud-label\">Score<\/span><span class=\"review-hud-val\">⭐ <span id=\"quiz-score\">0<\/span><\/span><\/div>\r\n        <\/div>\r\n        <div class=\"review-card\">\r\n          <div class=\"review-prompt\" id=\"quiz-prompt\">—<\/div>\r\n          <div class=\"review-word\" id=\"quiz-word\">—<\/div>\r\n          <div class=\"review-hint\" id=\"quiz-hint\">—<\/div>\r\n          <div class=\"review-opts\" id=\"quiz-opts\"><\/div>\r\n          <div class=\"review-feedback\" id=\"quiz-feedback\"><\/div>\r\n        <\/div>\r\n      <\/div>\r\n      <div class=\"quiz-complete\" id=\"quiz-complete\" style=\"display:none;\">\r\n        <div class=\"quiz-cert\">\r\n          <div class=\"quiz-cert-border\">\r\n            <div class=\"quiz-cert-icon\">🏅<\/div>\r\n            <div class=\"quiz-cert-title\">Certificate of Mastery<\/div>\r\n            <div class=\"quiz-cert-sub\">This certifies that<\/div>\r\n            <div class=\"quiz-cert-name\" id=\"cert-name\">—<\/div>\r\n            <div class=\"quiz-cert-sub\">has successfully completed The Verb Lab<\/div>\r\n            <div class=\"quiz-cert-score\">Final Score: <span id=\"cert-score\">0<\/span> / 10<\/div>\r\n            <div class=\"quiz-cert-stars\" id=\"cert-stars\">⭐⭐⭐⭐⭐<\/div>\r\n          <\/div>\r\n          <button class=\"btn-primary\" onclick=\"downloadCertificate()\">📥 Download Certificate<\/button>\r\n        <\/div>\r\n      <\/div>\r\n    <\/div>\r\n<div class=\"step-section\" data-section=\"summary\" id=\"section-summary\">\r\n    <div class=\"section-heading\">\r\n        <span class=\"section-badge\">🧬<\/span> Pronoun Lab — مختبر الضمائر\r\n    <\/div>\r\n    <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:35px; direction:ltr;\">\r\n        Study one tense at a time, then compare every pronoun inside it. — زمن واحد أولًا، ثم كل الضمائر داخله.\n    <\/div>\r\n\r\n    <div id=\"pronoun-sections-container\"><\/div>\r\n<\/div>\r\n\r\n<div class=\"step-section\" data-section=\"decoder\" id=\"section-decoder\">\r\n    <div class=\"section-heading\">\r\n        <span class=\"section-badge\" style=\"background:#8b5cf6;\">🕵️‍♂️<\/span> Pronoun Decoder — مفكك الشفرات\r\n    <\/div>\r\n    <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:35px; direction:ltr;\">\r\n        Names and pointers are just secret codes for pronouns. Let's decode them! <br>\r\n        <span style=\"color:var(--text-muted);\">الأسماء وأسماء الإشارة هي مجرد شفرات للضمائر الأساسية.. تعال نفكها!<\/span>\r\n    <\/div>\r\n\r\n    <div class=\"decoder-grid\" id=\"ui-decoder-grid\"><\/div>\r\n<\/div>\r\n\r\n\r\n<div class=\"step-section\" data-section=\"decoder-game\" id=\"section-decoder-game\" style=\"display:none;\">\r\n    <div class=\"section-heading\">\r\n        <span class=\"section-badge\" style=\"background:#8b5cf6;\">🎮<\/span> Decoder Game — لعبة الشفرات\r\n    <\/div>\r\n    <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n        Match the word to its hidden pronoun! — طابق الكلمة مع الضمير المناسب لها!\r\n    <\/div>\r\n    <div class=\"decoder-game-wrap\">\r\n        <div class=\"dg-hud\">\r\n            <span>Question <span id=\"dg-q-num\">1<\/span>/5<\/span>\r\n            <span>Score ⭐ <span id=\"dg-score\">0<\/span><\/span>\r\n        <\/div>\r\n        <div class=\"dg-card\">\r\n            <div class=\"dg-question\">أي ضمير يحل محل هذه الكلمة؟<\/div>\r\n            <div class=\"dg-word\" id=\"dg-word\">—<\/div>\r\n            <div class=\"dg-options\" id=\"dg-options\"><\/div>\r\n            <div id=\"dg-feedback\" class=\"dg-feedback\"><\/div>\r\n        <\/div>\r\n        <div id=\"dg-complete\" style=\"display:none; text-align:center;\">\r\n            <div style=\"font-size:4rem; margin-bottom:10px;\">🏆<\/div>\r\n            <div style=\"font-size:1.8rem; font-weight:900; color:var(--verb-d); font-family: var(--font-ui);\">وحش الشفرات!<\/div>\r\n            <button class=\"btn-primary\" onclick=\"_initDecoderGame()\" style=\"margin-top:20px;\">العب مرة أخرى <i class=\"fas fa-redo\"><\/i><\/button>\r\n        <\/div>\r\n    <\/div>\r\n<\/div>\r\n\r\n<div class=\"step-section\" data-section=\"match-review\" data-lesson=\"nouns\" id=\"section-match-review\" style=\"display:none;\">\r\n        <div class=\"section-heading\" style=\"justify-content:center;\">\r\n            <span class=\"section-badge\" style=\"background:#8b5cf6;\">🧠<\/span> Warm-up Review — تسخين ومراجعة\r\n        <\/div>\r\n        <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n            Match the pronoun to the correct verb! — طابق الضمير بالفعل المناسب له!\r\n        <\/div>\r\n\r\n        <div class=\"match-game-wrap\">\r\n            <svg id=\"match-lines-svg\"><\/svg>\r\n            <div class=\"match-columns-container\">\r\n                <div class=\"match-col\" id=\"match-col-right\">\r\n                    <\/div>\r\n                <div class=\"match-col\" id=\"match-col-left\">\r\n                    <\/div>\r\n            <\/div>\r\n        <\/div>\r\n    <\/div>\r\n<div class=\"step-section\" data-section=\"nouns-family\" data-lesson=\"nouns\" id=\"section-nouns-family\" style=\"display:none;\">\r\n        <div class=\"section-heading\" style=\"margin-top: 10px;\">\r\n            <span class=\"section-badge\" style=\"background:#10b981;\">🛒<\/span> Related Words — مفردات متعلقة\r\n        <\/div>\r\n        <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n            Things and objects you use with this verb. — الأشياء والأدوات المستخدمة مع هذا الفعل.\r\n        <\/div>\r\n\r\n        <div class=\"vocab-grid\" id=\"ui-vocab-grid\"><\/div>\r\n\r\n        <div class=\"sentence-builder-wrap\" id=\"ui-vocab-quiz-wrap\" style=\"margin-top: 40px; display:none;\">\r\n            <div class=\"section-heading\" style=\"justify-content:center; margin-bottom: 15px;\">\r\n                <span class=\"section-badge\" style=\"background:#047857;\">🎯<\/span> Vocab Challenge — تحدي المفردات\r\n            <\/div>\r\n            <div style=\"font-family:var(--font-ui); color:var(--text-muted); font-size: 1.1rem; font-weight:900; margin-bottom:20px;\">\r\n                Question <span id=\"vq-q-num\">1<\/span>/4 &nbsp;|&nbsp; Score ⭐ <span id=\"vq-score\">0<\/span>\r\n            <\/div>\r\n            <div style=\"font-family:var(--font-ar); font-size:3rem; font-weight:900; color:var(--verb-d); margin-bottom:20px; padding:20px; background:var(--surface2); border-radius:15px;\" id=\"vq-question\">—<\/div>\r\n            <div class=\"sb-options\" id=\"vq-options\"><\/div>\r\n            <div id=\"vq-feedback\" style=\"margin-top: 20px; font-family: var(--font-ui); font-size: 1.4rem; font-weight: 900; min-height: 40px;\"><\/div>\r\n        <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" data-section=\"sentence-builder\" data-lesson=\"nouns\" id=\"section-sentence-builder\" style=\"display:none;\">\r\n        <div class=\"section-heading\">\r\n            <span class=\"section-badge\" style=\"background:#10b981;\">🧩<\/span> Sentence Builder — بناء الجملة\r\n        <\/div>\r\n        <div style=\"font-family:var(--font-ui); font-size:1rem; color:var(--text-muted); text-align:center; margin-bottom:25px; direction:ltr;\">\r\n            Click the words in the correct order to build a useful sentence! — اضغط على الكلمات بالترتيب لتكوين جملة مفيدة!\r\n        <\/div>\r\n        <div class=\"sentence-builder-wrap\">\r\n            <div class=\"sb-target\" id=\"sb-target\"><\/div>\r\n            <div class=\"sb-options\" id=\"sb-options\"><\/div>\r\n            <div id=\"sb-feedback\" style=\"margin-top: 25px; font-family: var(--font-ui); font-size: 1.4rem; font-weight: 900; min-height: 40px;\"><\/div>\r\n            <button id=\"sb-reset\" class=\"btn-secondary\" style=\"margin: 20px auto 0; display:none;\" onclick=\"_initSentenceBuilder()\">إعادة المحاولة <i class=\"fas fa-redo\"><\/i><\/button>\r\n        <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"step-section\" style=\"min-height:auto;border:none;\">\r\n      <button class=\"next-level-btn\" onclick=\"goNextVerb()\">Finish & Next Verb <i class=\"fas fa-arrow-left\"><\/i><\/button>\r\n    <\/div>\r\n  <\/div>\r\n<\/div>\r\n\r\n<script src=\"/src/scripts/verb-lab.js?v=20261224w\"><\/script>\n<\/body>\r\n<\/html>\n"</script>
 
-  <script src="/src/scripts/i18n.js?v=20261220c"></script>
-  <script src="/src/scripts/auth-session.js?v=20261220c"></script>
-  <script src="/src/scripts/main.js?v=20261220c"></script>
-  <script src="/src/scripts/focus-mode.js?v=20261220c"></script>
-  <script src="/src/scripts/game-focus.js?v=20261220c"></script>
-  <script src="/src/scripts/teacher-voice.js?v=20261220c"></script>
-  <script src="/src/scripts/read-card.js?v=20261220c"></script>
-  <script src="/src/scripts/stages.js?v=20261220c"></script>
-  <script src="/src/scripts/ui-polish.js?v=20261220c"></script>
-  <script src="/src/scripts/game-icons.js?v=20261220c"></script>
-  <script src="/src/scripts/english-stage.js?v=20261220f"></script>
-  <script src="/src/scripts/bilingual-labels.js?v=20261220c"></script>
+  <!-- Libraries load after the page, so the sign-in screen shows at once -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="/src/scripts/i18n.js?v=20261224w"></script>
+  <script src="/src/scripts/auth-session.js?v=20261224w"></script>
+  <script src="/src/scripts/progress-sync.js?v=20261224w"></script>
+  <script src="/src/scripts/arabic-content.js?v=20261224w"></script>
+  <script src="/src/scripts/main.js?v=20261224w"></script>
+  <script src="/src/scripts/focus-mode.js?v=20261224w"></script>
+  <script src="/src/scripts/game-focus.js?v=20261224w"></script>
+  <script src="/src/scripts/teacher-voice.js?v=20261224w"></script>
+  <script src="/src/scripts/read-card.js?v=20261224w"></script>
+  <script src="/src/scripts/stages.js?v=20261224w"></script>
+  <script src="/src/scripts/ui-polish.js?v=20261224w"></script>
+  <script src="/src/scripts/game-icons.js?v=20261224w"></script>
+  <script src="/src/scripts/english-stage.js?v=20261224w"></script>
+  <script src="/src/scripts/extra-games.js?v=20261224w"></script>
+  <script src="/src/scripts/lesson-journey.js?v=20261224w"></script>
+  <script src="/src/scripts/learn-core.js?v=20261224w"></script>
+  <script src="/src/scripts/math-materials.js?v=20261224w"></script>
+  <script src="/src/scripts/math-track.js?v=20261224w"></script>
+  <script src="/src/scripts/quran-data.js?v=20261224w"></script>
+  <script src="/src/scripts/quran-track.js?v=20261224w"></script>
+  <script src="/src/scripts/islamic-track.js?v=20261224w"></script>
+  <script src="/src/scripts/voice-studio.js?v=20261224w"></script>
+  <script src="/src/scripts/world-home.js?v=20261224w"></script>
+  <script src="/src/scripts/bilingual-labels.js?v=20261224w"></script>
 </body>
 </html>

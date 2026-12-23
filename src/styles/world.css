@@ -1,0 +1,278 @@
+/* ============================================================
+   WORLD — lesson stations, and the Math / Quran / Islamic tracks
+   Uses the tokens of masterpiece.css; both themes come from them.
+   ============================================================ */
+
+/* ---------- lesson stations ---------- */
+.lj-off { display: none !important; }
+.lj-bar {
+  position: sticky; top: 84px; z-index: 101;
+  display: flex; align-items: center; gap: 10px;
+  max-width: 1040px; margin: 0 auto 14px; padding: 8px 10px;
+  background: var(--surface); border: 1px solid var(--card-ring); border-radius: 20px;
+  box-shadow: var(--shadow-md); font-family: var(--font-ui);
+}
+.lj-steps { display: flex; flex: 1; gap: 4px; min-width: 0; }
+.lj-step {
+  flex: 1; min-width: 0; min-height: 52px; padding: 6px 8px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 14px; background: transparent; color: var(--text-muted);
+  font: 700 1rem var(--font-ui); cursor: pointer;
+  transition: background .2s var(--ease-out), color .2s var(--ease-out);
+}
+.lj-step:hover { background: var(--surface2); }
+.lj-step.is-on { background: var(--green); color: #fff; }
+.lj-step.is-done { color: var(--green); }
+[data-theme="dark"] .lj-step.is-done { color: #6ee7b7; }
+.lj-dot { font-size: 1.25rem; line-height: 1; }
+.lj-all {
+  min-height: 44px; padding: 0 14px; white-space: nowrap; cursor: pointer;
+  border: 1px solid var(--card-ring); border-radius: 12px; background: var(--surface2); color: var(--text);
+  font: 700 .88rem var(--font-ui);
+}
+.lj-tip, .jw-tip {
+  max-width: 1040px; margin: 0 auto 18px; padding: 0 16px; text-align: start;
+  background: var(--gold-light); border: 1px solid var(--gold-mid); border-radius: 14px;
+  color: #6b4204; font-family: var(--font-ui);
+}
+[data-theme="dark"] .lj-tip, [data-theme="dark"] .jw-tip { background: #2a2410; border-color: #5c4a14; color: #fde9b0; }
+.lj-tip summary, .jw-tip summary { padding: 11px 0; font-weight: 800; cursor: pointer; }
+.lj-tip p, .jw-tip p { margin: 0 0 14px; line-height: 1.9; font-size: 1.02rem; }
+.lj-foot { display: flex; justify-content: center; align-items: stretch; gap: 12px; margin: 26px auto 90px; }
+.lj-foot[hidden] { display: none; }
+.lj-next, .lj-prev {
+  min-height: 64px; border-radius: 18px; cursor: pointer; font-family: var(--font-ui); font-weight: 800;
+}
+.lj-next {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 240px; padding: 10px 30px; border: 0; background: var(--green); color: #fff; font-size: 1.25rem;
+  box-shadow: 0 5px 0 var(--green-dark); transition: transform .12s, box-shadow .12s;
+}
+.lj-next:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--green-dark); }
+.lj-next small { font-size: .82rem; font-weight: 600; opacity: .9; }
+.lj-prev { padding: 0 22px; border: 1px solid var(--card-ring); background: var(--surface); color: var(--text); font-size: 1rem; }
+
+/* the sound card's Arabic lines, its story and its action */
+.sound-card-where { display: block; margin-top: 8px; font: 600 1.05rem/1.7 var(--font-ui); letter-spacing: 0; color: var(--text-muted); -webkit-text-fill-color: currentColor; }
+.sound-story { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin: 18px auto 0; text-align: start; font-family: var(--font-ui); }
+.sound-story > div { padding: 14px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--card-ring); color: var(--text); }
+.sound-story b { display: block; margin-bottom: 4px; color: var(--green); font-size: .95rem; }
+[data-theme="dark"] .sound-story b { color: #6ee7b7; }
+.sound-story p { margin: 0; font-size: 1.08rem; line-height: 1.8; }
+
+@media (max-width: 760px) {
+  .lj-bar { top: 74px; flex-direction: column; align-items: stretch; gap: 6px; border-radius: 16px; }
+  .lj-step { flex-direction: column; gap: 2px; padding: 5px 2px; font-size: .74rem; }
+  .lj-all { min-height: 36px; font-size: .8rem; }
+  .lj-next { min-width: 0; flex: 1; }
+  .lj-foot { padding: 0 8px; margin-bottom: 130px; }
+  .sound-story { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .lj-next, .lj-step { transition: none; } }
+
+.lj-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 1040px; margin: 0 auto 16px; }
+.lj-pick[hidden] { display: none; }
+.lj-chip {
+  min-height: 46px; padding: 8px 18px; cursor: pointer;
+  border: 1.5px solid var(--card-ring); border-radius: 999px; background: var(--surface); color: var(--text);
+  font: 700 .98rem var(--font-ui); transition: background .2s var(--ease-out);
+}
+.lj-chip:hover { background: var(--surface2); }
+.lj-chip.is-on { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
+.lj-step:focus-visible, .lj-chip:focus-visible, .lj-next:focus-visible, .lj-prev:focus-visible, .lj-all:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 2px; }
+
+.sound-card-val .sound-card-where { font-size: 1.12rem !important; font-weight: 600 !important; text-shadow: none; }
+@media (max-width: 760px) {
+  .lj-pick { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 2px 4px 8px; scrollbar-width: none; }
+  .lj-chip { flex: 0 0 auto; }
+}
+
+/* html is the page's scroller: a second scroll box on body would break the sticky station bar */
+body { overflow-x: clip; overflow-y: visible; }
+.letter-layout > .step-section:not([data-section]) { min-height: 0 !important; }
+
+/* home: three tracks side by side */
+#dashboard-screen .dashboard-grid.dash-choose-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-width: 1000px; }
+.dash-icon-math { color: #1d5fa8; background: #dcebfa; }
+[data-theme="dark"] .dash-icon-math { color: #93c5fd; background: rgba(96, 165, 250, .17); }
+@media (max-width: 860px) { #dashboard-screen .dashboard-grid.dash-choose-grid { grid-template-columns: 1fr !important; max-width: 520px; } }
+/* one activity at a time: no empty half-screen above it, and the tool buttons get their own line */
+.letter-layout > .step-section:not(.fs-section-active) { min-height: 0 !important; justify-content: flex-start !important; padding-top: 66px !important; }
+.section-heading, .stage-title { unicode-bidi: plaintext; }
+/* the teacher's right / wrong buttons stay clear of the phone's bottom bar */
+@media (max-width: 760px) { #reading-check-btns { bottom: 92px !important; } }
+
+/* ── Extra games: the shelf, and the games themselves ───────────────── */
+.lj-shelf { max-width: 1040px; margin: 0 auto 16px; }
+.lj-shelf[hidden] { display: none; }
+.lj-shelf h3 { margin: 22px 4px 12px; font-size: 1.15rem; color: var(--text); }
+.lj-back { display: block; margin: 0 auto; }
+.lj-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.lj-game {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 124px; padding: 14px 10px;
+  border: 1px solid var(--card-ring); border-bottom: 4px solid var(--card-ring); border-radius: 18px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: transform .15s;
+}
+.lj-game span { font-size: 2.3rem; line-height: 1.1; }
+.lj-game b { font-size: 1rem; line-height: 1.45; }
+.lj-game:hover { border-color: var(--green); }
+.lj-game:active { transform: translateY(3px); }
+.lj-game:focus-visible, .xg-tile:focus-visible, .xg-go:focus-visible, .xg-soft:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 2px; }
+
+.xg-body { max-width: 760px; margin: 0 auto; text-align: center; }
+.xg-bar { height: 10px; border-radius: 9px; background: var(--surface2); overflow: hidden; }
+.xg-bar i { display: block; height: 100%; background: var(--green); border-radius: inherit; transition: width .3s; }
+.xg-ask { margin: 18px 0; font-size: 1.25rem; font-weight: 800; color: var(--text); }
+.xg-mark { display: inline-block; min-width: 1.8em; padding: 0 .3em; border-radius: 10px; background: var(--green-light); color: var(--green-dark); font-family: 'Noto Naskh Arabic', serif; font-size: 1.4em; line-height: 1.7; }
+.xg-w { font-family: 'Noto Naskh Arabic', serif; }
+.xg-w[lang="en"] { font-family: 'Baloo 2', 'Tajawal', sans-serif; }
+.xg-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 18px 0; }
+.xg-tiles.is-nine { display: grid; grid-template-columns: repeat(3, 1fr); }
+.xg-tile {
+  min-width: 96px; min-height: 84px; padding: 8px 18px; border: 2px solid var(--card-ring); border-bottom-width: 5px; border-radius: 18px;
+  background: var(--surface); color: var(--text); font-family: inherit; font-size: 2rem; font-weight: 700; line-height: 1.7; cursor: pointer; touch-action: manipulation;
+}
+.xg-tile:hover:not(:disabled) { border-color: var(--green); }
+.xg-tile.is-right { background: var(--green-light); border-color: var(--green); color: var(--green-dark); opacity: 1; }
+.xg-tile.is-used { visibility: hidden; }
+.xg-tile:disabled:not(.is-right) { opacity: .4; cursor: default; }
+.xg-tile.is-miss { animation: xg-shake .35s; }
+@keyframes xg-shake { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } }
+.xg-jar { background: color-mix(in srgb, var(--jar) 18%, var(--surface)); border-color: var(--jar); }
+.xg-jar::before { content: ''; display: block; width: 26px; height: 26px; margin: 4px auto 0; border-radius: 50%; background: var(--jar); }
+.xg-big { margin: 16px 0; font-size: 3.6rem; font-weight: 700; line-height: 1.8; color: var(--text); }
+.xg-big.is-right { color: var(--green); }
+.xg-slots { display: flex; justify-content: center; gap: 10px; margin: 18px 0; }
+.xg-slots span { display: grid; place-items: center; width: 74px; height: 80px; border: 3px dashed var(--card-ring); border-radius: 16px; font-size: 2rem; font-weight: 700; line-height: 1.6; color: var(--text); }
+.xg-slots .is-full { border-style: solid; border-color: var(--green); background: var(--green-light); color: var(--green-dark); }
+.xg-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 14px 0; }
+.xg-row[hidden] { display: none; }
+.xg-peek { min-width: 90px; min-height: 48px; font-size: 1.8rem; font-weight: 700; color: var(--green); }
+.xg-soft, .xg-go { min-height: 48px; padding: 8px 20px; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer; }
+.xg-soft { border: 1px solid var(--card-ring); background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.xg-go { border: 0; background: var(--green); color: #fff; font-size: 1.1rem; }
+.xg-hud { display: flex; justify-content: center; gap: 28px; font-size: 1.3rem; color: var(--text); }
+.xg-end { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 0; color: var(--text); }
+.xg-end > span { font-size: 3.6rem; } .xg-end b { font-size: 1.6rem; } .xg-end p { margin: 0 0 10px; font-size: 1.1rem; }
+.xg-pots { display: flex; justify-content: center; gap: 46px; }
+.xg-pots small { display: block; margin-top: 6px; font-weight: 800; color: var(--text); }
+.xg-pot { display: block; width: 92px; height: 92px; margin: 0 auto; border-radius: 50%; border: 5px solid var(--card-ring); background: var(--surface2); transition: background .4s; }
+.xg-dots { display: flex; justify-content: center; gap: 6px; min-height: 22px; margin: 6px 0 0; }
+.xg-dots i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--surface); }
+
+/* every tile XO stands 3 × 3 on every screen, so three in a row, a column or a diagonal can win */
+#ui-sukoon-syllables.xo-nine.xo-nine, .xo-nine.xo-nine { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px; max-width: 760px !important; margin-inline: auto !important; }
+.xo-nine.xo-nine > * { container-type: inline-size; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
+/* the letters shrink to the tile: --len is the longest word of the board */
+.xo-nine.xo-nine .split-cell { font-size: min(2.65rem, calc(100cqi / var(--len, 4) * 1.12)) !important; padding: clamp(6px, 6cqi, 14px) 0 !important; min-width: 0; }
+.xo-nine.xo-nine .puzzle-wrap { padding: clamp(8px, 1.6vw, 15px) clamp(4px, 1.4vw, 18px); gap: 2px; }
+.xo-nine.xo-nine .piece { flex: 1 1 0; width: auto !important; min-width: 0 !important; max-width: 65px; height: clamp(48px, 40cqi, 75px) !important; font-size: min(2.2rem, calc(100cqi / var(--len, 3) * 1.1)) !important; }
+@media (max-width: 760px) {
+  .xo-nine.xo-nine { gap: 8px !important; }
+  .xo-nine.xo-nine .piece::before, .xo-nine.xo-nine .piece::after { display: none; }
+}
+.xo-board { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.xo-board .xo-cell { container-type: inline-size; min-width: 0; }
+.xo-board .xo-cell > span:not(.cell-n) { font-size: min(1em, calc(100cqi / var(--len, 4) * 1.35)); white-space: nowrap; }
+.advanced-hero { display: flex; flex-direction: column; align-items: center; }
+.advanced-hero .hero-badge { order: -1; }
+
+@media (max-width: 640px) {
+  .lj-games { grid-template-columns: repeat(2, 1fr); }
+  .xg-tile { min-width: 78px; min-height: 72px; padding: 6px 10px; font-size: 1.55rem; }
+  .xg-slots span { width: 54px; height: 64px; font-size: 1.5rem; }
+  .xg-tiles { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .xg-tile.is-miss { animation: none; outline: 3px solid var(--red, #ee5337); } }
+.xg-nb { white-space: nowrap; }
+/* the extra games judge the answer themselves: on a phone the ✓ ✗ of the teacher would cover them */
+@media (max-width: 640px) { body:has(.lj-extra .xg:not(.lj-off)) .read-check-btn, body:has(.english-stage .xg:not(.en-off):not(.lj-off)) .read-check-btn { display: none; } }
+.puzzle-xo-status { direction: rtl; }
+.xo-nine .split-cell:empty { display: none; }
+/* phones: the bar that stays on screen holds the stations only; «show all» waits in the teacher's corner */
+.lj-all-tip { display: none; }
+@media (max-width: 640px) {
+  .lj-bar .lj-all[aria-pressed="false"] { display: none; }
+  .lj-all-tip { display: inline-block; margin-top: 8px; }
+  /* every reading card has its own ✓ and ✗: the floating pair would sit on the tiles */
+  .read-check-btn { display: none !important; }
+}
+
+/* ---------- XO: whose turn, who won, and marks that never cover the letters ---------- */
+.xo-turn-row[hidden] { display: none; }
+.xo-board .xo-cell, .xo-nine .puzzle-wrap, .xo-nine .split-box { overflow: visible !important; }
+.xo-cell.x .cell-n, .xo-cell.o .cell-n { display: none; }
+.xo-result { scroll-margin-bottom: 110px; }
+.xo-turn-row { width: fit-content; margin: 0 auto 12px; padding: 6px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--card-ring); font-weight: 800; color: var(--text-muted); direction: rtl; }
+.turn-x, .puzzle-xo-status .turn-x { color: #c2410c; font-weight: 900; }
+.turn-o, .puzzle-xo-status .turn-o { color: #1d4ed8; font-weight: 900; }
+[data-theme="dark"] .turn-x { color: #fdba74; } [data-theme="dark"] .turn-o { color: #93c5fd; }
+.xo-result { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 420px; margin: 16px auto; padding: 16px 20px; border-radius: 20px; background: var(--surface); border: 3px solid var(--gold-vivid); color: var(--text); text-align: center; }
+.xo-result.is-x { border-color: #ea580c; } .xo-result.is-o { border-color: #2563eb; }
+.xo-result > b { font-size: 1.5rem; } .xo-result small { color: var(--text-muted); font-size: 1rem; }
+.xo-cell.x, .puzzle-wrap.xo-x, .split-box.xo-x { background: #ffedd5 !important; border-color: #ea580c !important; }
+.xo-cell.o, .puzzle-wrap.xo-o, .split-box.xo-o { background: #dbeafe !important; border-color: #2563eb !important; }
+[data-theme="dark"] :is(.xo-cell.x, .puzzle-wrap.xo-x, .split-box.xo-x) { background: rgba(234, 88, 12, .28) !important; }
+[data-theme="dark"] :is(.xo-cell.o, .puzzle-wrap.xo-o, .split-box.xo-o) { background: rgba(37, 99, 235, .3) !important; }
+:is(.xo-cell.x, .xo-cell.o, .puzzle-wrap.xo-x, .puzzle-wrap.xo-o, .split-box.xo-x, .split-box.xo-o)::after {
+  top: -6px !important; right: -6px !important; left: auto !important; transform: none !important;
+  width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: #fff;
+  font: 900 .95rem/1 'Tajawal', sans-serif !important; opacity: 1 !important; z-index: 4 !important;
+}
+:is(.xo-cell.x, .puzzle-wrap.xo-x, .split-box.xo-x)::after { content: '✕' !important; background: #ea580c; }
+:is(.xo-cell.o, .puzzle-wrap.xo-o, .split-box.xo-o)::after { content: '◯' !important; background: #2563eb; }
+.victory-text { position: relative; z-index: 2; max-width: 90vw; padding: 14px 28px; border-radius: 22px; background: #fff; color: #14532d; font: 900 clamp(1.3rem, 5vw, 2rem)/1.4 'Tajawal', sans-serif; text-align: center; box-shadow: 0 18px 50px rgba(0, 0, 0, .3); }
+.victory-text:empty { display: none; }
+#victory-overlay { flex-direction: column; align-items: center; justify-content: center; }
+
+/* ---------- cups: the width comes from the game, so five fit a phone ---------- */
+.tc-cup, .tc-cup-body, .tc-cup-mid { width: var(--cup, 100px); }
+.tc-cup-top { left: 8%; width: 84%; }
+.tc-word-under { width: calc(var(--cup, 100px) + 10px); }
+.tc-stage:has(.tc-end) { height: auto; }
+.tc-end { border: 0; background: none; margin: 6px auto; }
+.tc-end span { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+@media (max-width: 640px) { .tc-word-under { font-size: clamp(.95rem, calc(var(--cup, 100px) / 3.2), 1.4rem); padding: 6px 0; } }
+
+/* football keeps its pitch when the page paints every lesson card white */
+#letter-screen#letter-screen .football-review-section {
+  background: linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(180deg, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(135deg, #057a26 0%, #028a2c 48%, #077428 100%) !important;
+  background-size: 28px 28px, 28px 28px, auto !important;
+}
+
+/* ---------- English islands ---------- */
+.xg-row[hidden] { display: none; }
+.is-over > :not(.en-over) { display: none !important; }
+.en-chip.right { border-color: #10b981; background: #d1fae5; color: #065f46; }
+.en-tiles { flex-wrap: nowrap; max-width: 100%; }
+.en-tiles .en-tile { flex: 0 1 auto; min-width: 0; }
+#english-pick { display: none; }
+
+@media (max-width: 640px) {
+  #english-pick:not([hidden]) { display: flex; }
+  .en-unpicked { display: none !important; }
+  .en-tiles { gap: 6px; width: 100%; }
+  .en-tiles .en-tile { flex: 1 1 0; max-width: 64px; padding: 10px 0; font-size: clamp(1.3rem, 7vw, 1.8rem); border-radius: 14px; }
+  /* the timer sits above the bottom bar, and messages come from the top, away from the answers */
+  #break-fab { bottom: calc(76px + env(safe-area-inset-bottom)) !important; right: 12px !important; width: 48px !important; height: 48px !important; }
+  #break-fab .break-fab-lottie { width: 38px; height: 38px; }
+  .pomo-popover { bottom: calc(136px + env(safe-area-inset-bottom)) !important; }
+  #toast { bottom: auto; top: calc(10px + env(safe-area-inset-top)); width: max-content; max-width: 94vw; padding: 12px 18px; pointer-events: none; }
+  /* home, focus and tools are in the bottom bar: the top one keeps the theme and the language */
+  .nav-focus-pill, .nav-action-dock > [onclick="goHome()"], .nav-action-dock .nav-tools-wrap { display: none !important; }
+  .en-stations { gap: 0; padding: 4px; }
+  .en-station .en-station-dot { width: 28px; height: 28px; }
+  .en-station.is-on { gap: 4px; font-size: .86rem; padding-inline-end: 9px; }
+}
+.win-line { opacity: .45; }
+@media (max-width: 480px) {
+  .missing-shapes-bar { gap: 6px 14px; flex-wrap: wrap; }
+  .missing-shape-char { font-size: 2.3rem; }
+}
+/* on phones the break timer lives in the tools drawer: the floating button covered answers.
+   It still floats while a study timer is running, to show the time. */
+@media (max-width: 767px) { #break-fab:not(.pomo-active) { display: none !important; } }
+/* a message never blocks what is under it, and on wide screens it also comes from the top */
+#toast { pointer-events: none; }
+@media (min-width: 641px) { #toast { bottom: auto; top: 84px; } }
+/* nine tiles across a phone: long words stay inside their tile */
+@media (max-width: 640px) { .xg-tiles.is-nine .xg-tile { min-width: 0; padding-inline: 4px; font-size: clamp(1rem, 5vw, 1.4rem); } }
