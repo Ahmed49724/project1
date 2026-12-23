@@ -169,9 +169,10 @@
   }
 
   /* ---------- the Arabic map: the guide and the stages ---------- */
+  // The island of each stage is public/worlds/ar-1 … ar-6, in this order.
   var ARABIC_STAGES = [
-    ['alphabet', '🔤', 'الحروف', 'Alphabet'], ['sukoon', '🌙', 'السكون', 'Sukoon'], ['madd', '🌊', 'المدود', 'Madd'],
-    ['shadda', '⚡', 'الشدة', 'Shadda'], ['tanween', '🎵', 'التنوين', 'Tanween'], ['verbs', '🧪', 'معمل الأفعال', 'Verb Lab']
+    ['alphabet', 'الحروف', 'Alphabet'], ['sukoon', 'السكون', 'Sukoon'], ['madd', 'المدود', 'Madd'],
+    ['shadda', 'الشدة', 'Shadda'], ['tanween', 'التنوين', 'Tanween'], ['verbs', 'معمل الأفعال', 'Verb Lab']
   ];
   function arabicState(key, lettersDone) {
     if (key === 'alphabet') return lettersDone ? 'done' : 'current';
@@ -192,7 +193,7 @@
     if (!home || !window.studentCode) return;
     if (!hero) {
       hero = document.createElement('section');
-      hero.className = 'ar-adv-hero';
+      hero.className = 'jw-world ar-adv-hero';
       home.prepend(hero);
       home.addEventListener('click', function (e) {
         var node = e.target.closest('[data-ar-stage]');
@@ -202,11 +203,11 @@
     }
     var s = arabic(), all = s.done === s.total;
     hero.dir = t('rtl', 'ltr');
-    hero.innerHTML = '<div class="ar-adv-top">' + L.guideHtml('arabic-guide.png', 'ar-adv-guide', '<p><b>' +
+    hero.innerHTML = L.worldImg('ar-bg', 'jw-world-bg') + '<div class="ar-adv-top">' + L.guideHtml('arabic-guide.png', 'ar-adv-guide', '<p><b>' +
         (all ? t('ما شاء الله! أتقنت الحروف كلها 🎉', 'Wonderful! You mastered every letter 🎉') : t('أهلًا بك في رحلة العربية!', 'Welcome to your Arabic journey!')) + '</b></p>' +
         '<p><bdi dir="ltr">' + s.done + ' / ' + s.total + '</bdi> ' + t('حرفًا متقنًا', 'letters mastered') + '</p>') + '</div>' +
-      '<nav class="jw-adv-path" aria-label="' + t('مراحل العربية', 'Arabic stages') + '">' + ARABIC_STAGES.map(function (x) {
-        return L.stageNode({ attr: 'data-ar-stage="' + x[0] + '"', icon: x[1], name: t(x[2], x[3]), state: arabicState(x[0], all) });
+      '<nav class="jw-adv-path" aria-label="' + t('مراحل العربية', 'Arabic stages') + '">' + ARABIC_STAGES.map(function (x, i) {
+        return L.stageNode({ attr: 'data-ar-stage="' + x[0] + '"', img: 'ar-' + (i + 1), name: t(x[1], x[2]), state: arabicState(x[0], all) });
       }).join('') + '</nav>';
   }
 

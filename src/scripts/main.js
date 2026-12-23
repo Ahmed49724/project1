@@ -5121,10 +5121,17 @@ window.addEventListener('message', function(event) {
   }
 });
 
+// «حرف ت ٣ / ٢٨» in the top bar belongs to the letter page only.
+function _hideLetterPill() {
+  const pill = document.getElementById('nav-letter-pill');
+  if (pill) pill.hidden = true;
+}
+
 /**
  * backToDashboard — العودة للوحة التحكم الرئيسية
  */
 function backToDashboard() {
+  _hideLetterPill();
   // إيقاف Phaser
   if (phaserGame) {
     try {
@@ -14692,6 +14699,7 @@ function revealVisualDotsDyn(btn) {
     var hash = window.location.hash;
 
     if (hash === '#dashboard') {
+      _hideLetterPill();
       if (typeof ALL_SCREENS !== 'undefined') {
         ALL_SCREENS.forEach(function(sid) {
           var el = document.getElementById(sid);

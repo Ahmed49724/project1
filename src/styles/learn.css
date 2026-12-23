@@ -38,12 +38,14 @@
 .jw-note { margin: 0 0 18px !important; padding: 12px 16px; border-radius: 12px; background: var(--surface2); color: var(--text-muted); line-height: 1.8; }
 .jw-alldone { align-self: center; font-size: 1.2rem; font-weight: 800; }
 
-/* the adventure: the guide, the bubble and the trail of stages (the Arabic map uses them too: .ar-adv-hero in world.css) */
-.jw-adv-hero {
-  display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); margin-bottom: 14px; padding: 14px clamp(14px, 3vw, 36px); border-radius: 28px;
-  background: radial-gradient(circle at 88% 0, rgba(255, 244, 214, .5), transparent 46%), linear-gradient(120deg, #3568c4, #8fd0f5);
-}
-[data-theme="dark"] .jw-adv-hero { background: radial-gradient(circle at 88% 0, rgba(255, 214, 130, .12), transparent 46%), linear-gradient(120deg, #14295a, #1c587f); }
+/* the world of a section: its scene, the guide who speaks, and the trail of islands (the Arabic map uses it too) */
+.jw-world { position: relative; isolation: isolate; overflow: hidden; margin-bottom: 22px; padding: 18px clamp(12px, 3vw, 34px) 30px; border-radius: 30px; background: #cfe3d6; box-shadow: 0 14px 34px -18px rgba(10, 30, 60, .45); }
+.jw-world-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+[data-theme="dark"] .jw-world { background: #14302b; }
+[data-theme="dark"] .jw-world-bg { filter: brightness(.42) saturate(.85); }
+.jw-adv-hero, .ar-adv-top { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
+.jw-adv-bubble.is-alone { margin-block: 14px; }
+.jw-adv-bubble.is-alone::before { display: none; }
 .jw-adv-guide { flex: none; width: 148px; height: 148px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(10, 30, 60, .28)); animation: adv-in .6s var(--ease-out) both, adv-float 5s ease-in-out .6s infinite; }
 @keyframes adv-in { from { opacity: 0; transform: translateY(16px) scale(.92); } }
 @keyframes adv-float { 50% { transform: translateY(-6px); } }
@@ -52,34 +54,41 @@
 .jw-adv-bubble p { margin: 0; color: var(--text-muted); }
 .jw-adv-bubble b { color: var(--text); font-size: clamp(1.12rem, 2.2vw, 1.5rem); font-weight: 800; }
 
-.jw-adv-path { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; padding: 8px 4px; }
+/* --cols islands in a row; every second one sits a little lower, like stops on a path */
+.jw-adv-path { --cols: 5; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 14px clamp(4px, 1vw, 16px); padding: 6px 2px 18px; }
+.jw-world-islamic .jw-adv-path, #home-screen .jw-adv-path { --cols: 6; }
 .jw-stage-node {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 12px 6px; cursor: pointer;
-  border: 2px solid var(--card-ring); border-radius: 20px; background: var(--surface); color: var(--text); font-family: var(--font-ui);
-  transition: transform .2s var(--ease-out), box-shadow .2s;
+  position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0 2px; cursor: pointer;
+  border: 0; border-radius: 24px; background: none; color: var(--text); font-family: var(--font-ui);
+  animation: isl-in .5s var(--ease-out) backwards; transition: transform .2s var(--ease-out);
 }
-.jw-stage-node:not(:last-child)::after { content: ''; position: absolute; top: 50%; inset-inline-end: -15px; width: 12px; border-top: 4px dotted var(--gold); }
-@media (hover: hover) { .jw-stage-node:hover { transform: translateY(-3px); } }
+.jw-stage-node:nth-child(even) { top: 18px; }
+.jw-stage-node:nth-child(n+2) { animation-delay: .07s; } .jw-stage-node:nth-child(n+3) { animation-delay: .14s; } .jw-stage-node:nth-child(n+4) { animation-delay: .21s; }
+.jw-stage-node:nth-child(n+5) { animation-delay: .28s; } .jw-stage-node:nth-child(n+6) { animation-delay: .35s; } .jw-stage-node:nth-child(n+7) { animation-delay: .42s; }
+@keyframes isl-in { from { opacity: 0; transform: translateY(26px) scale(.86); } }
+.jw-stage-img { display: block; width: 100%; max-width: 230px; aspect-ratio: 400 / 308; object-fit: contain; filter: drop-shadow(0 10px 9px rgba(20, 30, 40, .22)); transition: transform .25s var(--ease-spring), filter .25s; }
+@media (hover: hover) { .jw-stage-node:hover .jw-stage-img { transform: translateY(-6px) scale(1.04); } }
 .jw-stage-node:active { transform: scale(.96); }
 .jw-stage-node:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 3px; }
-.jw-stage-icon { display: grid; place-items: center; height: 36px; font-size: 1.7rem; line-height: 1; }
-.jw-stage-name { font-size: .95rem; font-weight: 700; line-height: 1.4; }
-.jw-stage-name small { display: block; color: var(--text-muted); font-size: .9rem; font-weight: 800; }
-.jw-stage-badge { position: absolute; top: -8px; inset-inline-end: -4px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface2); font-size: .8rem; font-style: normal; font-weight: 900; }
-.jw-stage-node.is-done { border-color: #059669; background: color-mix(in srgb, #10b981 13%, var(--surface)); }
+.jw-stage-name { display: flex; align-items: center; gap: 7px; max-width: 100%; margin-top: -6px; padding: 5px 13px; border: 2px solid transparent; border-radius: 16px; background: var(--surface); box-shadow: 0 5px 14px -6px rgba(10, 30, 60, .45); font-size: .97rem; font-weight: 800; line-height: 1.35; }
+.jw-stage-name small { color: var(--text-muted); font-size: .92rem; font-weight: 800; }
+.jw-stage-badge { position: absolute; top: 6px; inset-inline-end: 12%; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); box-shadow: 0 3px 8px -2px rgba(10, 30, 60, .4); font-size: .88rem; font-style: normal; font-weight: 900; }
+.jw-stage-node.is-done .jw-stage-name { border-color: #059669; }
 .is-done > .jw-stage-badge { background: #047857; color: #fff; }
-.jw-stage-node.is-current { border-color: var(--gold-vivid); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-vivid) 35%, transparent), 0 0 20px color-mix(in srgb, var(--gold-vivid) 55%, transparent); }
-@media (max-width: 1100px) {
-  .jw-adv-path { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .jw .jw-stage-node:nth-child(5n)::after { display: none; }
-}
+.jw-stage-node.is-locked .jw-stage-img { filter: grayscale(.85) opacity(.72); }
+.jw-stage-node.is-current .jw-stage-img { animation: adv-float 3.6s ease-in-out infinite; }
+.jw-stage-node.is-current .jw-stage-name { border-color: var(--gold-vivid); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold-vivid) 38%, transparent), 0 5px 14px -6px rgba(10, 30, 60, .45); }
+@media (max-width: 1000px) { .jw-world-islamic .jw-adv-path, #home-screen .jw-adv-path { --cols: 3; } }
 @media (max-width: 760px) {
-  .jw-adv-hero { padding: 12px; }
+  .jw-world { padding: 12px 10px 20px; border-radius: 24px; }
   .jw-adv-guide { width: 104px; height: 104px; }
   .jw-adv-bubble { padding: 12px 14px; font-size: 1rem; }
-  .jw .jw-adv-path { display: flex; overflow-x: auto; padding: 12px 6px; scrollbar-width: thin; }
-  .jw .jw-stage-node { flex: 0 0 108px; }
-  .jw .jw-stage-node:nth-child(5n):not(:last-child)::after { display: block; }
+  .jw-adv-path, .jw-world-islamic .jw-adv-path, #home-screen .jw-adv-path { --cols: 3; gap: 10px 2px; padding-bottom: 14px; }
+  .jw-world-math .jw-adv-path { display: flex; overflow-x: auto; padding: 12px 4px 26px; scrollbar-width: thin; }
+  .jw-world-math .jw-stage-node { flex: 0 0 128px; }
+  .jw-stage-node:nth-child(even) { top: 10px; }
+  .jw-stage-name { flex-direction: column; gap: 0; padding: 4px 8px; border-radius: 13px; font-size: .86rem; text-align: center; }
+  .jw-stage-badge { top: 0; inset-inline-end: 4px; width: 26px; height: 26px; }
 }
 
 .jw-units { display: grid; gap: 10px; }
@@ -88,6 +97,7 @@
 .jw-unit summary::-webkit-details-marker { display: none; }
 .jw-unit-icon { display: grid; place-items: center; flex: 0 0 64px; height: 64px; border: 1px solid var(--card-ring); border-radius: 18px; background: var(--accent-soft); box-shadow: var(--inner-gleam); font-size: 2rem; transition: transform .26s var(--ease-spring); }
 .jw-unit-icon .j-noto { width: 42px; height: 42px; }
+.jw-unit-img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 @media (hover: hover) { .jw-unit summary:hover .jw-unit-icon { transform: scale(1.1) rotate(-4deg); } }
 .jw-unit summary:active .jw-unit-icon { transform: scale(.94); }
 .jw-unit-name { flex: 1; min-width: 0; text-align: start; }
@@ -403,6 +413,7 @@
   .jw-opt.is-right, .jw-opt.is-wrong, .jw-piece.is-shake, .jw-ican, .jw .is-step.is-checked, .vs-rec.is-recording { animation: none; }
   .jw-go, .jw-opt, .jw-piece, .jw .is-step, .wh-go { transition: none; }
   .jw-end-icon, .jw .is-step.is-checked span, .jw-adv-guide { animation: none; }
-  .jw-stage-node { transform: none !important; transition: none; }
+  .jw-stage-node { animation: none; transform: none !important; transition: none; }
+  .jw .jw-stage-img, .jw-world .jw-stage-img { animation: none !important; transform: none !important; transition: none; }
   .jw-unit-icon, .jw .is-step span { transform: none !important; transition: none !important; }   /* !important: the hover rules are more specific */
 }

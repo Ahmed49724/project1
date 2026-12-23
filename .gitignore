@@ -19,3 +19,6 @@ tags.txt
 
 # Full-size adventure art from Gemini (web copies live in public/adventure)
 docs/adventure-originals/
+
+# Gemini sheets and the cutting script for public/worlds
+docs/worlds-originals/

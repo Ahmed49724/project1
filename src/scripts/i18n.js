@@ -34,6 +34,7 @@ const dictionary = {
   // Arabic, Quran and Islamic Studies page
   track_ar_title: { en: 'Arabic, Quran &amp; Islamic Studies', ar: 'العربي والقرآن والإسلاميات' },
   switch_track: { en: 'Switch track', ar: 'غيّر المسار' },
+  en_path_intro: { en: '7 stops on the journey. Each group has 5 short steps, and finishing one opens the next.', ar: '٧ محطات في الرحلة. كل مجموعة فيها ٥ خطوات قصيرة، ولما تخلّصها تتفتح اللي بعدها.' },
 
   choose_journey: { en: 'Choose Your Journey', ar: 'اختر رحلتك' },
   select_track: { en: 'Select a track to continue your learning', ar: 'اختر مسارًا لمتابعة التعلم' },

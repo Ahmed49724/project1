@@ -125,20 +125,9 @@ body { overflow-x: clip; overflow-y: visible; }
   .dash-card .dash-icon svg { width: 30px; height: 30px; }
 }
 @media (max-width: 860px) { #dashboard-screen .dashboard-grid.dash-choose-grid { grid-template-columns: 1fr !important; max-width: 520px; } }
-/* the Arabic map: wide on big screens, with the guide and the stages on top (guide, bubble and stage buttons: learn.css) */
+/* the Arabic map: wide on big screens, with the guide and the stages on top (the picture world itself: learn.css) */
 #home-screen { max-width: min(1440px, 100%) !important; }
 #home-screen .dynamic-content-shell { max-width: none; scroll-margin-top: 90px; }
-.ar-adv-hero {
-  margin-bottom: 24px; padding: 14px clamp(12px, 3vw, 36px) 18px; border-radius: 30px;
-  background: radial-gradient(circle at 50% 0, rgba(255, 250, 230, .4), transparent 55%), linear-gradient(120deg, #0b7a58, #58b58a 48%, #f0c25a);
-}
-[data-theme="dark"] .ar-adv-hero { background: radial-gradient(circle at 50% 0, rgba(255, 224, 150, .1), transparent 55%), linear-gradient(120deg, #07402f, #1d5a41 48%, #6b4d12); }
-.ar-adv-top { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
-#home-screen .jw-adv-path { grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 10px 0 0; }
-@media (max-width: 760px) {
-  #home-screen .jw-adv-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #home-screen .jw-stage-node:nth-child(3n)::after { display: none; }
-}
 /* one activity at a time: no empty half-screen above it, and the tool buttons get their own line */
 .letter-layout > .step-section:not(.fs-section-active) { min-height: 0 !important; justify-content: flex-start !important; padding-top: 66px !important; }
 .section-heading, .stage-title { unicode-bidi: plaintext; }
