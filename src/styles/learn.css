@@ -38,8 +38,52 @@
 .jw-note { margin: 0 0 18px !important; padding: 12px 16px; border-radius: 12px; background: var(--surface2); color: var(--text-muted); line-height: 1.8; }
 .jw-alldone { align-self: center; font-size: 1.2rem; font-weight: 800; }
 
+/* the adventure: the guide, the bubble and the trail of stages (the Arabic map uses them too: .ar-adv-hero in world.css) */
+.jw-adv-hero {
+  display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); margin-bottom: 14px; padding: 14px clamp(14px, 3vw, 36px); border-radius: 28px;
+  background: radial-gradient(circle at 88% 0, rgba(255, 244, 214, .5), transparent 46%), linear-gradient(120deg, #3568c4, #8fd0f5);
+}
+[data-theme="dark"] .jw-adv-hero { background: radial-gradient(circle at 88% 0, rgba(255, 214, 130, .12), transparent 46%), linear-gradient(120deg, #14295a, #1c587f); }
+.jw-adv-guide { flex: none; width: 148px; height: 148px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(10, 30, 60, .28)); animation: adv-in .6s var(--ease-out) both, adv-float 5s ease-in-out .6s infinite; }
+@keyframes adv-in { from { opacity: 0; transform: translateY(16px) scale(.92); } }
+@keyframes adv-float { 50% { transform: translateY(-6px); } }
+.jw-adv-bubble { position: relative; min-width: 0; padding: 16px 24px; border-radius: 22px; background: var(--surface); color: var(--text); box-shadow: 0 8px 22px -8px rgba(10, 30, 60, .35); font-family: var(--font-ui); font-size: 1.08rem; line-height: 1.6; text-align: start; }
+.jw-adv-bubble::before { content: ''; position: absolute; top: calc(50% - 9px); inset-inline-start: -8px; width: 18px; height: 18px; border-radius: 4px; background: inherit; transform: rotate(45deg); }
+.jw-adv-bubble p { margin: 0; color: var(--text-muted); }
+.jw-adv-bubble b { color: var(--text); font-size: clamp(1.12rem, 2.2vw, 1.5rem); font-weight: 800; }
+
+.jw-adv-path { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; padding: 8px 4px; }
+.jw-stage-node {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 12px 6px; cursor: pointer;
+  border: 2px solid var(--card-ring); border-radius: 20px; background: var(--surface); color: var(--text); font-family: var(--font-ui);
+  transition: transform .2s var(--ease-out), box-shadow .2s;
+}
+.jw-stage-node:not(:last-child)::after { content: ''; position: absolute; top: 50%; inset-inline-end: -15px; width: 12px; border-top: 4px dotted var(--gold); }
+@media (hover: hover) { .jw-stage-node:hover { transform: translateY(-3px); } }
+.jw-stage-node:active { transform: scale(.96); }
+.jw-stage-node:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 3px; }
+.jw-stage-icon { display: grid; place-items: center; height: 36px; font-size: 1.7rem; line-height: 1; }
+.jw-stage-name { font-size: .95rem; font-weight: 700; line-height: 1.4; }
+.jw-stage-name small { display: block; color: var(--text-muted); font-size: .9rem; font-weight: 800; }
+.jw-stage-badge { position: absolute; top: -8px; inset-inline-end: -4px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface2); font-size: .8rem; font-style: normal; font-weight: 900; }
+.jw-stage-node.is-done { border-color: #059669; background: color-mix(in srgb, #10b981 13%, var(--surface)); }
+.is-done > .jw-stage-badge { background: #047857; color: #fff; }
+.jw-stage-node.is-current { border-color: var(--gold-vivid); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-vivid) 35%, transparent), 0 0 20px color-mix(in srgb, var(--gold-vivid) 55%, transparent); }
+@media (max-width: 1100px) {
+  .jw-adv-path { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .jw .jw-stage-node:nth-child(5n)::after { display: none; }
+}
+@media (max-width: 760px) {
+  .jw-adv-hero { padding: 12px; }
+  .jw-adv-guide { width: 104px; height: 104px; }
+  .jw-adv-bubble { padding: 12px 14px; font-size: 1rem; }
+  .jw .jw-adv-path { display: flex; overflow-x: auto; padding: 12px 6px; scrollbar-width: thin; }
+  .jw .jw-stage-node { flex: 0 0 108px; }
+  .jw .jw-stage-node:nth-child(5n):not(:last-child)::after { display: block; }
+}
+
 .jw-units { display: grid; gap: 10px; }
-.jw-unit { border: 1.5px solid var(--card-ring); border-radius: 18px; background: var(--surface); overflow: hidden; }
+.jw-unit { scroll-margin-top: 90px; border: 1.5px solid var(--card-ring); border-radius: 18px; background: var(--surface); overflow: hidden; }
 .jw-unit summary { display: flex; align-items: center; gap: 14px; padding: 14px 18px; cursor: pointer; list-style: none; }
 .jw-unit summary::-webkit-details-marker { display: none; }
 .jw-unit-icon { display: grid; place-items: center; flex: 0 0 64px; height: 64px; border: 1px solid var(--card-ring); border-radius: 18px; background: var(--accent-soft); box-shadow: var(--inner-gleam); font-size: 2rem; transition: transform .26s var(--ease-spring); }
@@ -358,6 +402,7 @@
 @media (prefers-reduced-motion: reduce) {
   .jw-opt.is-right, .jw-opt.is-wrong, .jw-piece.is-shake, .jw-ican, .jw .is-step.is-checked, .vs-rec.is-recording { animation: none; }
   .jw-go, .jw-opt, .jw-piece, .jw .is-step, .wh-go { transition: none; }
-  .jw-end-icon, .jw .is-step.is-checked span { animation: none; }
+  .jw-end-icon, .jw .is-step.is-checked span, .jw-adv-guide { animation: none; }
+  .jw-stage-node { transform: none !important; transition: none; }
   .jw-unit-icon, .jw .is-step span { transform: none !important; transition: none !important; }   /* !important: the hover rules are more specific */
 }

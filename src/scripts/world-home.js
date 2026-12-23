@@ -168,6 +168,48 @@
     strip.innerHTML = html + '<button type="button" class="wh-teacher-btn">📋 ' + t('للمعلم والأهل', 'Teacher and family') + '</button>';
   }
 
+  /* ---------- the Arabic map: the guide and the stages ---------- */
+  var ARABIC_STAGES = [
+    ['alphabet', '🔤', 'الحروف', 'Alphabet'], ['sukoon', '🌙', 'السكون', 'Sukoon'], ['madd', '🌊', 'المدود', 'Madd'],
+    ['shadda', '⚡', 'الشدة', 'Shadda'], ['tanween', '🎵', 'التنوين', 'Tanween'], ['verbs', '🧪', 'معمل الأفعال', 'Verb Lab']
+  ];
+  function arabicState(key, lettersDone) {
+    if (key === 'alphabet') return lettersDone ? 'done' : 'current';
+    if (key === 'verbs') return '';
+    // Madd is three stages (madd_a, madd_w, madd_y): one open is enough to enter.
+    return playerProgress.unlocked.some(function (k) { return k.split('_')[0] === key; }) ? '' : 'locked';
+  }
+  // Goes through the map's own buttons, so a stage still locked asks for its stars as before.
+  function openArabicStage(key) {
+    if (key === 'verbs') { window.openLanguageUnderstanding(); return; }
+    window.switchMapNode(key, $('#home-screen .j-node[onclick*="\'' + key + '\'"]'));
+    var levels = document.querySelectorAll('#content-' + key + ' .lvl2-btn');
+    if (levels.length === 1 && levels[0].classList.contains('unlocked')) levels[0].click();
+    else L.glideTo($('#home-screen .dynamic-content-shell'));
+  }
+  function drawArabicAdventure() {
+    var home = document.getElementById('home-screen'), hero = home && home.querySelector('.ar-adv-hero');
+    if (!home || !window.studentCode) return;
+    if (!hero) {
+      hero = document.createElement('section');
+      hero.className = 'ar-adv-hero';
+      home.prepend(hero);
+      home.addEventListener('click', function (e) {
+        var node = e.target.closest('[data-ar-stage]');
+        if (node) openArabicStage(node.dataset.arStage);
+        else if (e.target.closest('.lvl2-btn')) drawArabicAdventure();     // a stage may have just been unlocked
+      });
+    }
+    var s = arabic(), all = s.done === s.total;
+    hero.dir = t('rtl', 'ltr');
+    hero.innerHTML = '<div class="ar-adv-top">' + L.guideHtml('arabic-guide.png', 'ar-adv-guide', '<p><b>' +
+        (all ? t('ما شاء الله! أتقنت الحروف كلها 🎉', 'Wonderful! You mastered every letter 🎉') : t('أهلًا بك في رحلة العربية!', 'Welcome to your Arabic journey!')) + '</b></p>' +
+        '<p><bdi dir="ltr">' + s.done + ' / ' + s.total + '</bdi> ' + t('حرفًا متقنًا', 'letters mastered') + '</p>') + '</div>' +
+      '<nav class="jw-adv-path" aria-label="' + t('مراحل العربية', 'Arabic stages') + '">' + ARABIC_STAGES.map(function (x) {
+        return L.stageNode({ attr: 'data-ar-stage="' + x[0] + '"', icon: x[1], name: t(x[2], x[3]), state: arabicState(x[0], all) });
+      }).join('') + '</nav>';
+  }
+
   /* ---------- the teacher's page ---------- */
   function stuck() {                 // tried and not yet mastered, latest first
     var out = [];
@@ -251,6 +293,13 @@
   var _back = window.backToDashboard;
   window.backToDashboard = function () { var r = _back.apply(this, arguments); drawHome(); return r; };
   document.addEventListener('jamea:lang', drawHome);
+  var _show = window._showScreen;
+  window._showScreen = Object.assign(function (id) {        // keeps the marks of ui-polish.js, like noteAfter
+    var r = _show.apply(this, arguments);
+    if (id === 'home-screen') drawArabicAdventure();
+    return r;
+  }, _show);
+  document.addEventListener('jamea:lang', drawArabicAdventure);
 
   // Works without internet after the first visit (public/sw.js). Needs https or localhost.
   if ('serviceWorker' in navigator && window.isSecureContext) window.addEventListener('load', function () {

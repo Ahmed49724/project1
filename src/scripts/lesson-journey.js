@@ -51,7 +51,7 @@
     p.after(button);
   }
 
-  const EXTRA = own => ({ icon: '🎲', ar: 'ألعاب إضافية', en: 'Extra games', extra: true, secs: ['x-spot', 'x-hunt', 'x-count', 'x-sort', 'x-detective', ...own],
+  const EXTRA = own => ({ icon: '🎲', ar: 'ألعاب إضافية', en: 'Extra games', extra: true, secs: ['x-bag', 'x-spot', 'x-hunt', 'x-count', 'x-sort', 'x-detective', ...own],
     tipAr: 'هذه المحطة للمكافأة أو لمراجعة سريعة في يوم آخر. دع الطفل يختار اللعبة بنفسه، وتكفي لعبتان في الجلسة.',
     tipEn: 'Use this station as a reward or a quick review on another day. Let the child choose; two games are enough for one sitting.' });
 
@@ -86,6 +86,7 @@
   const DEFAULT_PICTURE = '🎲';
 
   function gameIconHtml(name) {
+    if (name === 'x-bag') return `<span class="lj-game-ico" aria-hidden="true">${window.JameaExtra.bagImg('bag.png', 'lj-game-bag')}</span>`;
     const emoji = PICTURES[name] || PICTURES[name.replace(/^[a-z]+-/, '')] || DEFAULT_PICTURE;
     return `<span class="lj-game-ico" aria-hidden="true">${notoIcon(emoji, 64)}</span>`;
   }
@@ -103,7 +104,7 @@
     { icon: '📚', ar: 'اقرأ', en: 'Read', pick: true, secs: ['6', '6.5', '6.89'],
       tipAr: 'الدقة قبل السرعة. إن أخطأ الطفل فأشر إلى الحرف ولا تقل الكلمة؛ امنحه خمس ثوانٍ ليصحح نفسه.',
       tipEn: 'Accuracy before speed. On an error, point to the letter instead of saying the word, and wait five seconds.' },
-    { icon: '🎯', ar: 'العب واكتشف', en: 'Play', pick: true, secs: ['6.91', '8', '9', '10', 'football'],
+    { icon: '🎯', ar: 'العب واكتشف', en: 'Play', pick: true, secs: ['x-bag', '6.91', '8', '9', '10', 'football'],
       tipAr: 'اختر لعبة أو اثنتين، لا كلها. اختم بالقصة أو الآية: يبحث الطفل عن حرفه في نص حقيقي.',
       tipEn: 'Pick one or two games, not all. End with the story or verse: the child finds the letter in real text.' },
     EXTRA([])
@@ -135,7 +136,7 @@
     { icon: '📚', ar: 'اقرأ', en: 'Read', pick: true, secs: ['enletter-split', 'enletter-wheel', 'enletter-speed'],
       tipAr: 'احذر الحركة الزائدة: stop وليست «إستوب».',
       tipEn: 'Watch for an extra vowel: stop, not "istop".' },
-    { icon: '🎯', ar: 'العب', en: 'Play', pick: true, secs: ['enletter-cups', 'enletter-story', 'enletter-xo', 'finale'],
+    { icon: '🎯', ar: 'العب', en: 'Play', pick: true, secs: ['x-bag', 'enletter-cups', 'enletter-story', 'enletter-xo', 'finale'],
       tipAr: 'لعبة أو اثنتان تكفيان، ثم القصة.',
       tipEn: 'One or two games are enough, then the story.' },
     EXTRA([])
@@ -156,7 +157,7 @@
     RESTART[level + '-4-cards'] = RESTART[level + '-4'];
   });
 
-  ['x-spot', 'x-hunt', 'x-count', 'x-sort'].forEach(name => { RESTART[name] = () => window.JameaExtra.start(name); });
+  ['x-bag', 'x-spot', 'x-hunt', 'x-count', 'x-sort'].forEach(name => { RESTART[name] = () => window.JameaExtra.start(name); });
 
   const heroText = id => { const el = document.getElementById(id); return el ? el.textContent : ''; };
   const LESSONS = {
@@ -277,7 +278,7 @@
     const group = (title, games) => (games.length ? `<h3>${title}</h3><div class="lj-games">${games.map(g =>
       `<button type="button" class="lj-game" data-game="${g.name}">${gameIconHtml(g.name)}<b>${g.title}</b></button>`).join('')}</div>` : '');
     return group(T('ألعاب إضافية', 'Extra games'), activities(id, extra.secs)) +
-      group(T('كل ألعاب الدرس', 'All the lesson games'), list.filter(s => s.pick).flatMap(s => activities(id, s.secs)));
+      group(T('كل ألعاب الدرس', 'All the lesson games'), list.filter(s => s.pick).flatMap(s => activities(id, s.secs.filter(name => !extra.secs.includes(name)))));
   }
 
   // In a "pick" station the child sees one activity, and chooses among the rest by name.
@@ -302,8 +303,7 @@
   function apply(id) {
     const layout = layoutOf(id), st = state[id], lesson = LESSONS[id];
     layout.classList.toggle('lj-extra', !showAll && !!lesson.stations[st.at].extra);
-    const place = {};
-    lesson.stations.forEach((s, i) => s.secs.forEach(name => { place[name] = i; }));
+    const station = lesson.stations[st.at], known = new Set(lesson.stations.flatMap(s => s.secs));
     const options = pickable(id).map(o => o.name);
     if (options.length && !options.includes(st.picked[st.at])) st.picked[st.at] = options[0];
     const shown = [];
@@ -312,9 +312,9 @@
       const name = sectionName(el);
       if (el.classList.contains('stage-step')) { el.classList.toggle('lj-off', !showAll); return; }
       if (!name) return;
-      // A section no station knows about stays reachable in the last one.
-      const at = name in place ? place[name] : lesson.stations.length - 1;
-      const on = showAll || (lesson.stations[st.at].extra ? (st.game ? name === st.game : name === 'finale') : at === st.at && (!options.includes(name) || name === st.picked[st.at]));
+      // A section may stand in two stations (the word bag); one no station knows about stays reachable in the last.
+      const here = known.has(name) ? station.secs.includes(name) : st.at === lesson.stations.length - 1;
+      const on = showAll || (station.extra ? (st.game ? name === st.game : name === 'finale') : here && (!options.includes(name) || name === st.picked[st.at]));
       el.classList.toggle('lj-off', !on);
       if (!on) return;
       shown.push(name);

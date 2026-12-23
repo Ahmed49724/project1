@@ -20,49 +20,49 @@
 (function () {
   'use strict';
 
-  // sound → [key word, picture, Arabic bridge (contrastive note)]
+  // sound → [key word, picture, Arabic bridge (contrastive note), English mouth and action tip]
   const SOUNDS = {
-    s: ['sun', '☀️', 'زي «س» بالظبط.'],
-    a: ['ant', '🐜', 'قريب من الفتحة، بس افتح بقك أوسع: cat «كات».'],
-    t: ['tent', '⛺', 'زي «ت» مع نفَس خفيف طالع.'],
-    i: ['insect', '🐞', 'كسرة قصيرة، مش «إي» الطويلة: ship مش sheep.'],
-    p: ['penguin', '🐧', 'مش موجود في العربي! اقفل شفايفك وطلّع نفَس قوي: pin مش bin.'],
-    n: ['net', '🥅', 'زي «ن».'],
-    c: ['cat', '🐱', 'زي «ك».'],
-    k: ['kite', '🪁', 'زي «ك» برضه: c و k نفس الصوت.'],
-    e: ['egg', '🥚', 'مش موجود عندنا بالظبط: بين الفتحة والكسرة، زي «إ» في «إيه».'],
-    h: ['hat', '🎩', 'زي «هـ» خفيفة.'],
-    r: ['rabbit', '🐰', 'مش «ر» المكررة: اللسان مايخبطش في سقف البق.'],
-    m: ['mouse', '🐭', 'زي «م».'],
-    d: ['dog', '🐶', 'زي «د».'],
-    g: ['goat', '🐐', 'زي الجيم المصري في «جمل»، مش الجيم العربي.'],
-    o: ['octopus', '🐙', 'مش موجود عندنا: بق مدوّر ومفتوح، قريب من «أو» القصيرة.'],
-    u: ['umbrella', '☂️', 'مش الضمة! أقرب لفتحة قصيرة: cup «كَب».'],
-    l: ['lion', '🦁', 'زي «ل».'],
-    f: ['fish', '🐟', 'زي «ف».'],
-    b: ['ball', '⚽', 'زي «ب». قارنه بـ p: في p بيطلع نفَس.'],
-    ai: ['rain', '🌧️', 'حرفين وصوت واحد: زي «اي» في «ايه».'],
-    j: ['jam', '🍓', 'زي الجيم العربي «جـ».'],
-    oa: ['boat', '⛵', 'حرفين وصوت واحد: «أو» طويلة.'],
-    ie: ['pie', '🥧', 'حرفين وصوت واحد: «آي».'],
-    ee: ['bee', '🐝', 'حرفين وصوت واحد: «ي» طويلة: sheep مش ship.'],
-    or: ['corn', '🌽', 'حرفين وصوت واحد: «أو» طويلة.'],
-    z: ['zebra', '🦓', 'زي «ز».'],
-    w: ['web', '🕸️', 'زي «و».'],
-    ng: ['ring', '💍', 'صوت «ن» من ورا، من غير «ج» في الآخر: king مش «كينج».'],
-    v: ['van', '🚐', 'مش موجود في العربي! سنانك فوق شفتك وطلّع صوت: van مش fan.'],
-    oo: ['moon', '🌙', 'طويلة في moon وقصيرة في book.'],
-    y: ['yo-yo', '🪀', 'زي «ي».'],
-    x: ['fox', '🦊', 'صوتين مع بعض: «كس».'],
-    ch: ['chick', '🐥', '«تش»: مش موجود عندنا كحرف واحد.'],
-    sh: ['ship', '🚢', 'زي «ش».'],
-    th: ['thumb', '👍', '«ث» في thumb، و«ذ» في this. اللسان بين السنان.'],
-    qu: ['queen', '👸', 'حرفين: «كو».'],
-    ou: ['cloud', '☁️', 'حرفين وصوت واحد: «آو».'],
-    oi: ['oil', '🛢️', 'حرفين وصوت واحد: «أوي».'],
-    ue: ['blue', '🔵', 'حرفين وصوت واحد: «و» طويلة.'],
-    er: ['letter', '✉️', 'صوت قصير خفيف زي آخر letter.'],
-    ar: ['car', '🚗', 'حرفين وصوت واحد: «آر» طويلة.'],
+    s: ['sun', '☀️', 'مثل «س» تمامًا.', 'Weave your hand like a snake and hiss: sss!'],
+    a: ['ant', '🐜', 'قريب من الفتحة، لكن افتح فمك أكثر: cat «كات».', 'Open your mouth wide and wiggle your fingers up your arm like ants: a-a-a!'],
+    t: ['tent', '⛺', 'مثل «ت» مع نفَس خفيف.', 'Tap your tongue behind your top teeth, like a ticking clock: t-t-t!'],
+    i: ['insect', '🐞', 'كسرة قصيرة، وليست ياءً طويلة: ship وليس sheep.', 'Keep it short, with a tiny smile. Wiggle your fingers like an insect: i-i-i!'],
+    p: ['penguin', '🐧', 'غير موجود في العربية! أطبِق شفتيك وأخرج هواءً قويًا: pin وليس bin.', 'Hold a finger like a candle and puff it out: p-p-p!'],
+    n: ['net', '🥅', 'مثل «ن» تمامًا.', 'Tongue up behind your teeth. Hum through your nose like a little plane: nnn!'],
+    c: ['cat', '🐱', 'مثل «ك» تمامًا.', 'Click your fingers like castanets: c-c-c!'],
+    k: ['kite', '🪁', 'مثل «ك» أيضًا: الحرفان c وk لهما الصوت نفسه.', 'Same sound as c! Pull your kite string: k-k-k!'],
+    e: ['egg', '🥚', 'غير موجود في العربية الفصحى: صوت قصير بين الفتحة والكسرة.', 'Pretend to crack an egg on a bowl: e-e-e!'],
+    h: ['hat', '🎩', 'مثل «هـ» خفيفة.', 'Hold your hand to your mouth and feel the warm air: h-h-h!'],
+    r: ['rabbit', '🐰', 'ليس مثل «ر» المكررة: لا تجعل لسانك يلمس سقف فمك.', 'Curl your tongue back without touching the top, and growl softly: rrr!'],
+    m: ['mouse', '🐭', 'مثل «م» تمامًا.', 'Close your lips, rub your tummy and hum: mmm!'],
+    d: ['dog', '🐶', 'مثل «د» تمامًا.', 'Beat a pretend drum, with your tongue behind your teeth: d-d-d!'],
+    g: ['goat', '🐐', 'غير موجود في الفصحى: مثل الجيم المصرية في «جمل»، أو القاف الخليجية في «قال».', 'Hold your throat and feel it buzz, like water going down the drain: g-g-g!'],
+    o: ['octopus', '🐙', 'غير موجود في العربية: افتح فمك ودوّره، وأخرج صوتًا قصيرًا.', 'Make your mouth round and flick a pretend light switch: o-o-o!'],
+    u: ['umbrella', '☂️', 'ليس ضمة! هو أقرب إلى فتحة قصيرة: cup «كَب».', 'Relax your mouth and open a pretend umbrella: u-u-u!'],
+    l: ['lion', '🦁', 'مثل «ل» تمامًا.', 'Lift the tip of your tongue behind your top teeth and sing: lll!'],
+    f: ['fish', '🐟', 'مثل «ف» تمامًا.', 'Rest your top teeth on your bottom lip and let the air out slowly: fff!'],
+    b: ['ball', '⚽', 'مثل «ب» تمامًا. قارنه بصوت p: مع p يخرج هواء قوي.', 'Press your lips together, then bounce a pretend ball: b-b-b!'],
+    ai: ['rain', '🌧️', 'حرفان وصوت واحد: «إيه» ممدودة، مثل نطق «بيت» في العامية.', 'Two letters, one long sound: rain, snail, train.'],
+    j: ['jam', '🍓', 'مثل الجيم الفصحى «ج».', 'Push your lips out and wobble like jelly: j-j-j!'],
+    oa: ['boat', '⛵', 'حرفان وصوت واحد: واو ممدودة مفتوحة، مثل نطق «موز» في العامية.', 'Two letters, one long sound. Make your lips a small circle: boat, goat, coat.'],
+    ie: ['pie', '🥧', 'حرفان وصوت واحد: «آي»، كما في «شاي».', 'Two letters, one long sound. Open wide, then smile: pie, tie, lie.'],
+    ee: ['bee', '🐝', 'حرفان وصوت واحد: ياء طويلة كما في «فيل»، sheep وليس ship.', 'Smile a big, long smile: bee, tree, green.'],
+    or: ['corn', '🌽', 'حرفان وصوت واحد: «أور»، والشفتان مدوّرتان.', 'Two letters, one sound. Push out round lips: corn, fork, horn.'],
+    z: ['zebra', '🦓', 'مثل «ز» تمامًا.', 'Flap your arms and buzz like a bee: zzz!'],
+    w: ['web', '🕸️', 'مثل «و» في «ولد».', 'Make a tiny kiss, then blow on your hand like the wind: w-w-w!'],
+    ng: ['ring', '💍', 'حرفان وصوت واحد: نون من آخر الفم، بلا جيم في النهاية: king وليس «كينج».', 'Two letters, one sound. Lift a pretend heavy weight and hum through your nose: ng!'],
+    v: ['van', '🚐', 'غير موجود في العربية! ضع أسنانك العليا على شفتك السفلى وأخرج صوتًا: van وليس fan.', 'Top teeth on your bottom lip. Drive your van and feel the buzz: vvv!'],
+    oo: ['moon', '🌙', 'حرفان وصوت واحد: طويل في moon مثل واو «حوت»، وقصير في book مثل الضمة.', 'Round your lips. It is long in moon and short in book.'],
+    y: ['yo-yo', '🪀', 'مثل «ي» في «يد».', 'Smile and play with a pretend yo-yo: y-y-y!'],
+    x: ['fox', '🦊', 'حرف واحد فيه صوتان معًا: «كس».', 'One letter, two quick sounds, k and s. Snap a pretend photo: ks!'],
+    ch: ['chick', '🐥', 'غير موجود في العربية الفصحى: «تش»، حرفان وصوت واحد.', 'Move your arms like a train: ch-ch-ch!'],
+    sh: ['ship', '🚢', 'حرفان وصوت واحد: مثل «ش» تمامًا.', 'Put a finger on your lips, the baby is asleep: shhh!'],
+    th: ['thumb', '👍', 'مثل «ث» في thumb، ومثل «ذ» في this. ضع طرف لسانك بين أسنانك.', 'Place the tip of your tongue gently between your teeth: th!'],
+    qu: ['queen', '👸', 'حرفان معًا: «كْو»، كاف بعدها واو سريعة.', 'Two quick sounds, k and w. Quack like a duck with your hands: qu-qu-qu!'],
+    ou: ['cloud', '☁️', 'حرفان وصوت واحد: «آو».', 'Open wide, then make your lips round, as if you hurt your thumb: ou!'],
+    oi: ['oil', '🛢️', 'حرفان وصوت واحد: «أوي».', 'Start with round lips, end with a smile, and call to a ship: oi!'],
+    ue: ['blue', '🔵', 'حرفان وصوت واحد: واو طويلة، كما في «حوت».', 'Two letters, one long sound. Push your lips forward: blue, glue, true.'],
+    er: ['letter', '✉️', 'حرفان وصوت واحد خفيف في آخر الكلمة، كما في letter.', 'Relax your mouth and roll your hands like a mixer: er-er-er!'],
+    ar: ['car', '🚗', 'حرفان وصوت واحد: «آر» طويلة.', 'Two letters, one sound. Open wide, as if for the doctor: car, star, farm.'],
   };
 
   // Each group: new sounds, decodable words [word, picture], a decodable story
@@ -94,32 +94,62 @@
   // Minimal pairs: each shows once both words are decodable.
   const PAIRS = [['pin', 'pan'], ['tap', 'tip'], ['sit', 'sat'], ['tin', 'tan'], ['nap', 'nip'], ['pen', 'pin'], ['pet', 'pit'], ['ten', 'tin'], ['men', 'man'],
     ['pin', 'bin'], ['pad', 'bad'], ['pat', 'bat'], ['cap', 'cab'], ['pet', 'bet'], ['cut', 'cot'], ['hat', 'hut'], ['bed', 'bad'], ['pan', 'pun'],
-    ['fan', 'van'], ['fast', 'vast'], ['ship', 'sheep'], ['fit', 'feet'], ['chip', 'ship'], ['sock', 'shock']];
+    ['fan', 'van'], ['fast', 'vast'], ['ship', 'sheep'], ['fit', 'feet'], ['chip', 'ship'], ['sock', 'shock'],
+    // group 4: ai j oa ie ee or
+    ['rain', 'ran'], ['pain', 'pan'], ['boat', 'bat'], ['coat', 'cot'], ['goat', 'got'], ['pie', 'pin'], ['bee', 'bed'], ['deep', 'dip'], ['corn', 'cot'], ['fork', 'fog'],
+    // group 5: z w ng v oo
+    ['zip', 'sip'], ['zap', 'sap'], ['wet', 'vet'], ['win', 'fin'], ['wing', 'win'], ['sing', 'sin'], ['king', 'kin'], ['van', 'pan'], ['moon', 'man'], ['food', 'foot'],
+    // group 6: y x ch sh th
+    ['yes', 'yet'], ['box', 'fox'], ['six', 'sit'], ['chin', 'shin'], ['chop', 'shop'], ['chat', 'cat'], ['ship', 'sip'], ['thin', 'tin'], ['thick', 'tick'], ['path', 'pat'], ['bath', 'bat'],
+    // group 7: qu ou oi ue er ar
+    ['quit', 'kit'], ['quick', 'kick'], ['out', 'at'], ['loud', 'lad'], ['coin', 'corn'], ['car', 'cat'], ['star', 'sat'], ['park', 'pat'], ['dark', 'duck']];
   // [word, picture, tiles with the extra vowel an Arabic speaker adds, index of that vowel]
   const CLUSTERS = [['snap', '🫰', ['i', 's', 'n', 'a', 'p'], 0], ['snip', '✂️', ['i', 's', 'n', 'i', 'p'], 0], ['spit', '💦', ['i', 's', 'p', 'i', 't'], 0],
     ['skip', '🤸', ['i', 's', 'k', 'i', 'p'], 0], ['trip', '🧳', ['t', 'i', 'r', 'i', 'p'], 1], ['drip', '💧', ['d', 'i', 'r', 'i', 'p'], 1], ['crisp', '🍟', ['c', 'i', 'r', 'i', 's', 'p'], 1], ['trap', '🪤', ['t', 'i', 'r', 'a', 'p'], 1],
     ['spin', '🌀', ['i', 's', 'p', 'i', 'n'], 0], ['clap', '👏', ['c', 'i', 'l', 'a', 'p'], 1], ['step', '👣', ['i', 's', 't', 'e', 'p'], 0],
     ['drum', '🥁', ['d', 'i', 'r', 'u', 'm'], 1], ['stop', '🛑', ['i', 's', 't', 'o', 'p'], 0], ['swim', '🏊', ['i', 's', 'w', 'i', 'm'], 0],
-    ['frog', '🐸', ['f', 'i', 'r', 'o', 'g'], 1], ['flag', '🚩', ['f', 'i', 'l', 'a', 'g'], 1], ['plan', '📝', ['p', 'i', 'l', 'a', 'n'], 1], ['crab', '🦀', ['c', 'i', 'r', 'a', 'b'], 1]];
+    ['frog', '🐸', ['f', 'i', 'r', 'o', 'g'], 1], ['flag', '🚩', ['f', 'i', 'l', 'a', 'g'], 1], ['plan', '📝', ['p', 'i', 'l', 'a', 'n'], 1], ['crab', '🦀', ['c', 'i', 'r', 'a', 'b'], 1],
+    ['train', '🚆', ['t', 'i', 'r', 'ai', 'n'], 1], ['snail', '🐌', ['i', 's', 'n', 'ai', 'l'], 0], ['green', '🟢', ['g', 'i', 'r', 'ee', 'n'], 1],
+    ['sleep', '😴', ['i', 's', 'l', 'ee', 'p'], 0], ['tree', '🌳', ['t', 'i', 'r', 'ee'], 1], ['spoon', '🥄', ['i', 's', 'p', 'oo', 'n'], 0],
+    ['star', '⭐', ['i', 's', 't', 'ar'], 0], ['cloud', '☁️', ['c', 'i', 'l', 'ou', 'd'], 1], ['blue', '🔵', ['b', 'i', 'l', 'ue'], 1], ['glue', '🧴', ['g', 'i', 'l', 'ue'], 1]];
   // g = first group whose sounds make the sentence readable ("the", "I" are taught as tricky words)
   const SENTENCES = [
     { g: 3, ar: 'القطة كبيرة.', en: ['The cat', 'big.'], ans: 'is', opts: ['is', 'am', 'are'] },
-    { g: 6, ar: 'أنا عندي ست سنين.', en: ['I', 'six.'], ans: 'am', opts: ['is', 'am', 'are'] },
-    { g: 7, ar: 'الكلاب في الشمس.', en: ['The dogs', 'in the sun.'], ans: 'are', opts: ['is', 'am', 'are'] },
-    { g: 3, ar: 'الشنطة حمرا.', en: ['The bag', 'red.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'الحقيبة حمراء.', en: ['The bag', 'red.'], ans: 'is', opts: ['is', 'am', 'are'] },
     { g: 3, ar: 'قطة كبيرة', en: ['a', 'cat'], ans: 'big', opts: ['big', 'cat', 'is'], note: 'الصفة قبل الاسم' },
-    { g: 3, ar: 'شنطة حمرا', en: ['a', 'bag'], ans: 'red', opts: ['bag', 'red', 'is'], note: 'الصفة قبل الاسم' },
-    { g: 3, ar: 'حلّة سخنة', en: ['a', 'pot'], ans: 'hot', opts: ['pot', 'hot', 'is'], note: 'الصفة قبل الاسم' },
-    { g: 3, ar: 'أنا حرّان.', en: ['I', 'hot.'], ans: 'am', opts: ['is', 'am', 'are'] },
-    { g: 3, ar: 'القطط تخينة.', en: ['The cats', 'fat.'], ans: 'are', opts: ['is', 'am', 'are'] },
-    { g: 3, ar: 'الكوبايات على الدكة.', en: ['The cups', 'on the desk.'], ans: 'are', opts: ['is', 'am', 'are'] },
-    { g: 4, ar: 'المركب خضرا.', en: ['The boat', 'green.'], ans: 'is', opts: ['is', 'am', 'are'] },
-    { g: 4, ar: 'شجرة خضرا', en: ['a', 'tree'], ans: 'green', opts: ['green', 'tree', 'is'], note: 'الصفة قبل الاسم' },
-    { g: 5, ar: 'الملك في العربية.', en: ['The king', 'in the van.'], ans: 'is', opts: ['is', 'am', 'are'] },
-    { g: 5, ar: 'أنا في جنينة الحيوان.', en: ['I', 'at the zoo.'], ans: 'am', opts: ['is', 'am', 'are'] },
-    { g: 6, ar: 'السمك في المركب.', en: ['The fish', 'in the ship.'], ans: 'are', opts: ['am', 'are', 'a'] },
-    { g: 7, ar: 'عربية زرقا', en: ['a', 'car'], ans: 'blue', opts: ['blue', 'car', 'is'], note: 'الصفة قبل الاسم' },
-    { g: 7, ar: 'النجوم في الضلمة.', en: ['The stars', 'in the dark.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'حقيبة حمراء', en: ['a', 'bag'], ans: 'red', opts: ['bag', 'red', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 3, ar: 'قِدرٌ ساخن', en: ['a', 'pot'], ans: 'hot', opts: ['pot', 'hot', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 3, ar: 'أنا أشعر بالحر.', en: ['I', 'hot.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'القطط سمينة.', en: ['The cats', 'fat.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'الأكواب على الطاولة.', en: ['The cups', 'on the desk.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'الكلب على التل.', en: ['The dog', 'on the hill.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'الحشرات على جذع الشجرة.', en: ['The bugs', 'on the log.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 3, ar: 'ضفدع سمين', en: ['a', 'frog'], ans: 'fat', opts: ['fat', 'frog', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 4, ar: 'القارب أخضر.', en: ['The boat', 'green.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 4, ar: 'شجرة خضراء', en: ['a', 'tree'], ans: 'green', opts: ['green', 'tree', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 4, ar: 'العنزة في المطر.', en: ['The goat', 'in the rain.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 4, ar: 'الحلزونات على الشجرة.', en: ['The snails', 'on the tree.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 4, ar: 'أنا على القارب.', en: ['I', 'on the boat.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 4, ar: 'نحلة كبيرة', en: ['a', 'bee'], ans: 'big', opts: ['big', 'bee', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 5, ar: 'الملك في الشاحنة.', en: ['The king', 'in the van.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 5, ar: 'أنا في حديقة الحيوان.', en: ['I', 'at the zoo.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 5, ar: 'القمر كبير.', en: ['The moon', 'big.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 5, ar: 'الكتب على الطاولة.', en: ['The books', 'on the desk.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 5, ar: 'كتاب جيد', en: ['a', 'book'], ans: 'good', opts: ['good', 'book', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 5, ar: 'شاحنة حمراء', en: ['a', 'van'], ans: 'red', opts: ['red', 'van', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 6, ar: 'عمري ست سنوات.', en: ['I', 'six.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 6, ar: 'الأسماك في السفينة.', en: ['The fish', 'in the ship.'], ans: 'are', opts: ['am', 'are', 'a'] },
+    { g: 6, ar: 'الثعلب في الصندوق.', en: ['The fox', 'in the box.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 6, ar: 'الكتاكيت مبللة.', en: ['The chicks', 'wet.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 6, ar: 'أنا في المتجر.', en: ['I', 'in the shop.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 6, ar: 'سفينة كبيرة', en: ['a', 'ship'], ans: 'big', opts: ['big', 'ship', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 7, ar: 'الكلاب في الشمس.', en: ['The dogs', 'in the sun.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 7, ar: 'سيارة زرقاء', en: ['a', 'car'], ans: 'blue', opts: ['blue', 'car', 'is'], note: 'الصفة قبل الاسم' },
+    { g: 7, ar: 'النجوم في الظلام.', en: ['The stars', 'in the dark.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 7, ar: 'الملكة في السيارة.', en: ['The queen', 'in the car.'], ans: 'is', opts: ['is', 'am', 'are'] },
+    { g: 7, ar: 'أسماك القرش سريعة.', en: ['The sharks', 'quick.'], ans: 'are', opts: ['is', 'am', 'are'] },
+    { g: 7, ar: 'أنا في المزرعة.', en: ['I', 'at the farm.'], ans: 'am', opts: ['is', 'am', 'are'] },
+    { g: 7, ar: 'سحابة داكنة', en: ['a', 'cloud'], ans: 'dark', opts: ['dark', 'cloud', 'is'], note: 'الصفة قبل الاسم' },
   ];
   const SENTENCE_FROM = 3;
   // The hunt needs enough to find: when a sound is rare in the island's story, these lines
@@ -138,12 +168,12 @@
   // One group = 5 short stations in lesson order (new sounds → read → say → play → review).
   const STATIONS = [
     { icon: '👂', name: 'الأصوات الجديدة', en: 'New sounds', secs: ['english-dna', 'english-selectors'] },
-    { icon: '🧩', name: 'ركّب واقرا', en: 'Blend & read', secs: ['english-blend', 'english-missing'] },
-    { icon: '🗣️', name: 'اسمع وانطق', en: 'Listen & say', secs: ['english-listen', 'english-cluster'] },
-    { icon: '🎮', name: 'العب', en: 'Play', pick: true, secs: ['english-wheel', 'english-cups', 'english-xo'] },
-    { icon: '📖', name: 'اقرا وراجع', en: 'Read & review', pick: true, secs: ['english-speed', 'english-sentence', 'english-story'] },
+    { icon: '🪄', name: 'ركّب واقرا', en: 'Blend & read', secs: ['english-blend', 'english-missing'] },
+    { icon: '💬', name: 'اسمع وانطق', en: 'Listen & say', secs: ['english-listen', 'english-cluster'] },
+    { icon: '🎯', name: 'العب', en: 'Play', pick: true, secs: ['english-wheel', 'english-cups', 'english-xo'] },
+    { icon: '📚', name: 'اقرا وراجع', en: 'Read & review', pick: true, secs: ['english-speed', 'english-sentence', 'english-story'] },
     // for fun: it never counts in the group's progress
-    { icon: '🕹️', name: 'ألعاب إضافية', en: 'Extra games', secs: ['english-extra'] },
+    { icon: '🎲', name: 'ألعاب إضافية', en: 'Extra games', secs: ['english-extra'] },
   ];
   const CORE = STATIONS.length - 1;
   let extraGame = '';
@@ -182,6 +212,8 @@
   // the page's language: Arabic, or English when the site is switched to it
   const T = (ar, en) => (typeof currentLang !== 'undefined' && currentLang === 'en' ? en : ar);
   const $ = id => document.getElementById(id);
+  // the animated picture of an emoji when there is one (lesson-journey.js), the emoji itself otherwise
+  const iconHtml = (emoji, size) => (window.JameaJourney && window.JameaJourney.notoIcon ? window.JameaJourney.notoIcon(emoji, size) : emoji);
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
   // a full 3×3 board: a short list repeats from its start
@@ -335,6 +367,12 @@
   /* ---------- open a group ---------- */
   function openEnglishStage() { openEnglishGroup(currentGroup(prog())); }
 
+  function renderNavLabel() {
+    const gr = GROUPS[group];
+    $('english-nav-label').dir = T('rtl', 'ltr');
+    $('english-nav-label').textContent = T(`الإنجليزية · المجموعة ${group + 1} من ${GROUPS.length}: ${gr.sounds.join(' ')}`, `English · Group ${group + 1} of ${GROUPS.length}: ${gr.sounds.join(' ')}`);
+  }
+
   function openEnglishGroup(g) {
     g = Math.max(0, Math.min(GROUPS.length - 1, +g || 0));
     const p = prog();
@@ -356,7 +394,7 @@
     if (!ADVANCED_LEVELS_DB.english) ADVANCED_LEVELS_DB.english = { words: [], splitWords: [], xoWords: [] };
     setAdvancedLevelWords('english', words);
 
-    $('english-nav-label').textContent = `English · Group ${group + 1} of ${GROUPS.length}: ${gr.sounds.join(' ')}`;
+    renderNavLabel();
     $('english-title-text').textContent = T(ISLANDS[group].ar + ' · ', '') + ISLANDS[group].name;
     $('english-group-prev').disabled = group === 0;
     $('english-group-next').disabled = group === GROUPS.length - 1 || !unlocked(p, group + 1);
@@ -393,7 +431,7 @@
       const chips = document.createElement('div');
       chips.id = 'english-extra'; chips.className = 'lj-pick'; chips.dataset.section = 'english-extra';
       chips.onclick = e => { const b = e.target.closest('[data-x]'); if (b) { extraGame = b.dataset.x; showStation(CORE); } };
-      layout.insertBefore(chips, layout.querySelector('[data-section="x-spot"]'));
+      layout.insertBefore(chips, layout.querySelector('.xg'));
     }
   }
   function showExtra() {
@@ -409,13 +447,17 @@
   }
   document.addEventListener('jamea:lang', () => {
     renderEnglishPath();
-    if (!onEnglish()) { if ($('english-letter-screen').offsetParent) doneLabel(); return; }
+    if (!onEnglish()) {
+      if ($('english-letter-screen').offsetParent) { letterBridge(); doneLabel(); renderShapes(letterWords(letter, group)); }
+      return;
+    }
+    renderNavLabel();
     $('english-title-text').textContent = T(ISLANDS[group].ar + ' · ', '') + ISLANDS[group].name;
     attachExtra(); pickSound(sound, true); showStation(station); newPair(false); newCluster(); if (group + 1 >= SENTENCE_FROM) newSentence();
   });
 
   // On a phone a station with several games shows one, with chips for the rest (english.css hides .en-unpicked).
-  const PICK_NAMES = { 'english-wheel': ['🎡 العجلة', '🎡 Wheel'], 'english-cups': ['🥤 الأكواب', '🥤 Cups'], 'english-xo': ['❌ إكس أو', '❌ XO'],
+  const PICK_NAMES = { 'english-wheel': ['🎡 العجلة', '🎡 Wheel'], 'english-cups': ['👀 الأكواب', '👀 Cups'], 'english-xo': ['❌ إكس أو', '❌ XO'],
     'english-speed': ['⚡ قراءة سريعة', '⚡ Speed'], 'english-sentence': ['🧱 كمّل الجملة', '🧱 Sentence'], 'english-story': ['📖 القصة', '📖 Story'] };
   const picked = {};
   function showPick() {
@@ -450,7 +492,7 @@
     document.querySelectorAll('#english-screen [data-section]:not(.en-off) .section-badge').forEach(b => { b.textContent = String(++n); });
     $('english-stations').innerHTML = STATIONS.map((s, j) =>
       `<button type="button" class="en-station${j === station ? ' is-on' : ''}${done[j] ? ' is-done' : ''}" onclick="englishStation(${j})" aria-current="${j === station ? 'step' : 'false'}">
-        <span class="en-station-dot" aria-hidden="true">${done[j] && j !== station ? '✓' : s.icon}</span><span class="en-station-name">${T(s.name, s.en)}</span>
+        <span class="en-station-dot" aria-hidden="true">${done[j] && j !== station ? '✓' : iconHtml(s.icon, 26)}</span><span class="en-station-name">${T(s.name, s.en)}</span>
       </button>`).join('');
     renderScene();
     renderNextBtn();
@@ -483,7 +525,7 @@
     btn.innerHTML = !ready
       ? two('جرّب نشاط واحد الأول 👆', 'Try one activity first')
       : station === CORE
-        ? two('ارجع لآخر محطة 📖', 'Back to the last station')
+        ? two('ارجع لآخر محطة 📚', 'Back to the last station')
       : last
         ? two('خلّصت المجموعة 🎉', 'Finish the group')
         : two(`المحطة الجاية: ${nx.icon} ${nx.name}`, `Next station: ${nx.en} · ${station + 2} / ${CORE}`);
@@ -491,7 +533,7 @@
   function stationNext() {
     if (station === CORE) { showStation(CORE - 1, true); return; }
     if (!canLeave()) {
-      try { showToast('👆 جرّب نشاط واحد في المحطة دي الأول · Try one activity first'); } catch (e) {}
+      try { showToast(T('👆 جرّب نشاط واحد في المحطة دي الأول', '👆 Try one activity in this station first')); } catch (e) {}
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -518,19 +560,19 @@
   function pickSound(s, quiet) {
     const gr = GROUPS[group];
     sound = gr.sounds.includes(s) ? s : gr.sounds[0];
-    const [key, pic, bridge] = SOUNDS[sound];
+    const [key, pic, bridge, englishTip] = SOUNDS[sound];
     const doneL = lettersDone(prog(), group);
     $('english-sound-selector').innerHTML = gr.sounds.map(k => {
       const [kw, kp] = SOUNDS[k], ok = doneL.includes(k);
       return `<button type="button" class="en-letter-card${ok ? ' is-done' : ''}" onclick="openEnglishLetter('${k}')" aria-label="Open the letter ${k}">
         <span class="en-letter-glyph en-font" dir="ltr">${k}</span>
-        <span class="en-letter-key"><span aria-hidden="true">${kp}</span> <span class="en-font" dir="ltr">${kw}</span></span>
+        <span class="en-letter-key"><span aria-hidden="true">${iconHtml(kp, 28)}</span> <span class="en-font" dir="ltr">${kw}</span></span>
         <span class="en-letter-go">${ok ? T('✓ خلص', '✓ Done') : T('افتح الحرف ←', 'Open →')}</span>
       </button>`;
     }).join('');
     $('ui-hero-english').textContent = sound;
     $('english-key-word').textContent = `${sound} · ${key} ${pic}`;
-    $('english-bridge').textContent = bridge;
+    $('english-bridge').textContent = T(bridge, englishTip);
     // single letters match both cases (P in "Pip"); pairs match as written or capitalised
     const rx = sound.length === 1 ? `[${sound}${sound.toUpperCase()}]` : `(?:${sound}|${sound[0].toUpperCase()}${sound.slice(1)})`;
     renderNumberedText(storyFor(group, sound), rx, 'ui-english-story-text', 'english_story');
@@ -572,7 +614,7 @@
       const shown = pieces.map((c, j) => j === vi ? '<span class="missing-gap"></span>' : c).join('');
       const opts = shuffle([ans, ...shuffle(known.filter(x => x !== ans)).slice(0, 3)]);
       return `<div class="missing-card en-missing" id="english-mcard-${i}" data-word="${esc(w)}" data-vowel="${ans}">
-        <div class="en-missing-pic" aria-hidden="true">${p}</div>
+        <div class="en-missing-pic" aria-hidden="true">${iconHtml(p, 52)}</div>
         <div class="missing-word en-font" dir="ltr">${shown}</div>
         <div class="missing-opts">${opts.map(o => `<button type="button" class="missing-opt en-font" data-o="${o}">${o}</button>`).join('')}</div>
       </div>`;
@@ -614,7 +656,7 @@
     clearEnd(cls);
     const box = boxOf(cls), d = document.createElement('div');
     d.className = 'xg-end en-over';
-    d.innerHTML = `<span aria-hidden="true">🏆</span><b>${T('أحسنت!', 'Well done!')}</b><p>${text}</p><button type="button" class="xg-go">${T('العب مرة أخرى', 'Play again')}</button>`;
+    d.innerHTML = `<span aria-hidden="true">${iconHtml('🏆', 82)}</span><b>${T('أحسنت!', 'Well done!')}</b><p>${text}</p><button type="button" class="xg-go">${T('العب مرة أخرى', 'Play again')}</button>`;
     d.querySelector('button').onclick = again;
     box.append(d); box.classList.add('is-over');
     stars(3);
@@ -663,7 +705,16 @@
     $('english-listen-pair').innerHTML = pairNow.map(w => `<button type="button" class="en-pair-btn en-font" data-w="${esc(w)}">${esc(w)}</button>`).join('');
     pairHelp();
   }
-  window.englishListenPlay = () => speakEn(pairAns);
+  let speakPulse = 0;
+  window.englishListenPlay = () => {
+    const btn = boxOf('en-listen-btn');
+    clearTimeout(speakPulse);
+    btn.classList.remove('is-speaking');
+    void btn.offsetWidth;                         // a second tap starts the ring again
+    btn.classList.add('is-speaking');
+    speakPulse = setTimeout(() => btn.classList.remove('is-speaking'), 600);
+    speakEn(pairAns);
+  };
   document.addEventListener('click', e => {
     const b = e.target.closest('#english-listen-pair .en-pair-btn');
     if (!b || !pairAns) return;
@@ -687,10 +738,10 @@
     clearEnd('en-cluster');
     if (clAt >= clDeck.length) { cl = null; showEnd('en-cluster', firstTry(clGood, clDeck.length), () => newCluster(true)); return; }
     cl = clDeck[clAt]; clClean = true;
-    $('english-cluster-pic').textContent = cl[1];
+    $('english-cluster-pic').innerHTML = iconHtml(cl[1], 68);
     $('english-cluster-msg').textContent = T('في صوت زيادة احنا بنزوّده بالعربي، دوس عليه', 'One sound is extra. Tap it!') + ` ${clAt + 1}/${clDeck.length}`;
     $('english-cluster-tiles').innerHTML = cl[2].map((c, i) =>
-      `<button type="button" class="en-tile en-font${'aeiou'.includes(c) ? ' is-vowel' : ''}" data-i="${i}">${c}</button>`).join('');
+      `<button type="button" class="en-tile en-font${VOWEL_SOUNDS.includes(c) ? ' is-vowel' : ''}" data-i="${i}">${c}</button>`).join('');
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('#english-cluster-tiles .en-tile');
@@ -717,13 +768,14 @@
   let sNow = null, sDeck = [], sAt = 0, sGood = 0, sClean = true;
   function newSentence(reset) {
     if (reset === true) {
-      // this island's own sentences first, then a mix from the ones before
+      // this island's own sentences first; the ones before fill the round if it has fewer than six
       sDeck = shuffle(shuffle(SENTENCES.filter(s => s.g <= group + 1)).sort((a, b) => (b.g === group + 1) - (a.g === group + 1)).slice(0, 6)); sAt = 0; sGood = 0;
     }
     clearEnd('en-sentence');
     if (sAt >= sDeck.length) { sNow = null; showEnd('en-sentence', firstTry(sGood, sDeck.length), () => newSentence(true)); return; }
     sNow = sDeck[sAt]; sClean = true;
-    $('english-sentence-ar').textContent = sNow.ar + (sNow.note ? ' · ' + sNow.note : '');
+    const note = sNow.note ? ' · ' + T(sNow.note, 'Describing word first') : '';
+    $('english-sentence-ar').innerHTML = `<span lang="ar" dir="rtl">${esc(sNow.ar)}</span><span>${esc(note)}</span>`;
     $('english-sentence-en').innerHTML = `${esc(sNow.en[0])} <span class="en-blank">&nbsp;</span> ${esc(sNow.en[1])}`;
     $('english-sentence-opts').innerHTML = shuffle(sNow.opts).map(o => `<button type="button" class="en-chip en-font" data-o="${o}">${o}</button>`).join('');
     $('english-sentence-msg').textContent = `${sAt + 1}/${sDeck.length}`;
@@ -816,11 +868,16 @@
       : two('خلّصت حروف الجزيرة ✓', 'Back to the island');
   }
 
+  function letterBridge() {
+    const [, , bridge, englishTip] = SOUNDS[letter];
+    $('enletter-bridge').textContent = T(bridge, englishTip);
+  }
+
   /* ---------- open a letter ---------- */
   function openEnglishLetter(s) {
     const gr = GROUPS[group];
     letter = gr.sounds.includes(s) ? s : gr.sounds[0];
-    const [key, pic, bridge] = SOUNDS[letter];
+    const [key, pic] = SOUNDS[letter];
     const i = gr.sounds.indexOf(letter);
     window.activeAdvancedLevel = 'enletter';
     const words = letterWords(letter, group);
@@ -831,7 +888,7 @@
     $('ui-hero-enletter').textContent = letter;
     $('enletter-hero-upper').textContent = letter[0].toUpperCase() + letter.slice(1);
     $('enletter-key-word').textContent = `${letter} · ${key} ${pic}`;
-    $('enletter-bridge').textContent = bridge;
+    letterBridge();
     $('enletter-count').textContent = `${i + 1} / ${gr.sounds.length}`;
     $('enletter-prev').disabled = i === 0;
     $('enletter-next').disabled = i === gr.sounds.length - 1;
@@ -970,14 +1027,14 @@
     });
     const mark = w => enPieces(w).map(p => p === letter ? `<b>${esc(p)}</b>` : esc(p)).join('');
     const cell = (k, ar, en) => at[k]
-      ? `<button type="button" class="enl-where" data-say="${esc(at[k])}"><span class="enl-where-pos">${ar} · ${en}</span><span class="enl-where-word en-font" dir="ltr">${mark(at[k])}</span><span class="enl-where-pic" aria-hidden="true">${PICS[at[k]] || '🔊'}</span></button>`
-      : `<div class="enl-where is-none"><span class="enl-where-pos">${ar} · ${en}</span><span class="enl-where-word">—</span><span class="enl-where-note">مش بييجي هنا في الكلمات اللي اتعلمناها</span></div>`;
+      ? `<button type="button" class="enl-where" data-say="${esc(at[k])}"><span class="enl-where-pos">${T(ar + ' · ' + en, en)}</span><span class="enl-where-word en-font" dir="ltr">${mark(at[k])}</span><span class="enl-where-pic" aria-hidden="true">${iconHtml(PICS[at[k]] || '🔊', 44)}</span></button>`
+      : `<div class="enl-where is-none"><span class="enl-where-pos">${T(ar + ' · ' + en, en)}</span><span class="enl-where-word">—</span><span class="enl-where-note">${T('مش بييجي هنا في الكلمات اللي اتعلمناها', 'Not in this spot in the words learned so far')}</span></div>`;
     $('ui-enletter-shapes').innerHTML = `
       <div class="enl-cases" dir="ltr">
-        <div class="enl-case"><span class="enl-case-glyph en-font">${esc(big)}</span><span class="enl-case-name">حرف كبير · Capital</span></div>
-        <div class="enl-case"><span class="enl-case-glyph en-font">${esc(letter)}</span><span class="enl-case-name">حرف صغير · small</span></div>
+        <div class="enl-case"><span class="enl-case-glyph en-font">${esc(big)}</span><span class="enl-case-name">${T('حرف كبير · Capital', 'Capital letter')}</span></div>
+        <div class="enl-case"><span class="enl-case-glyph en-font">${esc(letter)}</span><span class="enl-case-name">${T('حرف صغير · small', 'Small letter')}</span></div>
       </div>
-      <p class="enl-lead">الكبير في أول الجملة وفي الأسماء، والصغير في باقي الكلام.</p>
+      <p class="enl-lead">${T('الكبير في أول الجملة وفي الأسماء، والصغير في باقي الكلام.', 'Capital letters start sentences and names; small letters are used everywhere else.')}</p>
       <div class="enl-wheres" dir="ltr">${cell('start', 'في الأول', 'beginning')}${cell('middle', 'في النص', 'middle')}${cell('end', 'في الآخر', 'end')}</div>`;
   }
   document.addEventListener('click', e => {
@@ -998,7 +1055,7 @@
       const shown = pieces.map((c, j) => j === at ? '<span class="missing-gap"></span>' : esc(c)).join('');
       const opts = shuffle([letter, ...shuffle(others).slice(0, 3)]);
       return `<div class="missing-card en-missing enl-missing" data-word="${esc(w)}" data-ans="${esc(letter)}">
-        <button type="button" class="en-missing-pic enl-hear" aria-label="Listen">${PICS[w] || '🔊'}</button>
+        <button type="button" class="en-missing-pic enl-hear" aria-label="Listen">${iconHtml(PICS[w] || '🔊', 52)}</button>
         <div class="missing-word en-font" dir="ltr">${shown}</div>
         <div class="missing-opts">${opts.map(o => `<button type="button" class="missing-opt en-font" data-l="${esc(o)}">${esc(o)}</button>`).join('')}</div>
       </div>`;
@@ -1105,7 +1162,7 @@
     saveProg(p);
     if (first) stars(3);
     const s = GROUPS[group].sounds, i = s.indexOf(letter);
-    if (i < s.length - 1) { try { showToast(`✓ ${letter} · الحرف الجاي ${s[i + 1]}`); } catch (e) {} englishLetterStep(1); return; }
+    if (i < s.length - 1) { try { showToast(T(`✓ ${letter} · الحرف الجاي ${s[i + 1]}`, `✓ ${letter} · Next: ${s[i + 1]}`)); } catch (e) {} englishLetterStep(1); return; }
     try { playVictorySound(); fireConfetti(); } catch (e) {}
     englishLetterBack(1);
   }

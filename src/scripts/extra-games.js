@@ -1,8 +1,8 @@
 /* ============================================================
    EXTRA GAMES — the games that had left the lesson pages, back again
    ------------------------------------------------------------
-   Spot it, race the clock, count it, put the letters in order —
-   plus the letter detective.
+   The word bag, spot it, race the clock, count it, put the letters
+   in order — plus the letter detective.
    One set of game sections serves every lesson: it moves to the
    lesson that is open and plays with that lesson's own words.
 
@@ -75,8 +75,98 @@
     return { id: level, mark: marks[level][0], words: uniq(bank(level)).filter(w => re.test(w)), others: OPEN_WORDS.concat(MADD_WORDS['ا'], MADD_WORDS['و'], MADD_WORDS['ي']).filter(w => !re.test(w)), ask: marks[level][2] };
   }
 
+  /* ---------- the pictures of the word bag ---------- */
+  // em: the emoji; img: our own picture in public/bag, used instead of the emoji when there is one.
+  // aka: first letters of other names a child may give the picture («هلال» is also «قمر»), so it
+  // is never offered as a wrong answer for those letters.
+  const pic = (w, em, { img = '', aka = '' } = {}) => ({ w, em, img, aka: aka.split(' ') });
+  const BAG_AR = {
+    'أ': [pic('أَسَد', '🦁', { img: 'lion.png', aka: 'ل' }), pic('أَرْنَب', '🐰', { img: 'rabbit.png' }), pic('أَنَانَاس', '🍍')],
+    'ب': [pic('بَطَّة', '🦆', { img: 'duck.png' }), pic('بِطْرِيق', '🐧', { img: 'penguin.png' }), pic('بَقَرَة', '🐄', { aka: 'ث' })],
+    'ت': [pic('تُفَّاحَة', '🍎', { img: 'apple.png' }), pic('تِمْسَاح', '🐊', { img: 'crocodile.png' }), pic('تَاج', '👑')],
+    'ث': [pic('ثَعْلَب', '🦊'), pic('ثُعْبَان', '🐍', { aka: 'ح أ' }), pic('ثَوْر', '🐂', { aka: 'ب' })],
+    'ج': [pic('جَمَل', '🐪', { aka: 'ن' }), pic('جَزَر', '🥕'), pic('جَرَس', '🔔')],
+    'ح': [pic('حِصَان', '🐴', { aka: 'خ ف' }), pic('حُوت', '🐳'), pic('حَقِيبَة', '🎒', { aka: 'ش' })],
+    'خ': [pic('خَرُوف', '🐑', { aka: 'ن غ ك' }), pic('خُبْز', '🍞', { aka: 'ع ت' }), pic('خَيْمَة', '⛺')],
+    'د': [pic('دُبّ', '🐻'), pic('دَجَاجَة', '🐔', { aka: 'ف' }), pic('دَرَّاجَة', '🚲', { aka: 'ع ب' })],
+    'ذ': [pic('ذُرَة', '🌽'), pic('ذِئْب', '🐺'), pic('ذَهَب', '🥇', { aka: 'م' })],
+    'ر': [pic('رَجُل', '👨', { aka: 'أ' }), pic('رُوبُوت', '🤖', { aka: 'إ أ' }), pic('رِسَالَة', '💌', { aka: 'ظ ق' })],
+    'ز': [pic('زَرَافَة', '🦒'), pic('زَهْرَة', '🌸', { aka: 'و' }), pic('زَوْرَق', '🚤', { aka: 'ق م ل' })],
+    'س': [pic('سَمَكَة', '🐟', { aka: 'ح' }), pic('سَيَّارَة', '🚗', { aka: 'ع' }), pic('سَاعَة', '⌚')],
+    'ش': [pic('شَمْس', '☀️', { img: 'sun.png' }), pic('شَجَرَة', '🌳'), pic('شَمْعَة', '🕯️')],
+    'ص': [pic('صَقْر', '🦅', { aka: 'ن ط' }), pic('صَارُوخ', '🚀'), pic('صَابُون', '🧼')],
+    'ض': [pic('ضِفْدَع', '🐸'), pic('ضِرْس', '🦷', { aka: 'س' }), pic('ضَوْء', '💡', { aka: 'م ل ن' })],
+    'ط': [pic('طَائِرَة', '✈️'), pic('طَبْل', '🥁'), pic('طَمَاطِم', '🍅', { aka: 'ب ق' })],
+    'ظ': [pic('ظَرْف', '✉️', { aka: 'ر ب' }), pic('ظَبْي', '🦌', { aka: 'غ أ' }), pic('ظِلّ', '👤', { aka: 'ر ش' })],
+    'ع': [pic('عِنَب', '🍇'), pic('عُصْفُور', '🐦', { aka: 'ط' }), pic('عَسَل', '🍯')],
+    'غ': [pic('غَزَال', '🦌', { aka: 'ظ أ' }), pic('غَيْمَة', '☁️', { aka: 'س' }), pic('غُورِيلَّا', '🦍', { aka: 'ق' })],
+    'ف': [pic('فِيل', '🐘'), pic('فَرَاشَة', '🦋'), pic('فَرَاوِلَة', '🍓')],
+    'ق': [pic('قِطَّة', '🐱', { img: 'cat.png', aka: 'هـ ب' }), pic('قَمَر', '🌕', { aka: 'ب' }), pic('قَلَم', '✏️', { aka: 'م' })],
+    'ك': [pic('كِتَاب', '📖', { aka: 'م' }), pic('كَلْب', '🐶', { aka: 'ج' }), pic('كُرَة', '⚽')],
+    'ل': [pic('لَيْمُون', '🍋'), pic('لُعْبَة', '🧸', { aka: 'د' }), pic('لَبَن', '🥛', { aka: 'ح ك' })],
+    'م': [pic('مَوْز', '🍌'), pic('مِفْتَاح', '🔑'), pic('مَسْجِد', '🕌', { aka: 'ج' })],
+    'ن': [pic('نَمْلَة', '🐜', { img: 'ant.png', aka: 'ح' }), pic('نَحْلَة', '🐝', { aka: 'ح' }), pic('نَجْمَة', '⭐')],
+    'هـ': [pic('هِلَال', '🌙', { aka: 'ق' }), pic('هَدِيَّة', '🎁', { aka: 'ص ع' }), pic('هَاتِف', '📱', { aka: 'ج م ت' })],
+    'و': [pic('وَرْدَة', '🌹', { aka: 'ز' }), pic('وَرَقَة', '📄', { aka: 'ص' }), pic('وَلَد', '👦', { aka: 'ط ص' })],
+    'ي': [pic('يَد', '✋', { aka: 'ك' }), pic('يَمَامَة', '🕊️', { aka: 'ح ط' }), pic('يَقْطِين', '🎃', { aka: 'ق' })]
+  };
+  const BAG_EN = {
+    s: [pic('sun', '☀️', { img: 'sun.png' }), pic('snake', '🐍'), pic('sock', '🧦')],
+    a: [pic('ant', '🐜', { img: 'ant.png', aka: 'i b' }), pic('apple', '🍎', { img: 'apple.png' }), pic('alligator', '🐊', { aka: 'c' })],
+    t: [pic('tent', '⛺'), pic('tiger', '🐯'), pic('tomato', '🍅')],
+    i: [pic('insect', '🐞', { aka: 'l b' }), pic('iguana', '🦎', { aka: 'l' }), pic('ill', '🤒', { aka: 's' })],
+    p: [pic('penguin', '🐧', { img: 'penguin.png' }), pic('pizza', '🍕'), pic('pig', '🐷')],
+    n: [pic('nose', '👃'), pic('nut', '🥜', { aka: 'p' }), pic('noodles', '🍜', { aka: 's b' })],
+    c: [pic('cat', '🐱', { img: 'cat.png' }), pic('car', '🚗'), pic('carrot', '🥕')],
+    k: [pic('key', '🔑'), pic('kite', '🪁'), pic('kangaroo', '🦘')],
+    e: [pic('egg', '🥚'), pic('elephant', '🐘'), pic('envelope', '✉️', { aka: 'l m' })],
+    h: [pic('hat', '🎩'), pic('horse', '🐴'), pic('house', '🏠')],
+    r: [pic('rabbit', '🐰', { img: 'rabbit.png', aka: 'b' }), pic('rocket', '🚀'), pic('robot', '🤖')],
+    m: [pic('mouse', '🐭'), pic('moon', '🌙'), pic('monkey', '🐵')],
+    d: [pic('duck', '🦆', { img: 'duck.png' }), pic('dog', '🐶', { aka: 'p' }), pic('dolphin', '🐬')],
+    g: [pic('goat', '🐐'), pic('guitar', '🎸'), pic('grapes', '🍇')],
+    o: [pic('octopus', '🐙'), pic('orange', '🍊'), pic('ox', '🐂', { aka: 'b c' })],
+    u: [pic('umbrella', '☂️'), pic('up', '⬆️', { aka: 'a' }), pic('unlock', '🔓', { aka: 'l o' })],
+    l: [pic('lion', '🦁', { img: 'lion.png' }), pic('lemon', '🍋'), pic('leaf', '🍃')],
+    f: [pic('fish', '🐟'), pic('frog', '🐸'), pic('fox', '🦊')],
+    b: [pic('ball', '⚽', { aka: 'f s' }), pic('bee', '🐝', { aka: 'i' }), pic('banana', '🍌')],
+    j: [pic('jet', '✈️', { aka: 'p a' }), pic('jeans', '👖', { aka: 't p' }), pic('juice', '🧃', { aka: 'b d' })],
+    z: [pic('zebra', '🦓'), pic('zero', '0️⃣', { aka: 'o n' }), pic('zip', '🤐', { aka: 'f m qu sh' })],
+    w: [pic('web', '🕸️', { aka: 's' }), pic('watch', '⌚', { aka: 'c' }), pic('watermelon', '🍉', { aka: 'm' })],
+    v: [pic('van', '🚐', { aka: 'b c' }), pic('violin', '🎻'), pic('volcano', '🌋', { aka: 'm' })],
+    y: [pic('yo-yo', '🪀'), pic('yarn', '🧶', { aka: 'w b' }), pic('yacht', '⛵', { aka: 'b s' })],
+    ch: [pic('chick', '🐥', { aka: 'b d' }), pic('cheese', '🧀'), pic('cherries', '🍒')],
+    sh: [pic('ship', '🚢', { aka: 'b' }), pic('sheep', '🐑', { aka: 'l' }), pic('shark', '🦈', { aka: 'f' })],
+    th: [pic('thumb', '👍'), pic('three', '3️⃣', { aka: 'n' }), pic('thermometer', '🌡️')],
+    qu: [pic('queen', '👸', { aka: 'p' }), pic('question', '❓'), pic('quiet', '🤫', { aka: 'sh' })]
+  };
+  const BAG_SIZE = 3;
+  const SAME_K = ['c', 'k', 'qu'];                 // three spellings that begin with one sound
+  const bagKey = L => (L.en ? L.mark : L.id);
+  const bagOf = L => (L.en ? BAG_EN : BAG_AR);
+  const hasBagItems = L => (bagOf(L)[bagKey(L)] || []).length >= BAG_SIZE;
+  // Pictures that cannot be named with the lesson's letter or sound. As many of our own pictures as
+  // the right answers have, so the style of a picture never tells which cards are right.
+  function bagDistractors(L, taken) {
+    const key = bagKey(L), bag = bagOf(L), seen = new Set(taken.map(x => x.em));
+    const other = Object.keys(bag).filter(k => k !== key && !(L.en && SAME_K.includes(k) && SAME_K.includes(key))).flatMap(k => bag[k])
+      .filter(x => !x.aka.includes(key) && !(L.en && x.w.startsWith(key)));
+    const fresh = shuffle(other).filter(x => !seen.has(x.em) && seen.add(x.em));
+    const ours = taken.filter(x => x.img).length;
+    if (!ours) return fresh.slice(0, BAG_SIZE);
+    return [...fresh.filter(x => x.img).slice(0, ours), ...fresh.filter(x => !x.img)].slice(0, BAG_SIZE);
+  }
+  // public/bag: Vite serves it at /bag/, a plain file server at /public/bag/.
+  const bagImg = (file, cls) => `<img class="${cls}" src="/bag/${file}" alt="" decoding="async" draggable="false" onerror="this.onerror=null;this.src='/public/bag/${file}'">`;
+  function bagPicture(item) {
+    if (item.img) return bagImg(item.img, 'xg-bag-art');
+    const journey = window.JameaJourney;
+    return journey && journey.notoIcon ? journey.notoIcon(item.em, 112) : item.em;
+  }
+
   /* ---------- the games ---------- */
   const GAMES = {
+    'x-bag':    { icon: '🎒', ar: 'حقيبة الكلمات', en: 'Sound bag', ok: L => hasBagItems(L), play: wordBag },
     'x-spot':   { icon: '🎯', ar: 'اكتشف الكلمة', en: 'Spot it', ok: L => L.words.length > 1 && L.others.length > 1, play: spot },
     'x-hunt':   { icon: '⏱️', ar: 'صيد في 30 ثانية', en: '30-second hunt', ok: L => L.words.length > 3 && L.others.length > 3, play: hunt },
     'x-count':  { icon: '🔢', ar: 'كم مرة؟', en: 'How many?', ok: L => !!L.counts && L.words.some(w => L.counts(w) > 1) && L.others.length > 0, play: count },
@@ -201,6 +291,46 @@
     })();
   }
 
+  // The cards carry no word until they are caught: the child names the picture and listens to its first sound.
+  function wordBag(name) {
+    const right = shuffle(bagOf(lesson)[bagKey(lesson)]).slice(0, BAG_SIZE);
+    const cards = shuffle([...right, ...bagDistractors(lesson, right)]);
+    const el = body(name);
+    let got = 0;
+    el.innerHTML = head(0, BAG_SIZE, (lesson.en ? T('ضع في الحقيبة الصور التي تبدأ بصوت', 'Put in the bag the pictures that start with') : T('ضع في الحقيبة الصور التي تبدأ بحرف', 'Put in the bag the pictures that start with')) + ' ' + mark()) +
+      `<div class="xg-bag-stage"><div class="xg-bag-holder">${bagImg('bag.png', 'xg-bag-img')}<b class="xg-bag-badge" ${lesson.en ? 'dir="ltr" lang="en"' : 'lang="ar"'}>${lesson.mark}</b></div>
+        <div class="xg-bag-side"><b class="xg-bag-count" dir="ltr">0 / ${BAG_SIZE}</b><div class="xg-bag-loot" aria-hidden="true"></div></div></div>
+      <p class="xg-bag-hint" role="status"></p>
+      <div class="xg-bag-grid">${cards.map((c, i) => `<button type="button" class="xg-bag-card" data-i="${i}" aria-label="${T('صورة', 'Picture')} ${i + 1}"><span class="xg-bag-pic" aria-hidden="true">${bagPicture(c)}</span><span class="xg-bag-word"></span></button>`).join('')}</div>`;
+    const hint = el.querySelector('.xg-bag-hint'), bag = el.querySelector('.xg-bag-img');
+    el.querySelector('.xg-bag-grid').onclick = e => {
+      const b = e.target.closest('.xg-bag-card');
+      if (!b || b.disabled || got >= BAG_SIZE) return;
+      const item = cards[+b.dataset.i];
+      el.querySelectorAll('.xg-bag-card.is-miss').forEach(x => x.classList.remove('is-miss'));
+      if (!right.includes(item)) {
+        miss(b);
+        hint.innerHTML = lesson.en
+          ? T(`هذه لا تبدأ بصوت ${mark()} — جرّب صورة أخرى`, `That doesn't start with ${mark()} — try another!`)
+          : T(`هذه لا تبدأ بحرف ${mark()} — جرّب صورة أخرى`, `That doesn't start with ${mark()} — try another!`);
+        return;
+      }
+      got++;
+      hint.textContent = '';
+      b.disabled = true; b.classList.add('is-right'); b.setAttribute('aria-label', item.w);
+      b.querySelector('.xg-bag-word').innerHTML = word(item.w);
+      sound('playMatchPro');
+      if (lesson.en && window.speakEn) window.speakEn(item.w);
+      bag.classList.remove('is-catch'); void bag.offsetWidth; bag.classList.add('is-catch');
+      el.querySelector('.xg-bag-loot').insertAdjacentHTML('beforeend', `<span>${bagPicture(item)}</span>`);
+      el.querySelector('.xg-bag-count').textContent = `${got} / ${BAG_SIZE}`;
+      const bar = el.querySelector('.xg-bar');
+      bar.setAttribute('aria-valuenow', got); bar.firstElementChild.style.width = Math.round(got / BAG_SIZE * 100) + '%';
+      // time to read (and in English, hear) the last word before the trophy
+      if (got === BAG_SIZE) later(1500, () => end(name, right.map(x => word(x.w)).join(T('، ', ', '))));
+    };
+  }
+
   // The word shows only while the teacher holds the button.
   function peek(btn, out, html) {
     const show = () => { out.innerHTML = html(); }, hide = () => { out.textContent = ''; };
@@ -250,5 +380,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', detectiveBox); else detectiveBox();
 
-  window.JameaExtra = { attach, start, peek, games: GAMES, lesson: () => lesson, units };
+  window.JameaExtra = { attach, start, peek, bagImg, games: GAMES, lesson: () => lesson, units };
 })();

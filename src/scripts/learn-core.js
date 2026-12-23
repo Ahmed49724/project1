@@ -168,6 +168,55 @@
       '<circle class="is-fill" cx="32" cy="32" r="' + r + '" stroke-dasharray="' + (len * part).toFixed(1) + ' ' + len.toFixed(1) + '"/></svg>';
   }
 
+  function unitDone(u, data) { return u.lessons.filter(function (l) { return (data.lessons[l.id] || {}).mastered; }).length; }
+
+  /* ---------- the adventure: a guide who speaks, and the stages as a trail ---------- */
+  // world-home.js draws the Arabic trail with the same pieces.
+  function guideHtml(file, cls, lines) {
+    return window.JameaExtra.bagImg(file, 'jw-adv-guide ' + cls) + '<div class="jw-adv-bubble">' + lines + '</div>';
+  }
+  // s: { attr, icon, name, state: 'done' | 'current' | 'locked' | '', n: stage number, if it has one }
+  function stageNode(s) {
+    var says = { done: t('مكتملة', 'done'), current: t('أنت هنا', 'you are here'), locked: t('مقفلة', 'locked') }[s.state];
+    var badge = { done: '✓', locked: '🔒' }[s.state];
+    return '<button type="button" class="jw-stage-node' + (s.state ? ' is-' + s.state : '') + '" ' + s.attr + (s.state === 'current' ? ' aria-current="step"' : '') +
+      ' aria-label="' + esc((s.n ? t('المرحلة ', 'Stage ') + s.n + ': ' : '') + s.name + (says ? ' (' + says + ')' : '')) + '">' +
+      '<span class="jw-stage-icon">' + iconHtml(s.icon, 30) + '</span>' + (badge ? '<i class="jw-stage-badge">' + badge + '</i>' : '') +
+      '<span class="jw-stage-name">' + (s.n ? '<small>' + s.n + '</small>' : '') + s.name + '</span></button>';
+  }
+  function mathAdventure(tr, data, sum) {
+    var now = tr.units.findIndex(function (u) { return unitDone(u, data) < u.lessons.length; }), unit = tr.units[now];
+    return '<section class="jw-adv-hero">' + guideHtml('math-guide.png', '', '<p><b>' +
+        (unit ? t('أهلًا بالمستكشف! نحن الآن في المرحلة ' + (now + 1) + ': ' + unit.ar, 'Welcome, explorer! Stage ' + (now + 1) + ': ' + unit.en)
+          : t('أحسنت أيها المستكشف! أتقنت المراحل العشر كلها 🎉', 'Well done, explorer! You mastered all 10 stages 🎉')) + '</b></p>' +
+        '<p><bdi dir="ltr">' + sum.done + ' / ' + sum.total + '</bdi> ' + t('درس متقن', 'mastered') + '</p>') + '</section>' +
+      '<nav class="jw-adv-path" aria-label="' + t('مراحل الرياضيات', 'Math stages') + '">' + tr.units.map(function (u, i) {
+        return stageNode({ attr: 'data-stage="' + i + '"', icon: u.icon, n: i + 1, name: t(u.ar, u.en).split(':')[0],
+          state: unitDone(u, data) === u.lessons.length ? 'done' : i === now ? 'current' : '' });
+      }).join('') + '</nav>';
+  }
+  function glideTo(el) {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  }
+  // On a phone the trail is wider than the screen: bring the child's stage to its middle.
+  function centreStage(path) {
+    var here = path && path.querySelector('.is-current');
+    if (!here) return;
+    var a = here.getBoundingClientRect(), b = path.getBoundingClientRect();
+    path.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
+  }
+  function openStage(i) {
+    view.unit = tracks[view.track].units[i];      // stays open if the page is drawn again
+    var target;
+    root().querySelectorAll('.jw-unit').forEach(function (d) {
+      d.open = +d.dataset.unit === i;
+      if (d.open) target = d;
+    });
+    target.querySelector('summary').focus({ preventScroll: true });
+    glideTo(target);
+  }
+
   function drawTrack() {
     if (tracks[view.track].page) { root().dataset.track = view.track; tracks[view.track].page(root()); return; }
     var id = view.track, tr = tracks[id], data = load(id), sum = summary(id), next = nextLesson(id);
@@ -184,8 +233,9 @@
         (tr.digits ? '<button type="button" class="jw-soft" data-digits>' + (arabicDigits() ? '123' : '١٢٣') + '</button>' : '') +
       '</div>') +
       (tr.noteAr ? '<p class="jw-note">' + t(tr.noteAr, tr.noteEn) + '</p>' : '') +
+      (id === 'math' ? digits(mathAdventure(tr, data, sum)) : '') +
       '<div class="jw-units">' + tr.units.map(function (u, i) {
-        var done = u.lessons.filter(function (l) { return (data.lessons[l.id] || {}).mastered; }).length;
+        var done = unitDone(u, data);
         return digits('<details class="jw-unit" data-unit="' + i + '"' + (u === openUnit ? ' open' : '') + '><summary>' +
           '<span class="jw-unit-icon" aria-hidden="true">' + iconHtml(u.icon, 42) + '</span>' +
           '<span class="jw-unit-name"><b>' + t(u.ar, u.en) + '</b><small>' + t(u.subAr, u.subEn) + '</small></span>' +
@@ -196,6 +246,7 @@
             return '<button type="button" class="jw-lesson' + state + '" data-lesson="' + l.id + '"><span class="jw-lesson-n">' + (p.mastered ? '✓' : j + 1) + '</span><span>' + t(l.ar, l.en) + '</span></button>';
           }).join('') + '</div></details>');
       }).join('') + '</div>';
+    centreStage(host.querySelector('.jw-adv-path'));
   }
 
   /* ---------- lesson page ---------- */
@@ -459,6 +510,7 @@
     if (!b || !view) return;
     var d = b.dataset;
     if (d.lesson) openLesson(view.track, d.lesson);
+    else if ('stage' in d) openStage(+d.stage);
     else if ('trackHome' in d) openTrack(view.track);
     else if ('review' in d) startReview(view.track);
     else if ('digits' in d) { try { localStorage.setItem(DIGITS_KEY, arabicDigits() ? 'en' : 'ar'); } catch (err) {} drawTrack(); }
@@ -494,6 +546,7 @@
     summary: summary, load: load, record: record, dueLessons: dueLessons, nextLesson: nextLesson,
     tracks: tracks, lessons: allLessons,
     t: t, rnd: rnd, pick: pick, shuffle: shuffle, m: m, digits: digits, esc: esc, iconHtml: iconHtml, tone: tone,
+    guideHtml: guideHtml, stageNode: stageNode, glideTo: glideTo,
     _view: function () { return view; }, _session: function () { return session; }
   };
 })();

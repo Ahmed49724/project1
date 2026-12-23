@@ -125,6 +125,20 @@ body { overflow-x: clip; overflow-y: visible; }
   .dash-card .dash-icon svg { width: 30px; height: 30px; }
 }
 @media (max-width: 860px) { #dashboard-screen .dashboard-grid.dash-choose-grid { grid-template-columns: 1fr !important; max-width: 520px; } }
+/* the Arabic map: wide on big screens, with the guide and the stages on top (guide, bubble and stage buttons: learn.css) */
+#home-screen { max-width: min(1440px, 100%) !important; }
+#home-screen .dynamic-content-shell { max-width: none; scroll-margin-top: 90px; }
+.ar-adv-hero {
+  margin-bottom: 24px; padding: 14px clamp(12px, 3vw, 36px) 18px; border-radius: 30px;
+  background: radial-gradient(circle at 50% 0, rgba(255, 250, 230, .4), transparent 55%), linear-gradient(120deg, #0b7a58, #58b58a 48%, #f0c25a);
+}
+[data-theme="dark"] .ar-adv-hero { background: radial-gradient(circle at 50% 0, rgba(255, 224, 150, .1), transparent 55%), linear-gradient(120deg, #07402f, #1d5a41 48%, #6b4d12); }
+.ar-adv-top { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
+#home-screen .jw-adv-path { grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 10px 0 0; }
+@media (max-width: 760px) {
+  #home-screen .jw-adv-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #home-screen .jw-stage-node:nth-child(3n)::after { display: none; }
+}
 /* one activity at a time: no empty half-screen above it, and the tool buttons get their own line */
 .letter-layout > .step-section:not(.fs-section-active) { min-height: 0 !important; justify-content: flex-start !important; padding-top: 66px !important; }
 .section-heading, .stage-title { unicode-bidi: plaintext; }
@@ -183,6 +197,62 @@ body { overflow-x: clip; overflow-y: visible; }
 .xg-hud { display: flex; justify-content: center; gap: 28px; font-size: 1.3rem; color: var(--text); }
 .xg-end { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 0; color: var(--text); }
 .xg-end > span { font-size: 4.4rem; line-height: 1.2; } .xg-end > span .j-noto { width: 82px; height: 82px; }.xg-end b { font-size: 1.6rem; } .xg-end p { margin: 0 0 10px; font-size: 1.1rem; }
+
+/* ---------- the word bag ---------- */
+.lj-game-bag { display: block; width: 72px; height: 72px; object-fit: contain; }
+.xg-bag-stage {
+  display: flex; align-items: center; justify-content: center; gap: 28px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 14px 30px;
+  border: 1px solid var(--card-ring); border-radius: 28px; background: var(--surface2);
+}
+.xg-bag-holder { position: relative; flex: none; }
+.xg-bag-img { display: block; width: 136px; height: 136px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(6, 78, 59, .2)); transform-origin: 50% 90%; }
+.xg-bag-img.is-catch { animation: xg-bag-catch .6s var(--ease-spring); }
+@keyframes xg-bag-catch { 25% { transform: scale(1.14, .88); } 55% { transform: translateY(-12px) scale(.95, 1.08); } 80% { transform: scale(1.04, .97); } }
+.xg-bag-badge {
+  position: absolute; bottom: -4px; inset-inline-end: -10px; min-width: 52px; padding: 0 10px; border: 3px solid var(--surface); border-radius: 18px;
+  background: var(--green); color: #fff; font: 700 1.7rem/1.75 'Noto Naskh Arabic', serif; text-align: center;
+}
+.xg-bag-badge[lang="en"] { font-family: 'Baloo 2', 'Tajawal', sans-serif; }
+.xg-bag-side { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 156px; }
+.xg-bag-count { font-size: 1.6rem; color: var(--text); }
+.xg-bag-loot { display: flex; justify-content: center; gap: 6px; min-height: 48px; }
+.xg-bag-loot span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--surface); font-size: 1.8rem; line-height: 1; animation: xg-bag-pop .35s var(--ease-spring); }
+.xg-bag-loot img { width: 38px; height: 38px; object-fit: contain; }
+@keyframes xg-bag-pop { from { transform: scale(.3); opacity: 0; } }
+.xg-bag-hint { min-height: 2.8em; margin: 8px 0; font-size: 1.1rem; font-weight: 700; line-height: 2.5; color: #b45309; }
+[data-theme="dark"] .xg-bag-hint { color: #fbbf24; }
+.xg-bag-hint .xg-mark { font-size: 1.1em; }
+.xg-bag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: 0 auto 18px; }
+.xg-bag-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 190px; padding: 14px 10px;
+  border: 2px solid var(--card-ring); border-bottom-width: 6px; border-radius: 26px; background: var(--surface); color: var(--text); font: inherit;
+  cursor: pointer; touch-action: manipulation; transition: transform .2s var(--ease-spring), border-color .2s, box-shadow .2s;
+}
+.xg-bag-pic { display: grid; place-items: center; width: 112px; height: 112px; font-size: 5rem; line-height: 1; }
+.xg-bag-pic img { width: 100%; height: 100%; object-fit: contain; }
+.xg-bag-art { filter: drop-shadow(0 6px 10px rgba(6, 78, 59, .18)); }
+[data-theme="dark"] :is(.xg-bag-img, .xg-bag-art) { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+/* the line is kept free, so the cards do not jump when a word appears */
+.xg-bag-word { min-height: 2.4rem; font-size: 1.5rem; font-weight: 700; line-height: 2.4rem; }
+@media (hover: hover) { .xg-bag-card:hover:not(:disabled) { transform: translateY(-4px); border-color: var(--green); box-shadow: var(--shadow-md); } }
+.xg-bag-card:active:not(:disabled) { transform: translateY(3px); }
+.xg-bag-card:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 2px; }
+.xg-bag-card.is-right { border-color: #10b981; background: var(--green-light); color: var(--green-dark); box-shadow: 0 0 0 4px rgba(16, 185, 129, .22), 0 8px 22px rgba(16, 185, 129, .25); opacity: 1; cursor: default; }
+[data-theme="dark"] .xg-bag-card.is-right { background: rgba(16, 185, 129, .2); color: #a7f3d0; }
+.xg-bag-card.is-miss { border-color: #f59e0b; animation: xg-shake .35s; }
+@media (max-width: 640px) {
+  .lj-game-bag { width: 58px; height: 58px; }
+  .xg-bag-stage { gap: 20px; padding: 10px 16px; }
+  .xg-bag-img { width: 96px; height: 96px; }
+  .xg-bag-badge { min-width: 44px; font-size: 1.35rem; }
+  .xg-bag-side { min-width: 132px; }
+  .xg-bag-loot span { width: 40px; height: 40px; font-size: 1.5rem; } .xg-bag-loot img { width: 32px; height: 32px; }
+  .xg-bag-hint { font-size: 1rem; }
+  .xg-bag-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .xg-bag-card { min-height: 144px; padding: 10px 6px; border-radius: 20px; }
+  .xg-bag-pic { width: 84px; height: 84px; font-size: 3.8rem; }
+  .xg-bag-word { min-height: 2rem; font-size: 1.25rem; line-height: 2rem; }
+}
 
 /* every tile XO stands 3 × 3 on every screen, so three in a row, a column or a diagonal can win */
 #ui-sukoon-syllables.xo-nine.xo-nine, .xo-nine.xo-nine { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px; max-width: min(980px, 100%) !important; margin-inline: auto !important; }
@@ -377,4 +447,7 @@ html[dir="ltr"] .dropdown-item { direction: ltr; text-align: left; }
   .xg-tile.is-miss { animation: none; outline: 3px solid var(--red, #ee5337); }
   .dash-card .dash-icon, .lj-dot, .lj-game span { transform: none !important; transition: none !important; }
   .xg-end > span { animation: none; }
+  .xg-bag-img.is-catch, .xg-bag-loot span { animation: none; }
+  .xg-bag-card { transform: none !important; transition: none; }
+  .xg-bag-card.is-miss { animation: none; outline: 3px solid #f59e0b; }
 }
