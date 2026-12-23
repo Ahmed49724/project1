@@ -1,0 +1,65 @@
+/* The living background (story-scene.js). Only transform and opacity move, so old phones stay smooth. */
+#story { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+/* the colours of each place, until its picture arrives */
+#story[data-scene="home"] { background: linear-gradient(#cfe4e4, #f8ead5 58%, #dcd79a 72%, #c9cf85); }
+#story[data-scene="ar"] { background: linear-gradient(#f3e1c8, #fdf3dc 48%, #f1cf8f 62%, #dfa863); }
+#story[data-scene="math"] { background: linear-gradient(#97cbe4, #c9e2e6 55%, #f3efe2); }
+#story[data-scene="quran"] { background: linear-gradient(#235f67, #5e9f98 32%, #d9d3a6 62%, #fbe3a9 82%, #6d7257); }
+#story[data-scene="islamic"] { background: linear-gradient(#d2e3e4, #f7eada 55%, #c5cf8d 68%, #a3b86c); }
+#story[data-scene="en"] { background: linear-gradient(#cfe4e4, #fcf1dc 57%, #7cc9cb 60%, #a3d9d0 84%, #f0cf98); }
+.story-pic { position: absolute; inset: -3%; background-position: 50% 100%; background-size: cover; opacity: 0; transition: opacity .9s ease; animation: story-breathe 46s ease-in-out infinite alternate; }
+.story-pic.is-on { opacity: 1; }
+@keyframes story-breathe { from { transform: scale(1) translateX(-.8%); } to { transform: scale(1.05) translateX(.8%); } }
+.story-veil { position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity .6s ease; }
+[data-theme="dark"] .story-veil { background: #061512; opacity: .66; }
+.story-calm .story-veil { opacity: .62; }
+.story-calm [data-theme="dark"] .story-veil { opacity: .84; }
+.story-calm .story-life { display: none; }
+.story-calm .story-pic { animation-play-state: paused; }
+
+/* what lives in each place */
+.story-life > *, .story-motes i { position: absolute; }
+.story-cloud, .story-balloon, .story-gull, .story-motes { display: none; }
+.story-motes { inset: 0; }
+.story-cloud { top: 11%; left: 0; width: clamp(120px, 15vw, 210px); opacity: .85; animation: story-cross 95s linear -20s infinite; }
+.story-cloud + .story-cloud { top: 27%; width: clamp(80px, 9vw, 130px); opacity: .7; animation-duration: 130s; animation-delay: -95s; }
+@keyframes story-cross { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 40px)); } }
+[data-scene="home"] .story-cloud, [data-scene="math"] .story-cloud, [data-scene="en"] .story-cloud { display: block; }
+
+.story-balloon { left: 7%; top: 20%; width: clamp(38px, 5vw, 74px); animation: story-bob 9s ease-in-out infinite; }
+@keyframes story-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-26px) rotate(3deg); } }
+[data-scene="home"] .story-balloon, [data-scene="math"] .story-balloon { display: block; }
+[data-scene="math"] .story-balloon { left: 32%; top: 30%; }   /* in the gap beside the start button */
+
+.story-gull { top: 17%; left: 0; width: 44px; animation: story-cross 38s linear infinite; }
+.story-gull + .story-gull { top: 24%; width: 30px; animation-duration: 46s; animation-delay: -18s; }
+[data-scene="en"] .story-gull { display: block; }
+
+.story-motes i { left: var(--x); top: var(--y); width: calc(12px * var(--s)); height: calc(12px * var(--s)); border-radius: 50%; animation-delay: var(--w); }
+[data-scene="ar"] .story-motes, [data-scene="quran"] .story-motes, [data-scene="islamic"] .story-motes, [data-scene="en"] .story-motes { display: block; }
+/* desert: golden dust on the wind */
+[data-scene="ar"] .story-motes i { background: #e2a64f; opacity: .5; animation: story-dust var(--d) linear var(--w) infinite; }
+@keyframes story-dust { 0% { transform: translate(-60px, 0); opacity: 0; } 20%, 70% { opacity: .55; } 100% { transform: translate(240px, -46px); opacity: 0; } }
+/* dawn: stars above, small lights rising below */
+[data-scene="quran"] .story-motes i { background: radial-gradient(circle, #fff7d6 20%, rgba(255, 226, 140, .55) 45%, transparent 70%); animation: story-glow calc(var(--d) * .4) ease-in-out var(--w) infinite; }
+@keyframes story-glow { 0%, 100% { opacity: .15; transform: translateY(0) scale(.7); } 50% { opacity: 1; transform: translateY(-16px) scale(1.35); } }
+/* green hills: petals falling */
+[data-scene="islamic"] .story-motes i { border-radius: 80% 10% 80% 10%; background: #f3a9b8; animation: story-petal var(--d) linear var(--w) infinite; }
+[data-scene="islamic"] .story-motes i:nth-child(3n) { background: #fff2c9; }
+[data-scene="islamic"] .story-motes i:nth-child(3n+1) { background: #a9c878; }
+@keyframes story-petal { 0% { transform: translate(0, -80px) rotate(0); opacity: 0; } 15%, 80% { opacity: .9; } 100% { transform: translate(-110px, 300px) rotate(420deg); opacity: 0; } }
+/* sea: light on the water */
+[data-scene="en"] .story-motes i { top: calc(56% + var(--y) * .42); width: calc(70px * var(--s)); height: 4px; border-radius: 4px; background: #fff; animation: story-wave calc(var(--d) * .4) ease-in-out var(--w) infinite; }
+@keyframes story-wave { 0%, 100% { opacity: 0; transform: translateX(-22px) scaleX(.5); } 50% { opacity: .6; transform: translateX(22px) scaleX(1); } }
+
+/* words never sit on the picture itself */
+.jw-head, .jw-top { padding: 14px 22px; border-radius: 26px; background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 10px 26px -16px rgba(10, 30, 60, .45); }
+.jw-note { background: color-mix(in srgb, var(--surface) 92%, transparent); }
+#dashboard-screen .dash-hero-header > h1, #dashboard-screen .dash-hero-header > p { width: fit-content; max-width: 100%; margin-inline: auto; padding: 2px 26px; border-radius: 22px; background: color-mix(in srgb, var(--surface) 86%, transparent); }
+#home-screen .phase-subtitle { width: fit-content; max-width: 100%; margin-inline: auto; padding: 3px 16px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 86%, transparent); }
+.wh-teacher-btn { background: color-mix(in srgb, var(--surface) 88%, transparent) !important; }
+.dash-track-head h2 { padding: 4px 20px; border-radius: 18px; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.en-path-intro { width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px 20px; border-radius: 18px; background: var(--surface); }
+@media (max-width: 760px) { .jw-head, .jw-top { padding: 12px 14px; border-radius: 22px; } }
+
+@media (prefers-reduced-motion: reduce) { .story-pic, .story-life * { animation: none !important; } .story-motes, .story-gull { display: none !important; } .story-pic, .story-veil { transition: none; } }

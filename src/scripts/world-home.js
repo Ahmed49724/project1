@@ -203,7 +203,7 @@
     }
     var s = arabic(), all = s.done === s.total;
     hero.dir = t('rtl', 'ltr');
-    hero.innerHTML = L.worldImg('ar-bg', 'jw-world-bg') + '<div class="ar-adv-top">' + L.guideHtml('arabic-guide.png', 'ar-adv-guide', '<p><b>' +
+    hero.innerHTML = '<div class="ar-adv-top">' + L.guideHtml('arabic-guide.png', 'ar-adv-guide', '<p><b>' +
         (all ? t('ما شاء الله! أتقنت الحروف كلها 🎉', 'Wonderful! You mastered every letter 🎉') : t('أهلًا بك في رحلة العربية!', 'Welcome to your Arabic journey!')) + '</b></p>' +
         '<p><bdi dir="ltr">' + s.done + ' / ' + s.total + '</bdi> ' + t('حرفًا متقنًا', 'letters mastered') + '</p>') + '</div>' +
       '<nav class="jw-adv-path" aria-label="' + t('مراحل العربية', 'Arabic stages') + '">' + ARABIC_STAGES.map(function (x, i) {

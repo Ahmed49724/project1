@@ -440,3 +440,12 @@ html[dir="ltr"] .dropdown-item { direction: ltr; text-align: left; }
   .xg-bag-card { transform: none !important; transition: none; }
   .xg-bag-card.is-miss { animation: none; outline: 3px solid #f59e0b; }
 }
+
+/* the Sukoon page in the dark theme: its white panels made the light text unreadable */
+.step-section[data-section="sukoon-selectors"] { border-radius: 26px; }
+[data-theme="dark"] .step-section[data-section="sukoon-selectors"]:not(.fs-section-active) { background: none; }
+[data-theme="dark"] .sukoon-section-title { background: var(--surface); color: var(--text); }
+[data-theme="dark"] .sukoon-intro-card { background: var(--surface); }
+[data-theme="dark"] :is(.sukoon-intro-symbol, .sukoon-intro-word) { color: #a7f3d0; }
+[data-theme="dark"] .sukoon-intro-rule-en { color: var(--text-muted); }
+[data-theme="dark"] .madd-letter-pill:not(.active) { color: #a7f3d0; }

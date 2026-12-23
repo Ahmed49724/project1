@@ -184,7 +184,7 @@
       worldImg(s.img, 'jw-stage-img') + (badge ? '<i class="jw-stage-badge">' + badge + '</i>' : '') +
       '<span class="jw-stage-name">' + (s.n ? '<small>' + s.n + '</small>' : '') + s.name + '</span></button>';
   }
-  // Every section has a world: its scene behind the trail, and one island per stage (docs/art-prompts.md).
+  // Every section has a world: one island per stage (docs/art-prompts.md); story-scene.js paints the scene behind the page.
   // public/worlds: Vite serves it at /worlds/, a plain file server at /public/worlds/.
   function worldImg(name, cls) {
     return '<img class="' + cls + '" src="/worlds/' + name + '.webp" alt="" decoding="async" draggable="false" onerror="this.onerror=null;this.src=\'/public/worlds/' + name + '.webp\'">';
@@ -199,8 +199,7 @@
     var lines = '<p><b>' + (unit ? t(w.hiAr + ' نحن الآن في المرحلة ' + (now + 1) + ': ' + unit.ar, w.hiEn + ' Stage ' + (now + 1) + ': ' + unit.en)
         : t('أحسنت! أتقنت المراحل كلها 🎉', 'Well done! You mastered every stage 🎉')) + '</b></p>' +
       '<p><bdi dir="ltr">' + sum.done + ' / ' + sum.total + '</bdi> ' + t('درس متقن', 'mastered') + '</p>';
-    return '<section class="jw-world jw-world-' + id + '">' + worldImg(w.art + '-bg', 'jw-world-bg') +
-      '<div class="jw-adv-hero">' + (w.guide ? guideHtml(w.guide, '', lines) : '<div class="jw-adv-bubble is-alone">' + lines + '</div>') + '</div>' +
+    return '<section class="jw-world jw-world-' + id + '"><div class="jw-adv-hero">' + (w.guide ? guideHtml(w.guide, '', lines) : '<div class="jw-adv-bubble is-alone">' + lines + '</div>') + '</div>' +
       '<nav class="jw-adv-path" aria-label="' + t('مراحل ' + tr.ar, tr.en + ' stages') + '">' + tr.units.map(function (u, i) {
         return stageNode({ attr: 'data-stage="' + i + '"', img: w.art + '-' + (i + 1), n: i + 1, name: t(u.ar, u.en).split(':')[0],
           state: unitDone(u, data) === u.lessons.length ? 'done' : i === now ? 'current' : '' });

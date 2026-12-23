@@ -58,3 +58,5 @@
 
 ## الحركة (بالكود، لا فيديو)
 طفو هادئ للجزيرة الحالية، والمقفولة رمادية، ودخول متتابع عند فتح الخريطة. كلها تتوقف مع `prefers-reduced-motion`.
+
+`home-bg.webp` all lands meet: desert with palms on the left, green hills on the right, a far sea with one tiny ship, small floating islands · `en-bg.webp` calm turquoise sea seen from the shore, small palm islands on the edges.

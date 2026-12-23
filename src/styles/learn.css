@@ -38,11 +38,8 @@
 .jw-note { margin: 0 0 18px !important; padding: 12px 16px; border-radius: 12px; background: var(--surface2); color: var(--text-muted); line-height: 1.8; }
 .jw-alldone { align-self: center; font-size: 1.2rem; font-weight: 800; }
 
-/* the world of a section: its scene, the guide who speaks, and the trail of islands (the Arabic map uses it too) */
-.jw-world { position: relative; isolation: isolate; overflow: hidden; margin-bottom: 22px; padding: 18px clamp(12px, 3vw, 34px) 30px; border-radius: 30px; background: #cfe3d6; box-shadow: 0 14px 34px -18px rgba(10, 30, 60, .45); }
-.jw-world-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-[data-theme="dark"] .jw-world { background: #14302b; }
-[data-theme="dark"] .jw-world-bg { filter: brightness(.42) saturate(.85); }
+/* the world of a section: the guide who speaks, and the trail of islands (the Arabic map uses it too) */
+.jw-world { position: relative; margin-bottom: 22px; padding: 10px clamp(4px, 2vw, 24px) 30px; }
 .jw-adv-hero, .ar-adv-top { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
 .jw-adv-bubble.is-alone { margin-block: 14px; }
 .jw-adv-bubble.is-alone::before { display: none; }
@@ -80,7 +77,7 @@
 .jw-stage-node.is-current .jw-stage-name { border-color: var(--gold-vivid); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold-vivid) 38%, transparent), 0 5px 14px -6px rgba(10, 30, 60, .45); }
 @media (max-width: 1000px) { .jw-world-islamic .jw-adv-path, #home-screen .jw-adv-path { --cols: 3; } }
 @media (max-width: 760px) {
-  .jw-world { padding: 12px 10px 20px; border-radius: 24px; }
+  .jw-world { padding: 6px 0 20px; }
   .jw-adv-guide { width: 104px; height: 104px; }
   .jw-adv-bubble { padding: 12px 14px; font-size: 1rem; }
   .jw-adv-path, .jw-world-islamic .jw-adv-path, #home-screen .jw-adv-path { --cols: 3; gap: 10px 2px; padding-bottom: 14px; }
