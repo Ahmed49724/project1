@@ -1,5 +1,5 @@
 /* ============================================================
-   LEARN CORE — one lesson engine for Math, Quran and Islamic Studies
+   LEARN CORE — one lesson engine for Math, Quran, Islamic Studies and the English levels
    ------------------------------------------------------------
    A track is data: units → lessons. A lesson is:
 
@@ -16,7 +16,8 @@
      { type: 'order',  ask, show, items }             items in the right order
      { type: 'mount',  ask, mount(host, done, wrong) }  hands-on material
    plus: ok(value) → the truth, checked from the question itself;
-         hint, explain (shown after a miss), help (a material shown after a miss).
+         hint, explain (shown after a miss), help (a material shown after a miss),
+         onShow() → runs when the question appears (the English levels say the word).
 
    The rules every track shares:
    • a miss costs nothing: a hint, a second try, then the explanation,
@@ -137,7 +138,7 @@
   function drawCrumbs() {
     if (typeof _navSetBreadcrumb !== 'function') return;
     var tr = tracks[view.track], lesson = view.lesson && findLesson(view.track, view.lesson);
-    var crumbs = [t('جامع', 'Jamea'), t(tr.ar, tr.en)];
+    var crumbs = [t('جامع', 'Jamea'), t(tr.ar, tr.en).split(': ').pop()];      // «المستوى الثاني: الدمج» → «الدمج»
     if (lesson) crumbs.push(t(lesson.ar, lesson.en));
     _navSetBreadcrumb(crumbs.map(esc));
   }
@@ -187,21 +188,25 @@
   // Every section has a world: one island per stage (docs/art-prompts.md); story-scene.js paints the scene behind the page.
   // public/worlds: Vite serves it at /worlds/, a plain file server at /public/worlds/.
   function worldImg(name, cls) {
-    return '<img class="' + cls + '" src="/worlds/' + name + '.webp" alt="" decoding="async" draggable="false" onerror="this.onerror=null;this.src=\'/public/worlds/' + name + '.webp\'">';
+    var file = name.indexOf('/') > 0 ? name : 'worlds/' + name + '.webp';      // or a file of its own: adventure/island-1.png
+    return '<img class="' + cls + '" src="/' + file + '" alt="" decoding="async" draggable="false" onerror="this.onerror=null;this.src=\'/public/' + file + '\'">';
   }
   var WORLDS = {
     math: { art: 'ma', guide: 'math-guide.png', hiAr: 'أهلًا بالمستكشف!', hiEn: 'Welcome, explorer!' },
     quran: { art: 'qu', hiAr: 'أهلًا بك في طريق النور!', hiEn: 'Welcome to the path of light!' },
     islamic: { art: 'is', hiAr: 'أهلًا بك في حي الخير!', hiEn: 'Welcome to the kind neighbourhood!' }
   };
+  // A track may bring its own world (english-levels.js); its units then name their pictures.
+  function worldOf(id) { return tracks[id].world || WORLDS[id]; }
+  function islandOf(id, i) { return tracks[id].units[i].img || worldOf(id).art + '-' + (i + 1); }
   function trackWorld(id, tr, data, sum) {
-    var w = WORLDS[id], now = tr.units.findIndex(function (u) { return unitDone(u, data) < u.lessons.length; }), unit = tr.units[now];
+    var w = worldOf(id), now = tr.units.findIndex(function (u) { return unitDone(u, data) < u.lessons.length; }), unit = tr.units[now];
     var lines = '<p><b>' + (unit ? t(w.hiAr + ' نحن الآن في المرحلة ' + (now + 1) + ': ' + unit.ar, w.hiEn + ' Stage ' + (now + 1) + ': ' + unit.en)
         : t('أحسنت! أتقنت المراحل كلها 🎉', 'Well done! You mastered every stage 🎉')) + '</b></p>' +
       '<p><bdi dir="ltr">' + sum.done + ' / ' + sum.total + '</bdi> ' + t('درس متقن', 'mastered') + '</p>';
     return '<section class="jw-world jw-world-' + id + '"><div class="jw-adv-hero">' + (w.guide ? guideHtml(w.guide, '', lines) : '<div class="jw-adv-bubble is-alone">' + lines + '</div>') + '</div>' +
       '<nav class="jw-adv-path" aria-label="' + t('مراحل ' + tr.ar, tr.en + ' stages') + '">' + tr.units.map(function (u, i) {
-        return stageNode({ attr: 'data-stage="' + i + '"', img: w.art + '-' + (i + 1), n: i + 1, name: t(u.ar, u.en).split(':')[0],
+        return stageNode({ attr: 'data-stage="' + i + '"', img: islandOf(id, i), n: i + 1, name: t(u.ar, u.en).split(':')[0],
           state: unitDone(u, data) === u.lessons.length ? 'done' : i === now ? 'current' : '' });
       }).join('') + '</nav></section>';
   }
@@ -243,11 +248,11 @@
         (tr.digits ? '<button type="button" class="jw-soft" data-digits>' + (arabicDigits() ? '123' : '١٢٣') + '</button>' : '') +
       '</div>') +
       (tr.noteAr ? '<p class="jw-note">' + t(tr.noteAr, tr.noteEn) + '</p>' : '') +
-      (WORLDS[id] ? digits(trackWorld(id, tr, data, sum)) : '') +
+      (worldOf(id) ? digits(trackWorld(id, tr, data, sum)) : '') +
       '<div class="jw-units">' + tr.units.map(function (u, i) {
         var done = unitDone(u, data);
         return digits('<details class="jw-unit" data-unit="' + i + '"' + (u === openUnit ? ' open' : '') + '><summary>' +
-          '<span class="jw-unit-icon" aria-hidden="true">' + (WORLDS[id] ? worldImg(WORLDS[id].art + '-' + (i + 1), 'jw-unit-img') : iconHtml(u.icon, 42)) + '</span>' +
+          '<span class="jw-unit-icon" aria-hidden="true">' + (worldOf(id) ? worldImg(islandOf(id, i), 'jw-unit-img') : iconHtml(u.icon, 42)) + '</span>' +
           '<span class="jw-unit-name"><b>' + t(u.ar, u.en) + '</b><small>' + t(u.subAr, u.subEn) + '</small></span>' +
           '<span class="jw-unit-count' + (done === u.lessons.length ? ' is-full' : '') + '">' + (done === u.lessons.length ? '✓' : '<bdi dir="ltr">' + done + ' / ' + u.lessons.length + '</bdi>') + '</span></summary>' +
           '<div class="jw-lessons">' + u.lessons.map(function (l, j) {
@@ -381,6 +386,7 @@
 
     var kinds = { choose: choose, input: input, order: order, mount: function (h, e, d, w) { e.mount(h, d, w); } };
     kinds[ex.type](box, ex, done, wrong);
+    if (ex.onShow) ex.onShow();
   }
 
   function choose(host, ex, done, wrong) {

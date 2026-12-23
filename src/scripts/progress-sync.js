@@ -9,8 +9,8 @@
    ============================================================ */
 (function () {
   'use strict';
-  var TRACKS = ['math', 'quran', 'islamic'];
-  var LEARN = /^jamea_learn_(math|quran|islamic)_/, ENGLISH = /^jamea_en_progress_/, ARABIC = /^jami3_/;
+  var TRACKS = ['math', 'quran', 'islamic', 'en-sounds', 'en-blend', 'en-magic', 'en-teams'];
+  var LEARN = /^jamea_learn_(math|quran|islamic|en-sounds|en-blend|en-magic|en-teams)_/, ENGLISH = /^jamea_en_progress_/, ARABIC = /^jami3_/;
   var timer = null;
 
   function read(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }

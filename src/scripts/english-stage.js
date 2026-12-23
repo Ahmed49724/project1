@@ -231,6 +231,7 @@
     return out.filter(p => /[a-z]/.test(p));
   }
   window.jameaEnPieces = enPieces;
+  window.jameaEnSounds = SOUNDS;      // english-levels.js teaches with the same key words and tips
 
   // Sounds learned up to group g (0-based), plus ck and doubled letters.
   function learned(g) {
@@ -551,6 +552,11 @@
   function englishToMap() {
     backToDashboard();
     setDashTrack('en');
+    // the levels are above: go down to "you are here" on the islands
+    setTimeout(() => {
+      const here = document.querySelector('.en-stop.is-current');
+      if (here) here.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 120);
   }
   window.englishStation = i => showStation(i, true);
   window.englishStationNext = stationNext;
@@ -1190,11 +1196,6 @@
     window.scrollTo(0, 0);
     if (dash.dataset.track === 'en') {
       renderEnglishPath();
-      // bring "you are here" into view on a long map
-      setTimeout(() => {
-        const here = document.querySelector('.en-stop.is-current');
-        if (here && here.getBoundingClientRect().bottom > innerHeight) here.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      }, 120);
     }
   }
   window.setDashTrack = setDashTrack;

@@ -60,3 +60,10 @@
 طفو هادئ للجزيرة الحالية، والمقفولة رمادية، ودخول متتابع عند فتح الخريطة. كلها تتوقف مع `prefers-reduced-motion`.
 
 `home-bg.webp` all lands meet: desert with palms on the left, green hills on the right, a far sea with one tiny ship, small floating islands · `en-bg.webp` calm turquoise sea seen from the shore, small palm islands on the edges.
+
+## الإنجليزية: مستويات الإنجليزي (25)
+الأسلوب نفسه، وكل جزيرة بلا ظل تحتها، والقص بـ `cut_en.py`.
+- `en-1` golden shell, stage and music notes · `en-2` five toy houses and a singing bird · `en-3` magic wand in a stone, top hat · `en-4` two penguins under a heart tree · `en-5` library of giant books and a wheel game
+- `eb-1` apple house, ants · `eb-2` egg house, elephant · `eb-3` igloo, insects · `eb-4` octopus lagoon · `eb-5` umbrella garden · `eb-6` bridge, cat and dog · `eb-7` fox and bus · `eb-8` rainbow and five flowers
+- `em-1` cake and snake · `em-2` kite and bike · `em-3` rose and bone · `em-4` ice cubes and dune · `em-5` sports track and cup · `em-6` magic castle
+- `et-1` train, rain and snail · `et-2` tree and bees · `et-3` night light and pie · `et-4` goat and boat · `et-5` blue moon, spoon and boots · `et-6` harbour

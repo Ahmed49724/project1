@@ -11,14 +11,18 @@
 (function () {
   'use strict';
   var L = window.JameaLearn, t = L.t;
-  var LEARN = ['math', 'quran', 'islamic'];
+  var LEVELS = window.JameaEnglishLevels;          // english-levels.js: the English stages before the islands
+  var LEARN = ['math', 'quran', 'islamic'].concat(LEVELS.map(function (x) { return x.id; }));
   function $(sel) { return document.querySelector(sel); }
 
   function arabic() {
     var done = typeof playerProgress !== 'undefined' && playerProgress.completed ? playerProgress.completed.length : 0;
     return { done: Math.min(done, 28), total: 28 };
   }
-  function english() {
+  function english() {                               // the four levels, then the islands
+    return sum(LEVELS.map(function (x) { return L.summary(x.id); }).concat(islands()));
+  }
+  function islands() {
     var p = {};
     try { p = JSON.parse(localStorage.getItem('jamea_en_progress_' + (window.studentCode || 'guest'))) || {}; } catch (e) {}
     return { done: (p.done || []).length, total: 7 };
@@ -137,7 +141,7 @@
     dash.querySelectorAll('.dashboard-grid').forEach(function (g) { g.dir = dir; });
     var lesson = t('درسًا', 'lessons');
     card('.dash-view-choose .dash-card[onclick*="\'ar\'"]', 'ar', bar(sum([arabic(), L.summary('quran'), L.summary('islamic')]), lesson));
-    card('.dash-card-english', 'en', bar(english(), t('محطات', 'stops')));
+    card('.dash-card-english', 'en', bar(english(), t('خطوة', 'steps')));
     card('.dash-card-math', 'math', bar(L.summary('math'), lesson));
     var inner = [['openArabicJourney', arabic(), t('حرفًا', 'letters')], ['openQuranJourney', L.summary('quran'), lesson], ['openIslamicsJourney', L.summary('islamic'), lesson]];
     inner.forEach(function (x) {
@@ -165,6 +169,7 @@
       var due = L.dueLessons(id).length;
       if (due) html += '<button type="button" class="wh-soft" data-review="' + id + '">🔁 ' + t('راجع ' + L.tracks[id].ar, 'Review ' + L.tracks[id].en) + ' · ' + due + '</button>';
     });
+    drawEnglishLevels();
     strip.innerHTML = html + '<button type="button" class="wh-teacher-btn">📋 ' + t('للمعلم والأهل', 'Teacher and family') + '</button>';
   }
 
@@ -211,6 +216,31 @@
       }).join('') + '</nav>';
   }
 
+  /* ---------- the English map: four levels, then the islands ---------- */
+  function drawEnglishLevels() {
+    var intro = $('.en-path .en-path-intro'), hero = document.getElementById('en-levels');
+    if (!intro || !window.studentCode) return;
+    if (!hero) {
+      hero = document.createElement('section');
+      hero.id = 'en-levels';
+      hero.className = 'jw-world';
+      intro.before(hero);
+      hero.addEventListener('click', function (e) {
+        var node = e.target.closest('[data-en-level]');
+        if (!node) return;
+        if (node.dataset.enLevel === 'islands') L.glideTo(intro); else L.openTrack(node.dataset.enLevel);
+      });
+    }
+    var all = LEVELS.map(function (x) { return Object.assign({ s: L.summary(x.id) }, x); }).concat({ id: 'islands', img: 'en-5', ar: 'القراءة والألعاب', en: 'Reading and games', s: islands() });
+    var now = all.find(function (x) { return x.s.done < x.s.total; });
+    hero.dir = t('rtl', 'ltr');
+    hero.innerHTML = '<div class="jw-adv-bubble is-alone"><p><b>' + (now ? t('أهلًا بك في رحلة الإنجليزية! نحن الآن في: ', 'Welcome to your English journey! We are at: ') + t(now.ar, now.en) : t('أحسنت! أتقنت المستويات كلها 🎉', 'Well done! You mastered every level 🎉')) + '</b></p>' +
+        '<p>' + t('أصوات، ثم دمج، ثم الماجيك e، ثم حروف تمشي معًا، ثم قراءة وألعاب.', 'Sounds, then blending, then magic e, then letter teams, then reading and games.') + '</p></div>' +
+      '<nav class="jw-adv-path" aria-label="' + t('مستويات الإنجليزية', 'English levels') + '">' + all.map(function (x, i) {
+        return L.stageNode({ attr: 'data-en-level="' + x.id + '"', img: x.img, n: i + 1, name: t(x.ar, x.en), state: x.s.done === x.s.total ? 'done' : x === now ? 'current' : '' });
+      }).join('') + '</nav>';
+  }
+
   /* ---------- the teacher's page ---------- */
   function stuck() {                 // tried and not yet mastered, latest first
     var out = [];
@@ -222,7 +252,7 @@
   }
   function overview() {
     return [[t('اللغة العربية', 'Arabic'), arabic(), t('حرفًا', 'letters')], [t('القرآن الكريم', 'Quran'), L.summary('quran'), t('درسًا', 'lessons')], [t('الدراسات الإسلامية', 'Islamic Studies'), L.summary('islamic'), t('درسًا', 'lessons')],
-      [t('الرياضيات', 'Mathematics'), L.summary('math'), t('درسًا', 'lessons')], [t('الإنجليزية', 'English'), english(), t('محطات', 'stops')]];
+      [t('الرياضيات', 'Mathematics'), L.summary('math'), t('درسًا', 'lessons')], [t('الإنجليزية', 'English'), english(), t('خطوة', 'steps')]];
   }
   function plan() {
     var due = LEARN.filter(function (id) { return L.dueLessons(id).length; }), help = stuck()[0], out = [];

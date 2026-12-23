@@ -32,7 +32,7 @@
   function place() {
     if (shown('login-overlay')) return { scene: 'home', calm: false, login: true };
     if (shown('learn-screen')) {
-      var track = document.getElementById('learn-root').dataset.track;
+      var track = (document.getElementById('learn-root').dataset.track || '').replace(/^en-.*/, 'en');
       return SCENES[track] ? { scene: track, calm: !!document.getElementById('learn-card') } : { scene: 'home', calm: true };
     }
     if (shown('home-screen')) return { scene: 'ar', calm: false };
