@@ -1539,7 +1539,13 @@ body.nav-open {
 
 /* ── 8. LETTER HERO — MUSEUM CALLIGRAPHY & PHONICS MEDALLION ── */
 .letter-layout {
-  max-width: 1040px !important;
+  width: 100%;
+  max-width: none !important;
+  padding-inline: clamp(14px, 2.5vw, 40px);
+}
+/* on phones the screen's own padding is enough */
+@media (max-width: 760px) {
+  .letter-layout { padding-inline: 0; }
 }
 
 .letter-hero:not(.fs-section-active) {

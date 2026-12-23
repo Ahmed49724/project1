@@ -1,8 +1,8 @@
 /* ============================================================
    EXTRA GAMES — the games that had left the lesson pages, back again
    ------------------------------------------------------------
-   Spot it, race the clock, count it, put the letters in order,
-   listen and choose, mix the colours — plus the letter detective.
+   Spot it, race the clock, count it, put the letters in order —
+   plus the letter detective.
    One set of game sections serves every lesson: it moves to the
    lesson that is open and plays with that lesson's own words.
 
@@ -80,9 +80,7 @@
     'x-spot':   { icon: '🎯', ar: 'اكتشف الكلمة', en: 'Spot it', ok: L => L.words.length > 1 && L.others.length > 1, play: spot },
     'x-hunt':   { icon: '⏱️', ar: 'صيد في 30 ثانية', en: '30-second hunt', ok: L => L.words.length > 3 && L.others.length > 3, play: hunt },
     'x-count':  { icon: '🔢', ar: 'كم مرة؟', en: 'How many?', ok: L => !!L.counts && L.words.some(w => L.counts(w) > 1) && L.others.length > 0, play: count },
-    'x-sort':   { icon: '🧩', ar: 'رتّب الحروف', en: 'Letter order', ok: L => sortable(L).length > 0, play: sort },
-    'x-listen': { icon: '👂', ar: 'اسمع واختر', en: 'Listen & choose', ok: L => L.words.length > 2, play: listen },
-    'x-colors': { icon: '🎨', ar: 'مزج الألوان', en: 'Colour mixer', ok: L => L.words.length > 2, play: colors }
+    'x-sort':   { icon: '🧩', ar: 'رتّب الحروف', en: 'Letter order', ok: L => sortable(L).length > 0, play: sort }
   };
   const sortable = L => L.words.filter(w => { const u = units(w); return u.length >= 2 && u.length <= 6 && new Set(u).size > 1; });
 
@@ -96,7 +94,8 @@
 
   function end(name, text) {
     stars(5); sound('playVictorySound');
-    body(name).innerHTML = `<div class="xg-end"><span aria-hidden="true">🏆</span><b>${T('أحسنت!', 'Well done!')}</b><p>${text}</p><button type="button" class="xg-go" data-again="${name}">${T('العب مرة أخرى', 'Play again')}</button></div>`;
+    const journey = window.JameaJourney, trophy = journey && journey.notoIcon ? journey.notoIcon('🏆', 80) : '🏆';
+    body(name).innerHTML = `<div class="xg-end"><span aria-hidden="true">${trophy}</span><b>${T('أحسنت!', 'Well done!')}</b><p>${text}</p><button type="button" class="xg-go" data-again="${name}">${T('العب مرة أخرى', 'Play again')}</button></div>`;
   }
   // Rounds of "tap the right tile": a miss dims that tile and the child goes on trying.
   function rounds(name, list, draw, summary) {
@@ -208,60 +207,6 @@
     btn.onpointerdown = show; btn.onpointerup = btn.onpointerleave = btn.onpointercancel = btn.onblur = hide;
     btn.oncontextmenu = e => e.preventDefault();
     btn.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } }; btn.onkeyup = hide;
-  }
-
-  // With a recording the child hears it; without one the teacher peeks at the word and says it.
-  function listen(name) {
-    let nth = 0;
-    rounds(name, deal(lesson.words, 6), w => {
-      const has = window.JameaVoice && window.JameaVoice.has(lesson.en ? 'en:' + w : w), key = lesson.en ? 'en:' + w : w;
-      return {
-        ask: T('اسمع الكلمة، ثم اخترها', 'Listen, then choose the word'),
-        above: `<div class="xg-row">${has ? `<button type="button" class="xg-go" data-hear>🔊 ${T('اسمع', 'Listen')}</button>` : `<button type="button" class="xg-soft" data-peek>${T('للمعلم: اضغط مطولًا لترى الكلمة وقُلها', 'Teacher: hold to see the word, then say it')}</button><span class="xg-peek" aria-live="polite"></span>`}</div>`,
-        options: shuffle([w, ...shuffle(lesson.words.filter(x => x !== w)).slice(0, 3)]).map(x => ({ html: word(x), right: x === w })),
-        ready: el => {
-          const h = el.querySelector('[data-hear]'), p = el.querySelector('[data-peek]'), out = el.querySelector('.xg-peek');
-          if (h) { h.onclick = () => window.JameaVoice.play(key); if (nth++) later(300, () => window.JameaVoice.play(key)); }
-          if (p) {
-            peek(p, out, () => word(w));
-          }
-        }
-      };
-    }, firstTry);
-  }
-
-  // The recipe shows the colours; each jar holds a word. Read the word and its colour goes in the pot.
-  const PAINT = ['#ef4444', '#3b82f6', '#facc15', '#22c55e', '#a855f7', '#f97316'];
-  const mix = list => 'rgb(' + [1, 3, 5].map(i => Math.round(list.reduce((s, h) => s + parseInt(h.slice(i, i + 2), 16), 0) / list.length)).join(',') + ')';
-  function colors(name) {
-    let level = 0;
-    (function next() {
-      if (level >= 3) return end(name, T('مزجت كل الألوان', 'You mixed every colour'));
-      const n = Math.min(6, lesson.words.length), need = Math.min(level + 2, n - 1);
-      const jars = shuffle(lesson.words).slice(0, n).map((w, i) => ({ w, c: PAINT[i] })), goal = shuffle(jars).slice(0, need), added = [];
-      const el = body(name);
-      const dots = list => list.map(j => `<i style="background:${j.c}"></i>`).join('');
-      el.innerHTML = head(level, 3, T('اختر ألوان الوصفة، واقرأ كلمة كل لون ليدخل الوعاء', 'Pick the recipe colours, and read each word to pour it')) +
-        `<div class="xg-pots"><div><span class="xg-pot" style="background:${mix(goal.map(j => j.c))}"></span><small>${T('الهدف', 'Goal')}</small><p class="xg-dots">${dots(goal)}</p></div><div><span class="xg-pot" data-mine></span><small>${T('وعاؤك', 'Your pot')}</small><p class="xg-dots" data-added></p></div></div>` +
-        `<div class="xg-tiles">${jars.map((j, i) => `<button type="button" class="xg-tile xg-jar" data-i="${i}" style="--jar:${j.c}">${word(j.w)}</button>`).join('')}</div>`;
-      let busy = false;
-      el.querySelector('.xg-tiles').onclick = e => {
-        const b = e.target.closest('.xg-jar');
-        if (!b || b.disabled || busy) return;
-        const j = jars[+b.dataset.i];
-        if (!goal.includes(j)) return miss(b);
-        busy = true;
-        const mine = run, gate = typeof _readGate === 'function' ? _readGate(j.w) : Promise.resolve(true);
-        gate.then(ok => {
-          busy = false;
-          if (ok !== true || mine !== run) return;
-          added.push(j); b.disabled = true; b.classList.add('is-right');
-          el.querySelector('[data-mine]').style.background = mix(added.map(x => x.c));
-          el.querySelector('[data-added]').innerHTML = dots(added);
-          if (added.length === goal.length) { sound('playMatchPro'); stars(2); level++; later(1300, next); }
-        });
-      };
-    })();
   }
 
   /* ---------- sections ---------- */

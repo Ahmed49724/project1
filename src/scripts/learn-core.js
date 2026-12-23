@@ -51,6 +51,10 @@
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
+  // The shared animated picture of an emoji (lesson-journey.js), or the emoji itself.
+  function iconHtml(emoji, size) {
+    return window.JameaJourney && window.JameaJourney.notoIcon ? window.JameaJourney.notoIcon(emoji, size) : emoji;
+  }
   function arabicDigits() { try { return localStorage.getItem(DIGITS_KEY) === 'ar'; } catch (e) { return false; } }
   // Digits in the shape the family uses (123 or ١٢٣); only text between tags is touched.
   function digits(html) {
@@ -130,13 +134,20 @@
     return el;
   }
   function root() { screen(); return document.getElementById('learn-root'); }
-  function show(crumbs) {
+  function drawCrumbs() {
+    if (typeof _navSetBreadcrumb !== 'function') return;
+    var tr = tracks[view.track], lesson = view.lesson && findLesson(view.track, view.lesson);
+    var crumbs = [t('جامع', 'Jamea'), t(tr.ar, tr.en)];
+    if (lesson) crumbs.push(t(lesson.ar, lesson.en));
+    _navSetBreadcrumb(crumbs.map(esc));
+  }
+  function show() {
     screen();
     document.getElementById('dashboard-screen').style.display = 'none';
     window.activeAdvancedLevel = null;
     _showScreen(SCREEN);
     if (typeof _navShowBack === 'function') _navShowBack(true);
-    if (typeof _navSetBreadcrumb === 'function') _navSetBreadcrumb(['جامع'].concat(crumbs).map(esc));
+    drawCrumbs();
   }
   function route(hash) { if (window.location.hash !== hash && typeof _pushRoute === 'function') _pushRoute(hash); }
 
@@ -147,7 +158,7 @@
     leave();
     view = { track: id };
     route('#' + id);
-    show([t(tr.ar, tr.en)]);
+    show();
     drawTrack();
   }
 
@@ -176,7 +187,7 @@
       '<div class="jw-units">' + tr.units.map(function (u, i) {
         var done = u.lessons.filter(function (l) { return (data.lessons[l.id] || {}).mastered; }).length;
         return digits('<details class="jw-unit" data-unit="' + i + '"' + (u === openUnit ? ' open' : '') + '><summary>' +
-          '<span class="jw-unit-icon" aria-hidden="true">' + u.icon + '</span>' +
+          '<span class="jw-unit-icon" aria-hidden="true">' + iconHtml(u.icon, 42) + '</span>' +
           '<span class="jw-unit-name"><b>' + t(u.ar, u.en) + '</b><small>' + t(u.subAr, u.subEn) + '</small></span>' +
           '<span class="jw-unit-count' + (done === u.lessons.length ? ' is-full' : '') + '">' + (done === u.lessons.length ? '✓' : '<bdi dir="ltr">' + done + ' / ' + u.lessons.length + '</bdi>') + '</span></summary>' +
           '<div class="jw-lessons">' + u.lessons.map(function (l, j) {
@@ -196,28 +207,37 @@
     leave();
     view = { track: trackId, lesson: lessonId, step: 0 };
     route('#' + trackId + '/' + lessonId);
-    show([t(tr.ar, tr.en), t(lesson.ar, lesson.en)]);
+    show();
     if (lesson.custom) drawCustom(lesson);
     else if (lesson.see && lesson.see.length) drawSee(lesson);
     else startPractice(lesson);
   }
 
   function clean() { if (view && view.cleanup) { try { view.cleanup(); } catch (e) {} view.cleanup = null; } }
-  function lessonFrame(title, tip, body) {
+  // tipOf: the lesson whose teacher tip is shown, or null for a page without one.
+  function lessonFrame(title, tipOf, body) {
     clean();
     if (tracks[view.track].leave) tracks[view.track].leave();
     view.keys = null;
     var host = root();
     host.dataset.track = view.track;
     host.innerHTML = '<div class="jw-top"><button type="button" class="jw-back" data-track-home>' + t('كل الدروس', 'All lessons') + '</button><h1>' + title + '</h1></div>' +
-      (tip ? '<details class="jw-tip"><summary>' + t('ركن المعلم: كيف تقدّم هذا الدرس', 'Teacher: how to present this') + '</summary><p>' + digits(prose(tip)) + '</p></details>' : '') +
+      (tipOf && t(tipOf.tipAr, tipOf.tipEn) ? '<details class="jw-tip"><summary>' + t('ركن المعلم: كيف تقدّم هذا الدرس', 'Teacher: how to present this') + '</summary><p></p></details>' : '') +
       '<section class="jw-card" id="learn-card">' + body + '</section>';
+    var tip = host.querySelector('.jw-tip p');
+    if (tip) writeTip(tip, tipOf);
     window.scrollTo(0, 0);
     return document.getElementById('learn-card');
   }
+  // Without lesson-journey.js the tip still shows, only without its language button.
+  function writeTip(p, lesson) {
+    var format = function (text) { return digits(prose(text)); };
+    if (window.JameaJourney && window.JameaJourney.fillTip) window.JameaJourney.fillTip(p, lesson.tipAr, lesson.tipEn, format);
+    else p.innerHTML = format(t(lesson.tipAr, lesson.tipEn));
+  }
 
   function drawCustom(lesson) {
-    var card = lessonFrame(t(lesson.ar, lesson.en), t(lesson.tipAr, lesson.tipEn), '');
+    var card = lessonFrame(t(lesson.ar, lesson.en), lesson, '');
     lesson.custom(card, {
       finish: function (score) { finish(lesson, score); },
       onLeave: function (fn) { view.cleanup = fn; }
@@ -226,7 +246,7 @@
 
   function drawSee(lesson) {
     var steps = lesson.see, i = view.step, s = steps[i];
-    var card = lessonFrame(t(lesson.ar, lesson.en), t(lesson.tipAr, lesson.tipEn),
+    var card = lessonFrame(t(lesson.ar, lesson.en), lesson,
       '<div class="jw-phase">' + t('شاهد', 'Watch') + '<span class="jw-pips">' + steps.map(function (_, j) { return '<i' + (j <= i ? ' class="is-on"' : '') + '></i>'; }).join('') + '</span></div>' +
       '<div class="jw-stage" id="learn-stage">' + digits(typeof s.html === 'function' ? s.html() : s.html || '') + '</div>' +
       '<p class="jw-say">' + digits(prose(t(s.ar, s.en))) + '</p>' +
@@ -257,7 +277,7 @@
   function drawExercise() {
     var slot = session.list[session.i], ex = makeExercise(slot), misses = 0, over = false, mine = session;
     var lesson = session.lesson;
-    var card = lessonFrame(t(lesson.ar, lesson.en), '',
+    var card = lessonFrame(t(lesson.ar, lesson.en), null,
       '<div class="jw-phase">' + t(session.review ? 'راجع' : 'جرّب', session.review ? 'Review' : 'Try') +
         '<span class="jw-pips">' + session.list.map(function (_, j) { return '<i class="' + (j < mine.i ? 'is-on' : j === mine.i ? 'is-now' : '') + '"></i>'; }).join('') + '</span></div>' +
       '<h2 class="jw-ask">' + digits(prose(ex.ask)) + '</h2>' +
@@ -406,11 +426,14 @@
     try { if (typeof addStars === 'function') addStars(stars); } catch (e) {}
     if (passed) try { fireConfetti(); } catch (e) {}
     var list = allLessons(trackId), after = !review && list[list.indexOf(lesson) + 1];
-    lessonFrame(t(lesson.ar, lesson.en), '',
-      '<div class="jw-end"><div class="jw-end-icon" aria-hidden="true">' + (passed ? '🏅' : '🌱') + '</div><h2>' +
+    lessonFrame(t(lesson.ar, lesson.en), null,
+      '<div class="jw-end"><div class="jw-end-icon" aria-hidden="true">' + iconHtml(passed ? '🌟' : '🌱', 84) + '</div><h2>' +
         (passed ? t('أتقنت الدرس', 'Lesson mastered') : t('خطوة جيدة، ونعيدها معًا', 'A good step. Let’s do it again')) + '</h2><p>' +
         digits(passed ? t('سنراجعه معك قريبًا حتى يثبت.', 'It will come back for a short review so it stays.')
-          : t('أعد المشاهدة على المادة، ثم جرّب مرة ثانية.', 'Watch the material again, then have another try.')) + '</p><div class="jw-foot">' +
+          : t('أعد المشاهدة على المادة، ثم جرّب مرة ثانية.', 'Watch the material again, then have another try.')) + '</p>' +
+        // A review mixes several lessons, so it has no single «I can» to name.
+        (passed && !review ? '<div class="jw-ican">⭐ ' + t('أنا أستطيع الآن: ', 'I can now: ') + '<b>' + digits(t(lesson.ar, lesson.en)) + '</b></div>' : '') +
+        '<div class="jw-foot">' +
         (passed && after ? '<button type="button" class="jw-go" data-lesson="' + after.id + '"><small>' + t('الدرس التالي', 'Next lesson') + '</small><span>' + t(after.ar, after.en) + '</span></button>' : '') +
         (passed ? '' : '<button type="button" class="jw-go" data-lesson="' + (review ? review[0].id : lesson.id) + '">' + t('أعد الدرس', 'Again') + '</button>') +
         '<button type="button" class="jw-soft" data-track-home>' + t('كل الدروس', 'All lessons') + '</button></div></div>');
@@ -452,7 +475,9 @@
     if (parts[1]) openLesson(parts[0], parts[1]); else openTrack(parts[0]);
   }
   function redraw() {
-    if (!view || !document.getElementById(SCREEN) || screen().style.display === 'none' || session) return;
+    if (!view || !document.getElementById(SCREEN) || screen().style.display === 'none') return;
+    drawCrumbs();
+    if (session) return;             // a running practice keeps its question
     if (view.lesson) openLesson(view.track, view.lesson); else drawTrack();
   }
 
@@ -468,7 +493,7 @@
     openTrack: openTrack, openLesson: openLesson, startReview: startReview,
     summary: summary, load: load, record: record, dueLessons: dueLessons, nextLesson: nextLesson,
     tracks: tracks, lessons: allLessons,
-    t: t, rnd: rnd, pick: pick, shuffle: shuffle, m: m, digits: digits, esc: esc, tone: tone,
+    t: t, rnd: rnd, pick: pick, shuffle: shuffle, m: m, digits: digits, esc: esc, iconHtml: iconHtml, tone: tone,
     _view: function () { return view; }, _session: function () { return session; }
   };
 })();

@@ -3,12 +3,16 @@
    Uses the tokens of masterpiece.css; both themes come from them.
    ============================================================ */
 
+/* ---------- animated emoji pictures (JameaJourney.notoIcon): one look on every page ---------- */
+.j-noto { display: inline-block; vertical-align: middle; object-fit: contain; filter: contrast(1.07) saturate(1.14) drop-shadow(0 3px 6px rgba(6, 78, 59, .15)); }
+[data-theme="dark"] .j-noto { filter: contrast(1.05) saturate(1.12) drop-shadow(0 3px 8px rgba(0, 0, 0, .4)); }
+
 /* ---------- lesson stations ---------- */
 .lj-off { display: none !important; }
 .lj-bar {
   position: sticky; top: 84px; z-index: 101;
   display: flex; align-items: center; gap: 10px;
-  max-width: 1040px; margin: 0 auto 14px; padding: 8px 10px;
+  width: 100%; max-width: none; margin: 0 auto 14px; padding: 8px 10px;
   background: var(--surface); border: 1px solid var(--card-ring); border-radius: 20px;
   box-shadow: var(--shadow-md); font-family: var(--font-ui);
 }
@@ -24,20 +28,30 @@
 .lj-step.is-on { background: var(--green); color: #fff; }
 .lj-step.is-done { color: var(--green); }
 [data-theme="dark"] .lj-step.is-done { color: #6ee7b7; }
-.lj-dot { font-size: 1.25rem; line-height: 1; }
+.lj-dot { font-size: 1.5rem; line-height: 1; }
+.lj-dot .j-noto { width: 26px; height: 26px; }
 .lj-all {
   min-height: 44px; padding: 0 14px; white-space: nowrap; cursor: pointer;
   border: 1px solid var(--card-ring); border-radius: 12px; background: var(--surface2); color: var(--text);
   font: 700 .88rem var(--font-ui);
 }
 .lj-tip, .jw-tip {
-  max-width: 1040px; margin: 0 auto 18px; padding: 0 16px; text-align: start;
+  width: 100%; max-width: none; margin: 0 auto 18px; padding: 0 16px; text-align: start;
   background: var(--gold-light); border: 1px solid var(--gold-mid); border-radius: 14px;
   color: #6b4204; font-family: var(--font-ui);
 }
 [data-theme="dark"] .lj-tip, [data-theme="dark"] .jw-tip { background: #2a2410; border-color: #5c4a14; color: #fde9b0; }
 .lj-tip summary, .jw-tip summary { padding: 11px 0; font-weight: 800; cursor: pointer; }
-.lj-tip p, .jw-tip p { margin: 0 0 14px; line-height: 1.9; font-size: 1.02rem; }
+.lj-tip p, .jw-tip p { max-width: 65ch; margin: 0 0 14px; line-height: 1.9; font-size: 1.02rem; }
+.tip-lang-btn {
+  min-height: 40px; margin-block: 0 14px; margin-inline: 0 8px; padding: 4px 16px; cursor: pointer;
+  border: 1.5px solid #b98a2c; border-radius: 999px; background: #fff; color: #6b4204;
+  font: 700 .92rem var(--font-ui);
+}
+.tip-lang-btn:hover { background: #fdf0c8; }
+.tip-lang-btn:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 2px; }
+[data-theme="dark"] .tip-lang-btn { background: #3a3115; border-color: #a58a3c; color: #fde9b0; }
+[data-theme="dark"] .tip-lang-btn:hover { background: #4a3f1c; }
 .lj-foot { display: flex; justify-content: center; align-items: stretch; gap: 12px; margin: 26px auto 90px; }
 .lj-foot[hidden] { display: none; }
 .lj-next, .lj-prev {
@@ -54,23 +68,13 @@
 
 /* the sound card's Arabic lines, its story and its action */
 .sound-card-where { display: block; margin-top: 8px; font: 600 1.05rem/1.7 var(--font-ui); letter-spacing: 0; color: var(--text-muted); -webkit-text-fill-color: currentColor; }
-.sound-story { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin: 18px auto 0; text-align: start; font-family: var(--font-ui); }
+.sound-story { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: min(1240px, 100%); margin: 18px auto 0; text-align: start; font-family: var(--font-ui); }
 .sound-story > div { padding: 14px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--card-ring); color: var(--text); }
 .sound-story b { display: block; margin-bottom: 4px; color: var(--green); font-size: .95rem; }
 [data-theme="dark"] .sound-story b { color: #6ee7b7; }
 .sound-story p { margin: 0; font-size: 1.08rem; line-height: 1.8; }
 
-@media (max-width: 760px) {
-  .lj-bar { top: 74px; flex-direction: column; align-items: stretch; gap: 6px; border-radius: 16px; }
-  .lj-step { flex-direction: column; gap: 2px; padding: 5px 2px; font-size: .74rem; }
-  .lj-all { min-height: 36px; font-size: .8rem; }
-  .lj-next { min-width: 0; flex: 1; }
-  .lj-foot { padding: 0 8px; margin-bottom: 130px; }
-  .sound-story { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) { .lj-next, .lj-step { transition: none; } }
-
-.lj-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 1040px; margin: 0 auto 16px; }
+.lj-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; max-width: none; margin: 0 auto 16px; }
 .lj-pick[hidden] { display: none; }
 .lj-chip {
   min-height: 46px; padding: 8px 18px; cursor: pointer;
@@ -83,6 +87,15 @@
 
 .sound-card-val .sound-card-where { font-size: 1.12rem !important; font-weight: 600 !important; text-shadow: none; }
 @media (max-width: 760px) {
+  .lj-bar { top: 74px; flex-direction: column; align-items: stretch; gap: 6px; padding: 5px 6px; border-radius: 16px; }
+  .lj-step { flex-direction: column; gap: 2px; min-height: 46px; padding: 5px 2px; font-size: .74rem; }
+  .lj-dot { font-size: 1.35rem; }
+  .lj-dot .j-noto { width: 22px; height: 22px; }
+  .lj-tip { margin-bottom: 10px; }
+  .lj-all { min-height: 36px; font-size: .8rem; }
+  .lj-next { min-width: 0; flex: 1; }
+  .lj-foot { padding: 0 8px; margin-bottom: 130px; }
+  .sound-story { grid-template-columns: 1fr; }
   .lj-pick { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 2px 4px 8px; scrollbar-width: none; }
   .lj-chip { flex: 0 0 auto; }
 }
@@ -91,10 +104,26 @@
 body { overflow-x: clip; overflow-y: visible; }
 .letter-layout > .step-section:not([data-section]) { min-height: 0 !important; }
 
-/* home: three tracks side by side */
-#dashboard-screen .dashboard-grid.dash-choose-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; max-width: 1000px; }
+/* one activity fills the screen's width. Full screen keeps its own measures (main.css). */
+.letter-layout > .step-section { width: 100%; max-width: none; }
+.letter-layout > .step-section:not(.fs-section-active) > .fs-content-wrapper { max-width: none !important; }
+.letter-layout > .step-section:not(.fs-section-active) :is(.cards-grid, .split-grid, .missing-grid, .two-letter-grid):not(.xo-nine) { max-width: min(1240px, 100%) !important; }
+.phaser-ready-target { margin-inline: auto; }   /* the car game stops at 1000px: keep it in the middle */
+
+/* home: the full width, three tracks side by side (!important: main.css and masterpiece.css set theirs with it) */
+#dashboard-screen { box-sizing: border-box; width: 100%; max-width: none !important; padding: 80px clamp(16px, 3vw, 48px) 48px !important; }
+/* the body already leaves room for the bar, so phones do not need the 80px as well */
+@media (max-width: 760px) { #dashboard-screen { padding-top: 24px !important; } }
+#dashboard-screen .dashboard-grid { width: 100%; max-width: none; }
+#dashboard-screen .dashboard-grid.dash-choose-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100%; max-width: none; }
 .dash-icon-math { color: #1d5fa8; background: #dcebfa; }
 [data-theme="dark"] .dash-icon-math { color: #93c5fd; background: rgba(96, 165, 250, .17); }
+.dash-card .dash-icon { width: 72px !important; height: 72px !important; border-radius: 24px !important; border: 1px solid var(--card-ring); box-shadow: var(--inner-gleam), 0 6px 18px -4px rgba(6, 78, 59, .14); }
+.dash-card .dash-icon svg { width: 36px; height: 36px; }
+@media (max-width: 640px) {
+  .dash-card .dash-icon { width: 60px !important; height: 60px !important; border-radius: 20px !important; }
+  .dash-card .dash-icon svg { width: 30px; height: 30px; }
+}
 @media (max-width: 860px) { #dashboard-screen .dashboard-grid.dash-choose-grid { grid-template-columns: 1fr !important; max-width: 520px; } }
 /* one activity at a time: no empty half-screen above it, and the tool buttons get their own line */
 .letter-layout > .step-section:not(.fs-section-active) { min-height: 0 !important; justify-content: flex-start !important; padding-top: 66px !important; }
@@ -103,22 +132,25 @@ body { overflow-x: clip; overflow-y: visible; }
 @media (max-width: 760px) { #reading-check-btns { bottom: 92px !important; } }
 
 /* ── Extra games: the shelf, and the games themselves ───────────────── */
-.lj-shelf { max-width: 1040px; margin: 0 auto 16px; }
+.lj-shelf { width: 100%; max-width: none; margin: 0 auto 16px; }
 .lj-shelf[hidden] { display: none; }
 .lj-shelf h3 { margin: 22px 4px 12px; font-size: 1.15rem; color: var(--text); }
 .lj-back { display: block; margin: 0 auto; }
 .lj-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .lj-game {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 124px; padding: 14px 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 136px; padding: 14px 10px;
   border: 1px solid var(--card-ring); border-bottom: 4px solid var(--card-ring); border-radius: 18px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: transform .15s;
 }
-.lj-game span { font-size: 2.3rem; line-height: 1.1; }
+.lj-game span { font-size: 2.9rem; line-height: 1.1; }
+/* the grid centres the emoji that replaces a picture that did not load */
+.lj-game-ico { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px; background: var(--surface2); border: 1px solid var(--card-ring); }
+.lj-game-ico .j-noto { display: block; width: 64px; height: 64px; }
 .lj-game b { font-size: 1rem; line-height: 1.45; }
 .lj-game:hover { border-color: var(--green); }
 .lj-game:active { transform: translateY(3px); }
 .lj-game:focus-visible, .xg-tile:focus-visible, .xg-go:focus-visible, .xg-soft:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 2px; }
 
-.xg-body { max-width: 760px; margin: 0 auto; text-align: center; }
+.xg-body { max-width: min(1240px, 100%); margin: 0 auto; text-align: center; }
 .xg-bar { height: 10px; border-radius: 9px; background: var(--surface2); overflow: hidden; }
 .xg-bar i { display: block; height: 100%; background: var(--green); border-radius: inherit; transition: width .3s; }
 .xg-ask { margin: 18px 0; font-size: 1.25rem; font-weight: 800; color: var(--text); }
@@ -137,8 +169,6 @@ body { overflow-x: clip; overflow-y: visible; }
 .xg-tile:disabled:not(.is-right) { opacity: .4; cursor: default; }
 .xg-tile.is-miss { animation: xg-shake .35s; }
 @keyframes xg-shake { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } }
-.xg-jar { background: color-mix(in srgb, var(--jar) 18%, var(--surface)); border-color: var(--jar); }
-.xg-jar::before { content: ''; display: block; width: 26px; height: 26px; margin: 4px auto 0; border-radius: 50%; background: var(--jar); }
 .xg-big { margin: 16px 0; font-size: 3.6rem; font-weight: 700; line-height: 1.8; color: var(--text); }
 .xg-big.is-right { color: var(--green); }
 .xg-slots { display: flex; justify-content: center; gap: 10px; margin: 18px 0; }
@@ -152,15 +182,10 @@ body { overflow-x: clip; overflow-y: visible; }
 .xg-go { border: 0; background: var(--green); color: #fff; font-size: 1.1rem; }
 .xg-hud { display: flex; justify-content: center; gap: 28px; font-size: 1.3rem; color: var(--text); }
 .xg-end { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 0; color: var(--text); }
-.xg-end > span { font-size: 3.6rem; } .xg-end b { font-size: 1.6rem; } .xg-end p { margin: 0 0 10px; font-size: 1.1rem; }
-.xg-pots { display: flex; justify-content: center; gap: 46px; }
-.xg-pots small { display: block; margin-top: 6px; font-weight: 800; color: var(--text); }
-.xg-pot { display: block; width: 92px; height: 92px; margin: 0 auto; border-radius: 50%; border: 5px solid var(--card-ring); background: var(--surface2); transition: background .4s; }
-.xg-dots { display: flex; justify-content: center; gap: 6px; min-height: 22px; margin: 6px 0 0; }
-.xg-dots i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--surface); }
+.xg-end > span { font-size: 4.4rem; line-height: 1.2; } .xg-end > span .j-noto { width: 82px; height: 82px; }.xg-end b { font-size: 1.6rem; } .xg-end p { margin: 0 0 10px; font-size: 1.1rem; }
 
 /* every tile XO stands 3 × 3 on every screen, so three in a row, a column or a diagonal can win */
-#ui-sukoon-syllables.xo-nine.xo-nine, .xo-nine.xo-nine { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px; max-width: 760px !important; margin-inline: auto !important; }
+#ui-sukoon-syllables.xo-nine.xo-nine, .xo-nine.xo-nine { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px; max-width: min(980px, 100%) !important; margin-inline: auto !important; }
 .xo-nine.xo-nine > * { container-type: inline-size; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
 /* the letters shrink to the tile: --len is the longest word of the board */
 .xo-nine.xo-nine .split-cell { font-size: min(2.65rem, calc(100cqi / var(--len, 4) * 1.12)) !important; padding: clamp(6px, 6cqi, 14px) 0 !important; min-width: 0; }
@@ -178,11 +203,13 @@ body { overflow-x: clip; overflow-y: visible; }
 
 @media (max-width: 640px) {
   .lj-games { grid-template-columns: repeat(2, 1fr); }
+  .lj-game span { font-size: 2.45rem; }
+  .lj-game-ico { width: 68px; height: 68px; border-radius: 18px; }
+  .lj-game-ico .j-noto { width: 52px; height: 52px; }
   .xg-tile { min-width: 78px; min-height: 72px; padding: 6px 10px; font-size: 1.55rem; }
   .xg-slots span { width: 54px; height: 64px; font-size: 1.5rem; }
   .xg-tiles { gap: 9px; }
 }
-@media (prefers-reduced-motion: reduce) { .xg-tile.is-miss { animation: none; outline: 3px solid var(--red, #ee5337); } }
 .xg-nb { white-space: nowrap; }
 /* the extra games judge the answer themselves: on a phone the ✓ ✗ of the teacher would cover them */
 @media (max-width: 640px) { body:has(.lj-extra .xg:not(.lj-off)) .read-check-btn, body:has(.english-stage .xg:not(.en-off):not(.lj-off)) .read-check-btn { display: none; } }
@@ -274,5 +301,80 @@ body { overflow-x: clip; overflow-y: visible; }
 /* a message never blocks what is under it, and on wide screens it also comes from the top */
 #toast { pointer-events: none; }
 @media (min-width: 641px) { #toast { bottom: auto; top: 84px; } }
+
+/* ---------- English interface: the bar reads left to right ---------- */
+/* the chevrons are drawn for Arabic */
+html[dir="ltr"] #nav-back-btn .nav-svg, html[dir="ltr"] .sec-arrow .nav-svg { transform: scaleX(-1); }
+html[dir="ltr"] #section-nav { direction: ltr; }   /* previous on the left, next on the right */
+html[dir="ltr"] #nav-tools-dropdown { left: auto; right: 0; transform-origin: top right; }
+html[dir="ltr"] .dropdown-item { direction: ltr; text-align: left; }
+
+/* ---------- the Quran puzzle window ---------- */
+.qp-overlay {
+  --qp-ink: var(--green-dark); --qp-soft: var(--green-light);
+  position: fixed; inset: 0; z-index: 300000; flex-direction: column; overflow-y: auto; padding: 20px; background: var(--bg);
+}
+[data-theme="dark"] .qp-overlay { --qp-ink: #6ee7b7; --qp-soft: var(--surface3); }
+.qp-close { min-height: 44px; border-color: var(--green); background: var(--qp-soft); color: var(--qp-ink); }
+.qp-close:hover { background: var(--green); color: #fff; }
+.qp-close:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 2px; }
+.qp-header h1 { color: var(--qp-ink); letter-spacing: 0; }
+.qp-done { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.qp-board { margin-top: 25px; }
+.qp-label { color: var(--qp-ink); font-size: .95rem; }
+.qp-target { min-height: 100px; justify-content: center; border-color: var(--green); background: var(--surface); }
+.qp-target .wb-piece { color: var(--green-dark); }   /* placed words sit on pale green in both themes */
+.qp-words { margin-top: 20px; border-color: var(--green); }
+.qp-words-head { border-bottom-color: var(--card-ring); background: var(--qp-soft); color: var(--qp-ink); font-size: .95rem; }
+.qp-pieces { padding: 25px; }
+
+/* ---------- grammar rules: shadda beside tanween ---------- */
+.rules-engines { border: 2px solid #f59e0b; }
+.rules-engines .rules-section-title { color: #b45309; }
+.rules-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.rules-duo-card { padding: 16px; border: 2px solid; border-radius: 14px; text-align: center; }
+.rules-duo-card.is-shadda { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+.rules-duo-card.is-tanween { background: #e0f2fe; border-color: #0ea5e9; color: #075985; }
+.rules-duo-icon { margin-bottom: 8px; font-size: 2rem; }
+.rules-duo-word { margin-bottom: 6px; font-family: 'Noto Naskh Arabic', serif; font-size: 2rem; font-weight: 700; }
+.rules-duo-note { font-family: 'Tajawal', sans-serif; font-size: .9rem; font-weight: 900; }
+.rules-duo-note em { font-size: .8rem; font-weight: 400; }
+[data-theme="dark"] .rules-engines .rules-section-title { color: #fbbf24; }
+[data-theme="dark"] .rules-duo-card.is-shadda { background: rgba(245, 158, 11, .14); color: #fde68a; }
+[data-theme="dark"] .rules-duo-card.is-tanween { background: rgba(14, 165, 233, .14); color: #bae6fd; }
+@media (max-width: 640px) { .rules-duo { grid-template-columns: 1fr; gap: 12px; } }
+
+/* a tapped rule card stays marked, so the class sees which one the teacher means */
+#rules-overlay .rule-pill:focus { border-color: var(--green); background: var(--green-light); color: var(--green-dark); box-shadow: 0 0 0 3px rgba(4, 120, 87, .25); }
+#rules-overlay .rule-pill:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 3px; }
+#rules-overlay .rule-pill:active { border-color: var(--green-dark); background: var(--green-light); transform: scale(.97); }
+[data-theme="dark"] #rules-overlay .rule-pill:focus,
+[data-theme="dark"] #rules-overlay .rule-pill:active { border-color: #34d399; background: rgba(16, 185, 129, .22); color: #ecfdf5; }
+
 /* nine tiles across a phone: long words stay inside their tile */
 @media (max-width: 640px) { .xg-tiles.is-nine .xg-tile { min-width: 0; padding-inline: 4px; font-size: clamp(1rem, 5vw, 1.4rem); } }
+
+/* ---------- icons answer the child's touch: transform only (the .j-noto pictures move by themselves) ---------- */
+/* .dash-icon already has its spring transition in masterpiece.css */
+.lj-dot, .lj-game span { transition: transform .26s var(--ease-spring); }
+.lj-step.is-on .lj-dot { transform: scale(1.12); }
+@media (hover: hover) {
+  .dash-card:hover .dash-icon { transform: translateY(-3px) scale(1.1) rotate(-4deg); }
+  .lj-game:hover span { transform: scale(1.18) rotate(-6deg); }
+  .lj-step:hover .lj-dot { transform: scale(1.12); }
+}
+/* main.css tilts the icon on any :hover, which a finger leaves behind on touch screens */
+@media (hover: none) { .dash-card:hover .dash-icon { transform: none; } }
+.dash-card:active .dash-icon, .lj-game:active span, .lj-step:active .lj-dot { transform: scale(.92); }
+
+/* the trophy at the end of a game floats; learn.css uses the same keyframes for the end of a lesson */
+.xg-end > span { animation: icon-float 3s ease-in-out infinite; }
+@keyframes icon-float { 50% { transform: translateY(-7px) rotate(-3deg); } }
+
+/* !important: the more specific hover rules, and the transition in masterpiece.css, would win otherwise */
+@media (prefers-reduced-motion: reduce) {
+  .lj-next, .lj-step, .lj-game { transition: none; }
+  .xg-tile.is-miss { animation: none; outline: 3px solid var(--red, #ee5337); }
+  .dash-card .dash-icon, .lj-dot, .lj-game span { transform: none !important; transition: none !important; }
+  .xg-end > span { animation: none; }
+}

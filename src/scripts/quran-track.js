@@ -37,6 +37,58 @@
     return RECITERS.some(function (r) { return r[0] === saved; }) ? saved : RECITERS[0][0];
   }
 
+  /* ---------- the size of the verses, kept on this device ---------- */
+  var ZOOM = { key: 'jamea_qz_scale', min: 0.85, max: 1.45, step: 0.15 };
+  function clampScale(n) { return Math.round(Math.min(ZOOM.max, Math.max(ZOOM.min, n)) * 100) / 100; }
+  // Nothing saved, or a damaged value, means the normal size.
+  function savedScale() {
+    var saved; try { saved = parseFloat(localStorage.getItem(ZOOM.key)); } catch (e) {}
+    return isFinite(saved) && saved > 0 ? clampScale(saved) : 1;
+  }
+  function pageOpen() { return '<div class="qz-page" dir="rtl" lang="ar" style="--qz-scale:' + savedScale() + '">'; }
+  function zoomHtml() {
+    return '<span class="qz-zoom" role="group" dir="ltr" aria-label="' + t('حجم خط الآيات', 'Verse text size') + '">' +
+      '<button type="button" data-zoom="-1" aria-label="' + t('تصغير خط الآيات', 'Make the verses smaller') + '">A−</button>' +
+      '<button type="button" data-zoom="1" aria-label="' + t('تكبير خط الآيات', 'Make the verses larger') + '">A+</button></span>';
+  }
+  // Shows a size on the page, and closes the button that can go no further.
+  function setScale(host, value) {
+    host.querySelector('.qz-page').style.setProperty('--qz-scale', value);
+    host.querySelector('[data-zoom="-1"]').disabled = value <= ZOOM.min;
+    host.querySelector('[data-zoom="1"]').disabled = value >= ZOOM.max;
+  }
+  // One page's zoom. The size is held here too, so it works when storage is blocked; zoomBy(0) only shows it.
+  function zoomer(host) {
+    var size = savedScale();
+    return function zoomBy(steps) {
+      size = clampScale(size + steps * ZOOM.step);
+      setScale(host, size);
+      if (steps) try { localStorage.setItem(ZOOM.key, size); } catch (e) {}
+    };
+  }
+
+  /* ---------- syllables in two colours: display only, the text itself is never changed ---------- */
+  var COLOR_KEY = 'jamea_qz_color';
+  function savedColor() { try { return localStorage.getItem(COLOR_KEY) === '1'; } catch (e) { return false; } }
+  // A letter with every mark written on it; the two are never separated.
+  var LETTER = /[\s\S][\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f2]*/g;
+  var HARAKA = /[\u064b-\u0650\u08f0-\u08f2]/;          // tanween, fatha, damma, kasra
+  var ENDS_IN_LAM = /\u0644[\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f2]*$/, ALEF = /^[\u0622\u0623\u0625\u0627\u0671]/;
+  // A letter with a haraka starts a syllable; sukoon, madd and silent letters stay with the one before.
+  // Lam and the alef after it are drawn as one shape (لأ), so they always share a colour.
+  function colorSyllables(ayahText) {
+    var n = 0;
+    return ayahText.split(' ').map(function (word) {
+      var segs = [];
+      (word.match(LETTER) || []).forEach(function (letter) {
+        var last = segs.length - 1, lamAlef = last >= 0 && ENDS_IN_LAM.test(segs[last]) && ALEF.test(letter);
+        if (last < 0 || (HARAKA.test(letter) && !lamAlef)) segs.push(letter);
+        else segs[last] += letter;
+      });
+      return segs.map(function (s) { return '<span class="qz-seg qz-seg-' + (n++ % 2) + '">' + s + '</span>'; }).join('');
+    }).join(' ');
+  }
+
   /* ---------- one audio player for the whole track ---------- */
   // One element for everything: phones let it go on by itself after the first touch.
   var player = new Audio(), turn = 0, settle = null, objectUrl = '';
@@ -81,18 +133,30 @@
   /* ---------- step 1: listen and repeat ---------- */
   function reader(surah, from, to) {
     return function (host, api) {
-      var ayahs = Q.text[surah], head = surah !== 1 && from === 1;
+      var ayahs = Q.text[surah], head = surah !== 1 && from === 1, colored = savedColor();
+      function ayahHtml(n) { var text = ayahs[n - 1]; return (colored ? colorSyllables(text) : text) + ' ' + mark(n); }
       host.innerHTML = '<div class="qz-tools"><button type="button" class="jw-go" data-all>' + t('اسمع الكل', 'Listen to all') + '</button>' +
         '<label>' + t('كرّر الآية', 'Repeat') + ' <select data-rep><option value="1">1</option><option value="3">3</option><option value="5">5</option></select></label>' +
         '<label class="qz-gap"><input type="checkbox" data-gap checked> ' + t('سكتة لأردّد بعده', 'Pause for me to repeat') + '</label>' +
-        '<label>' + t('القارئ', 'Reciter') + ' <select data-rec>' + RECITERS.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === reciter() ? ' selected' : '') + '>' + t(r[1], r[2]) + '</option>'; }).join('') + '</select></label></div>' +
+        '<label><input type="checkbox" data-color' + (colored ? ' checked' : '') + '> ' + t('تلوين المقاطع', 'Color syllables') + '</label>' +
+        '<label>' + t('القارئ', 'Reciter') + ' <select data-rec>' + RECITERS.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === reciter() ? ' selected' : '') + '>' + t(r[1], r[2]) + '</option>'; }).join('') + '</select></label>' + zoomHtml() + '</div>' +
         (head ? '<p class="qz qz-basmala">' + Q.basmala + '</p>' : '') +
-        '<div class="qz-page" dir="rtl" lang="ar">' + ayahs.slice(from - 1, to).map(function (a, i) { return '<button type="button" class="qz-ayah" data-a="' + (from + i) + '">' + a + ' ' + mark(from + i) + '</button>'; }).join(' ') + '</div>' +
+        pageOpen() + ayahs.slice(from - 1, to).map(function (a, i) { return '<button type="button" class="qz-ayah" data-a="' + (from + i) + '">' + ayahHtml(from + i) + '</button>'; }).join(' ') + '</div>' +
+        '<div class="qz-reps" hidden></div>' +
         '<p class="jw-small" data-msg role="status">' + t('المس أي آية لتسمعها.', 'Touch any ayah to hear it.') + '</p>' + (canKeep ? '<button type="button" class="jw-soft" data-keep></button>' : '');
       var all = host.querySelector('[data-all]'), rep = host.querySelector('[data-rep]'), gap = host.querySelector('[data-gap]'), msg = host.querySelector('[data-msg]');
       function light(n) { host.querySelectorAll('.qz-ayah').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.a === n); }); }
       function fail() { msg.textContent = t('لم نصل إلى التلاوة. تأكد من الإنترنت ثم حاول مرة ثانية.', 'The recitation could not be reached. Check the internet and try again.'); }
-      function end() { light(0); all.textContent = t('اسمع الكل', 'Listen to all'); delete all.dataset.busy; }
+      // Which repetition of the ayah is playing: ● ● ○ 2 / 3. Hidden when nothing repeats.
+      var reps = host.querySelector('.qz-reps'), playing = 0;
+      function showReps(k) {
+        var total = +rep.value;
+        playing = k;
+        reps.hidden = !k || total < 2 || k > total;
+        reps.innerHTML = reps.hidden ? '' : '<span aria-hidden="true">' + Array.from({ length: total }, function (_, i) { return '<i' + (i < k ? ' class="is-on"' : '') + '></i>'; }).join('') + '</span><bdi dir="ltr">' + L.digits(k + ' / ' + total) + '</bdi>';
+      }
+      rep.onchange = function () { showReps(playing); };
+      function end() { light(0); showReps(0); all.textContent = t('اسمع الكل', 'Listen to all'); delete all.dataset.busy; }
       // «Keep on this device»: every ayah of this lesson, with the reciter chosen now
       var keepBtn = host.querySelector('[data-keep]'), needed = Array.from({ length: to - from + 1 }, function (_, i) { return [surah, from + i]; });
       if (head) needed.unshift([1, 1]);
@@ -120,20 +184,29 @@
       async function run(list) {
         stop(); unlock();
         var mine = turn;
+        showReps(0);
         all.dataset.busy = '1'; all.textContent = t('أوقف', 'Stop');
         if (list.length > 1 && head && !(await play(1, 1, fail))) { if (mine === turn) end(); return; }
         for (var i = 0; i < list.length && mine === turn; i++) {
           for (var k = 0; k < +rep.value && mine === turn; k++) {
-            light(list[i]);
+            light(list[i]); showReps(k + 1);
             if (!(await play(surah, list[i], fail))) { if (mine === turn) end(); return; }
             if (gap.checked && mine === turn) await wait(Math.min(12000, (player.duration || 3) * 1000));
           }
         }
         if (mine === turn) end();
       }
+      var zoomBy = zoomer(host);
+      zoomBy(0);
+      host.querySelector('[data-color]').onchange = function (e) {
+        colored = e.target.checked;
+        try { localStorage.setItem(COLOR_KEY, colored ? '1' : '0'); } catch (err) {}
+        host.querySelectorAll('.qz-ayah').forEach(function (b) { b.innerHTML = ayahHtml(+b.dataset.a); });
+      };
       host.onclick = function (e) {
-        var a = e.target.closest('.qz-ayah');
-        if (e.target.closest('[data-keep]')) keepAll();
+        var a = e.target.closest('.qz-ayah'), zoom = e.target.closest('[data-zoom]');
+        if (zoom) zoomBy(+zoom.dataset.zoom);
+        else if (e.target.closest('[data-keep]')) keepAll();
         else if (a) run([+a.dataset.a]);
         else if (e.target.closest('[data-all]')) {
           if (all.dataset.busy) { stop(); end(); }
@@ -148,20 +221,22 @@
   /* ---------- step 3: hide and recite ---------- */
   function memorise(surah, from, to) {
     return function (host, api) {
-      var level = 0, names = [t('النص كاملًا', 'Full text'), t('أخفِ القليل', 'Hide a few'), t('أخفِ الكثير', 'Hide many'), t('من الذاكرة', 'From memory')];
+      var level = 0, names = [t('النص كاملًا', 'Full text'), t('أخفِ القليل', 'Hide a few'), t('أخفِ الكثير', 'Hide many'), t('من الذاكرة', 'From memory')], zoomBy = zoomer(host);
       function draw() {
-        host.innerHTML = '<div class="qz-levels" role="group">' + names.map(function (n, i) { return '<button type="button" class="lj-chip' + (i === level ? ' is-on' : '') + '" data-l="' + i + '" aria-pressed="' + (i === level) + '">' + n + '</button>'; }).join('') + '</div>' +
-          '<div class="qz-page" dir="rtl" lang="ar">' + Q.text[surah].slice(from - 1, to).map(function (a, i) {
+        host.innerHTML = '<div class="qz-tools"><div class="qz-levels" role="group">' + names.map(function (n, i) { return '<button type="button" class="lj-chip' + (i === level ? ' is-on' : '') + '" data-l="' + i + '" aria-pressed="' + (i === level) + '">' + n + '</button>'; }).join('') + '</div>' + zoomHtml() + '</div>' +
+          pageOpen() + Q.text[surah].slice(from - 1, to).map(function (a, i) {
             return '<span class="qz-ayah-text">' + a.split(' ').map(function (w, j) {
               var hide = level === 3 ? j > 0 : level === 2 ? (i + j) % 2 : level === 1 ? (i + j) % 4 === 2 : false;
               return hide ? '<button type="button" class="qz-hid" aria-label="' + t('اكشف الكلمة', 'Show the word') + '"><span>' + w + '</span></button>' : w;
             }).join(' ') + ' ' + mark(from + i) + '</span>';
           }).join(' ') + '</div>';
+        zoomBy(0);
       }
       draw();
       host.onclick = function (e) {
-        var l = e.target.closest('[data-l]'), h = e.target.closest('.qz-hid');
-        if (l) { level = +l.dataset.l; draw(); }
+        var l = e.target.closest('[data-l]'), h = e.target.closest('.qz-hid'), zoom = e.target.closest('[data-zoom]');
+        if (zoom) zoomBy(+zoom.dataset.zoom);
+        else if (l) { level = +l.dataset.l; draw(); }
         else if (h) h.classList.toggle('is-open');
       };
       api.onLeave(stop);

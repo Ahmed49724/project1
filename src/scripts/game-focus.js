@@ -16,6 +16,7 @@
   const MIN_SCALE = 0.5;
   const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   const toAr = n => String(n).replace(/\d/g, d => AR_DIGITS[Number(d)]);
+  const T = (ar, en) => (typeof currentLang !== 'undefined' && currentLang === 'en' ? en : ar);
 
   let observed = null; // { section, wrapper, ro, naturalH, raf }
 
@@ -327,14 +328,14 @@
     hud = document.createElement('div');
     hud.id = 'jf-studio-hud';
     hud.className = 'jf-studio-hud';
-    hud.setAttribute('dir', 'rtl');
     hud.innerHTML =
-      '<button type="button" class="jf-hud-step" id="jf-hud-prev" aria-label="النشاط السابق" title="النشاط السابق">‹</button>' +
-      '<span class="jf-hud-status" id="jf-hud-status">وضع التركيز</span>' +
-      '<button type="button" class="jf-hud-step" id="jf-hud-next" aria-label="النشاط التالي" title="النشاط التالي">›</button>' +
+      '<button type="button" class="jf-hud-step" id="jf-hud-prev">‹</button>' +
+      '<span class="jf-hud-status" id="jf-hud-status"></span>' +
+      '<button type="button" class="jf-hud-step" id="jf-hud-next">›</button>' +
       '<span class="jf-hud-sep" aria-hidden="true"></span>' +
-      '<button type="button" class="jf-hud-exit" id="jf-hud-exit" aria-label="إنهاء وضع التركيز"><span class="jf-hud-long">إنهاء التركيز </span>✕</button>';
+      '<button type="button" class="jf-hud-exit" id="jf-hud-exit"><span class="jf-hud-long"></span>✕</button>';
     document.body.appendChild(hud);
+    labelFocusHud(hud);
 
     hud.querySelector('#jf-hud-prev').addEventListener('click', (e) => { e.stopPropagation(); stepFocusActivity(-1); });
     hud.querySelector('#jf-hud-next').addEventListener('click', (e) => { e.stopPropagation(); stepFocusActivity(1); });
@@ -342,27 +343,46 @@
     return hud;
   }
 
+  // The browser mirrors ‹ › with the direction, so the arrows follow the reading order by themselves.
+  function labelFocusHud(hud) {
+    const prev = hud.querySelector('#jf-hud-prev');
+    const next = hud.querySelector('#jf-hud-next');
+    const exit = hud.querySelector('#jf-hud-exit');
+    hud.setAttribute('dir', T('rtl', 'ltr'));
+    prev.title = T('النشاط السابق', 'Previous activity');
+    next.title = T('النشاط التالي', 'Next activity');
+    prev.setAttribute('aria-label', prev.title);
+    next.setAttribute('aria-label', next.title);
+    exit.setAttribute('aria-label', T('إنهاء وضع التركيز', 'Exit Focus Mode'));
+    exit.querySelector('.jf-hud-long').textContent = T('إنهاء التركيز ', 'Exit Focus ');
+  }
+
+  function onLanguageChange() {
+    const hud = document.getElementById('jf-studio-hud');
+    if (!hud) return;                // Focus Mode was never opened: the HUD is labelled when it is built
+    labelFocusHud(hud);
+    syncFocusHud();
+  }
+
   function syncFocusHud() {
     const activeSec = document.querySelector('.fs-section-active');
     const inFs = !!activeSec && document.documentElement.classList.contains('has-fs-section');
-    const hud = ensureFocusHud();
-    hud.classList.toggle('is-visible', inFs);
-    if (!inFs) return;
-
-    const screen = activeSec.closest(SCREENS) || visibleScreen();
-    const list = reachableSections(screen);
-    const idx = list.indexOf(activeSec);
-    const statusEl = hud.querySelector('#jf-hud-status');
-    const prevBtn = hud.querySelector('#jf-hud-prev');
-    const nextBtn = hud.querySelector('#jf-hud-next');
-
-    if (statusEl) {
-      statusEl.innerHTML = idx >= 0
-        ? '<span class="jf-hud-long">وضع التركيز · نشاط </span>' + toAr(idx + 1) + ' من ' + toAr(list.length)
-        : 'وضع التركيز';
+    if (!inFs) {
+      const built = document.getElementById('jf-studio-hud');
+      if (built) built.classList.remove('is-visible');
+      return;
     }
-    if (prevBtn) prevBtn.disabled = idx <= 0;
-    if (nextBtn) nextBtn.disabled = idx < 0 || idx >= list.length - 1;
+
+    const hud = ensureFocusHud();
+    hud.classList.add('is-visible');
+    const list = reachableSections(activeSec.closest(SCREENS) || visibleScreen());
+    const idx = list.indexOf(activeSec);
+    hud.querySelector('#jf-hud-status').innerHTML = idx >= 0
+      ? '<span class="jf-hud-long">' + T('وضع التركيز · نشاط ', 'Focus Mode · Activity ') + '</span>' +
+        T(toAr(idx + 1) + ' من ' + toAr(list.length), (idx + 1) + ' of ' + list.length)
+      : T('وضع التركيز', 'Focus Mode');
+    hud.querySelector('#jf-hud-prev').disabled = idx <= 0;
+    hud.querySelector('#jf-hud-next').disabled = idx < 0 || idx >= list.length - 1;
   }
 
   function syncNavFocusButton() {
@@ -403,6 +423,7 @@
       syncNavFocusButton();
     }, 500);
     window.addEventListener('hashchange', () => setTimeout(syncNavFocusButton, 180));
+    document.addEventListener('jamea:lang', onLanguageChange);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);

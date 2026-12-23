@@ -63,7 +63,7 @@ body.jf-focus-open #reading-check-btns { display: none !important; }
 .jf-focus-listen { border-color: #7c3aed; }
 .jf-focus-btn:active { transform: scale(.94); }
 
-.jf-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.4vmin, 12px); }
+.jf-dots { margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.4vmin, 12px); }
 .jf-dot {
   width: clamp(12px, 2.4vmin, 20px);
   height: clamp(12px, 2.4vmin, 20px);
@@ -164,6 +164,12 @@ body.jf-focus-open #reading-check-btns { display: none !important; }
   .jf-adult-row { gap: 8px; width: 100%; padding: 0 10px; box-sizing: border-box; }
   .jf-adult-row .jf-judge { min-width: 0; flex: 1 1 0; padding: 0 8px; font-size: 17px; }
   .jf-adult-row .jf-mic { flex: 0 0 auto; padding: 0 16px; gap: 6px; min-height: 58px; font-size: 18px; }
+}
+@media (max-width: 480px) {
+  /* the English labels are longer: keep each on one line beside the mic */
+  html[lang="en"] .jf-adult-row { gap: 6px; padding: 0; }
+  html[lang="en"] .jf-adult-row .jf-judge { padding: 0 4px; font-size: 15px; white-space: nowrap; }
+  html[lang="en"] .jf-adult-row .jf-mic { padding: 0 12px; font-size: 16px; white-space: nowrap; }
 }
 .jf-judge {
   min-width: clamp(120px, 20vmin, 200px);
@@ -379,16 +385,14 @@ body.jv-mode .letter-hero { cursor: crosshair; }
 .ar-only { display: none; }
 @media (max-width: 600px) {
   .tc-level-grid.has-starter { grid-template-columns: 1fr; }
-  /* Phone: bilingual labels show only the Arabic half; English stays for the teacher on desktop. */
-  .en-part { display: none !important; }
-  .ar-only { display: inline; }
+  /* Phone, Arabic interface: bilingual labels show only the Arabic half.
+     In the English interface both halves stay: the learner needs the English to follow. */
+  html[lang="ar"] .en-part { display: none !important; }
+  html[lang="ar"] .ar-only { display: inline; }
 }
 /* Mixed Arabic/English and Arabic/number lines take their direction from the Arabic, not the page. */
 .bi-label, .tc-level-info, .sr-level-info, .tc-best, .sr-best, .tc-start-sub, .sr-start-sub { unicode-bidi: plaintext; }
 .jm-review { direction: rtl; }
-@media (prefers-reduced-motion: reduce) {
-  .tc-level-toast { transition: none; }
-}
 
 /* ── Cups: each cup is an animated 🧋 ─────────────────────────────── */
 .tc-cup-art {
@@ -431,6 +435,7 @@ body.jv-mode .letter-hero { cursor: crosshair; }
   .tc-cup-art, .tc-cup-art .gi-glyph { font-size: 68px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tc-level-toast { transition: none; }
   .tc-cup-target .tc-cup-art { animation: none; }
 }
 

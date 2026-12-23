@@ -1,8 +1,8 @@
 /* ════════════════════════════════════════════════════════════
    bilingual-labels.js
    Game labels are written «عربي · English». The English half is wrapped in
-   <span class="en-part"> so CSS can hide it on phones (focus-mode.css), where the
-   child needs the Arabic alone; on desktop the teacher still sees both.
+   <span class="en-part"> so CSS can hide it on phones in the Arabic interface
+   (focus-mode.css); on desktop, and in the English interface, both halves show.
    Texts set later by the games (status lines, results) are wrapped as they change.
    ════════════════════════════════════════════════════════════ */
 (function () {

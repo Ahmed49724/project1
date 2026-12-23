@@ -147,7 +147,7 @@ button.split-box.en-blend.done .en-blend-num { background: var(--gold-vivid); }
 
 .dash-track-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  max-width: 1000px; margin: 0 auto 18px; text-align: start;
+  width: 100%; max-width: none; margin: 0 auto 18px; text-align: start;
 }
 .dash-track-head h2 { margin: 0; font-size: 1.7rem; font-weight: 900; color: var(--text, #1f2a24); }
 .dash-track-head h2 span { color: var(--text-muted); font-weight: 700; }
@@ -159,7 +159,7 @@ button.split-box.en-blend.done .en-blend-num { background: var(--gold-vivid); }
 .dash-switch:hover, .dash-switch:focus-visible { background: var(--green); color: #fff; }
 
 /* English journey map: 7 stops on a winding road */
-.en-path { max-width: 1000px; margin: 0 auto; }
+.en-path { width: 100%; max-width: none; margin: 0 auto; }
 .en-path-intro { color: var(--text-muted); font-size: 1.05rem; margin: 0 0 22px; }
 .en-path-grid { position: relative; direction: ltr; display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 640px; margin: 0 auto; padding: 8px 0 16px; }
 .en-map-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
@@ -237,8 +237,8 @@ button.split-box.en-blend.done .en-blend-num { background: var(--gold-vivid); }
 
 /* The station's scene: guide + place + one line on what to do */
 .en-scene {
-  position: relative; display: flex; align-items: flex-end; gap: 12px; max-width: 900px; min-height: 230px; margin: 0 auto 22px;
-  padding: 18px 22px 0; border-radius: 26px; overflow: hidden; direction: rtl;
+  position: relative; display: flex; align-items: flex-end; gap: 12px; width: 100%; max-width: none; min-height: 230px; margin: 0 auto 22px;
+  padding: 18px clamp(16px, 3vw, 48px) 0; border-radius: 26px; overflow: hidden; direction: rtl;
   background: var(--scene) center / cover no-repeat, #cfeee9;
   box-shadow: 0 12px 30px rgba(0, 0, 0, .12), inset 0 0 0 3px rgba(255, 255, 255, .6);
 }

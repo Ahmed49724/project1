@@ -30,6 +30,7 @@
 
   const RECORD_MAX_MS = 6000;
   const AUTO_TRIES = 2;
+  const FEEDBACK_MIN_MS = 900;   // right / again stays visible at least this long, even with no audio
   const AI_CONSENT_PREFIX = 'jamea_ai_voice_consent_';
 
   let activeEl = null;
@@ -37,6 +38,14 @@
   let busy = false;          // a judgement is being shown / model audio is playing
   let tries = 0;             // auto mode: failed tries on the current word
   let rec = null;            // { recorder, stream, recognition, timer, chunks, auto }
+  let micState = 'idle';     // idle / recording / thinking / locked
+  let hintText = null;       // () => the hint on screen, in the current language
+
+  // Every label is written for both homes: Arabic-speaking and English-speaking.
+  function T(ar, en) {
+    // eslint-disable-next-line no-undef
+    return typeof currentLang !== 'undefined' && currentLang === 'en' ? en : ar;
+  }
 
   /* ---------- game state (main.js top-level `let`, shared by name) ---------- */
   function sr() {
@@ -66,11 +75,11 @@
 
   /* ---------- model pronunciation ---------- */
   // Real recordings win: window.JAMEA_WORD_AUDIO = { 'بَابٌ': '/audio/bab.mp3', ... }
-  // Until they exist, the browser's Arabic voice is a stand-in (quality varies by device).
-  function arabicVoice() {
-    if (!window.speechSynthesis) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    return voices.find(v => /^ar(-|_|$)/i.test(v.lang)) || null;
+  // Arabic is never read by the browser's robot voice: no recording means silence.
+  function hasModel(word) {
+    return !!((window.JameaVoice && window.JameaVoice.has(word)) ||
+      (window.JAMEA_WORD_AUDIO && window.JAMEA_WORD_AUDIO[word]) ||
+      isLatin(word));
   }
   function playModel(word) {
     return new Promise(resolve => {
@@ -95,19 +104,14 @@
         setTimeout(done, 1200);
         return;
       }
-      const voice = arabicVoice();
-      if (!voice || !word) { done(); return; }
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(word);
-        u.voice = voice; u.lang = voice.lang; u.rate = 0.8;
-        u.onend = done; u.onerror = done;
-        window.speechSynthesis.speak(u);
-        setTimeout(done, 3000);
-      } catch (e) { done(); }
+      done();
     });
   }
-  if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
+
+  // Plays the model (if any) while the feedback is on screen.
+  function showFeedback(word) {
+    return Promise.all([playModel(word).then(() => wait(250)), wait(FEEDBACK_MIN_MS)]);
+  }
 
   function playTone(ok) {
     try {
@@ -168,11 +172,11 @@
 
     const bar = el('div', 'jf-focus-bar');
     const close = el('button', 'jf-focus-btn jf-focus-close', '✕');
-    close.type = 'button'; close.setAttribute('aria-label', 'إغلاق');
+    close.type = 'button';
     close.addEventListener('click', e => { e.stopPropagation(); quit(); });
     const dots = el('div', 'jf-dots'); dots.setAttribute('aria-hidden', 'true');
     const listen = el('button', 'jf-focus-btn jf-focus-listen', '🔊');
-    listen.type = 'button'; listen.setAttribute('aria-label', 'استمع');
+    listen.type = 'button';
     listen.addEventListener('click', e => { e.stopPropagation(); playModel(currentWord()); });
     bar.append(close, dots, listen);
     playing.insertBefore(bar, playing.firstChild);
@@ -180,18 +184,19 @@
     // Feedback line for the child
     const child = el('div', 'jf-child');
     const hint = el('div', 'jf-hint');
+    hint.dir = 'auto';                 // an English line can quote an Arabic word, and the reverse
     child.append(hint);
 
     // Bottom row: ✓ · 🎤 · ✗ — the mic sits between the adult's buttons
     // (with auto correction only the mic shows).
-    const mic = el('button', 'jf-mic', '<span class="jf-rec-dot" aria-hidden="true"></span><span class="jf-mic-icon">🎤</span><span class="jf-mic-label">سجّل</span>');
+    const mic = el('button', 'jf-mic', '<span class="jf-rec-dot" aria-hidden="true"></span><span class="jf-mic-icon">🎤</span><span class="jf-mic-label"></span>');
     mic.type = 'button';
     mic.addEventListener('click', e => { e.stopPropagation(); rec ? stopRecording() : startRecording(); });
     const adult = el('div', 'jf-adult');
-    adult.append(el('div', 'jf-adult-label', 'للمعلم / ولي الأمر'));
+    adult.append(el('div', 'jf-adult-label'));
     const row = el('div', 'jf-adult-row');
-    const yes = el('button', 'jf-judge jf-judge-yes', '✓ صح');
-    const no = el('button', 'jf-judge jf-judge-no', '✗ لسه');
+    const yes = el('button', 'jf-judge jf-judge-yes');
+    const no = el('button', 'jf-judge jf-judge-no');
     yes.type = no.type = 'button';
     yes.addEventListener('click', e => { e.stopPropagation(); finishWord(true); });
     no.addEventListener('click', e => { e.stopPropagation(); finishWord(false); });
@@ -201,6 +206,25 @@
     const answers = playing.querySelector('.sr-answer-btns');
     playing.insertBefore(child, answers || null);
     playing.insertBefore(adult, answers || null);
+  }
+
+  // The stage is built once and reused, so its labels are written on every entry and language switch.
+  function syncLabels() {
+    if (!activeEl) return;
+    const $ = sel => activeEl.querySelector(sel);
+    $('.jf-focus-close').setAttribute('aria-label', T('إغلاق', 'Close'));
+    $('.jf-focus-listen').setAttribute('aria-label', T('استمع', 'Listen'));
+    $('.jf-adult-label').textContent = T('للمعلم / ولي الأمر', 'For teacher / parent');
+    $('.jf-judge-yes').textContent = T('✓ صح', '✓ Got it');
+    $('.jf-judge-no').textContent = T('✗ لسه', '✗ Not yet');
+    $('.jf-mic-label').textContent = micLabel();
+    $('.jf-hint').textContent = hintText ? hintText() : '';
+  }
+
+  function micLabel() {
+    if (micState === 'recording') return rec && rec.auto ? T('بسمعك…', 'Listening…') : T('خلّصت', 'I’m done');
+    if (micState === 'thinking') return T('لحظة…', 'One moment…');
+    return T('سجّل', 'Read aloud');
   }
 
   function renderDots() {
@@ -217,23 +241,28 @@
     });
   }
 
+  // text: () => string (so a language switch can write it again), or nothing to clear the line.
   function setHint(text, kind) {
     const h = activeEl && activeEl.querySelector('.jf-hint');
     if (!h) return;
-    h.textContent = text || '';
+    hintText = text || null;
+    h.textContent = text ? text() : '';
     h.className = 'jf-hint' + (kind ? ' is-' + kind : '');
+  }
+
+  function setJudgeDisabled(disabled) {
+    if (activeEl) activeEl.querySelectorAll('.jf-judge').forEach(b => { b.disabled = disabled; });
   }
 
   function setMicState(state) {
     const m = activeEl && activeEl.querySelector('.jf-mic');
     if (!m) return;
+    micState = state;
     m.classList.toggle('is-recording', state === 'recording');
     activeEl.classList.toggle('jf-recording', state === 'recording');
     m.classList.toggle('is-thinking', state === 'thinking');
     m.disabled = state === 'thinking' || state === 'locked';
-    m.querySelector('.jf-mic-label').textContent =
-      state === 'recording' ? (rec && rec.auto ? 'بسمعك…' : 'خلّصت') :
-      state === 'thinking' ? 'لحظة…' : 'سجّل';
+    m.querySelector('.jf-mic-label').textContent = micLabel();
   }
 
   function flash(kind) {
@@ -252,6 +281,9 @@
   }
 
   /* ---------- recording ---------- */
+  const micPermissionText = () => T('محتاجين إذن الميكروفون', 'Please allow the microphone so we can hear you');
+  const readAloudText = () => T('اقرا الكلمة بصوت عالي…', 'Read the word out loud…');
+
   async function startRecording() {
     if (busy || rec) return;
     stopTimer();                       // no countdown while the child reads aloud
@@ -264,14 +296,22 @@
     }
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-      setHint('الميكروفون مش متاح هنا (محتاج https أو localhost)', 'warn');
+      setHint(() => T('الميكروفون مش متاح هنا (محتاج https أو localhost)', 'The microphone can’t be used here (it needs https or localhost)'), 'warn');
       return;
     }
+    const s = sr();
+    const words = s && s.words;
+    const idx = s && s.currentIdx;
     let stream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (e) {
-      setHint('محتاجين إذن الميكروفون', 'warn');
+      setHint(micPermissionText, 'warn');
+      return;
+    }
+    // While the permission prompt was open: closed, new round, next word, word already judged, or a second tap.
+    if (!activeEl || (s && (s.words !== words || s.currentIdx !== idx)) || busy || rec) {
+      stream.getTracks().forEach(t => t.stop());
       return;
     }
     const chunks = [];
@@ -282,14 +322,14 @@
       if (!chunks.length) return;
       const url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
       const audio = new Audio(url);
-      setHint('🔊 اسمع نفسك…', 'info');   // plays by itself as soon as the recording stops
+      setHint(() => T('🔊 اسمع نفسك…', '🔊 Hear yourself read…'), 'info');  // plays by itself as soon as the recording stops
       audio.onended = () => URL.revokeObjectURL(url);   // the recording is not kept
       audio.play().catch(() => URL.revokeObjectURL(url));
     };
     rec = { recorder, stream, chunks, recognition: null, timer: null, auto: false };
     recorder.start();
     setMicState('recording');
-    setHint('اقرا الكلمة بصوت عالي…', 'info');
+    setHint(readAloudText, 'info');
     rec.timer = setTimeout(stopRecording, RECORD_MAX_MS);
   }
 
@@ -312,9 +352,9 @@
       onHeard(word, alts, failed);
     };
     rec = { recognition: r, timer: null, auto: true };
-    try { r.start(); } catch (e) { rec = null; setHint('🤖 الميكروفون مش جاهز، جرّب تاني', 'warn'); return; }
+    try { r.start(); } catch (e) { rec = null; setHint(() => T('🤖 الميكروفون مش جاهز، جرّب تاني', '🤖 The microphone isn’t ready yet — tap to try again'), 'warn'); return; }
     setMicState('recording');
-    setHint('اقرا الكلمة بصوت عالي…', 'info');
+    setHint(readAloudText, 'info');
     rec.timer = setTimeout(() => { try { r.stop(); } catch (e) {} }, RECORD_MAX_MS);
   }
 
@@ -325,32 +365,43 @@
     if (!alts || !alts.length) {
       // Nothing heard: not the child's fault, doesn't count as a try.
       const msg = failed === 'not-allowed' || failed === 'service-not-allowed'
-        ? 'محتاجين إذن الميكروفون'
-        : failed === 'network' ? '🤖 محتاج إنترنت للتصحيح' : 'ما سمعتش كويس، سجّل تاني بصوت أعلى 🎤';
+        ? micPermissionText
+        : failed === 'network'
+          ? () => T('🤖 محتاج إنترنت للتصحيح', '🤖 I need the internet to check your reading')
+          : () => T('ما سمعتش كويس، سجّل تاني بصوت أعلى 🎤', 'I couldn’t hear you well — try again, a little louder 🎤');
       setHint(msg, 'warn');
       return;
     }
 
     const { ok, heard } = judgeHeard(alts, word);
     if (ok) {
-      setHint('👏 برافو!', 'ok');
+      setHint(() => T('👏 برافو!', '👏 Well done!'), 'ok');
       finishWord(true);
       return;
     }
 
     tries++;
+    const model = hasModel(word);
     if (tries >= AUTO_TRIES) {
-      setHint('اسمعها كده 👂', 'again');
+      setHint(() => model
+        ? T('اسمعها كده 👂', 'Listen closely 👂')
+        : T('نقرأها مع المعلم ونحاول تاني ✨', 'Read it together with your teacher ✨'), 'again');
       finishWord(false);
       return;
     }
-    // Not quite: hear the right reading, then try again.
+    // Not quite: hear the right reading (when there is one), then try again.
+    const s = sr();
+    const words = s && s.words;
     busy = true;
     setMicState('locked');
     flash('again');
-    setHint('🤖 سمعت «' + (heard || '؟') + '» — اسمعها وجرّب تاني', 'again');
+    setHint(() => T('🤖 سمعت «' + (heard || '؟') + '» — ', '🤖 Heard “' + (heard || '?') + '” — ') +
+      (model
+        ? T('اسمعها وجرّب تاني', 'listen, then try again')
+        : T('اقرأها بهدوء وحاول تاني ✨', 'take your time and try again ✨')), 'again');
     playTone(false);
-    await playModel(word);
+    await showFeedback(word);
+    if (!activeEl || (s && s.words !== words) || word !== currentWord()) return;   // closed or moved on meanwhile
     flash(null);
     busy = false;
     setMicState('idle');
@@ -390,12 +441,11 @@
     renderDots();
     flash(correct ? 'ok' : 'again');
     setMicState('locked');
-    activeEl && activeEl.querySelectorAll('.jf-judge').forEach(b => b.disabled = true);
-    await playModel(currentWord());              // the child hears the right reading either way
-    await wait(250);
+    setJudgeDisabled(true);
+    await showFeedback(currentWord());           // the child hears the right reading (when there is one) either way
     if (!activeEl || s.words !== words) return;   // closed or restarted while the word was playing
     flash(null);
-    activeEl && activeEl.querySelectorAll('.jf-judge').forEach(b => b.disabled = false);
+    setJudgeDisabled(false);
     busy = false;
     if (typeof window.speedReadAnswer === 'function') window.speedReadAnswer(correct);
   }
@@ -409,6 +459,7 @@
     document.body.classList.add('jf-focus-open');
     const first = activeEl !== playing;
     activeEl = playing;
+    syncLabels();
     if (first) refitGame();
   }
 
@@ -449,9 +500,12 @@
     tries = 0;
     flash(null);
     setMicState('idle');
+    setJudgeDisabled(false);          // the last round may have been closed mid-feedback
+    // No recording for this word: no dead 🔊 button.
+    playing.querySelector('.jf-focus-listen').hidden = !hasModel(currentWord());
     const auto = autoMode();
     playing.classList.toggle('jf-auto', auto);
-    setHint(auto ? '🎤 اضغط وسجّل — 🤖 هصحّحلك' : '');
+    setHint(auto ? () => T('🎤 اضغط وسجّل — 🤖 هصحّحلك', '🎤 Tap and read — 🤖 I’ll check it for you') : null);
     // The countdown runs as in the game; it stops once the child starts recording.
     playing.classList.remove('jf-no-timer');
     renderDots();
@@ -480,30 +534,42 @@
   document.addEventListener('keydown', e => {
     if (activeEl && e.key === 'Escape') quit();
   });
+  document.addEventListener('jamea:lang', syncLabels);
 
   /* ---------- teacher / parent: AI auto-correction consent ---------- */
   function toggleAiVoiceHint() {
     if (aiConsented()) {
-      if (window.confirm('إيقاف التصحيح التلقائي بالذكاء الاصطناعي لهذا الطالب؟\n(هيرجع المعلم / ولي الأمر يصحح بالزراير)')) {
+      if (window.confirm(T(
+        'إيقاف التصحيح التلقائي بالذكاء الاصطناعي لهذا الطالب؟\n(هيرجع المعلم / ولي الأمر يصحح بالزراير)',
+        'Turn off AI voice checking for this student?\n(The teacher or parent will mark the reading with the buttons again.)'
+      ))) {
         try { localStorage.removeItem(studentKey()); } catch (e) {}
-        toast('🤖 التصحيح التلقائي: متوقف');
+        toast(T('🤖 التصحيح التلقائي: متوقف', '🤖 Auto voice check is off'));
       }
       return;
     }
     if (!speechRecognitionCtor()) {
-      window.alert('المتصفح ده ما بيدعمش التعرف على الكلام. استخدم Chrome أو Edge.');
+      window.alert(T(
+        'المتصفح ده ما بيدعمش التعرف على الكلام. استخدم Chrome أو Edge.',
+        'This browser can’t recognise speech. Please use Chrome or Edge.'
+      ));
       return;
     }
-    const ok = window.confirm(
+    const ok = window.confirm(T(
       'تشغيل التصحيح التلقائي بالذكاء الاصطناعي لهذا الطالب؟\n\n' +
       '• صوت الطفل وهو بيقرا هيتبعت لخدمة التعرف على الكلام في المتصفح (Google في Chrome) عشان تصحح القراءة.\n' +
       '• جامع مش بتحفظ الصوت، بس الخدمة دي خارج جامع.\n' +
       '• لازم موافقة ولي الأمر قبل التشغيل، وتقدر توقفه في أي وقت.\n\n' +
-      'ولي الأمر موافق؟'
-    );
+      'ولي الأمر موافق؟',
+      'Turn on AI voice checking for this student?\n\n' +
+      '• While the child reads, their voice is sent to the browser’s speech recognition service (Google in Chrome) to check the reading.\n' +
+      '• Jamea does not keep the recording, but that service is outside Jamea.\n' +
+      '• A parent must agree before this is turned on, and you can turn it off at any time.\n\n' +
+      'Does the parent agree?'
+    ));
     if (!ok) return;
     try { localStorage.setItem(studentKey(), 'yes'); } catch (e) {}
-    toast('🤖 التصحيح التلقائي: شغّال لهذا الطالب');
+    toast(T('🤖 التصحيح التلقائي: شغّال لهذا الطالب', '🤖 Auto voice check is on for this student'));
   }
   window.toggleAiVoiceHint = toggleAiVoiceHint;
 

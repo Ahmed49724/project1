@@ -1099,7 +1099,7 @@ function updateStudentLabels(label) {
   const tabNameEl = document.getElementById('tab-name');
   if (studentNameEl) studentNameEl.textContent = display;
   if (navNameEl) navNameEl.textContent = display;
-  if (tabNameEl) tabNameEl.textContent = display;
+  if (tabNameEl) { tabNameEl.textContent = display; syncTabName(); }
 }
 
 function openMainDashboardAfterLogin() {
@@ -1126,7 +1126,7 @@ function renderParentPanel() {
   if (!isParent) return;
 
   const subtitle = document.getElementById('parent-panel-subtitle');
-  if (subtitle) subtitle.textContent = 'Signed in as ' + (session.parentEmail || session.displayName || 'Parent') + '. Create child access codes and enter student mode safely.';
+  if (subtitle) subtitle.innerHTML = uiText('parent_signed_in') + ' <bdi>' + escapeHtml(session.parentEmail || session.displayName || 'Parent') + '</bdi>. ' + uiText('parent_portal_sub');
 
   const list = document.getElementById('parentChildrenList');
   if (!list) return;
@@ -1155,6 +1155,9 @@ function renderParentPanel() {
       + '</div>';
   }).join('');
 }
+
+// A language switch rewrites the subtitle, so the account name is written again after it.
+document.addEventListener('jamea:lang', renderParentPanel);
 
 function setParentSyncStatus(message, state) {
   const el = document.getElementById('parentSyncStatus');
@@ -1855,8 +1858,10 @@ function addStars(n) {
  */
 const TEACHER_STAR_GIFT = 1000;
 function teacherAddStars() {
-  const ok = window.confirm(
-    `أداة المعلم: إضافة ${TEACHER_STAR_GIFT} نجمة للطالب؟\nTeacher tool: add ${TEACHER_STAR_GIFT} stars?`
+  const english = typeof currentLang !== 'undefined' && currentLang === 'en';
+  const ok = window.confirm(english
+    ? `Teacher tool: grant +${TEACHER_STAR_GIFT} stars to this student?`
+    : `أداة المعلم: هل تريد منح الطالب +${TEACHER_STAR_GIFT} نجمة الآن؟`
   );
   if (!ok) return;
   addStars(TEACHER_STAR_GIFT);
@@ -2981,12 +2986,10 @@ function _renderPuzzle() {
   const completedBoard = document.getElementById('quran-completed-board');
   if (completedBoard && _puzzleState.completedCount === 0) {
     completedBoard.innerHTML = `
-      <div style="text-align:center; font-family:'Tajawal',sans-serif; color:#27ae60; font-size:1.1rem; font-weight:700;">
-        🕌 سورة ${currentAyah.surah} — رتّب الكلمات!
+      <div style="text-align:center; font-family:'Tajawal',sans-serif; color:var(--qp-ink); font-size:1.1rem; font-weight:700;">
+        🕌 سورة ${currentAyah.surah} — <span dir="auto" data-i18n="quran_puzzle_start">${uiText('quran_puzzle_start')}</span>
       </div>
-      <div style="text-align:center; font-family:sans-serif; color:var(--text-muted); font-size:0.9rem; margin-top:4px;">
-        اضغط على الكلمات بالترتيب الصحيح
-      </div>
+      <div dir="auto" data-i18n="quran_puzzle_how" style="text-align:center; font-family:sans-serif; color:var(--text-muted); font-size:0.9rem; margin-top:4px;">${uiText('quran_puzzle_how')}</div>
     `;
   }
 }
@@ -3020,18 +3023,17 @@ function quranPickWord(el, idx) {
 }
 
 /* ----------------------------------------------------------
-   _quranUndoLast — التراجع عن آخر كلمة وضعها المستخدم
+   _quranUndoLast — إزالة الكلمة التي ضغط عليها المستخدم من منطقة الإجابة
    ---------------------------------------------------------- */
 function _quranUndoLast(originalEl, chipEl) {
   // إعادة القطعة الأصلية
   originalEl.style.opacity = '1';
   originalEl.style.pointerEvents = 'auto';
 
-  // إزالة الكلمة من قائمة المختارة
-  const idx = _puzzleState.placedWords.findIndex(
-    p => p.word === originalEl.getAttribute('data-word')
-  );
-  if (idx !== -1) _puzzleState.placedWords.splice(idx, 1);
+  // إزالة الكلمة من قائمة المختارة — برقم القطعة لا بنصها، لأن الكلمة قد تتكرر في الآية
+  const pieceIdx = Number(originalEl.getAttribute('data-index'));
+  const placedIdx = _puzzleState.placedWords.findIndex(p => p.idx === pieceIdx);
+  if (placedIdx !== -1) _puzzleState.placedWords.splice(placedIdx, 1);
 
   // إزالة الشريحة من منطقة الإجابة
   chipEl.remove();
@@ -3090,7 +3092,7 @@ function _onPuzzleSuccess() {
   }
 
   // بعد لحظة نبدأ آية جديدة
-  showToast('🎉 أحسنت! آية جديدة...', 2000);
+  showToast(uiText('quran_puzzle_done'), 2000);
   setTimeout(() => _startNewPuzzle(), 2500);
 }
 
@@ -3099,7 +3101,7 @@ function _onPuzzleSuccess() {
    ---------------------------------------------------------- */
 function _onPuzzleFail() {
   try { playTone(200, 'sawtooth', 0.3, 0.2); } catch (e) {}
-  showToast('حاول مرة أخرى! Try again! 💪', 1500);
+  showToast(uiText('quran_puzzle_retry'), 1500);
 
   // إعادة تهيئة منطقة الإجابة — يُبقي الكلمات في أماكنها
   _puzzleState.placedWords = [];
@@ -8571,6 +8573,12 @@ function getVisibleStepSections() {
     .filter(sec => sec.style.display !== 'none');
 }
 
+// "القسم 3" / "Section 3", in the interface language
+function _sectionLabel(position) {
+  const english = typeof currentLang !== 'undefined' && currentLang === 'en';
+  return `${english ? 'Section' : 'القسم'} ${position}`;
+}
+
 function initSectionDots() {
   const containers = [
     document.getElementById('sectionDots'),
@@ -8585,7 +8593,7 @@ function initSectionDots() {
       d.type = 'button';
       d.className = 's-dot dot' + (i === 0 ? ' current active' : '');
       d.id = (containerIndex === 0 ? 'dot-' : 'sec-dot-') + i;
-      d.setAttribute('aria-label', 'Section ' + (i + 1));
+      d.setAttribute('aria-label', _sectionLabel(i + 1));
       d.addEventListener('click', () => {
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
@@ -8618,7 +8626,7 @@ function updateScrollProgress() {
   if (labelText) {
     const curSec = sections[current];
     const heading = curSec ? curSec.querySelector('.section-heading') : null;
-    let name = `Section ${current + 1} / ${sections.length}`;
+    let name = _sectionLabel(`${current + 1} / ${sections.length}`);
     if (heading) {
       const clone = heading.cloneNode(true);
       clone.querySelectorAll('.section-badge').forEach(b => b.remove());
@@ -8646,7 +8654,7 @@ function _buildSectionMenu() {
   menu.innerHTML = '';
   sections.forEach((sec, idx) => {
     const heading = sec.querySelector('.section-heading');
-    let name = `Section ${idx + 1}`;
+    let name = _sectionLabel(idx + 1);
     if (heading) {
       const clone = heading.cloneNode(true);
       clone.querySelectorAll('.section-badge').forEach(b => b.remove());
@@ -14743,10 +14751,17 @@ window._toggleToolsDrawer = function() {
   drawer.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
 };
 
+// The last breadcrumb drawn, so a language switch can draw it again
+var _redrawBreadcrumb = null;
+document.addEventListener('jamea:lang', function() { if (_redrawBreadcrumb) _redrawBreadcrumb(); });
+// ‹ points back when the line reads left to right
+function _crumbSeparator() { return '<span class="bc-sep">' + (currentLang === 'en' ? '›' : '‹') + '</span>'; }
+
 // Breadcrumb updater — called from _showScreen or navigation functions
 window._updateNavBreadcrumb = function(screen, context) {
   var bc = document.getElementById('nav-breadcrumb') || document.getElementById('navBreadcrumb');
   if (!bc) return;
+  _redrawBreadcrumb = function() { _updateNavBreadcrumb(screen, context); };
   var parts = [{ label: 'جامع', cls: 'bc-item' }];
   if (screen === 'home-screen') {
     parts.push({ label: 'العربية', cls: 'bc-current' });
@@ -14763,8 +14778,8 @@ window._updateNavBreadcrumb = function(screen, context) {
     parts.push({ label: 'التنوين', cls: 'bc-current' });
   }
   bc.innerHTML = parts.map(function(p, i) {
-    var sep = i < parts.length - 1 ? '<span class="bc-sep">‹</span>' : '';
-    return '<span class="' + p.cls + '">' + p.label + '</span>' + sep;
+    var sep = i < parts.length - 1 ? _crumbSeparator() : '';
+    return '<span class="' + p.cls + '">' + crumbText(p.label) + '</span>' + sep;
   }).join('');
 };
 
@@ -14860,7 +14875,7 @@ window._tabMe = function() {
     var tabNameEl = document.getElementById('tab-name');
     if (studentName) {
       if (nameEl) nameEl.textContent = studentName;
-      if (tabNameEl) tabNameEl.textContent = studentName;
+      if (tabNameEl) { tabNameEl.textContent = studentName; syncTabName(); }
     }
   };
 
@@ -14876,10 +14891,11 @@ window._tabMe = function() {
   window._navSetBreadcrumb = function(parts) {
     var bc = document.getElementById('nav-breadcrumb');
     if (!bc) return;
+    _redrawBreadcrumb = function() { _navSetBreadcrumb(parts); };
     bc.innerHTML = parts.map(function(p, i) {
       var cls = (i === parts.length - 1) ? 'bc-crumb active' : 'bc-crumb';
-      var sep = (i < parts.length - 1) ? '<span class="bc-sep">‹</span>' : '';
-      return '<span class="' + cls + '">' + p + '</span>' + sep;
+      var sep = (i < parts.length - 1) ? _crumbSeparator() : '';
+      return '<span class="' + cls + '">' + crumbText(p) + '</span>' + sep;
     }).join('');
   };
 

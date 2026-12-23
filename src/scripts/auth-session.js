@@ -18,6 +18,11 @@
     }
   }
 
+  // Reading storage throws when the browser blocks it.
+  function savedLang() {
+    try { return localStorage.getItem('jamea_lang') || 'en'; } catch (e) { return 'en'; }
+  }
+
   function getChildren() {
     const children = safeJsonParse(localStorage.getItem(CHILDREN_KEY), []);
     return Array.isArray(children) ? children : [];
@@ -179,7 +184,7 @@
       activeChildName: session.activeChildName || (role === 'student' ? (session.displayName || 'Student') : ''),
       studentCode: session.studentCode || session.activeChildId || profileId,
       studentEmail: normalizeEmail(session.studentEmail || ''),
-      language: session.language || localStorage.getItem('jamea_lang') || 'en',
+      language: session.language || savedLang(),
       theme: session.theme || document.body.getAttribute('data-theme') || 'light',
       createdAt: session.createdAt || new Date().toISOString(),
     };
@@ -194,7 +199,7 @@
       profileId: opts.profileId || 'parent:' + parentEmail,
       displayName: parentEmail,
       parentEmail,
-      language: localStorage.getItem('jamea_lang') || 'en',
+      language: savedLang(),
       theme: document.body.getAttribute('data-theme') || 'light',
     });
   }
@@ -345,7 +350,7 @@
       studentCode: child.id,
       studentEmail: '',
       codeLabel: codeLabel || '',
-      language: localStorage.getItem('jamea_lang') || 'en',
+      language: savedLang(),
       theme: document.body.getAttribute('data-theme') || 'light',
     });
   }
@@ -361,7 +366,7 @@
       activeChildName: 'Student ' + code,
       studentCode: code,
       studentEmail: isEmail(code) ? normalizeEmail(code) : '',
-      language: localStorage.getItem('jamea_lang') || 'en',
+      language: savedLang(),
       theme: document.body.getAttribute('data-theme') || 'light',
     });
   }

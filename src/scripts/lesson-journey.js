@@ -23,29 +23,87 @@
   const SHOW_ALL_KEY = 'jamea_learn_show_all';
   const T = (ar, en) => (typeof currentLang !== 'undefined' && currentLang === 'en' ? en : ar);
 
-  const EXTRA = own => ({ icon: '🕹️', ar: 'ألعاب إضافية', en: 'Extra games', extra: true, secs: ['x-spot', 'x-hunt', 'x-count', 'x-sort', 'x-listen', 'x-colors', 'x-detective', ...own],
+  /* ---------- the teacher's tip in Arabic while the child's screen stays English ---------- */
+  const TIP_KEY = 'jamea_tip_ar';
+  let tipInArabic = false;
+  try { tipInArabic = localStorage.getItem(TIP_KEY) === '1'; } catch (e) {}
+
+  // Writes a tip into its paragraph. In the English interface, a tip that exists in both
+  // languages also gets a button that changes this paragraph only. learn-core.js uses it too.
+  function fillTip(p, ar, en, format = text => text) {
+    if (!T('', 'en') || !ar || !en) { p.innerHTML = format(T(ar, en) || ar); return; }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tip-lang-btn';
+    const draw = () => {
+      p.innerHTML = format(tipInArabic ? ar : en);
+      p.lang = tipInArabic ? 'ar' : 'en';
+      p.dir = tipInArabic ? 'rtl' : 'ltr';
+      button.textContent = tipInArabic ? 'Read tip in English' : 'قراءة الإرشاد بالعربية';
+      button.lang = tipInArabic ? 'en' : 'ar';
+    };
+    button.addEventListener('click', () => {
+      tipInArabic = !tipInArabic;
+      try { localStorage.setItem(TIP_KEY, tipInArabic ? '1' : '0'); } catch (e) {}
+      draw();
+    });
+    draw();
+    p.after(button);
+  }
+
+  const EXTRA = own => ({ icon: '🎲', ar: 'ألعاب إضافية', en: 'Extra games', extra: true, secs: ['x-spot', 'x-hunt', 'x-count', 'x-sort', 'x-detective', ...own],
     tipAr: 'هذه المحطة للمكافأة أو لمراجعة سريعة في يوم آخر. دع الطفل يختار اللعبة بنفسه، وتكفي لعبتان في الجلسة.',
     tipEn: 'Use this station as a reward or a quick review on another day. Let the child choose; two games are enough for one sitting.' });
 
+  // The emojis that Google Noto has an animated picture of (keys without \uFE0F). Any other emoji stays as text.
+  const NOTO_ANIMATED = {
+    '🎯': '1f3af', '⏰': '23f0', '⏳': '23f3', '👂': '1f442', '🔎': '1f50e', '📚': '1f4da', '🎡': '1f3a1', '🎠': '1f3a0',
+    '⚡': '26a1', '❌': '274c', '🏆': '1f3c6', '✨': '2728', '⚽': '26bd', '✍': '270d', '✏': '270f', '❓': '2753',
+    '💬': '1f4ac', '🎲': '1f3b2', '🌟': '1f31f', '🌈': '1f308', '🪄': '1fa84', '🔮': '1f52e', '💯': '1f4af', '🔔': '1f514',
+    '💡': '1f4a1', '👀': '1f440', '🎉': '1f389', '🌱': '1f331', '💚': '1f49a', '❤': '2764', '💧': '1f4a7', '🌍': '1f30d',
+    '🔥': '1f525', '🚀': '1f680', '⚖': '2696', '🙌': '1f64c', '👋': '1f44b', '💪': '1f4aa', '🙂': '1f642', '🏠': '1f3e0',
+    '🍃': '1f343', '🌅': '1f305', '🌇': '1f307', '👏': '1f44f', '👍': '1f44d', '👑': '1f451', '💎': '1f48e', '🎈': '1f388',
+    '🎊': '1f38a', '✅': '2705'
+  };
+
+  // The animated picture of an emoji. The emoji itself is returned when there is no picture or the
+  // device asks for less motion, and it takes the picture's place when that cannot load.
+  function notoIcon(emoji, size = 48) {
+    const clean = String(emoji || '').replace(/\uFE0F/g, '').trim();
+    const code = NOTO_ANIMATED[clean];
+    if (!code || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return emoji;
+    return `<img class="j-noto" src="https://fonts.gstatic.com/s/e/notoemoji/latest/${code}/512.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" onerror="this.replaceWith(document.createTextNode('${String(emoji).replace(/'/g, '')}'))">`;
+  }
+
   // section → picture on the shelf
-  const PICTURES = { '3': '🧩', '4': '🧩', '6': '📖', '6.5': '🎡', '6.89': '⚡', '6.91': '🥤', '8': '📚', '9': '❌', '10': '🕌', football: '⚽', '5': '✍️', '7': '❓',
-    'x-spot': '🎯', 'x-hunt': '⏱️', 'x-count': '🔢', 'x-sort': '🧩', 'x-listen': '👂', 'x-colors': '🎨', 'x-detective': '🔎', questions: '❓',
-    '4-cards': '💬', wheel: '🎡', speed: '⚡', cups: '🥤', missing: '❓', xo: '❌', story: '📚', quran: '🕌', detective: '🔎', split: '📖' };
+  const PICTURES = {
+    '3': '🪄', '4': '🪄', '5': '✍️', '6': '📚', '6.5': '🎡', '6.89': '⚡', '6.91': '👀',
+    '7': '❓', '8': '💡', '9': '❌', '10': '🌟', football: '⚽', '4-cards': '💬',
+    split: '📚', wheel: '🎡', speed: '⚡', cups: '👀', missing: '❓', questions: '❓',
+    story: '💡', xo: '❌', quran: '🌟', detective: '🔎',
+    'x-spot': '🎯', 'x-hunt': '⏰', 'x-count': '💯', 'x-sort': '🪄', 'x-detective': '🔎'
+  };
+  const DEFAULT_PICTURE = '🎲';
+
+  function gameIconHtml(name) {
+    const emoji = PICTURES[name] || PICTURES[name.replace(/^[a-z]+-/, '')] || DEFAULT_PICTURE;
+    return `<span class="lj-game-ico" aria-hidden="true">${notoIcon(emoji, 64)}</span>`;
+  }
 
   const LETTER_STATIONS = [
     { icon: '👂', ar: 'اسمع وقول', en: 'Hear & say', secs: ['dna', '2-motors', '2'],
       tipAr: 'قل الصوت بنفسك ثلاث مرات قبل أن تطلبه: «هذا صوت…»، ثم «أين صوت…؟»، ثم «ما هذا الصوت؟». لا تنتقل حتى ينطقه الطفل وحده.',
       tipEn: 'Say the sound yourself three times first: "This is…", then "Show me…", then "What is this?". Move on when the child says it alone.' },
-    { icon: '🧩', ar: 'وصّل', en: 'Build', secs: ['3', '4'],
+    { icon: '🪄', ar: 'وصّل', en: 'Build', secs: ['3', '4'],
       tipAr: 'مرّر إصبعك تحت المقطع بلا توقف بين الصوتين. إن توقف الطفل فقل الصوت الأول ومدّه حتى يلحق بالثاني.',
       tipEn: 'Slide your finger under the blend without a gap. If the child stops, hold the first sound until they join the second.' },
     { icon: '✍️', ar: 'شكل الحرف', en: 'Shape', secs: ['5', '7'],
       tipAr: 'قبل الاختيار اسأل: «أين الحرف؟ أول الكلمة أم وسطها أم آخرها؟». دع الطفل يرسم الشكل بإصبعه في الهواء.',
       tipEn: 'Before choosing, ask: "Start, middle or end of the word?" Let the child trace the shape in the air.' },
-    { icon: '📖', ar: 'اقرأ', en: 'Read', pick: true, secs: ['6', '6.5', '6.89'],
+    { icon: '📚', ar: 'اقرأ', en: 'Read', pick: true, secs: ['6', '6.5', '6.89'],
       tipAr: 'الدقة قبل السرعة. إن أخطأ الطفل فأشر إلى الحرف ولا تقل الكلمة؛ امنحه خمس ثوانٍ ليصحح نفسه.',
       tipEn: 'Accuracy before speed. On an error, point to the letter instead of saying the word, and wait five seconds.' },
-    { icon: '🎮', ar: 'العب واكتشف', en: 'Play', pick: true, secs: ['6.91', '8', '9', '10', 'football'],
+    { icon: '🎯', ar: 'العب واكتشف', en: 'Play', pick: true, secs: ['6.91', '8', '9', '10', 'football'],
       tipAr: 'اختر لعبة أو اثنتين، لا كلها. اختم بالقصة أو الآية: يبحث الطفل عن حرفه في نص حقيقي.',
       tipEn: 'Pick one or two games, not all. End with the story or verse: the child finds the letter in real text.' },
     EXTRA([])
@@ -55,10 +113,10 @@
     { icon: '👂', ar: 'تعرّف', en: 'Meet it', parts: ['dna', 'selectors', 'motors', '2-motors', '2'],
       tipAr: 'قارن أمام الطفل بين المقطع بالعلامة ومن غيرها، واسأله: «ماذا تغيّر في الصوت؟» قبل أن تشرح القاعدة.',
       tipEn: 'Show the syllable with and without the mark and ask "What changed?" before giving the rule.' },
-    { icon: '📖', ar: 'اقرأ', en: 'Read', pick: true, parts: ['3', '4-cards', '5', '4', 'wheel', 'speed'],
+    { icon: '📚', ar: 'اقرأ', en: 'Read', pick: true, parts: ['3', '4-cards', '5', '4', 'wheel', 'speed'],
       tipAr: 'ابدأ بالمقطع ثم الكلمة. اطلب من الطفل أن يشير إلى العلامة وهو يقرأها.',
       tipEn: 'Syllable first, then the word. Ask the child to point to the mark while reading it.' },
-    { icon: '🎮', ar: 'العب واكتشف', en: 'Play', pick: true, parts: ['cups', 'missing', 'xo', 'story', 'quran', 'detective'],
+    { icon: '🎯', ar: 'العب واكتشف', en: 'Play', pick: true, parts: ['cups', 'missing', 'xo', 'story', 'quran', 'detective'],
       tipAr: 'لعبة «كمّل الناقص» هي مقياس الفهم: من يحلها وحده فهم العلامة.',
       tipEn: '"Missing part" is the real check: a child who solves it alone has understood the mark.' },
     { extra: true, parts: ['questions'] }
@@ -68,16 +126,16 @@
     { icon: '👂', ar: 'اسمع وقول', en: 'Hear & say', secs: ['enletter-dna', 'enletter-motors', 'enletter-car'],
       tipAr: 'انطق صوت الحرف لا اسمه: s هي «سسس» وليست «إس». انتبه للجسر المكتوب تحت الحرف، ففيه الفرق عن العربية.',
       tipEn: 'Say the sound, not the name: s is "sss", not "ess". The note under the letter says how it differs from Arabic.' },
-    { icon: '🧩', ar: 'وصّل', en: 'Blend', secs: ['enletter-two', 'enletter-three'],
+    { icon: '🪄', ar: 'وصّل', en: 'Blend', secs: ['enletter-two', 'enletter-three'],
       tipAr: 'القراءة هنا من اليسار إلى اليمين: ضع إصبعك على أول حرف من اليسار دائمًا.',
       tipEn: 'Reading goes left to right: always start with a finger on the left letter.' },
     { icon: '✍️', ar: 'شكل الحرف', en: 'Shape', secs: ['enletter-shapes', 'enletter-missing'],
       tipAr: 'الحرف الإنجليزي له شكلان: كبير وصغير، ولا يتصل بجاره.',
       tipEn: 'Each letter has two forms, capital and small, and never joins its neighbour.' },
-    { icon: '📖', ar: 'اقرأ', en: 'Read', pick: true, secs: ['enletter-split', 'enletter-wheel', 'enletter-speed'],
+    { icon: '📚', ar: 'اقرأ', en: 'Read', pick: true, secs: ['enletter-split', 'enletter-wheel', 'enletter-speed'],
       tipAr: 'احذر الحركة الزائدة: stop وليست «إستوب».',
       tipEn: 'Watch for an extra vowel: stop, not "istop".' },
-    { icon: '🎮', ar: 'العب', en: 'Play', pick: true, secs: ['enletter-cups', 'enletter-story', 'enletter-xo', 'finale'],
+    { icon: '🎯', ar: 'العب', en: 'Play', pick: true, secs: ['enletter-cups', 'enletter-story', 'enletter-xo', 'finale'],
       tipAr: 'لعبة أو اثنتان تكفيان، ثم القصة.',
       tipEn: 'One or two games are enough, then the story.' },
     EXTRA([])
@@ -98,7 +156,7 @@
     RESTART[level + '-4-cards'] = RESTART[level + '-4'];
   });
 
-  ['x-spot', 'x-hunt', 'x-count', 'x-sort', 'x-listen', 'x-colors'].forEach(name => { RESTART[name] = () => window.JameaExtra.start(name); });
+  ['x-spot', 'x-hunt', 'x-count', 'x-sort'].forEach(name => { RESTART[name] = () => window.JameaExtra.start(name); });
 
   const heroText = id => { const el = document.getElementById(id); return el ? el.textContent : ''; };
   const LESSONS = {
@@ -175,12 +233,13 @@
     bar.innerHTML = '<div class="lj-steps">' + list.map((s, i) => {
       const on = !showAll && i === st.at, done = st.visited.has(i) && !on;
       return `<button type="button" class="lj-step${on ? ' is-on' : ''}${done ? ' is-done' : ''}" data-lj="${i}"${on ? ' aria-current="step"' : ''}>
-        <span class="lj-dot" aria-hidden="true">${done ? '✓' : s.icon}</span><span class="lj-name">${T(s.ar, s.en)}</span></button>`;
+        <span class="lj-dot" aria-hidden="true">${done ? '✓' : notoIcon(s.icon, 26)}</span><span class="lj-name">${T(s.ar, s.en)}</span></button>`;
     }).join('') + `</div><button type="button" class="lj-all" aria-pressed="${showAll}">${showAll ? T('محطة محطة', 'One by one') : T('اعرض الكل', 'Show all')}</button>`;
 
     const tip = layout.querySelector(':scope > .lj-tip');
     tip.hidden = showAll;
-    tip.innerHTML = `<summary>${T('ركن المعلم: كيف تقدّم هذه المحطة', 'Teacher: how to present this station')}</summary><p>${T(list[st.at].tipAr, list[st.at].tipEn)}</p><button type="button" class="lj-all lj-all-tip">${T('اعرض الكل', 'Show all')}</button>`;
+    tip.innerHTML = `<summary>${T('ركن المعلم: كيف تقدّم هذه المحطة', 'Teacher: how to present this station')}</summary><p></p><button type="button" class="lj-all lj-all-tip">${T('اعرض الكل', 'Show all')}</button>`;
+    fillTip(tip.querySelector('p'), list[st.at].tipAr, list[st.at].tipEn);
 
     const picker = layout.querySelector(':scope > .lj-pick');
     const options = pickable(id);
@@ -216,7 +275,7 @@
   function shelfHtml(id) {
     const list = LESSONS[id].stations, extra = list.find(s => s.extra);
     const group = (title, games) => (games.length ? `<h3>${title}</h3><div class="lj-games">${games.map(g =>
-      `<button type="button" class="lj-game" data-game="${g.name}"><span aria-hidden="true">${PICTURES[g.name] || PICTURES[g.name.replace(/^[a-z]+-/, '')] || '🎲'}</span><b>${g.title}</b></button>`).join('')}</div>` : '');
+      `<button type="button" class="lj-game" data-game="${g.name}">${gameIconHtml(g.name)}<b>${g.title}</b></button>`).join('')}</div>` : '');
     return group(T('ألعاب إضافية', 'Extra games'), activities(id, extra.secs)) +
       group(T('كل ألعاب الدرس', 'All the lesson games'), list.filter(s => s.pick).flatMap(s => activities(id, s.secs)));
   }
@@ -351,5 +410,5 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
   else install();
-  window.JameaJourney = { go, start, state };
+  window.JameaJourney = { go, start, state, fillTip, notoIcon };
 })();

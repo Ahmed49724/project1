@@ -51,14 +51,84 @@
   }
   function sum(list) { return list.reduce(function (a, s) { return { done: a.done + s.done, total: a.total + s.total }; }, { done: 0, total: 0 }); }
 
-  // The step to offer: the last track worked in, else nothing (the child chooses).
-  function lastTrack() {
-    var best = null, at = 0;
+  /* ---------- the last Arabic letter or English stop opened ---------- */
+  // Kept per student: { kind: 'letter' | 'en-group' | 'en-letter', id, group, labelAr, labelEn, at }
+  function visitKey() { return 'jamea_last_visit_' + (window.studentCode || 'guest'); }
+  function lastVisit() {
+    try {
+      var v = JSON.parse(localStorage.getItem(visitKey()));
+      return v && v.kind && v.at > 0 ? v : null;
+    } catch (e) { return null; }
+  }
+  function saveVisit(v) {
+    v.at = Date.now();
+    try { localStorage.setItem(visitKey(), JSON.stringify(v)); } catch (e) {}
+  }
+  function isOpen(id) { var el = document.getElementById(id); return !!el && el.style.display === 'block'; }
+  function noteLetter() {
+    var key = typeof activeLetterKey !== 'undefined' && activeLetterKey;
+    if (!key || !lettersDB[key] || !isOpen('letter-screen')) return;
+    saveVisit({ kind: 'letter', id: key, labelAr: 'حرف ' + key, labelEn: 'Letter ' + (LETTER_NAMES_EN[key] || '') + ' ' + key });
+  }
+  // A locked group opens no screen, so it is not a visit.
+  function noteEnglish() {
+    var group = 0, x = window.jameaEnLetter;
+    try { group = +(JSON.parse(localStorage.getItem('jamea_en_progress_' + (window.studentCode || 'guest'))) || {}).last || 0; } catch (e) {}
+    if (isOpen('english-letter-screen') && x) saveVisit({ kind: 'en-letter', id: x.letter, group: group, labelAr: 'حرف ' + x.letter, labelEn: 'Letter ' + x.letter });
+    else if (isOpen('english-screen')) saveVisit({ kind: 'en-group', id: group, group: group, labelAr: 'المجموعة ' + (group + 1), labelEn: 'Group ' + (group + 1) });
+  }
+  function noteAfter(name, note) {
+    var open = window[name];
+    if (typeof open !== 'function') return;
+    // main.js and ui-polish.js mark the function they have already wrapped: keep their marks.
+    window[name] = Object.assign(function () {
+      var r = open.apply(this, arguments);
+      try { note(); } catch (e) { console.warn('last visit:', e); }
+      return r;
+    }, open);
+  }
+  noteAfter('openLetter', noteLetter);
+  // english-stage.js moves between letters with its own inner functions, so its buttons are watched too.
+  ['openEnglishStage', 'openEnglishGroup', 'openEnglishLetter', 'englishGroupStep', 'englishLetterStep', 'englishLetterDone', 'englishLetterBack']
+    .forEach(function (name) { noteAfter(name, noteEnglish); });
+
+  function resumeVisit(v) {
+    if (!v) return;
+    if (v.kind === 'letter') {
+      if (typeof _navShowBack === 'function') _navShowBack(true);
+      window.openLetter(v.id);
+      return;
+    }
+    window.openEnglishGroup(v.group);                    // a letter opens inside its group
+    if (!isOpen('english-screen')) window.setDashTrack('en');   // the teacher locked the groups again
+    else if (v.kind === 'en-letter') window.openEnglishLetter(v.id);
+  }
+
+  // The last lesson tried in Math, Quran or Islamic Studies; once mastered, the next one.
+  function lastLesson() {
+    var best = null;
     LEARN.forEach(function (id) {
       var data = L.load(id).lessons;
-      Object.keys(data).forEach(function (k) { if (data[k].at > at) { at = data[k].at; best = id; } });
+      Object.keys(data).forEach(function (k) { if (data[k].at > (best ? best.at : 0)) best = { track: id, id: k, at: data[k].at, mastered: data[k].mastered }; });
     });
-    return best;
+    if (!best) return null;
+    var same = !best.mastered && L.lessons(best.track).find(function (l) { return l.id === best.id; });
+    best.lesson = same || L.nextLesson(best.track);
+    return best.lesson ? best : null;
+  }
+  // The one step to offer: whatever was used last, else nothing (the child chooses).
+  function continueButton() {
+    var visit = lastVisit(), last = lastLesson(), data, where, what;
+    if (visit && (!last || visit.at > last.at)) {
+      data = 'data-visit';
+      where = visit.kind === 'letter' ? t('اللغة العربية', 'Arabic') : t('الإنجليزية', 'English');
+      what = L.esc(t(visit.labelAr, visit.labelEn));
+    } else if (last) {
+      data = 'data-go="' + last.track + '/' + last.lesson.id + '"';
+      where = t(L.tracks[last.track].ar, L.tracks[last.track].en);
+      what = t(last.lesson.ar, last.lesson.en);
+    } else return '';
+    return '<button type="button" class="wh-go" ' + data + '><small>' + t('أكمل في ', 'Continue in ') + where + '</small>' + what + '</button>';
   }
   function drawHome() {
     var dash = document.getElementById('dashboard-screen');
@@ -84,18 +154,18 @@
         var b = e.target.closest('button');
         if (!b) return;
         if (b.dataset.review) { L.openTrack(b.dataset.review); L.startReview(b.dataset.review); }
+        else if ('visit' in b.dataset) resumeVisit(lastVisit());
         else if (b.dataset.go) { var p = b.dataset.go.split('/'); L.openLesson(p[0], p[1]); }
         else L.openTrack('teacher');
       };
     }
     strip.dir = dir;
-    var last = lastTrack(), next = last && L.nextLesson(last), html = '';
-    if (next) html += '<button type="button" class="wh-go" data-go="' + last + '/' + next.id + '"><small>' + t('أكمل في ' + L.tracks[last].ar, 'Continue in ' + L.tracks[last].en) + '</small>' + t(next.ar, next.en) + '</button>';
+    var html = continueButton();
     LEARN.forEach(function (id) {
       var due = L.dueLessons(id).length;
       if (due) html += '<button type="button" class="wh-soft" data-review="' + id + '">🔁 ' + t('راجع ' + L.tracks[id].ar, 'Review ' + L.tracks[id].en) + ' · ' + due + '</button>';
     });
-    strip.innerHTML = html + '<button type="button" class="wh-soft">📋 ' + t('للمعلم والأهل', 'Teacher and family') + '</button>';
+    strip.innerHTML = html + '<button type="button" class="wh-teacher-btn">📋 ' + t('للمعلم والأهل', 'Teacher and family') + '</button>';
   }
 
   /* ---------- the teacher's page ---------- */

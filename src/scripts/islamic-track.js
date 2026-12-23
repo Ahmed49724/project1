@@ -14,8 +14,15 @@
   var L = window.JameaLearn, t = L.t, pick = L.pick, shuffle = L.shuffle;
 
   function say(text) { return '<p class="is-say">' + text + '</p>'; }
-  function card(icon, big) { return function () { return '<div class="is-card"><span aria-hidden="true">' + icon + '</span>' + (big ? say(big) : '') + '</div>'; }; }
-  function row(list) { return function () { return '<div class="is-row">' + list.map(function (x, i) { return '<div><i>' + (i + 1) + '</i><span aria-hidden="true">' + x[0] + '</span><b>' + t(x[1], x[2]) + '</b></div>'; }).join('') + '</div>'; }; }
+  function card(icon, big) { return function () { return '<div class="is-card"><span aria-hidden="true">' + L.iconHtml(icon, 64) + '</span>' + (big ? say(big) : '') + '</div>'; }; }
+  function row(list) { return function () { return '<div class="is-row">' + list.map(function (x, i) { return '<button type="button" class="is-step" aria-pressed="false"><i>' + (i + 1) + '</i><span aria-hidden="true">' + L.iconHtml(x[0], 46) + '</span><b>' + t(x[1], x[2]) + '</b></button>'; }).join('') + '</div>'; }; }
+  // The child acts a step out, then touches its card to tick it; a second touch clears it.
+  document.addEventListener('click', function (e) {
+    var step = e.target.closest('.is-row .is-step');
+    if (!step) return;
+    step.setAttribute('aria-pressed', String(step.classList.toggle('is-checked')));
+    L.tone('tap');
+  });
   function see(html, ar, en) { return { html: html, ar: ar, en: en }; }
   // [ask, askEn, [answer, answerEn], [wrong, wrongEn], …]
   function q(ask, askEn) { return { ask: ask, askEn: askEn, opts: [].slice.call(arguments, 2) }; }
@@ -228,7 +235,8 @@
 
   // Everything a religious reviewer must read, as plain Arabic (tools/build_religious_review.py makes the sheet).
   window.JameaReview = function () {
-    function plain(html) { var d = document.createElement('div'); d.innerHTML = String(html).replace(/<\/(div|p|b|i)>/g, ' $&'); return d.textContent.replace(/\s+/g, ' ').trim(); }
+    // an animated icon goes back to its emoji, so the reviewer's sheet reads the same as before
+    function plain(html) { var d = document.createElement('div'); d.innerHTML = String(html).replace(/<img class="j-noto"[^>]*createTextNode\('([^']*)'\)[^>]*>/g, '$1').replace(/<\/(div|p|b|i)>/g, ' $&'); return d.textContent.replace(/\s+/g, ' ').trim(); }
     function first(v) { return typeof v === 'string' ? v : v[0]; }
     var mean = window.JameaQuran.meanings, names = window.JAMEA_QURAN.names;
     var surahs = Object.keys(mean).sort(function (a, b) { return (a === '1' ? 0 : 200 - a) - (b === '1' ? 0 : 200 - b); }).map(function (n) {
