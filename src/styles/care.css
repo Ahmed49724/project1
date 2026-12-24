@@ -12,15 +12,18 @@
 .care-calm :is(.story-life, .confetti-piece, .victory-lottie, #victory-lottie) { display: none !important; }
 .care-calm .story-veil { opacity: .5; }
 .care-calm.story-calm .story-veil { opacity: .8; }
-[aria-pressed="true"][data-care-calm] { background: var(--green-light); color: var(--green-dark); }
-[data-theme="dark"] [aria-pressed="true"][data-care-calm] { background: rgba(16, 185, 129, .22); color: #a7f3d0; }
+/* !important: the top bar colours its icons with it */
+[aria-pressed="true"][data-care-calm] { background: var(--green-light) !important; color: var(--green-dark) !important; }
+[data-theme="dark"] [aria-pressed="true"][data-care-calm] { background: rgba(16, 185, 129, .22) !important; color: #a7f3d0 !important; }
 
 /* ---------- a lesson is open: the grown-up's buttons step aside ---------- */
 .care-work:not(.care-tools) .nav-action-dock > :not([onclick="goMainPage()"]):not([data-care-calm]) { display: none !important; }
 .care-work:not(.care-tools) :is(.fs-theme-btn, .step-section:not(.fs-section-active) > .fs-toggle-btn, .letter-hero:not(.fs-section-active) > .fs-toggle-btn) { display: none !important; }
 html:not(.care-tools) :is(.lj-tip, .jw-tip, .lj-all[aria-pressed="false"], #reading-check-btns) { display: none !important; }
-.care-tools-btn { flex: 0 0 44px; width: 44px; height: 44px; margin-inline-start: auto; padding: 0; border: 1px solid var(--card-ring); border-radius: 50%; background: transparent; font-size: 1.15rem; line-height: 1; cursor: pointer; opacity: .7; }
-.care-tools-btn:is(:hover, [aria-pressed="true"]) { opacity: 1; background: var(--surface2); }
+.care-tools-btn { flex: 0 0 44px; width: 44px; height: 44px; margin-inline-start: auto; padding: 0; border: 1.5px solid var(--text-muted); border-radius: 50%; background: var(--surface2); color: var(--text); font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.care-tools-btn:hover { background: var(--surface3); }
+.care-tools-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 1.5px var(--green); }
+[data-theme="dark"] .care-tools-btn[aria-pressed="true"] { border-color: #34d399; background: rgba(16, 185, 129, .28); box-shadow: 0 0 0 1.5px #34d399; }
 .care-tools-btn:focus-visible, .care-move-btn:focus-visible, .ms-step:focus-visible, .jw-hear:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 2px; }
 
 /* ---------- focus mode inside a lesson of learn-core.js ---------- */
@@ -87,7 +90,7 @@ span.ms-pic { display: grid; place-items: center; font-size: 3.6rem; line-height
 .ms-step.is-done { background: var(--green-light); color: var(--green-dark); }
 .ms-step.is-done .ms-mark { background: #047857; color: #fff; }
 .ms-step.is-done .ms-pic { opacity: .55; }
-[data-theme="dark"] .ms-step.is-done { color: #a7f3d0; }
+[data-theme="dark"] .ms-step.is-done { background: rgba(16, 185, 129, .2); color: #a7f3d0; }
 .ms-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 760px) {
   .wh-today > .ms-card { padding: 12px; }
@@ -113,5 +116,6 @@ span.ms-pic { display: grid; place-items: center; font-size: 3.6rem; line-height
 html:not(.jw-focus) .wh-today > .ms-card { flex-basis: 100%; }
 @media (min-width: 761px) { .wh-today > .ms-card { flex: 0 0 min(900px, 100%); margin-inline: calc((100% - min(900px, 100%)) / 2); } }
 @media (max-width: 767px) { html:is(:not(.care-work), .care-tools) .nav-action-dock [data-care-calm] { display: none !important; } }   /* it is in the tools drawer there */
+@media (max-width: 767px) { .nav-action-dock [data-care-calm] { width: 44px !important; height: 44px !important; } }
 html.jw-focus body { padding-top: 0 !important; }
 .care-work:not(.care-tools) :is(.game-help-btn, [class*="t-teacher-"]) { display: none !important; }

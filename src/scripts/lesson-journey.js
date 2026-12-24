@@ -51,7 +51,9 @@
     p.after(button);
   }
 
-  const EXTRA = own => ({ icon: '🎲', ar: 'ألعاب إضافية', en: 'Extra games', extra: true, secs: ['x-bag', 'x-spot', 'x-hunt', 'x-count', 'x-sort', 'x-detective', ...own],
+  // The Montessori shelf: the word bag of extra-games.js, then the six games of montessori-games.js.
+  const MONTESSORI = ['x-bag', 'm-train', 'm-baskets', 'm-3part', 'm-alphabet', 'm-sandpaper', 'm-action'];
+  const EXTRA = own => ({ icon: '🎲', ar: 'ألعاب إضافية', en: 'Extra games', extra: true, secs: [...MONTESSORI, 'x-spot', 'x-hunt', 'x-count', 'x-sort', 'x-detective', ...own],
     tipAr: 'هذه المحطة للمكافأة أو لمراجعة سريعة في يوم آخر. دع الطفل يختار اللعبة بنفسه، وتكفي لعبتان في الجلسة.',
     tipEn: 'Use this station as a reward or a quick review on another day. Let the child choose; two games are enough for one sitting.' });
 
@@ -81,7 +83,8 @@
     '7': '❓', '8': '💡', '9': '❌', '10': '🌟', football: '⚽', '4-cards': '💬',
     split: '📚', wheel: '🎡', speed: '⚡', cups: '👀', missing: '❓', questions: '❓',
     story: '💡', xo: '❌', quran: '🌟', detective: '🔎',
-    'x-spot': '🎯', 'x-hunt': '⏰', 'x-count': '💯', 'x-sort': '🪄', 'x-detective': '🔎'
+    'x-spot': '🎯', 'x-hunt': '⏰', 'x-count': '💯', 'x-sort': '🪄', 'x-detective': '🔎',
+    'm-train': '🚂', 'm-baskets': '🧺', 'm-3part': '🃏', 'm-alphabet': '🔤', 'm-sandpaper': '✋', 'm-action': '🏃'
   };
   const DEFAULT_PICTURE = '🎲';
 
@@ -157,7 +160,7 @@
     RESTART[level + '-4-cards'] = RESTART[level + '-4'];
   });
 
-  ['x-bag', 'x-spot', 'x-hunt', 'x-count', 'x-sort'].forEach(name => { RESTART[name] = () => window.JameaExtra.start(name); });
+  [...MONTESSORI, 'x-spot', 'x-hunt', 'x-count', 'x-sort'].forEach(name => { RESTART[name] = () => window.JameaExtra.start(name); });
 
   const heroText = id => { const el = document.getElementById(id); return el ? el.textContent : ''; };
   const LESSONS = {
@@ -278,7 +281,8 @@
     const list = LESSONS[id].stations, extra = list.find(s => s.extra);
     const group = (title, games) => (games.length ? `<h3>${title}</h3><div class="lj-games">${games.map(g =>
       `<button type="button" class="lj-game" data-game="${g.name}">${gameIconHtml(g.name)}<b>${g.title}</b></button>`).join('')}</div>` : '');
-    return group(T('ألعاب إضافية', 'Extra games'), activities(id, extra.secs)) +
+    return group(T('أنشطة منتسوري', 'Montessori Activities'), activities(id, MONTESSORI)) +
+      group(T('ألعاب إضافية', 'Extra games'), activities(id, extra.secs.filter(name => !MONTESSORI.includes(name)))) +
       group(T('كل ألعاب الدرس', 'All the lesson games'), list.filter(s => s.pick).flatMap(s => activities(id, s.secs.filter(name => !extra.secs.includes(name)))));
   }
 
@@ -403,7 +407,7 @@
         const open = Object.keys(state).find(id => layoutOf(id).offsetParent);
         if (open && window.JameaExtra) {               // the extra games are written in the page's language
           window.JameaExtra.attach(open, layoutOf(open));
-          state[open].started.forEach(name => { if (/^x-/.test(name)) state[open].started.delete(name); });
+          state[open].started.forEach(name => { if (/^[xm]-/.test(name)) state[open].started.delete(name); });
           apply(open);
         }
         Object.keys(state).forEach(render);

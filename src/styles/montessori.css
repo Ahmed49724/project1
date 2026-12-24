@@ -1,0 +1,136 @@
+/* Montessori games (montessori-games.js). The bar, the question, the hint and the buttons are the
+   shared .xg-* ones of world.css. Wood, sand and wicker have their own colours, darker in the dark theme. */
+.mt { --mt-wood: #c98a45; --mt-wood-deep: #8a5524; --mt-mat: #fbf3e0; --mt-mat-edge: #e2cda3; --mt-sand: #ecd6a6; --mt-gold: #b45309; --mt-ok: #10b981; }
+[data-theme="dark"] .mt { --mt-wood: #8a5a30; --mt-wood-deep: #54351b; --mt-mat: #3a2a1c; --mt-mat-edge: #5d452e; --mt-sand: #4a3521; --mt-gold: #fbbf24; }
+.mt [hidden] { display: none !important; }
+.mt button { font-family: inherit; touch-action: manipulation; }
+.mt button:not(:disabled) { cursor: pointer; }
+.mt button:focus-visible { outline: 3px solid var(--gold-vivid); outline-offset: 3px; }
+.mt .is-miss { animation: xg-shake .35s; }
+.mt-hint { min-height: 1.8em; margin: 12px 0; line-height: 1.8; }
+
+/* the picture, and the word that appears after the answer */
+.mt-cue { position: relative; display: grid; place-items: center; width: 190px; height: 170px; margin: 0 auto; padding: 0; border: 2px solid var(--card-ring); border-radius: 28px; background: var(--surface); color: var(--text); }
+.mt-cue > i { position: absolute; bottom: 6px; inset-inline-end: 8px; font-size: 1.2rem; font-style: normal; }
+.mt-pic { display: grid; place-items: center; width: 128px; height: 128px; font-size: 5.6rem; line-height: 1; }
+.mt-pic img { width: 100%; height: 100%; object-fit: contain; }
+.mt-reveal { min-height: 4.6rem; font-size: 2.4rem; font-weight: 700; line-height: 4.6rem; color: var(--text); }
+.mt-gold { color: var(--mt-gold); }
+
+/* ---------- 1. the train ---------- */
+.mt-train { display: flex; align-items: flex-end; justify-content: center; gap: 12px; max-width: 860px; margin: 6px auto 0; padding-bottom: 26px; border-bottom: 6px dotted var(--mt-wood-deep); }
+.mt-engine { flex: 0 1 170px; min-width: 0; margin-bottom: -22px; }
+.mt-train[dir="rtl"] .mt-engine { transform: scaleX(-1); }
+.mt-car {
+  position: relative; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; min-height: 128px; padding: 10px 6px;
+  border: 0; border-bottom: 8px solid var(--mt-wood-deep); border-radius: 18px 18px 10px 10px; color: #3b2208; font-size: 1.2rem; font-weight: 800; line-height: 1.35;
+  background: repeating-linear-gradient(0deg, transparent 0 18px, rgba(90, 50, 10, .1) 18px 20px), linear-gradient(#f0c88c, #dca55c); box-shadow: 0 8px 18px rgba(80, 45, 10, .2);
+}
+.mt-car::before, .mt-car::after { content: ''; position: absolute; bottom: -25px; box-sizing: border-box; width: 30px; height: 30px; border: 6px solid #92400e; border-radius: 50%; background: #fcd34d; }
+.mt-car::before { left: 14%; } .mt-car::after { right: 14%; }
+.mt-load { display: grid; place-items: center; width: 66px; height: 58px; border-radius: 14px; background: rgba(255, 251, 235, .85); font: 700 1.9rem/1 'Noto Naskh Arabic', serif; }
+.mt-train[dir="ltr"] .mt-load { font-family: 'Baloo 2', sans-serif; }
+.mt-car.is-right { background: linear-gradient(#a7f3d0, #6ee7b7); border-bottom-color: #047857; color: #064e3b; box-shadow: 0 0 0 4px var(--mt-ok), 0 8px 22px rgba(16, 185, 129, .35); }
+
+/* ---------- 2. the baskets ---------- */
+.mt-baskets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 640px; margin: 0 auto; }
+.mt-basket { position: relative; display: block; min-width: 0; padding: 44px 8px 8px; border: 2px solid transparent; border-radius: 28px; background: none; }
+.mt-basket svg { display: block; width: 100%; filter: drop-shadow(0 10px 14px rgba(80, 45, 10, .25)); }
+.mt-medal { position: absolute; bottom: 12%; left: 33%; display: grid; place-items: center; box-sizing: border-box; width: 34%; aspect-ratio: 1; border: 5px solid #d97706; border-radius: 50%; background: #fffbeb; color: #7c2d12; font: 700 clamp(1.7rem, 5vw, 2.9rem)/1 'Noto Naskh Arabic', serif; }
+.mt-medal[lang="en"] { font-family: 'Baloo 2', sans-serif; }
+.mt-loot { position: absolute; top: 24px; left: 0; right: 0; z-index: 1; display: flex; justify-content: center; gap: 4px; }
+.mt-loot span { display: grid; place-items: center; box-sizing: border-box; width: 52px; height: 52px; border: 2px solid var(--mt-ok); border-radius: 15px; background: var(--surface); font-size: 1.9rem; line-height: 1; animation: xg-bag-pop .35s var(--ease-spring); }
+.mt-loot img { width: 42px; height: 42px; object-fit: contain; }
+.mt-basket.is-catch { animation: mt-bounce .55s var(--ease-spring); }
+@keyframes mt-bounce { 30% { transform: scale(1.06, .92); } 60% { transform: translateY(-10px) scale(.97, 1.05); } }
+@media (hover: hover) { .mt-basket:hover { border-color: var(--mt-wood); } }
+
+/* ---------- 3. the three-part cards ---------- */
+.mt-3p { display: grid; gap: 18px; }
+.mt-3p-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 980px; margin: 0 auto; }
+.mt-3p-card { position: relative; display: grid; place-items: center; min-width: 0; padding: 12px 6px; border: 2px solid var(--card-ring); border-bottom-width: 5px; border-radius: 22px; background: var(--surface); color: var(--text); font-size: 1.9rem; font-weight: 700; line-height: 1.7; }
+.mt-3p-pic { min-height: 168px; } .mt-3p-word { min-height: 84px; }
+.mt-3p-card .mt-pic { max-width: 100%; }
+.mt-3p-card.is-picked { border-color: var(--gold-vivid); box-shadow: 0 0 0 4px rgba(217, 119, 6, .28); }
+.mt-3p-card.is-right { border-color: var(--mt-ok); background: var(--green-light); color: var(--green-dark); box-shadow: 0 0 0 4px rgba(16, 185, 129, .22); opacity: 1; }
+[data-theme="dark"] .mt-3p-card.is-right { background: rgba(16, 185, 129, .2); color: #a7f3d0; }
+.mt-control-title { margin: 18px 0 0; font-size: 1.7rem; font-weight: 900; color: var(--text); }
+.mt-control { border-color: var(--gold-vivid); }
+.mt-control > i { position: absolute; top: -10px; inset-inline-end: -6px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fbbf24; color: #451a03; font-size: 1.3rem; font-style: normal; font-weight: 900; }
+
+/* ---------- 4. the moveable alphabet ---------- */
+.mt-mat { max-width: 760px; margin: 0 auto; padding: 22px 14px; border: 3px solid var(--mt-mat-edge); border-radius: 24px; background: repeating-linear-gradient(90deg, transparent 0 13px, rgba(140, 95, 40, .06) 13px 15px), var(--mt-mat); }
+.mt-slots { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.mt-slots span { display: grid; place-items: center; box-sizing: border-box; flex: 0 1 78px; min-width: 0; height: 84px; border: 3px dashed var(--mt-wood); border-radius: 16px; font-size: 2.3rem; font-weight: 700; line-height: 1.5; }
+.mt-slots .is-full { border-style: solid; border-color: transparent; background: var(--surface); }
+.mt-joined { margin: 8px 0 0; line-height: 1.7; }
+[data-theme="dark"] .mt-joined { color: #6ee7b7; }
+.mt-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; margin: 18px auto 0; }
+.mt-tray.is-done { visibility: hidden; }
+.mt-letter { min-width: 82px; min-height: 82px; padding: 4px 12px; border: 2px solid currentColor; border-bottom-width: 6px; border-radius: 18px; background: var(--surface); font-size: 2.3rem; font-weight: 700; line-height: 1.5; }
+.mt-letter:disabled { visibility: hidden; }
+.mt .is-cons { color: #be123c; } .mt .is-vowel { color: #0369a1; }
+[data-theme="dark"] .mt .is-cons { color: #fda4af; } [data-theme="dark"] .mt .is-vowel { color: #7dd3fc; }
+
+/* ---------- 5. the sandpaper letter ---------- */
+.mt-sand {
+  position: relative; box-sizing: border-box; width: min(680px, 100%); margin: 0 auto; border: 18px solid var(--mt-wood); border-radius: 26px; box-shadow: inset 0 0 0 4px var(--mt-wood-deep), 0 12px 28px rgba(80, 45, 10, .28);
+  background: radial-gradient(circle at 30% 30%, rgba(110, 70, 20, .28) 0 1px, transparent 1.4px) 0 0 / 7px 7px, radial-gradient(circle at 70% 60%, rgba(255, 245, 215, .4) 0 1px, transparent 1.4px) 3px 2px / 9px 9px, var(--mt-sand);
+}
+.mt-sand canvas { display: block; width: 100%; height: auto; }
+.mt-sand .mt-ink { position: absolute; inset: 0; height: 100%; touch-action: none; cursor: crosshair; opacity: .9; }
+.mt-banner { min-height: 2.4rem; margin: 14px 0 0; font-size: 1.5rem; font-weight: 900; line-height: 2.4rem; color: var(--green); }
+[data-theme="dark"] .mt-banner { color: #6ee7b7; }
+
+/* ---------- 6. the action cards ---------- */
+.mt-act { display: grid; align-content: center; justify-items: center; gap: 12px; box-sizing: border-box; width: min(520px, 100%); min-height: 330px; margin: 0 auto; padding: 24px 16px; border: 3px solid var(--mt-mat-edge); border-radius: 30px; background: var(--mt-mat); color: var(--text); box-shadow: var(--shadow-md); }
+.mt-act > b { font-size: clamp(3rem, 11vw, 5.2rem); line-height: 1.6; }
+.mt-act.is-flipped { animation: mt-flip .45s ease-out; }
+.mt-act.is-flipped > b { font-size: clamp(2.2rem, 8vw, 3rem); }
+.mt-act-back:empty { display: none; }
+.mt-act-back p { margin: 10px 0 0; font-size: 1.4rem; font-weight: 800; }
+.mt-act-pic { display: grid; place-items: center; height: 124px; font-size: 6.4rem; line-height: 1; }
+.mt-act-pic.is-hop { animation: mt-hop .7s ease-in-out 4; }
+.mt-act-pic.is-beat { animation: mt-beat .5s ease-in-out 5; }
+.mt-act-pic.is-spin { animation: mt-spin 1s ease-in-out 2; }
+.mt-act-pic.is-wave { animation: mt-wave .6s ease-in-out 4; }
+.mt-act-pic.is-rise { animation: mt-rise .8s ease-out 2; }
+.mt-act-pic.is-drop { animation: mt-drop .8s ease-out 2; }
+@keyframes mt-flip { from { transform: perspective(900px) rotateY(90deg); } }
+@keyframes mt-hop { 50% { transform: translateY(-22px); } }
+@keyframes mt-beat { 50% { transform: scale(1.14); } }
+@keyframes mt-spin { to { transform: rotate(360deg); } }
+@keyframes mt-wave { 25% { transform: rotate(16deg); } 75% { transform: rotate(-12deg); } }
+@keyframes mt-rise { from { transform: translateY(18px) scale(.9); } }
+@keyframes mt-drop { from { transform: translateY(-16px); } }
+
+@media (max-width: 640px) {
+  .mt-cue { width: 132px; height: 118px; border-radius: 22px; }
+  .mt-pic { width: 92px; height: 92px; font-size: 4rem; }
+  .mt-reveal { min-height: 3.4rem; font-size: 1.9rem; line-height: 3.4rem; }
+  .mt-train { gap: 5px; }
+  .mt-engine { flex: 0 0 62px; margin-bottom: -20px; }
+  .mt-car { min-height: 102px; padding: 8px 2px; font-size: .92rem; }
+  .mt-car::before, .mt-car::after { bottom: -21px; width: 24px; height: 24px; border-width: 5px; }
+  .mt-load { width: 48px; height: 44px; font-size: 1.5rem; }
+  .mt-baskets { gap: 10px; } .mt-basket { padding: 34px 2px 4px; }
+  .mt-loot { top: 14px; } .mt-loot span { width: 38px; height: 38px; font-size: 1.4rem; } .mt-loot img { width: 30px; height: 30px; }
+  .mt-3p, .mt-3p-row { gap: 8px; }
+  .mt-3p-card { padding: 6px 2px; border-radius: 16px; font-size: clamp(1rem, 4.8vw, 1.35rem); }
+  .mt-3p-pic { min-height: 92px; } .mt-3p-word { min-height: 64px; }
+  .mt-3p-card .mt-pic { width: 58px; height: 62px; font-size: 2.7rem; }
+  .mt-3p-row:has(.mt-control) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .mt-control { font-size: 1.4rem; } .mt-control .mt-pic { width: 84px; height: 84px; font-size: 3.8rem; }
+  .mt-mat { padding: 14px 8px; }
+  .mt-slots { gap: 5px; margin-top: 12px; } .mt-slots span { height: 62px; border-radius: 12px; font-size: 1.7rem; }
+  .mt-tray { gap: 8px; } .mt-letter { min-width: 60px; min-height: 62px; padding: 2px 6px; border-radius: 14px; font-size: 1.8rem; }
+  .mt-sand { border-width: 11px; border-radius: 20px; }
+  .mt-act { min-height: 270px; }
+}
+
+/* Calm mode: only the shake of a miss stays, it is the answer to the child's tap. */
+.care-calm :is(.mt-basket.is-catch, .mt-loot span, .mt-act.is-flipped, .mt-act-pic) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mt :is(.mt-basket.is-catch, .mt-loot span, .mt-act.is-flipped, .mt-act-pic), .mt .is-miss { animation: none !important; }
+  .mt .is-miss { outline: 3px solid #f59e0b; outline-offset: 2px; }
+}

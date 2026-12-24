@@ -44,7 +44,7 @@
 .lj-tip summary, .jw-tip summary { padding: 11px 0; font-weight: 800; cursor: pointer; }
 .lj-tip p, .jw-tip p { max-width: 65ch; margin: 0 0 14px; line-height: 1.9; font-size: 1.02rem; }
 .tip-lang-btn {
-  min-height: 40px; margin-block: 0 14px; margin-inline: 0 8px; padding: 4px 16px; cursor: pointer;
+  min-height: 44px; margin-block: 0 14px; margin-inline: 0 8px; padding: 4px 16px; cursor: pointer;
   border: 1.5px solid #b98a2c; border-radius: 999px; background: #fff; color: #6b4204;
   font: 700 .92rem var(--font-ui);
 }
@@ -92,7 +92,7 @@
   .lj-dot { font-size: 1.35rem; }
   .lj-dot .j-noto { width: 22px; height: 22px; }
   .lj-tip { margin-bottom: 10px; }
-  .lj-all { min-height: 36px; font-size: .8rem; }
+  .lj-all { font-size: .8rem; }
   .lj-next { min-width: 0; flex: 1; }
   .lj-foot { padding: 0 8px; margin-bottom: 130px; }
   .sound-story { grid-template-columns: 1fr; }
@@ -244,19 +244,22 @@ body { overflow-x: clip; overflow-y: visible; }
 }
 
 /* every tile XO stands 3 × 3 on every screen, so three in a row, a column or a diagonal can win */
-#ui-sukoon-syllables.xo-nine.xo-nine, .xo-nine.xo-nine { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px; max-width: min(980px, 100%) !important; margin-inline: auto !important; }
-.xo-nine.xo-nine > * { container-type: inline-size; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
-/* the letters shrink to the tile: --len is the longest word of the board */
-.xo-nine.xo-nine .split-cell { font-size: min(2.65rem, calc(100cqi / var(--len, 4) * 1.12)) !important; padding: clamp(6px, 6cqi, 14px) 0 !important; min-width: 0; }
-.xo-nine.xo-nine .puzzle-wrap { padding: clamp(8px, 1.6vw, 15px) clamp(4px, 1.4vw, 18px); gap: 2px; }
-.xo-nine.xo-nine .piece { flex: 1 1 0; width: auto !important; min-width: 0 !important; max-width: 65px; height: clamp(48px, 40cqi, 75px) !important; font-size: min(2.2rem, calc(100cqi / var(--len, 3) * 1.1)) !important; }
+/* 860px at most: on a 1920px screen wider tiles turn into flat strips. The id beats main.css, which sizes that board by id. */
+#ui-sukoon-syllables.xo-nine.xo-nine, .xo-nine.xo-nine { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(8px, 1.2vw, 14px) !important; box-sizing: border-box; width: 100% !important; max-width: min(860px, 100%) !important; margin-inline: auto !important; }
+.xo-nine.xo-nine > * { container-type: inline-size; box-sizing: border-box; width: auto !important; min-width: 0 !important; max-width: none !important; min-height: clamp(84px, 9vw, 124px); margin: 0 !important; }
+/* the letters shrink to the tile: --len is the longest word of the board.
+   The 16px on top are the X / O badge's own: it never reaches the letters. */
+.xo-nine.xo-nine .split-cell { font-size: min(2.65rem, calc(100cqi / var(--len, 4) * 1.12)) !important; padding: 16px 0 clamp(6px, 6cqi, 14px) !important; min-width: 0; }
+.xo-nine.xo-nine .puzzle-wrap { padding: 16px clamp(4px, 1.4vw, 18px) clamp(8px, 1.6vw, 15px) !important; gap: 2px; }
+.xo-nine.xo-nine .piece { flex: 1 1 0; width: auto !important; min-width: 0 !important; max-width: 78px; height: clamp(48px, 40cqi, 84px) !important; font-size: min(2.5rem, 36cqi, calc(100cqi / var(--len, 3) * 1.1)) !important; }
 @media (max-width: 760px) {
-  .xo-nine.xo-nine { gap: 8px !important; }
   .xo-nine.xo-nine .piece::before, .xo-nine.xo-nine .piece::after { display: none; }
 }
+/* the classic board: wide enough to read across a room, and the cells keep one shape on every screen */
+.xo-wrap { width: 100%; max-width: min(560px, 95vw) !important; margin-inline: auto !important; }
 .xo-board { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-.xo-board .xo-cell { container-type: inline-size; min-width: 0; }
-.xo-board .xo-cell > span:not(.cell-n) { font-size: min(1em, calc(100cqi / var(--len, 4) * 1.35)); white-space: nowrap; }
+.xo-board .xo-cell { container-type: inline-size; box-sizing: border-box; align-self: stretch; width: 100%; min-width: 0; height: auto !important; min-height: 70px; aspect-ratio: 6 / 5; }
+.xo-board .xo-cell > span:not(.cell-n) { font-size: min(2.9rem, calc(100cqi / var(--len, 4) * 1.35)); white-space: nowrap; }
 .advanced-hero { display: flex; flex-direction: column; align-items: center; }
 .advanced-hero .hero-badge { order: -1; }
 
@@ -288,7 +291,11 @@ body { overflow-x: clip; overflow-y: visible; }
 .xo-board .xo-cell, .xo-nine .puzzle-wrap, .xo-nine .split-box { overflow: visible !important; }
 .xo-cell.x .cell-n, .xo-cell.o .cell-n { display: none; }
 .xo-result { scroll-margin-bottom: 110px; }
-.xo-turn-row { width: fit-content; margin: 0 auto 12px; padding: 6px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--card-ring); font-weight: 800; color: var(--text-muted); direction: rtl; }
+.xo-turn-row { width: fit-content; margin: 0 auto 14px; padding: 6px 22px; border-radius: 999px; background: var(--surface); border: 2px solid var(--card-ring); font-size: 1.15rem; font-weight: 800; color: var(--text); direction: rtl; }
+/* the frame takes the colour of the player whose turn it is */
+:is(.xo-turn-row, .puzzle-xo-status):has(.turn-x) { border-color: #ea580c; }
+:is(.xo-turn-row, .puzzle-xo-status):has(.turn-o) { border-color: #2563eb; }
+html[dir="ltr"] :is(.xo-turn-row, .puzzle-xo-status) { direction: ltr; }
 .turn-x, .puzzle-xo-status .turn-x { color: #c2410c; font-weight: 900; }
 .turn-o, .puzzle-xo-status .turn-o { color: #1d4ed8; font-weight: 900; }
 [data-theme="dark"] .turn-x { color: #fdba74; } [data-theme="dark"] .turn-o { color: #93c5fd; }
@@ -299,8 +306,11 @@ body { overflow-x: clip; overflow-y: visible; }
 .xo-cell.o, .puzzle-wrap.xo-o, .split-box.xo-o { background: #dbeafe !important; border-color: #2563eb !important; }
 [data-theme="dark"] :is(.xo-cell.x, .puzzle-wrap.xo-x, .split-box.xo-x) { background: rgba(234, 88, 12, .28) !important; }
 [data-theme="dark"] :is(.xo-cell.o, .puzzle-wrap.xo-o, .split-box.xo-o) { background: rgba(37, 99, 235, .3) !important; }
+/* full screen writes every cell's word in dark ink, so a taken cell stays light there in the dark theme too */
+[data-theme="dark"] .fs-section-active .xo-cell.x { background: #ffedd5 !important; }
+[data-theme="dark"] .fs-section-active .xo-cell.o { background: #dbeafe !important; }
 :is(.xo-cell.x, .xo-cell.o, .puzzle-wrap.xo-x, .puzzle-wrap.xo-o, .split-box.xo-x, .split-box.xo-o)::after {
-  top: -6px !important; right: -6px !important; left: auto !important; transform: none !important;
+  top: -8px !important; right: -8px !important; left: auto !important; transform: none !important;
   width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: #fff;
   font: 900 .95rem/1 'Tajawal', sans-serif !important; opacity: 1 !important; z-index: 4 !important;
 }

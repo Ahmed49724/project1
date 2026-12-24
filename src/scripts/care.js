@@ -54,8 +54,9 @@
     try { localStorage.setItem(TOOLS_KEY, on ? '1' : '0'); } catch (e) {}
     document.querySelectorAll('[data-care-tools]').forEach(function (b) { b.setAttribute('aria-pressed', on); });
   }
+  function toolsName() { return t('أدوات المعلم', 'Teacher tools'); }
   function toolsButton() {
-    var name = t('أدوات المعلم', 'Teacher tools');
+    var name = toolsName();
     return '<button type="button" class="care-tools-btn" data-care-tools aria-pressed="' + root.classList.contains('care-tools') + '" aria-label="' + name + '" title="' + name + '">📋</button>';
   }
 
@@ -71,15 +72,23 @@
   }
   function worked(part) { lessons(lessons() + part); }
   function moveDue() { var every = get().move; return every > 0 && lessons() >= every; }
+  function moveName() { return t('دقيقة حركة', 'Move for a minute'); }
   function moveButton() {
-    return moveDue() ? '<button type="button" class="care-move-btn" data-care-move>🤸 ' + t('دقيقة حركة', 'Move for a minute') + '</button>' : '';
+    return moveDue() ? '<button type="button" class="care-move-btn" data-care-move>🤸 ' + moveName() + '</button>' : '';
   }
+  var relabelMove = null;                          // set while the movement minute is open
   function openMove() {
     var back = document.activeElement, first = Math.floor(Math.random() * MOVES.length), left = MOVE_SECONDS;
     var box = document.createElement('div');
-    box.className = 'care-move'; box.dir = t('rtl', 'ltr');
-    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', t('دقيقة حركة', 'Move for a minute'));
-    box.innerHTML = '<div><span class="care-move-pic" aria-hidden="true"></span><p></p><i class="care-move-bar"><b></b></i><button type="button" class="jw-go">' + t('تحرّكت! نكمل', 'Done! Back to work') + '</button></div>';
+    box.className = 'care-move';
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<div><span class="care-move-pic" aria-hidden="true"></span><p></p><i class="care-move-bar"><b></b></i><button type="button" class="jw-go"></button></div>';
+    relabelMove = function () {
+      box.dir = t('rtl', 'ltr');
+      box.setAttribute('aria-label', moveName());
+      box.querySelector('button').textContent = t('تحرّكت! نكمل', 'Done! Back to work');
+      draw();
+    };
     function draw() {
       var move = MOVES[(first + Math.floor((MOVE_SECONDS - left) / (MOVE_SECONDS / 3))) % MOVES.length];
       if (left === 0) move = ['💚', t('أحسنت! جسمك صحا', 'Well done! Your body is awake')];
@@ -88,7 +97,7 @@
       box.querySelector('b').style.width = left / MOVE_SECONDS * 100 + '%';
     }
     function close() {
-      clearInterval(clock); box.remove(); lessons(0);
+      clearInterval(clock); box.remove(); lessons(0); relabelMove = null;
       document.removeEventListener('keydown', onKey, true);
       document.querySelectorAll('[data-care-move]').forEach(function (b) { b.remove(); });
       var next = back && back.isConnected ? back : document.querySelector('#learn-card .jw-go');
@@ -104,7 +113,7 @@
     box.querySelector('button').focus();
     clearInterval(clock);
     clock = setInterval(function () { left--; draw(); if (left <= 0) clearInterval(clock); }, 1000);
-    draw();
+    relabelMove();
   }
 
   /* ---------- when attention drops ---------- */
@@ -170,6 +179,12 @@
       showTools(!root.classList.contains('care-tools'));
       if (root.classList.contains('care-tools')) document.querySelectorAll('.lj-tip, .jw-tip').forEach(function (d) { d.open = true; });
     }
+  });
+  // A running practice is not drawn again when the language changes, so its buttons are renamed here.
+  document.addEventListener('jamea:lang', function () {
+    document.querySelectorAll('[data-care-tools]').forEach(function (b) { b.title = toolsName(); b.setAttribute('aria-label', b.title); });
+    document.querySelectorAll('[data-care-move]').forEach(function (b) { b.textContent = '🤸 ' + moveName(); });
+    if (relabelMove) relabelMove();
   });
   try { root.classList.toggle('care-tools', localStorage.getItem(TOOLS_KEY) === '1'); } catch (e) {}
 

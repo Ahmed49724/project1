@@ -2359,7 +2359,13 @@ function checkMissing(cardIdx, chosen, correct, shapeChar, btn) {
 // extra: more read-card options, e.g. { timerMs } for games against the clock.
 function _readGate(word, team, extra) {
   if (!window.JameaReadCard || !word) return Promise.resolve(true);
-  return window.JameaReadCard.open(Object.assign({ word, team }, extra));
+  return window.JameaReadCard.open(Object.assign({ word, team }, _englishPuzzle(word), extra));
+}
+// Every English word of two sounds or more opens as jigsaw pieces (c·a·t, sh·i·p), whichever game asks.
+function _englishPuzzle(word) {
+  if (!/[A-Za-z]/.test(word) || /[\u0600-\u06FF]/.test(word) || !window.jameaEnPieces) return null;
+  const pieces = window.jameaEnPieces(word);
+  return pieces.length >= 2 ? { pieces, puzzle: true } : null;
 }
 // The card opens only if the game it belongs to (el) is still on the screen.
 const _onScreen = el => !el || (el.isConnected !== false && el.getBoundingClientRect().width > 0);
@@ -2432,7 +2438,7 @@ function createXOEngine(boardId, lineId) {
       badge.className = 'xo-turn-row';
       board.parentElement.before(badge);
     }
-    badge.innerHTML = `الدور: ${_xoName(turn)}`;
+    badge.innerHTML = `<span data-i18n="xo_turn">${uiText('xo_turn')}</span> ${_xoName(turn)}`;
     badge.hidden = !active;
   }
 
@@ -2563,11 +2569,13 @@ function createXOEngine(boardId, lineId) {
     const len   = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
     const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
 
+    // Shares of the board, not pixels: the line stays on its cells when the window changes size.
+    const w = rb.width / scale, h = rb.height / scale;
     line.style.cssText = `
       display: block;
-      width: ${len}px;
-      left: ${x1}px;
-      top: ${y1 - 3}px;
+      width: ${len / w * 100}%;
+      left: ${x1 / w * 100}%;
+      top: calc(${y1 / h * 100}% - 3px);
       transform-origin: left center;
       transform: rotate(${angle}deg);
     `;
@@ -5335,6 +5343,12 @@ function openLetter(key) {
       <div class="split-cell s-dark">${p.w3}</div>
     </div>`;
   }).join('');
+
+  // The boards become 3×3 here, together with the page. A later timer used to do it, and a page
+  // opened from its address could stay a flat list of tiles.
+  for (const init of [initTwoLetterXO, initThreeLetterXO, initSplitWordsXO]) {
+    try { init(); } catch (e) { console.warn('letter XO:', e); }
+  }
 
   // ── الألعاب الفرعية ───────────────────────────────────
   initMissingLetterGame(data.missingWords, data.shapes);
@@ -10633,9 +10647,6 @@ function _levelPuzzleXoClick(key, idx) {
         document.querySelectorAll('.pz-checks').forEach(el => el.remove());
         try { _enhanceMotorsSection(key); } catch(e) { console.warn('motors:', e); }
         try { renderWheel(); }               catch (e) { console.warn('wheel:', e); }
-        try { initTwoLetterXO(); }           catch (e) { console.warn('twoXO:', e); }
-        try { initThreeLetterXO(); }         catch (e) { console.warn('threeXO:', e); }
-        try { initSplitWordsXO(); }          catch (e) { console.warn('splitXO:', e); }
         try { _patchAlefFinalPage(key); }    catch (e) { console.warn('alefFinal:', e); }
         try { _applyLetterPhaseDemo(); }     catch (e) { console.warn('letterPhase:', e); }
       }, 800);

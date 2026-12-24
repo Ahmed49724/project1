@@ -57,12 +57,6 @@
       purgeRemovedLetterGames();
     };
 
-    // Upgrade _readGate to forward extra options (pieces, wheelNumber, puzzle)
-    window._readGate = function (word, team, extra) {
-      if (!window.JameaReadCard || !word) return Promise.resolve(true);
-      return window.JameaReadCard.open(Object.assign({ word, team }, extra || {}));
-    };
-
     // Upgrade _puzzleReadThenClaim so 2-letter & 3-letter syllable tiles send their exact puzzle pieces
     window._puzzleReadThenClaim = function (state, piece, cellSelector, claim, passTurn) {
       if (!piece || !piece.classList.contains('jr-covered')) return false;

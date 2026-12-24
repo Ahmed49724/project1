@@ -80,6 +80,7 @@
   to   { opacity: 1; transform: none; }
 }
 html.jr-open body { overflow: hidden; }
+.jr-overlay[dir="ltr"] { direction: ltr; }   /* the English interface */
 
 /* Top Bar */
 .jr-top {
@@ -217,7 +218,7 @@ html.jr-open body { overflow: hidden; }
     margin 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
     border-radius 0.42s ease,
     box-shadow 0.35s ease;
-  animation: jrPieceDrop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: jrPieceDrop 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;   /* not "both": its last frame would block the .is-pointed lift */
 }
 .jr-pz-piece:nth-child(1) { --pz-bg: #059669; --pz-dark: #047857; animation-delay: 0ms;   z-index: 6; }
 .jr-pz-piece:nth-child(2) { --pz-bg: #0284c7; --pz-dark: #0369a1; animation-delay: 65ms;  z-index: 5; }
@@ -305,9 +306,24 @@ html.jr-open body { overflow: hidden; }
   pointer-events: none;
 }
 
-/* English reads left to right: the tab points right and the socket opens on the left */
-.is-en .jr-pz-piece:not(:last-child)::after { left: auto; right: calc(var(--pz-nub) * -0.62); }
-.is-en .jr-pz-piece:not(:first-child)::before { right: auto; left: calc(var(--pz-nub) * -0.38); }
+/* English reads left to right, so its piece is the mirror of the Arabic one: the tab points
+   right, the socket opens on the left, and the number stands in the top left corner. */
+.jr-overlay.is-en .jr-puzzle-row { direction: ltr; }
+.jr-overlay.is-en .jr-pz-step { right: auto; left: calc(var(--pz-size) * 0.06); }
+.jr-overlay.is-en .jr-pz-piece:not(:last-child)::after {
+  left: auto;
+  right: calc(var(--pz-nub) * -0.62);
+  box-shadow:
+    inset -2px 1px 0 rgba(255, 255, 255, 0.25),
+    3px 3px 6px rgba(0, 0, 0, 0.16);
+}
+.jr-overlay.is-en .jr-pz-piece:not(:first-child)::before {
+  right: auto;
+  left: calc(var(--pz-nub) * -0.38);
+  box-shadow: inset -3px 2px 5px rgba(0, 0, 0, 0.18);
+}
+/* a piece may hold several letters (sh, amp): they shrink to stay inside it */
+.jr-overlay.is-en .jr-pz-glyph { font-size: calc(var(--pz-size) * min(0.56, 1.25 / var(--pz-len, 1))); }
 
 /* ✨ SNAP-LOCK ASSEMBLED STATE ("مسكوا في بعض!") ✨ */
 .jr-puzzle-area.is-assembled .jr-puzzle-row {
@@ -335,6 +351,13 @@ html.jr-open body { overflow: hidden; }
 }
 .jr-puzzle-area.is-assembled .jr-pz-piece:not(:first-child):not(:last-child) {
   border-radius: 8px;
+}
+/* English: the first piece locks on its right side, the last one on its left */
+.jr-overlay.is-en .is-assembled .jr-pz-piece:first-child:not(:last-child) {
+  border-radius: calc(var(--pz-size) * 0.17) 8px 8px calc(var(--pz-size) * 0.17);
+}
+.jr-overlay.is-en .is-assembled .jr-pz-piece:last-child:not(:first-child) {
+  border-radius: 8px calc(var(--pz-size) * 0.17) calc(var(--pz-size) * 0.17) 8px;
 }
 .jr-puzzle-area.is-assembled .jr-pz-step {
   opacity: 0;

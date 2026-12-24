@@ -84,6 +84,9 @@ const dictionary = {
   focus_mode: { en: 'Focus Mode', ar: 'وضع التركيز' },
   focus_mode_hint: { en: 'Focus Mode — one activity, full screen', ar: 'وضع التركيز — نشاط واحد بملء الشاشة' },
 
+  // XO games: whose turn it is
+  xo_turn: { en: 'Turn:', ar: 'الدور:' },
+
   // section bar inside a lesson
   section_nav: { en: 'Section navigation', ar: 'التنقل بين الأقسام' },
   section_prev: { en: 'Previous section', ar: 'القسم السابق' },

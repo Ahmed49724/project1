@@ -100,9 +100,9 @@
     'ظ': [pic('ظَرْف', '✉️', { aka: 'ر ب' }), pic('ظَبْي', '🦌', { aka: 'غ أ' }), pic('ظِلّ', '👤', { aka: 'ر ش' })],
     'ع': [pic('عِنَب', '🍇'), pic('عُصْفُور', '🐦', { aka: 'ط' }), pic('عَسَل', '🍯')],
     'غ': [pic('غَزَال', '🦌', { aka: 'ظ أ' }), pic('غَيْمَة', '☁️', { aka: 'س' }), pic('غُورِيلَّا', '🦍', { aka: 'ق' })],
-    'ف': [pic('فِيل', '🐘'), pic('فَرَاشَة', '🦋'), pic('فَرَاوِلَة', '🍓')],
+    'ف': [pic('فِيل', '🐘', { img: 'elephant.png' }), pic('فَرَاشَة', '🦋'), pic('فَرَاوِلَة', '🍓')],
     'ق': [pic('قِطَّة', '🐱', { img: 'cat.png', aka: 'هـ ب' }), pic('قَمَر', '🌕', { aka: 'ب' }), pic('قَلَم', '✏️', { aka: 'م' })],
-    'ك': [pic('كِتَاب', '📖', { aka: 'م' }), pic('كَلْب', '🐶', { aka: 'ج' }), pic('كُرَة', '⚽')],
+    'ك': [pic('كِتَاب', '📖', { aka: 'م' }), pic('كَلْب', '🐶', { aka: 'ج', img: 'dog.png' }), pic('كُرَة', '⚽')],
     'ل': [pic('لَيْمُون', '🍋'), pic('لُعْبَة', '🧸', { aka: 'د' }), pic('لَبَن', '🥛', { aka: 'ح ك' })],
     'م': [pic('مَوْز', '🍌'), pic('مِفْتَاح', '🔑'), pic('مَسْجِد', '🕌', { aka: 'ج' })],
     'ن': [pic('نَمْلَة', '🐜', { img: 'ant.png', aka: 'ح' }), pic('نَحْلَة', '🐝', { aka: 'ح' }), pic('نَجْمَة', '⭐')],
@@ -119,11 +119,11 @@
     n: [pic('nose', '👃'), pic('nut', '🥜', { aka: 'p' }), pic('noodles', '🍜', { aka: 's b' })],
     c: [pic('cat', '🐱', { img: 'cat.png' }), pic('car', '🚗'), pic('carrot', '🥕')],
     k: [pic('key', '🔑'), pic('kite', '🪁'), pic('kangaroo', '🦘')],
-    e: [pic('egg', '🥚'), pic('elephant', '🐘'), pic('envelope', '✉️', { aka: 'l m' })],
+    e: [pic('egg', '🥚'), pic('elephant', '🐘', { img: 'elephant.png' }), pic('envelope', '✉️', { aka: 'l m' })],
     h: [pic('hat', '🎩'), pic('horse', '🐴'), pic('house', '🏠')],
     r: [pic('rabbit', '🐰', { img: 'rabbit.png', aka: 'b' }), pic('rocket', '🚀'), pic('robot', '🤖')],
     m: [pic('mouse', '🐭'), pic('moon', '🌙'), pic('monkey', '🐵')],
-    d: [pic('duck', '🦆', { img: 'duck.png' }), pic('dog', '🐶', { aka: 'p' }), pic('dolphin', '🐬')],
+    d: [pic('duck', '🦆', { img: 'duck.png' }), pic('dog', '🐶', { aka: 'p', img: 'dog.png' }), pic('dolphin', '🐬')],
     g: [pic('goat', '🐐'), pic('guitar', '🎸'), pic('grapes', '🍇')],
     o: [pic('octopus', '🐙'), pic('orange', '🍊'), pic('ox', '🐂', { aka: 'b c' })],
     u: [pic('umbrella', '☂️'), pic('up', '⬆️', { aka: 'a' }), pic('unlock', '🔓', { aka: 'l o' })],
@@ -346,12 +346,11 @@
 
   /* ---------- sections ---------- */
   const el = html => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
-  const sections = Object.keys(GAMES).map(name => {
-    const g = GAMES[name];
-    const s = el(`<div class="step-section xg" data-section="${name}"><div class="section-head-row"><div class="section-heading" style="margin-bottom:0;"><span class="section-badge">${g.icon}</span> <span class="stage-title"></span></div>
+  const sectionFor = name => el(`<div class="step-section xg" data-section="${name}"><div class="section-head-row"><div class="section-heading" style="margin-bottom:0;"><span class="section-badge">${GAMES[name].icon}</span> <span class="stage-title"></span></div>
       <button type="button" class="btn-secondary" data-again="${name}"></button></div><div class="xg-body" id="${name}-body"></div></div>`);
-    return s;
-  });
+  const sections = Object.keys(GAMES).map(sectionFor);
+  // Another file's game (montessori-games.js), before any lesson opens: it gets its section and lives by the same rules.
+  function add(name, game) { GAMES[name] = game; sections.push(sectionFor(name)); }
   document.addEventListener('click', e => { const b = e.target.closest('[data-again]'); if (b) start(b.dataset.again); });
 
   function start(name) {
@@ -385,5 +384,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', detectiveBox); else detectiveBox();
 
-  window.JameaExtra = { attach, start, peek, bagImg, games: GAMES, lesson: () => lesson, units };
+  window.JameaExtra = { attach, start, add, peek, bagImg, games: GAMES, lesson: () => lesson, units,
+    bagAr: BAG_AR, bagEn: BAG_EN, bagPicHtml: bagPicture,
+    kit: { T, shuffle, plain, sound, stars, later, body, word, mark, head, miss, end } };
 })();

@@ -234,5 +234,5 @@
     };
   });
 
-  window.JAMEA_ARABIC = { letters: letters, pairs: pairs, avoidPairs: AVOID_PAIRS };
+  window.JAMEA_ARABIC = { letters: letters, pairs: pairs, avoidPairs: AVOID_PAIRS, moreShapes: MORE_SHAPES };
 })();

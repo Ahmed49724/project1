@@ -275,8 +275,9 @@
   }
   window.speakEn = speakEn;
 
-  function read(word, extra) {
-    return typeof _readGate === 'function' ? _readGate(word, undefined, extra) : Promise.resolve(true);
+  // The jigsaw card, which also says the word when its pieces snap together.
+  function read(word) {
+    return typeof _readGate === 'function' ? _readGate(word, undefined, { pieces: enPieces(word), puzzle: true }) : Promise.resolve(true);
   }
   function stars(n) { try { addStars(n); } catch (e) {} }
 
@@ -599,9 +600,9 @@
     const box = e.target.closest('#ui-english-blend .en-blend');
     if (!box || box.classList.contains('done')) return;
     const w = box.dataset.word;
-    read(w, { pieces: enPieces(w) }).then(ok => {
+    read(w).then(ok => {
       if (ok !== true) return;
-      box.classList.add('done'); speakEn(w); stars(1);
+      box.classList.add('done'); stars(1);
       if (!document.querySelector('#ui-english-blend .en-blend:not(.done)')) setTimeout(() => sectionComplete('Blend it'), 400);
     });
   });
@@ -759,8 +760,8 @@
       clAt++;
       $('english-cluster-msg').textContent = `${T('كده صح:', 'Right:')} ${c[0]}`;
       const mine = visit;
-      read(c[0], { pieces: enPieces(c[0]) }).then(ok => {
-        if (ok === true) { speakEn(c[0]); stars(1); }
+      read(c[0]).then(ok => {
+        if (ok === true) stars(1);
         if (mine === visit) later(500, () => newCluster());
       });
     } else {
@@ -833,6 +834,7 @@
     quilt: '🛏️', quiz: '❓', duck: '🦆', oil: '🛢️', point: '👉', glue: '🧴', star: '⭐', jar: '🏺', arm: '💪', card: '🃏',
     six: '6️⃣', ten: '🔟', cup: '☕', dog: '🐶', cat: '🐱', bat: '🦇', jam: '🍓', jet: '✈️', web: '🕸️',
   });
+  window.jameaEnPics = PICS;          // montessori-games.js shows the decodable words with the same pictures
   const SHORT_VOWELS = ['a', 'e', 'i', 'o', 'u'];
   const isVowel = s => VOWEL_SOUNDS.includes(s);
   let letter = 's';
@@ -913,11 +915,13 @@
     try { speedReadRestart('enletter'); } catch (e) { console.warn('speed(enletter):', e); }
     try { trickyCupsRestart('enletter'); } catch (e) { console.warn('cups(enletter):', e); }
     letterXO.init(words.slice(0, 9));
+    // 3×3 as soon as the page is written, also while a board's station is still hidden
+    for (const xo of [twoXO, threeXO, splitXO]) {
+      try { xo.init(); } catch (e) { console.warn('tile XO(enletter):', e); }
+    }
 
     $('english-screen').style.display = 'none';
     _showScreen('english-letter-screen');
-    // the tile XOs read the tiles' places on screen, so they start once it shows
-    setTimeout(() => { twoXO.init(); threeXO.init(); splitXO.init(); }, 120);
     launchCar();
   }
 
@@ -952,7 +956,7 @@
     const st = { turn: 'x', claimed: [], active: false, grid: null, reading: false };
     const pieces = () => [...document.querySelectorAll(`#${containerId} ${pieceSel}`)];
     function init() {
-      if (!pieces().length || !$(containerId).offsetWidth) return;
+      if (!pieces().length) return;
       const list = [..._orderTiles($(containerId), pieceSel, cellSel)];
       Object.assign(st, { turn: 'x', claimed: Array(list.length).fill(null), active: true, grid: _computeGrid(list), reading: false });
       list.forEach((p, i) => {
