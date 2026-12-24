@@ -577,7 +577,11 @@ let activeVerb = '';
 
 /* ── AUDIO & SPEECH ──────────────────────────────────────────── */
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+// care.js of the page around this one: calm mode and the effects switch
+function careOf() { try { return window.parent.JameaCare; } catch (e) { return null; } }
+if (careOf()) document.documentElement.classList.toggle('care-calm', careOf().get().calm);
 function playTone(freq, type='sine', dur=0.2, vol=0.1) {
+  if (careOf() && careOf().quiet()) return;
   try {
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
@@ -629,6 +633,7 @@ function addStars(n) {
   playTone(800,'triangle',0.1,0.1); setTimeout(()=>playTone(1200,'triangle',0.2,0.1),100);
 }
 function fireConfetti() {
+  if (careOf() && careOf().get().calm) return;
   const colors = ['#F59E0B','#ee5337','#f1c40f','#3498db','#22c55e','#9b59b6'];
   for (let i=0; i<80; i++) {
     const el = document.createElement('div'); el.className = 'confetti-piece';

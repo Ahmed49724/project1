@@ -168,7 +168,7 @@
   const GAMES = {
     'x-bag':    { icon: '🎒', ar: 'حقيبة الكلمات', en: 'Sound bag', ok: L => hasBagItems(L), play: wordBag },
     'x-spot':   { icon: '🎯', ar: 'اكتشف الكلمة', en: 'Spot it', ok: L => L.words.length > 1 && L.others.length > 1, play: spot },
-    'x-hunt':   { icon: '⏱️', ar: 'صيد في 30 ثانية', en: '30-second hunt', ok: L => L.words.length > 3 && L.others.length > 3, play: hunt },
+    'x-hunt':   { icon: '⏱️', ar: 'صيد الكلمات', en: 'Word hunt', ok: L => L.words.length > 3 && L.others.length > 3, play: hunt },
     'x-count':  { icon: '🔢', ar: 'كم مرة؟', en: 'How many?', ok: L => !!L.counts && L.words.some(w => L.counts(w) > 1) && L.others.length > 0, play: count },
     'x-sort':   { icon: '🧩', ar: 'رتّب الحروف', en: 'Letter order', ok: L => sortable(L).length > 0, play: sort }
   };
@@ -229,12 +229,14 @@
   }
 
   function hunt(name) {
-    const el = body(name), SECS = 30;
-    el.innerHTML = `<p class="xg-ask">${T('اصطد كل كلمة فيها', 'Catch every word with')} ${mark()}</p><div class="xg-end"><button type="button" class="xg-go">${T('ابدأ', 'Start')}</button></div>`;
-    el.querySelector('.xg-go').onclick = () => {
+    const el = body(name), SECS = 30, GOAL = 10;      // without the clock the round ends at the goal
+    el.innerHTML = `<p class="xg-ask">${T('اصطد كل كلمة فيها', 'Catch every word with')} ${mark()}</p><div class="xg-end"><button type="button" class="xg-go">${T('ابدأ على مهلك', 'Start, no clock')}</button><button type="button" class="xg-soft" data-clock>⏱️ ${T('تحدي 30 ثانية', '30-second challenge')}</button></div>`;
+    el.querySelector('.xg-go').onclick = () => begin(false);
+    el.querySelector('[data-clock]').onclick = () => begin(true);
+    const begin = timed => {
       let left = SECS, hits = 0;
       const deck = () => shuffle([...shuffle(lesson.words).slice(0, 4), ...shuffle(lesson.others).slice(0, 5)]);
-      el.innerHTML = `<div class="xg-hud"><span>⏱️ <b data-left>${left}</b></span><span>⭐ <b data-hits>0</b></span></div><p class="xg-ask">${T('اصطد كل كلمة فيها', 'Catch every word with')} ${mark()}</p><div class="xg-tiles is-nine"></div>`;
+      el.innerHTML = `<div class="xg-hud">${timed ? `<span>⏱️ <b data-left>${left}</b></span>` : ''}<span>⭐ <b data-hits>0</b>${timed ? '' : ' / ' + GOAL}</span></div><p class="xg-ask">${T('اصطد كل كلمة فيها', 'Catch every word with')} ${mark()}</p><div class="xg-tiles is-nine"></div>`;
       const grid = el.querySelector('.xg-tiles');
       const fill = () => { grid.innerHTML = deck().map(w => `<button type="button" class="xg-tile" data-right="${lesson.words.includes(w) ? 1 : 0}">${word(w)}</button>`).join(''); };
       fill();
@@ -244,16 +246,19 @@
         if (b.dataset.right !== '1') return miss(b);
         b.disabled = true; b.classList.add('is-right'); hits++; sound('playClickPro');
         el.querySelector('[data-hits]').textContent = hits;
+        if (!timed && hits >= GOAL) { left = 0; later(600, finish); return; }
         if (!grid.querySelector('[data-right="1"]:not(:disabled)')) later(350, fill);
       };
+      const finish = () => end(name, T(`اصطدت ${hits} كلمة`, `You caught ${hits} words`));
       clearInterval(timer);
+      if (!timed) return;
       const mine = run;
       timer = setInterval(() => {
         if (mine !== run || !el.isConnected) return clearInterval(timer);
         if (!el.offsetParent) return;                          // the child is on another station: the clock waits
         const n = el.querySelector('[data-left]');
         left--; if (n) n.textContent = left;
-        if (left <= 0) { clearInterval(timer); end(name, T(`اصطدت ${hits} كلمة`, `You caught ${hits} words`)); }
+        if (left <= 0) { clearInterval(timer); finish(); }
       }, 1000);
     };
   }

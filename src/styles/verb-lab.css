@@ -2589,6 +2589,7 @@ body.embedded-in-jamea #home-screen {
 
 /* Inside Jamea the main site already has a break button in this corner */
 body.embedded-in-jamea #break-fab { display: none !important; }
+.care-calm *, .care-calm *::before, .care-calm *::after { animation-iteration-count: 1 !important; }
 @media (max-width: 640px) {
   .missing-opts-num { display: grid !important; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .m-opt-btn { width: 100% !important; min-height: 44px; }

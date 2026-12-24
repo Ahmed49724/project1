@@ -80,6 +80,7 @@ const dictionary = {
   nav_stars: { en: 'Stars earned', ar: 'النجوم المكتسبة' },
   nav_student: { en: 'Student name', ar: 'اسم الطالب' },
   nav_controls: { en: 'Controls', ar: 'أدوات التحكم' },
+  calm_mode: { en: 'Calm mode', ar: 'وضع هادئ' },
   focus_mode: { en: 'Focus Mode', ar: 'وضع التركيز' },
   focus_mode_hint: { en: 'Focus Mode — one activity, full screen', ar: 'وضع التركيز — نشاط واحد بملء الشاشة' },
 

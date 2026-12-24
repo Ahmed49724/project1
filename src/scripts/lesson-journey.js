@@ -71,7 +71,7 @@
   function notoIcon(emoji, size = 48) {
     const clean = String(emoji || '').replace(/\uFE0F/g, '').trim();
     const code = NOTO_ANIMATED[clean];
-    if (!code || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return emoji;
+    if (!code || window.JameaCare.get().calm || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return emoji;
     return `<img class="j-noto" src="https://fonts.gstatic.com/s/e/notoemoji/latest/${code}/512.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" onerror="this.replaceWith(document.createTextNode('${String(emoji).replace(/'/g, '')}'))">`;
   }
 
@@ -216,6 +216,7 @@
       const b = e.target.closest('[data-game]');
       if (!b) return;
       state[id].game = b.dataset.game;
+      if (b.dataset.game) worked({ kind: 'game', id: b.dataset.game });
       apply(id); render(id);
       if (b.dataset.game) window.scrollTo({ top: shelf.getBoundingClientRect().top + window.scrollY - 92 - layoutOf(id).querySelector('.lj-bar').offsetHeight, behavior: 'instant' });
       else window.scrollTo({ top: 0, behavior: 'instant' });
@@ -235,7 +236,7 @@
       const on = !showAll && i === st.at, done = st.visited.has(i) && !on;
       return `<button type="button" class="lj-step${on ? ' is-on' : ''}${done ? ' is-done' : ''}" data-lj="${i}"${on ? ' aria-current="step"' : ''}>
         <span class="lj-dot" aria-hidden="true">${done ? '✓' : notoIcon(s.icon, 26)}</span><span class="lj-name">${T(s.ar, s.en)}</span></button>`;
-    }).join('') + `</div><button type="button" class="lj-all" aria-pressed="${showAll}">${showAll ? T('محطة محطة', 'One by one') : T('اعرض الكل', 'Show all')}</button>`;
+    }).join('') + `</div><button type="button" class="lj-all" aria-pressed="${showAll}">${showAll ? T('محطة محطة', 'One by one') : T('اعرض الكل', 'Show all')}</button>${window.JameaCare.toolsButton()}`;
 
     const tip = layout.querySelector(':scope > .lj-tip');
     tip.hidden = showAll;
@@ -261,7 +262,7 @@
     layout.append(...(finale ? [finale, foot] : [foot]));
     const next = list[st.at + 1], prev = st.at > 0;
     foot.hidden = showAll;
-    foot.innerHTML = (prev ? `<button type="button" class="lj-prev" data-lj="${st.at - 1}">${T('السابق', 'Back')}</button>` : '') +
+    foot.innerHTML = window.JameaCare.moveButton() + (prev ? `<button type="button" class="lj-prev" data-lj="${st.at - 1}">${T('السابق', 'Back')}</button>` : '') +
       (next ? `<button type="button" class="lj-next" data-lj="${st.at + 1}"><small>${T('المحطة التالية', 'Next station')}</small><span>${next.icon} ${T(next.ar, next.en)}</span></button>` : '');
   }
 
@@ -348,13 +349,19 @@
   }
   setInterval(restCar, 1000);
 
+  const STATION_WEIGHT = 0.5;       // two stations are as much work as one short lesson
+  // mission.js ticks its steps from this
+  function worked(detail) { document.dispatchEvent(new CustomEvent('jamea:worked', { detail })); }
+
   function go(id, at, scroll) {
     const st = state[id];
     if (!st) return;
     if (showAll) { showAll = false; remember(); }
     st.game = '';
+    if (at > st.at && !st.visited.has(st.at)) window.JameaCare.worked(STATION_WEIGHT);
     st.visited.add(st.at);
     st.at = Math.max(0, Math.min(LESSONS[id].stations.length - 1, at));
+    worked({ kind: 'station', screen: id, at: st.at });
     apply(id); render(id);
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }

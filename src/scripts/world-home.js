@@ -115,10 +115,20 @@
       var data = L.load(id).lessons;
       Object.keys(data).forEach(function (k) { if (data[k].at > (best ? best.at : 0)) best = { track: id, id: k, at: data[k].at, mastered: data[k].mastered }; });
     });
+    var half = L.paused();
+    if (half && half.at > (best ? best.at : 0)) return half;
     if (!best) return null;
     var same = !best.mastered && L.lessons(best.track).find(function (l) { return l.id === best.id; });
     best.lesson = same || L.nextLesson(best.track);
     return best.lesson ? best : null;
+  }
+  // Opens what was used last. False when nothing was.
+  function resume() {
+    var visit = lastVisit(), last = lastLesson();
+    if (visit && (!last || visit.at > last.at)) resumeVisit(visit);
+    else if (last) L.openLesson(last.track, last.lesson.id);
+    else return false;
+    return true;
   }
   // The one step to offer: whatever was used last, else nothing (the child chooses).
   function continueButton() {
@@ -156,21 +166,17 @@
       $('.dash-choose-grid').before(strip);
       strip.onclick = function (e) {
         var b = e.target.closest('button');
-        if (!b) return;
-        if (b.dataset.review) { L.openTrack(b.dataset.review); L.startReview(b.dataset.review); }
-        else if ('visit' in b.dataset) resumeVisit(lastVisit());
+        if (!b || b.dataset.mission) return;               // mission.js opens its own steps
+        if ('visit' in b.dataset) resumeVisit(lastVisit());
         else if (b.dataset.go) { var p = b.dataset.go.split('/'); L.openLesson(p[0], p[1]); }
         else L.openTrack('teacher');
       };
     }
     strip.dir = dir;
     var html = continueButton();
-    LEARN.forEach(function (id) {
-      var due = L.dueLessons(id).length;
-      if (due) html += '<button type="button" class="wh-soft" data-review="' + id + '">🔁 ' + t('راجع ' + L.tracks[id].ar, 'Review ' + L.tracks[id].en) + ' · ' + due + '</button>';
-    });
     drawEnglishLevels();
-    strip.innerHTML = html + '<button type="button" class="wh-teacher-btn">📋 ' + t('للمعلم والأهل', 'Teacher and family') + '</button>';
+    window.JameaCare.apply();
+    strip.innerHTML = window.JameaMission.html() + html + '<button type="button" class="wh-teacher-btn">📋 ' + t('للمعلم والأهل', 'Teacher and family') + '</button>';
   }
 
   /* ---------- the Arabic map: the guide and the stages ---------- */
@@ -293,6 +299,7 @@
       '<section class="wh-sec"><h2>' + t('حصة اليوم', 'Today’s session') + '</h2><ol class="wh-plan">' + mins.map(function (x) {
         return '<li><b>' + x[0] + ' ' + t('د', 'min') + '</b><span>' + x[1] + '</span>' + (x[2] ? '<button type="button" class="jw-soft" data-open="' + x[2] + (x[3] ? '/' + x[3] : '') + '">' + t('افتح', 'Open') + '</button>' : '') + '</li>';
       }).join('') + '</ol></section>' +
+      window.JameaCare.panel() +
       '<section class="wh-sec"><h2>' + t('أين وصل؟', 'How far so far?') + '</h2><div class="wh-over">' + overview().map(function (r) { return '<div><b>' + r[0] + '</b>' + bar(r[1], r[2]) + '</div>'; }).join('') + '</div></section>' +
       '<section class="wh-sec"><h2>' + t('يحتاج إلى إعادة', 'Needs another go') + '</h2>' + (help.length ? '<div class="wh-help">' + help.map(function (x) {
         return '<button type="button" class="jw-lesson" data-open="' + x.track + '/' + x.lesson.id + '"><span class="jw-lesson-n"><bdi dir="ltr">' + Math.round(x.p.last * 100) + '%</bdi></span><span>' + t(x.lesson.ar, x.lesson.en) + '<small>' + t(L.tracks[x.track].ar, L.tracks[x.track].en) + '</small></span></button>';
@@ -306,7 +313,8 @@
       if (host.dataset.track !== 'teacher') return;
       var b = e.target.closest('button');
       if (!b) return;
-      if (b.dataset.open) { var p = b.dataset.open.split('/'); if (p[1]) L.openLesson(p[0], p[1]); else { L.openTrack(p[0]); L.startReview(p[0]); } }
+      if (window.JameaCare.choose(b)) { var y = window.scrollY; drawTeacher(host); window.scrollTo(0, y); }
+      else if (b.dataset.open) { var p = b.dataset.open.split('/'); if (p[1]) L.openLesson(p[0], p[1]); else { L.openTrack(p[0]); L.startReview(p[0]); } }
       else if ('voicePage' in b.dataset) L.openTrack('voice');
       else if ('save' in b.dataset) exportPlatformBackup();
       else if ('load' in b.dataset) triggerPlatformImport();
@@ -339,5 +347,5 @@
       reg.active.postMessage({ keep: [window.location.origin + '/'].concat(used) });
     }).catch(function (e) { console.warn('Offline copy not available:', e); });
   });
-  window.JameaHome = { draw: drawHome, plan: plan, report: report };
+  window.JameaHome = { draw: drawHome, plan: plan, report: report, resume: resume };
 })();

@@ -20,8 +20,10 @@
          onShow() → runs when the question appears (the English levels say the word).
 
    The rules every track shares:
-   • a miss costs nothing: a hint, a second try, then the explanation,
-     and a similar question comes back before the lesson ends;
+   • a miss costs nothing: a hint and a breath to read it, a second try, then the
+     explanation, and a similar question comes back before the lesson ends (two at most,
+     so the end stays near);
+   • a lesson left in the middle goes on from the same question (jamea_paused_<code>);
    • a lesson is mastered at 80% right on the first try (or one slip in a short lesson);
    • mastered lessons return for review after 1, 3, 7, 14 and 30 days;
    • nothing is locked: the path suggests, the teacher decides.
@@ -35,6 +37,11 @@
   var REVIEW_DAYS = [1, 3, 7, 14, 30];
   var DIGITS_KEY = 'jamea_learn_digits';
   var MASTERY = 0.8;
+  var MAX_REPEATS = 2;             // questions added after misses
+  var SHORT_LESSON = 4;            // questions, when the teacher chose short lessons
+  var PASS_STARS = 5;              // on top of one star for each question
+  var PAUSED_DAYS = 3;
+  var care = window.JameaCare;
 
   var tracks = {};
   var view = null;                 // { track, lesson, step } — what the screen shows
@@ -157,6 +164,7 @@
     var tr = tracks[id];
     if (!tr) return;
     leave();
+    setFocus(false);
     view = { track: id };
     route('#' + id);
     show();
@@ -267,6 +275,47 @@
   /* ---------- lesson page ---------- */
   var session = null;             // the running practice: { list, i, right, ... }
 
+  /* ---------- a lesson left in the middle ---------- */
+  function pausedKey() { return 'jamea_paused_' + (window.studentCode || 'guest'); }
+  function pausedAll() {
+    var all = {}, out = {};
+    try { all = JSON.parse(localStorage.getItem(pausedKey())) || {}; } catch (e) {}
+    Object.keys(all).forEach(function (k) { if (Date.now() - all[k].at < PAUSED_DAYS * DAY) out[k] = all[k]; });
+    return out;
+  }
+  function keepPlace(trackId, lessonId, value) {
+    var all = pausedAll();
+    if (value) all[trackId + '/' + lessonId] = value; else delete all[trackId + '/' + lessonId];
+    try { localStorage.setItem(pausedKey(), JSON.stringify(all)); } catch (e) {}
+  }
+  function rememberPlace() {
+    if (!session || session.review || !session.i) return;
+    keepPlace(view.track, session.lesson.id, { at: Date.now(), i: session.i, right: session.right, planned: session.planned, stars: session.stars, levels: session.list.map(function (s) { return s.level; }) });
+  }
+  // The latest lesson left in the middle: { track, lesson, at } or null.
+  function paused() {
+    var all = pausedAll(), k = Object.keys(all).sort(function (a, b) { return all[b].at - all[a].at; })[0];
+    if (!k) return null;
+    var cut = k.indexOf('/'), track = k.slice(0, cut), lesson = tracks[track] && findLesson(track, k.slice(cut + 1));
+    return lesson ? { track: track, lesson: lesson, at: all[k].at } : null;
+  }
+  function drawResume(lesson, place) {
+    lessonFrame(t(lesson.ar, lesson.en), lesson, '<div class="jw-end"><h2>' + t('نكمل من حيث توقفت؟', 'Go on from where you stopped?') + '</h2>' +
+      '<p>' + digits(t('وصلت إلى السؤال ' + (place.i + 1) + ' من ' + place.levels.length, 'You reached question ' + (place.i + 1) + ' of ' + place.levels.length)) + '</p>' +
+      '<div class="jw-foot"><button type="button" class="jw-go" data-resume>' + t('نكمل', 'Go on') + '</button><button type="button" class="jw-soft" data-restart>' + t('من الأول', 'From the start') + '</button></div></div>');
+  }
+  function resumePlace() {
+    var lesson = findLesson(view.track, view.lesson), place = pausedAll()[view.track + '/' + view.lesson];
+    if (!place) { startLesson(lesson); return; }
+    session = { lesson: lesson, review: null, list: place.levels.map(function (level) { return { lesson: lesson, level: level }; }), i: place.i, right: place.right, planned: place.planned, stars: place.stars || [], seen: {} };
+    drawExercise();
+  }
+
+  function startLesson(lesson) {
+    if (lesson.custom) drawCustom(lesson);
+    else if (lesson.see && lesson.see.length) drawSee(lesson);
+    else startPractice(lesson);
+  }
   function openLesson(trackId, lessonId) {
     var tr = tracks[trackId], lesson = tr && findLesson(trackId, lessonId);
     if (!lesson) { if (tr) openTrack(trackId); return; }
@@ -274,9 +323,8 @@
     view = { track: trackId, lesson: lessonId, step: 0 };
     route('#' + trackId + '/' + lessonId);
     show();
-    if (lesson.custom) drawCustom(lesson);
-    else if (lesson.see && lesson.see.length) drawSee(lesson);
-    else startPractice(lesson);
+    var place = pausedAll()[trackId + '/' + lessonId];
+    if (place && lesson.make) drawResume(lesson, place); else startLesson(lesson);
   }
 
   function clean() { if (view && view.cleanup) { try { view.cleanup(); } catch (e) {} view.cleanup = null; } }
@@ -287,7 +335,8 @@
     view.keys = null;
     var host = root();
     host.dataset.track = view.track;
-    host.innerHTML = '<div class="jw-top"><button type="button" class="jw-back" data-track-home>' + t('كل الدروس', 'All lessons') + '</button><h1>' + title + '</h1></div>' +
+    host.innerHTML = '<div class="jw-top"><button type="button" class="jw-back" data-track-home>' + t('كل الدروس', 'All lessons') + '</button><h1>' + title + '</h1>' + care.toolsButton() +
+        '<button type="button" class="jw-unfocus" data-unfocus aria-label="' + t('إنهاء وضع التركيز', 'Exit Focus Mode') + '">✕</button></div>' +
       (tipOf && t(tipOf.tipAr, tipOf.tipEn) ? '<details class="jw-tip"><summary>' + t('ركن المعلم: كيف تقدّم هذا الدرس', 'Teacher: how to present this') + '</summary><p></p></details>' : '') +
       '<section class="jw-card" id="learn-card">' + body + '</section>';
     var tip = host.querySelector('.jw-tip p');
@@ -315,16 +364,17 @@
     var card = lessonFrame(t(lesson.ar, lesson.en), lesson,
       '<div class="jw-phase">' + t('شاهد', 'Watch') + '<span class="jw-pips">' + steps.map(function (_, j) { return '<i' + (j <= i ? ' class="is-on"' : '') + '></i>'; }).join('') + '</span></div>' +
       '<div class="jw-stage" id="learn-stage">' + digits(typeof s.html === 'function' ? s.html() : s.html || '') + '</div>' +
-      '<p class="jw-say">' + digits(prose(t(s.ar, s.en))) + '</p>' +
-      '<div class="jw-foot">' + (i ? '<button type="button" class="jw-soft" data-see="' + (i - 1) + '">' + t('السابق', 'Back') + '</button>' : '') +
+      '<p class="jw-say">' + digits(prose(t(s.ar, s.en))) + hearButton(t(s.ar, s.en)) + '</p>' +
+      '<div class="jw-foot is-stuck">' + (i ? '<button type="button" class="jw-soft" data-see="' + (i - 1) + '">' + t('السابق', 'Back') + '</button>' : '') +
         '<button type="button" class="jw-go" ' + (i < steps.length - 1 ? 'data-see="' + (i + 1) + '">' + t('التالي', 'Next') : 'data-practice>' + t('جرّب بنفسك', 'Your turn')) + '</button></div>');
     if (s.mount) s.mount(card.querySelector('#learn-stage'), { onLeave: function (fn) { view.cleanup = fn; } });
   }
 
   function startPractice(lesson, review) {
     var count = lesson.count || 6, list = [];
+    if (care.get().short && !review) count = Math.min(count, SHORT_LESSON);
     for (var i = 0; i < count; i++) list.push({ lesson: review ? review[i % review.length] : lesson, level: i / count });
-    session = { lesson: lesson, review: review || null, list: list, i: 0, right: 0, planned: count, seen: {} };
+    session = { lesson: lesson, review: review || null, list: list, i: 0, right: 0, planned: count, stars: [], seen: {} };
     drawExercise();
   }
 
@@ -345,8 +395,8 @@
     var lesson = session.lesson;
     var card = lessonFrame(t(lesson.ar, lesson.en), null,
       '<div class="jw-phase">' + t(session.review ? 'راجع' : 'جرّب', session.review ? 'Review' : 'Try') +
-        '<span class="jw-pips">' + session.list.map(function (_, j) { return '<i class="' + (j < mine.i ? 'is-on' : j === mine.i ? 'is-now' : '') + '"></i>'; }).join('') + '</span></div>' +
-      '<h2 class="jw-ask">' + digits(prose(ex.ask)) + '</h2>' +
+        '<span class="jw-pips">' + session.list.map(function (_, j) { return mine.stars[j] ? '<i class="is-star">⭐</i>' : '<i class="' + (j < mine.i ? 'is-on' : j === mine.i ? 'is-now' : '') + (j >= mine.planned ? ' is-extra' : '') + '"></i>'; }).join('') + '</span></div>' +
+      '<h2 class="jw-ask">' + digits(prose(ex.ask)) + hearButton(ex.ask) + '</h2>' +
       (ex.show ? '<div class="jw-stage">' + digits(ex.show) + '</div>' : '') +
       '<div class="jw-answer" id="learn-answer"></div>' +
       '<div class="jw-msg" id="learn-msg" role="status" aria-live="polite"></div>');
@@ -355,8 +405,14 @@
     function done() {
       if (over || session !== mine) return;
       over = true;
+      box.inert = false;
       tone('ok');
       if (!misses && slot.level !== 'again') mine.right++;
+      care.answered(!misses);
+      mine.stars[mine.i] = 1;                    // one small star, at once
+      var pip = card.querySelectorAll('.jw-pips i')[mine.i];
+      if (pip) { pip.className = 'is-star'; pip.textContent = '⭐'; }
+      if (typeof addStars === 'function') addStars(1, true);
       msg.className = 'jw-msg is-ok';
       msg.innerHTML = '<p>' + digits((misses ? t('أحسنت، وصلت إليها.', 'Good, you got there.') : t('صحيح!', 'Right!')) + (ex.explain ? ' ' + prose(ex.explain) : '')) + '</p>' + nextBtn();
       focusNext();
@@ -367,16 +423,27 @@
       tone('no');
       if (misses === 1) {
         // One more question of the same kind, later in this sitting.
-        if (slot.level !== 'again') mine.list.push({ lesson: slot.lesson, level: 'again' });
+        if (slot.level !== 'again' && mine.list.length < mine.planned + MAX_REPEATS) mine.list.push({ lesson: slot.lesson, level: 'again' });
         msg.className = 'jw-msg is-hint';
         msg.innerHTML = '<p>' + digits(ex.hint && prose(ex.hint) || t('انظر مرة ثانية على مهلك.', 'Look again, take your time.')) + '</p>' + (ex.help ? '<div class="jw-stage is-help">' + digits(ex.help) + '</div>' : '');
+        breathe();
         return;
       }
       over = true;
+      care.answered(false);
       msg.className = 'jw-msg is-hint';
       msg.innerHTML = '<p>' + digits((ex.type === 'mount' || ex.type === 'order' ? '' : t('الإجابة: ', 'The answer: ') + '<b>' + (ex.answerText || (ex.type === 'input' ? m(ex.answer) : ex.answer)) + '</b>. ') + prose(ex.explain || '')) + '</p>' + nextBtn();
       if (ex.type === 'choose') box.querySelectorAll('.jw-opt').forEach(function (b) { if (b._value === ex.answer) b.classList.add('is-right'); b.disabled = true; });
-      focusNext();
+      var go = msg.querySelector('[data-next]');  // time to read the answer
+      go.disabled = true;
+      setTimeout(function () { go.disabled = false; if (go.isConnected) focusNext(); }, window.JameaLearn.breath);
+      msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    // The answers wait a moment, so the hint is read before the next guess.
+    function breathe() {
+      box.inert = true; box.classList.add('is-wait');
+      msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      setTimeout(function () { box.inert = false; box.classList.remove('is-wait'); }, window.JameaLearn.breath);
     }
     function nextBtn() { return '<button type="button" class="jw-go" data-next>' + t('التالي', 'Next') + '</button>'; }
     function focusNext() {
@@ -397,6 +464,7 @@
       b.type = 'button'; b.className = 'jw-opt'; b._value = value;
       b.innerHTML = digits(ex.label ? ex.label(value) : value);
       b.onclick = function () {
+        if (host.inert) return;
         if (value === ex.answer) { b.classList.add('is-right'); host.querySelectorAll('.jw-opt').forEach(function (x) { x.disabled = true; }); done(); }
         else { b.classList.add('is-wrong'); b.disabled = true; wrong(); }
       };
@@ -412,7 +480,7 @@
       '</div><button type="button" class="jw-go" data-k="ok">' + t('تأكيد', 'Check') + '</button></div>';
     var out = host.querySelector('.jw-screen'), closed = false;
     function press(k) {
-      if (closed) return;
+      if (closed || host.inert) return;
       if (k === 'ok') {
         if (!/\d/.test(text)) return;
         if (Math.abs(parseFloat(text.replace('−', '-')) - ex.answer) < 1e-9) { closed = true; out.classList.add('is-right'); done(); }
@@ -450,7 +518,7 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'jw-piece'; b.innerHTML = digits(ex.items[i]);
       b.onclick = function () {
-        if (b.disabled) return;
+        if (b.disabled || host.inert) return;
         if (ex.items[i] === ex.items[at]) {
           b.disabled = true; b.classList.add('is-used'); at++; missesHere = 0; tone('tap');
           var s = document.createElement('span'); s.innerHTML = b.innerHTML; line.appendChild(s); line.append(' ');
@@ -473,7 +541,7 @@
   function next() {
     if (!session) return;
     session.i++;
-    if (session.i < session.list.length) drawExercise();
+    if (session.i < session.list.length) { rememberPlace(); drawExercise(); }
     else finish(session.lesson, sitting());
   }
 
@@ -489,21 +557,77 @@
     if (review) review.forEach(function (l) { record(trackId, l.id, score); });
     else record(trackId, lesson.id, score);
     var passed = score >= MASTERY;
-    var stars = passed ? 10 : 4;
-    try { if (typeof addStars === 'function') addStars(stars); } catch (e) {}
+    if (!review) keepPlace(trackId, lesson.id, null);
+    if (passed && typeof addStars === 'function') {
+      addStars(PASS_STARS, true);
+      showToast(t('أتقنت الدرس! +', 'Lesson mastered! +') + PASS_STARS + ' ⭐');
+    }
     if (passed) try { fireConfetti(); } catch (e) {}
+    care.worked(1);
+    var kind = review ? 'review' : 'lesson';
+    document.dispatchEvent(new CustomEvent('jamea:worked', { detail: { kind: kind, track: trackId, id: lesson.id } }));
+    var mission = window.JameaMission && window.JameaMission.after(kind, trackId, lesson.id);
     var list = allLessons(trackId), after = !review && list[list.indexOf(lesson) + 1];
     lessonFrame(t(lesson.ar, lesson.en), null,
       '<div class="jw-end"><div class="jw-end-icon" aria-hidden="true">' + iconHtml(passed ? '🌟' : '🌱', 84) + '</div><h2>' +
-        (passed ? t('أتقنت الدرس', 'Lesson mastered') : t('خطوة جيدة، ونعيدها معًا', 'A good step. Let’s do it again')) + '</h2><p>' +
+        (passed ? t('أتقنت الدرس', 'Lesson mastered') : t('أكملت الدرس إلى آخره', 'You worked to the very end')) + '</h2><p>' +
         digits(passed ? t('سنراجعه معك قريبًا حتى يثبت.', 'It will come back for a short review so it stays.')
-          : t('أعد المشاهدة على المادة، ثم جرّب مرة ثانية.', 'Watch the material again, then have another try.')) + '</p>' +
+          : t('أعجبني أنك جرّبت ولم تتوقف. نشاهده مرة ثانية، ثم نجرّب.', 'I like how you kept trying. Let’s watch it again, then have another go.')) + '</p>' +
         // A review mixes several lessons, so it has no single «I can» to name.
         (passed && !review ? '<div class="jw-ican">⭐ ' + t('أنا أستطيع الآن: ', 'I can now: ') + '<b>' + digits(t(lesson.ar, lesson.en)) + '</b></div>' : '') +
-        '<div class="jw-foot">' +
-        (passed && after ? '<button type="button" class="jw-go" data-lesson="' + after.id + '"><small>' + t('الدرس التالي', 'Next lesson') + '</small><span>' + t(after.ar, after.en) + '</span></button>' : '') +
+        '<div class="jw-foot">' + care.moveButton() +
+        (passed && mission ? '<button type="button" class="jw-go" data-mission="' + mission.i + '"><small>' + t('مهمتي التالية', 'My next step') + '</small><span>' + mission.label + '</span></button>'
+          : passed && after ? '<button type="button" class="jw-go" data-lesson="' + after.id + '"><small>' + t('الدرس التالي', 'Next lesson') + '</small><span>' + t(after.ar, after.en) + '</span></button>' : '') +
         (passed ? '' : '<button type="button" class="jw-go" data-lesson="' + (review ? review[0].id : lesson.id) + '">' + t('أعد الدرس', 'Again') + '</button>') +
         '<button type="button" class="jw-soft" data-track-home>' + t('كل الدروس', 'All lessons') + '</button></div></div>');
+  }
+
+  /* ---------- the question, heard ---------- */
+  // Arabic is heard only in the teacher's voice, recorded here once per sentence («🎙️», teacher tools).
+  // In the English interface the sentence is read by the same voice as the English words.
+  function askKey(text) {
+    var plain = String(text).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), h = 5381;
+    for (var i = 0; i < plain.length; i++) h = (h * 33 ^ plain.charCodeAt(i)) >>> 0;
+    return { key: 'ask:' + h.toString(36), plain: plain };
+  }
+  function hearButton(text) {
+    var a = askKey(text), voice = window.JameaVoice, has = voice && voice.has(a.key), plain = esc(a.plain);
+    return (has || lang() === 'en' ? '<button type="button" class="jw-hear" data-hear="' + plain + '" aria-label="' + t('اسمع', 'Listen') + '">🔊</button>' : '') +
+      (voice ? '<button type="button" class="jw-recask" data-recask="' + plain + '" aria-label="' + t('سجّل هذه الجملة بصوتك', 'Record this sentence') + '" title="' + t('سجّل هذه الجملة بصوتك', 'Record this sentence') + '">🎙️</button>' : '');
+  }
+  function hear(text) {
+    var a = askKey(text);
+    if (window.JameaVoice.has(a.key)) window.JameaVoice.play(a.key);
+    else if (lang() === 'en') window.speakEn(text);
+  }
+  function recordAsk(button) {
+    var V = window.JameaVoice, text = button.dataset.recask, a = askKey(text);
+    if (V.recording()) { V.stop(); return; }
+    document.addEventListener('jamea:voice', function done(e) {
+      if (!e.detail || !(e.detail.saved || e.detail.kind === 'warn')) return;
+      document.removeEventListener('jamea:voice', done);
+      if (e.detail.kind === 'warn') showToast(e.detail.text, 3500);
+      if (!button.isConnected) return;
+      button.classList.remove('is-recording'); button.textContent = '🎙️';
+      if (e.detail.saved !== a.key) return;
+      var old = button.parentNode.querySelector('.jw-hear');
+      if (old) old.remove();
+      button.insertAdjacentHTML('beforebegin', hearButton(text).split('</button>')[0] + '</button>');
+      hear(text);
+    });
+    button.classList.add('is-recording'); button.textContent = '■';
+    V.record(a.key, a.plain, 12000);
+  }
+
+  /* ---------- focus mode: the lesson alone on the screen (game-focus.js calls it) ---------- */
+  function focused() { return document.documentElement.classList.contains('jw-focus'); }
+  function setFocus(on) { document.documentElement.classList.toggle('jw-focus', on); }
+  // False when there is no lesson here to focus on.
+  function startFocus() {
+    if (!view || screen().style.display === 'none' || !tracks[view.track].units.length) return false;
+    if (!document.getElementById('learn-card')) openLesson(view.track, (nextLesson(view.track) || allLessons(view.track)[0]).id);
+    setFocus(true);
+    return true;
   }
 
   function startReview(trackId) {
@@ -525,7 +649,12 @@
     var b = e.target.closest('#' + SCREEN + ' button');
     if (!b || !view) return;
     var d = b.dataset;
-    if (d.lesson) openLesson(view.track, d.lesson);
+    if ('unfocus' in d) window.JameaGameFocus.exit();
+    else if ('hear' in d) hear(d.hear);
+    else if ('recask' in d) recordAsk(b);
+    else if ('resume' in d) resumePlace();
+    else if ('restart' in d) { keepPlace(view.track, view.lesson, null); startLesson(findLesson(view.track, view.lesson)); }
+    else if (d.lesson) openLesson(view.track, d.lesson);
     else if ('stage' in d) openStage(+d.stage);
     else if ('trackHome' in d) openTrack(view.track);
     else if ('review' in d) startReview(view.track);
@@ -536,7 +665,7 @@
   }
   function onHash() {
     var parts = decodeURIComponent(window.location.hash.slice(1)).split('/');
-    if (!tracks[parts[0]]) { leave(); return; }
+    if (!tracks[parts[0]]) { leave(); setFocus(false); return; }
     if (!window.studentCode) return;
     var same = view && screen().style.display !== 'none' && view.track === parts[0] && (view.lesson || '') === (parts[1] || '');
     if (same) return;
@@ -562,6 +691,8 @@
     summary: summary, load: load, record: record, dueLessons: dueLessons, nextLesson: nextLesson,
     tracks: tracks, lessons: allLessons,
     t: t, rnd: rnd, pick: pick, shuffle: shuffle, m: m, digits: digits, esc: esc, iconHtml: iconHtml, tone: tone,
+    paused: paused, startFocus: startFocus, setFocus: setFocus, focused: focused,
+    breath: 1500,                  // ms the answers wait after a miss
     guideHtml: guideHtml, worldImg: worldImg, stageNode: stageNode, glideTo: glideTo,
     _view: function () { return view; }, _session: function () { return session; }
   };

@@ -253,6 +253,12 @@
   }
 
   function exitActiveFocus() {
+    if (window.JameaLearn && window.JameaLearn.focused()) {
+      window.JameaLearn.setFocus(false);
+      exitBrowserFsSafe();
+      syncNavFocusButton();
+      return true;
+    }
     const activeSec = document.querySelector('.fs-section-active');
     if (!activeSec) return false;
     if (typeof window._exitFullscreen === 'function') {
@@ -294,6 +300,16 @@
     return 'أ';
   }
 
+  // Focus on the lesson that is open now. False when no lesson is open.
+  function focusHere() {
+    if (window.JameaLearn && window.JameaLearn.startFocus()) {
+      requestBrowserFsSafe();
+      syncNavFocusButton();
+      return true;
+    }
+    return startFocus();
+  }
+
   function toggleFromNav(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (e && e.stopPropagation) e.stopPropagation();
@@ -302,10 +318,21 @@
       exitActiveFocus();
       return;
     }
+    if (window.JameaLearn && window.JameaLearn.focused()) { exitActiveFocus(); return; }
 
-    if (startFocus()) return;
+    if (focusHere()) return;
 
-    // Clicked from Home Map or Dashboard: open current letter synchronously & enter Focus Mode!
+    // The Verb Lab has its own page inside a frame: it only gets the whole screen.
+    const lab = document.getElementById('verb-lab-screen');
+    if (lab && lab.offsetHeight) {
+      if (document.fullscreenElement) exitBrowserFsSafe(); else requestBrowserFsSafe();
+      return;
+    }
+
+    // From the home page: the lesson the child was in, whatever its subject.
+    if (window.JameaHome && window.JameaHome.resume()) { focusHere(); return; }
+
+    // Nothing opened before: the current letter.
     const targetLetter = pickCurrentStudentLetter();
     if (typeof window.openArabicJourney === 'function') {
       const dash = document.getElementById('dashboard-screen');
@@ -392,7 +419,7 @@
     const navBtn = document.getElementById('nav-focus-btn');
     if (navBtn) {
       const inLesson = !!visibleScreen();
-      const inFs = document.documentElement.classList.contains('has-fs-section');
+      const inFs = document.documentElement.classList.contains('has-fs-section') || document.documentElement.classList.contains('jw-focus');
       navBtn.classList.toggle('is-lesson-ready', inLesson && !inFs);
       navBtn.classList.toggle('is-focus-active', inFs);
       navBtn.setAttribute('aria-pressed', inFs ? 'true' : 'false');
@@ -415,6 +442,8 @@
     }
   }
 
+  function leaveLessonFocus() { if (window.JameaLearn && window.JameaLearn.focused()) exitActiveFocus(); }
+
   function install() {
     bindTriggers();
     syncNavFocusButton();
@@ -424,6 +453,8 @@
     }, 500);
     window.addEventListener('hashchange', () => setTimeout(syncNavFocusButton, 180));
     document.addEventListener('jamea:lang', onLanguageChange);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') leaveLessonFocus(); });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) leaveLessonFocus(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
@@ -436,6 +467,7 @@
     start: startFocus,
     exit: exitActiveFocus,
     toggleFromNav,
-    step: stepFocusActivity
+    step: stepFocusActivity,
+    currentLetter: pickCurrentStudentLetter
   };
 })();

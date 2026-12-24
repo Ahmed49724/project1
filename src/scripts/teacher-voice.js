@@ -233,7 +233,7 @@
   }
 
   /* ---------- recorder ---------- */
-  async function startRecording() {
+  async function startRecording(maxMs) {
     if (!target || rec) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
       setNote('الميكروفون مش متاح هنا (محتاج https أو localhost)', 'warn');
@@ -256,7 +256,7 @@
         .then(() => { setNote('✓ اتسجّل', 'ok'); if (mode) play(key); report({ saved: key }); })
         .catch(() => { setNote('ما قدرناش نحفظ التسجيل', 'warn'); report({ text: 'تعذّر حفظ التسجيل', kind: 'warn' }); });
     };
-    rec = { recorder, stream, timer: setTimeout(stopRecording, MAX_MS) };
+    rec = { recorder, stream, timer: setTimeout(stopRecording, maxMs || MAX_MS) };
     recorder.start();
     updatePanel();
     setNote('بسجّل… اقرا «' + target.label + '»', 'rec');
@@ -359,6 +359,6 @@
   window.JameaVoice = {
     has, play, keyFor, setMode, exportFile, importFile, _keys: keys,
     ready: loadKeys, count: () => keys.size, recording: () => !!rec, stop: stopRecording,
-    record: (key, label) => { target = { key: keyFor(key), label }; startRecording(); }
+    record: (key, label, maxMs) => { target = { key: keyFor(key), label }; startRecording(maxMs); }
   };
 })();

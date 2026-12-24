@@ -1192,7 +1192,7 @@ function escapeHtml(value) {
 
 function isBackupKey(key) {
   return ['jamea_auth_session_v1', 'jamea_child_profiles_v1', 'jamea_lang'].includes(key) ||
-    /^(jami3|jamea_en_progress|jamea_learn|verblab|sws|dq|sts|tc|sr|lc|ls)_/.test(key);
+    /^(jami3|jamea_en_progress|jamea_learn|jamea_care|verblab|sws|dq|sts|tc|sr|lc|ls)_/.test(key);
 }
 
 function getPlatformBackupData() {
@@ -1618,6 +1618,7 @@ window.unlockAppAudio = unlockAppAudio;
    @param {number} vol   - الحجم من 0 إلى 1 (الافتراضي: 0.1)
    ---------------------------------------------------------- */
 function playTone(freq, type = 'sine', dur = 0.2, vol = 0.1) {
+  if (window.JameaCare && window.JameaCare.quiet()) return;      // calm mode, or effects switched off (care.js)
   try {
     // استيقاظ السياق إذا كان معلقاً بسبب سياسة المتصفح
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1842,9 +1843,10 @@ function saveProgress() {
  * addStars — يضيف نجوماً للطالب مع صوت وإشعار
  * @param {number} n - عدد النجوم المضافة
  */
-function addStars(n) {
+function addStars(n, silent) {               // silent: the caller shows it in its own way
   playerProgress.stars += n;
   saveProgress();
+  if (silent) return;
   showToast(`+${n} ⭐ Great job! / أحسنت!`);
   try {
     playTone(800, 'triangle', 0.1, 0.1);
@@ -1931,6 +1933,7 @@ function showToast(msg, dur = 2500) {
  * تُستدعى عند الفوز أو إكمال نشاط
  */
 function fireConfetti() {
+  if (window.JameaCare && window.JameaCare.get().calm) return;
   const colors = ['#02724e', '#ee5337', '#f1c40f', '#3498db', '#9b59b6'];
   for (let i = 0; i < 70; i++) {
     const el = document.createElement('div');
@@ -1959,7 +1962,7 @@ function _themeIconClass(theme) {
 }
 
 function _themeLabel(theme) {
-  return theme === 'dark' ? 'الوضع الليلي' : 'الوضع الهادئ';
+  return theme === 'dark' ? 'الوضع الليلي' : 'الوضع الفاتح';
 }
 
 function _syncThemeControls(theme) {
@@ -6382,7 +6385,9 @@ window.footballMoveRod = footballMoveRod;
     const player = document.getElementById('football-single-player');
     if (wordEl) wordEl.textContent = word;
     if (playerWord) playerWord.textContent = 'اقرأ | Read';
-    if (timeEl) timeEl.textContent = `${_footballState.seconds}s`;
+    const timed = _footballState.seconds > 0;
+    if (timeEl) timeEl.textContent = timed ? `${_footballState.seconds}s` : 'على مهلك | No clock';
+    document.querySelector('#football-shot-card .football-timer').hidden = !timed;
     if (fill) fill.style.width = '100%';
     if (player) {
       player.classList.remove('done');
@@ -6399,8 +6404,12 @@ window.footballMoveRod = footballMoveRod;
     setTimeout(() => el.classList.remove('show'), 1000);
   }
 
+  // 0 seconds: no clock. The word waits for the child; «تحدي الوقت» brings the clock back.
   function _footballTimerMs() {
-    return Math.max(1, _footballState.seconds || 4) * 1000;
+    return Math.max(0, _footballState.seconds) * 1000;
+  }
+  function clockForLevels() {
+    return window.JameaCare.get().timed ? SINGLE_FOOTBALL_LEVELS.medium.seconds : 0;
   }
 
   function singleStartTimer() {
@@ -6437,7 +6446,7 @@ window.footballMoveRod = footballMoveRod;
 
     const prompt = document.getElementById('football-prompt');
     const feedback = document.getElementById('football-feedback');
-    if (prompt) prompt.innerHTML = `اقرأ الكلمة قبل انتهاء الوقت | Read the word before time ends`;
+    if (prompt) prompt.innerHTML = _footballState.seconds > 0 ? 'اقرأ الكلمة قبل انتهاء الوقت | Read the word before time ends' : 'اقرأ الكلمة على مهلك | Read the word, take your time';
     if (feedback) feedback.textContent = `محاولة ${_footballState.shotIndex} من ${_footballState.shotsTotal} | Attempt ${_footballState.shotIndex} of ${_footballState.shotsTotal}`;
     try {
       speakAr(_footballState.shotWord);
@@ -6458,7 +6467,7 @@ window.footballMoveRod = footballMoveRod;
       }, 500);
       return;
     }
-    singleStartTimer();
+    if (_footballState.seconds > 0) singleStartTimer();
   }
 
   function singleResolveShot(scored, reason) {
@@ -6517,7 +6526,7 @@ window.footballMoveRod = footballMoveRod;
         ? `فاز الطالب | Student wins ${_footballState.goals.student} - ${_footballState.goals.teacher}`
         : `انتهت الجولة | Round finished ${_footballState.goals.student} - ${_footballState.goals.teacher}`;
     }
-    if (feedback) feedback.textContent = won ? 'جولة قراءة ممتازة | Great reading round.' : 'نكررها بوقت أطول أو سرعة أقل | Try again with more time.';
+    if (feedback) feedback.textContent = won ? 'جولة قراءة ممتازة | Great reading round.' : 'نكررها على مهلنا | Try again with more time.';
     try {
       if (won) { fireConfetti(); addStars(7); playVictorySound(); }
       else addStars(2);
@@ -6528,7 +6537,7 @@ window.footballMoveRod = footballMoveRod;
     singleClearTimers();
     _footballState.key = key;
     _footballState.level = 'medium';
-    _footballState.seconds = SINGLE_FOOTBALL_LEVELS.medium.seconds;
+    _footballState.seconds = clockForLevels();
     _footballState.shotsTotal = SINGLE_FOOTBALL_LEVELS.medium.shots;
     _footballState.shotIndex = 0;
     _footballState.wordBank = getFootballReviewWords(key, 24);
@@ -6588,7 +6597,7 @@ window.footballMoveRod = footballMoveRod;
             <span>9</span><small>كلمات | Words</small>
           </button>
           <label class="football-custom-time">
-            <span>وقت مخصص | Custom</span>
+            <span>⏱️ تحدي الوقت | Timed</span>
             <input id="football-custom-time" type="number" min="1" max="20" step="0.5" value="4" inputmode="decimal">
             <button type="button" onclick="footballReviewStart('custom')">ابدأ | Start</button>
           </label>
@@ -6654,7 +6663,7 @@ window.footballMoveRod = footballMoveRod;
       : singleLevel(level || _footballState.level);
     _footballState.key = activeKey;
     _footballState.level = cfg.key;
-    _footballState.seconds = cfg.seconds;
+    _footballState.seconds = level === 'custom' ? cfg.seconds : clockForLevels();
     _footballState.shotsTotal = cfg.shots;
     _footballState.shotIndex = 0;
     _footballState.wordBank = getFootballReviewWords(activeKey, 24);
@@ -7257,7 +7266,8 @@ function _dqRenderHud() {
     progLab.textContent = 'ROUND';
     progEl.textContent  = `${_dqState.w2Idx + 1}/5`;
   } else if (w === 3) {
-    progLab.textContent = 'TIME';
+    progLab.textContent = window.JameaCare.get().timed ? 'TIME' : 'FOUND';
+    if (!window.JameaCare.get().timed) progEl.textContent = `${_dqState.w3FoundIds.size}/5`;
     // updated by RAF loop
   }
 }
@@ -7372,18 +7382,20 @@ function _dqRenderWave3() {
   _dqState.w3FoundIds = new Set();
   _dqState.w3MissedIds = new Set();
 
+  const timed = window.JameaCare.get().timed;
   stage.innerHTML = `
     <div class="dq-wave-banner">Wave 3 — اضغط الكلمات التي فيها سكون فقط!</div>
-    <div class="dq-w3-timer-bar"><div class="dq-w3-timer-fill" id="dq-w3-fill"></div></div>
+    ${timed ? '<div class="dq-w3-timer-bar"><div class="dq-w3-timer-fill" id="dq-w3-fill"></div></div>' : ''}
     <div class="dq-w3-grid" id="dq-w3-grid">
       ${_dqState.w3Words.map(w => `
         <button class="dq-w3-word" data-id="${w.id}" data-suk="${w.hasSukoon ? '1' : '0'}" onclick="dqClickW3(${w.id})">${w.word}</button>
       `).join('')}
     </div>
-    <div class="dq-w3-hint">⏱ ٢٠ ثانية — كل سكون = +1 نقطة | الكلمة الخطأ = -1</div>`;
+    <div class="dq-w3-hint">${timed ? '⏱ ٢٠ ثانية' : 'على مهلك: ابحث عن الكلمات الخمس'} — كل سكون = +1 نقطة | الكلمة الخطأ = -1</div>`;
 
-  _dqState.w3Deadline = Date.now() + DQ_W3_DURATION_MS;
   if (_dqState.w3Timer) clearTimeout(_dqState.w3Timer);
+  if (!timed) return;                                // ends when the five words are found
+  _dqState.w3Deadline = Date.now() + DQ_W3_DURATION_MS;
   _dqState.w3Timer = setTimeout(() => _dqEndWave3(true), DQ_W3_DURATION_MS);
   _dqW3Tick();
 }
@@ -9510,6 +9522,7 @@ function renderEngineCarRule(containerId, type) {
   if (typeof audioCtx === 'undefined' || !audioCtx) return;
 
   window.playToneEnhanced = function(freq, type = 'sine', dur = 0.2, vol = 0.1) {
+    if (window.JameaCare && window.JameaCare.quiet()) return;
     try {
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const now = audioCtx.currentTime;
@@ -11606,9 +11619,9 @@ function _patchAlefFinalPage(key) {
     if (document.getElementById('break-fab')) return;
     const fab = document.createElement('button');
     fab.id = 'break-fab';
-    // Lottie (default) + Pomodoro circular ring + icon + time (only one set is visible at a time)
+    // A still icon (default; it used to move all the time) + Pomodoro circular ring + icon + time (only one set is visible at a time)
     fab.innerHTML = `
-      <div class="break-fab-lottie" id="break-fab-lottie"></div>
+      <span class="break-fab-icon" aria-hidden="true">☕</span>
       <svg class="pomo-fab-ring" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="pomo-fab-ring-bg" cx="50" cy="50" r="46"></circle>
         <circle class="pomo-fab-ring-fg" cx="50" cy="50" r="46" id="pomo-fab-ring-fg"></circle>
@@ -11621,7 +11634,6 @@ function _patchAlefFinalPage(key) {
     fab.title = 'Take a break — خذ استراحة';
     fab.onclick = _onFabClick;
     document.body.appendChild(fab);
-    _startBreakFabRotation();
   }
 
   function _onFabClick() {
@@ -11630,55 +11642,6 @@ function _patchAlefFinalPage(key) {
     } else {
       _openBreakMenu();
     }
-  }
-
-  // Rotate Lottie animations on the break FAB
-  function _startBreakFabRotation() {
-    const lotties = window.__BREAK_LOTTIES__;
-    if (!lotties || typeof lottie === 'undefined') return;
-    const keys = Object.keys(lotties);
-    if (!keys.length) return;
-
-    const container = document.getElementById('break-fab-lottie');
-    if (!container) return;
-
-    let currentIdx = 0;
-    let currentAnim = null;
-
-    function playNext() {
-      const container = document.getElementById('break-fab-lottie');
-      if (!container) return;
-
-      // Destroy previous
-      if (currentAnim) {
-        try { currentAnim.destroy(); } catch (e) {}
-        currentAnim = null;
-      }
-      container.innerHTML = '';
-
-      const key = keys[currentIdx];
-      const animData = lotties[key];
-
-      try {
-        currentAnim = lottie.loadAnimation({
-          container: container,
-          renderer: 'svg',
-          loop: false,
-          autoplay: true,
-          animationData: JSON.parse(JSON.stringify(animData)),  // deep clone
-        });
-
-        currentAnim.addEventListener('complete', () => {
-          currentIdx = (currentIdx + 1) % keys.length;
-          setTimeout(playNext, 200);  // brief pause between animations
-        });
-      } catch (e) {
-        // If Lottie fails, fallback to pause icon
-        container.innerHTML = '<i class="fas fa-pause" style="color:white;font-size:1.4rem;"></i>';
-      }
-    }
-
-    playNext();
   }
 
   function _buildBreakModal() {
@@ -12714,9 +12677,11 @@ function _srNextWord() {
   const container = _srContainer();
   container.querySelectorAll('.sr-btn').forEach(b => b.disabled = false);
 
-  // Timer
+  // Timer. An interval of 0 is «على مهلي»: the word stays until the child answers.
   _srState.timerRemaining = _srState.intervalMs;
   const fill = _srResolve('sr-timer-fill');
+  if (fill) fill.parentElement.style.visibility = _srState.intervalMs ? '' : 'hidden';
+  if (!_srState.intervalMs) return;
   if (fill) {
     fill.style.transition = 'none';
     fill.style.width = '100%';

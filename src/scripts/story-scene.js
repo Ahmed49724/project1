@@ -67,6 +67,8 @@
     if (!now) return;
     document.documentElement.classList.toggle('story-calm', now.calm);
     document.documentElement.classList.toggle('story-login', !!now.login);
+    // a child at work (not the teacher's own pages): care.css clears the bar
+    document.documentElement.classList.toggle('care-work', now.calm && !now.login && !(shown('learn-screen') && now.scene === 'home'));
     if (now.scene !== scene) enter(now.scene);
   }
 
