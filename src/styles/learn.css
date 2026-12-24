@@ -187,7 +187,7 @@
 .jw-piece.is-tip { border-color: var(--gold-vivid); background: var(--gold-light); color: #3a2600; }
 .jw-piece.is-shake { animation: jw-shake .3s; }
 @keyframes jw-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.is-quran, .is-quran .jw-piece { font-family: 'Amiri Quran', var(--font-arabic-art), serif; font-weight: 400; font-size: 1.75rem; line-height: 2.2; }
+.is-quran, .is-quran .jw-piece { font-family: var(--font-quran); font-weight: 400; font-size: 1.75rem; line-height: 2.2; }
 
 /* expressions and fractions */
 .jm { font-variant-numeric: lining-nums; white-space: nowrap; unicode-bidi: isolate; }
@@ -241,9 +241,10 @@
 }
 
 /* Quran */
-.qz, .qz-page, .qz-basmala { font-family: 'Amiri Quran', var(--font-arabic-art), serif; font-weight: 400; direction: rtl; }
+:root { --font-quran: 'Amiri Quran', var(--font-arabic-art), serif; }
+.qz, .qz-page { font-family: var(--font-quran); font-weight: 400; direction: rtl; }
 .qz { font-size: 1.75rem; line-height: 2.3; }
-.qz-basmala { font-size: 1.6rem; width: 100%; }
+.jw-ask .qz { font-size: 1.3em; line-height: 1.9; }   /* the word inside «what does … mean?» */
 /* the mushaf page: a gold edge, a gap of paper, then a thin gold line */
 .qz-page {
   --page: #fffcf3; --page-edge: #c9a24a; --page-line: #e3cb8f;
@@ -254,34 +255,25 @@
   font-size: calc(clamp(1.5rem, 5vw, 2.05rem) * var(--qz-scale, 1)); line-height: 2.5; text-align: center;
 }
 [data-theme="dark"] .qz-page { --page: #13261d; --page-edge: #8a7136; --page-line: #4f4a2a; color: #f6f1e1; }
-.jw .qz-ayah { display: inline; padding: 4px 8px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; line-height: inherit; }
-.jw .qz-ayah:hover { background: rgba(201, 162, 74, .16); }
+.jw .qz-ayah { padding: 4px 8px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.jw .qz-ayah[data-qs] { cursor: pointer; }
+.jw .qz-ayah[data-qs]:not(.is-on):hover { background: rgba(201, 162, 74, .16); }
 .jw .qz-ayah.is-on, .jw .qz-hid.is-open { background: var(--page-mark); color: #3a2600; }
+.jw .qz-ayah.is-near { background: rgba(201, 162, 74, .24); }
 .jw .qz-ayah.is-on .qz-n { color: #6b4204; }
 .qz-n { font-size: .7em; color: var(--accent-deep); white-space: nowrap; }
-/* syllable colours: colour only, because any box around a segment would break the joined letters */
-.qz-seg { display: inline; padding: 0; margin: 0; border: 0; letter-spacing: 0; }
-.qz-seg-0 { color: #1b4f9c; } .qz-seg-1 { color: #0b6e4f; }
-[data-theme="dark"] .qz-seg-0 { color: #7cc0ff; } [data-theme="dark"] .qz-seg-1 { color: #5eead4; }
-/* the ayah being played has a pale gold ground in both themes, so it keeps the dark inks */
-[data-theme="dark"] .qz-ayah.is-on .qz-seg-0 { color: #1b4f9c; } [data-theme="dark"] .qz-ayah.is-on .qz-seg-1 { color: #0b6e4f; }
 /* which repetition is playing */
-.qz-reps { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; color: var(--text-muted); font-weight: 700; }
+.qz-reps { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-muted); font-weight: 700; }
 .qz-reps[hidden] { display: none; }
 .qz-reps span { display: inline-flex; gap: 6px; }
 .qz-reps i { width: 12px; height: 12px; border: 2px solid #c9a24a; border-radius: 50%; }
 .qz-reps i.is-on { background: #c9a24a; }
-.qz-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; width: 100%; }
-.qz-tools label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text-muted); font-weight: 700; }
-.qz-tools select, .qz-zoom button { min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--card-ring); border-radius: 12px; background: var(--surface); color: var(--text); }
-.qz-tools select { font: 700 1rem var(--font-ui); }
-.qz-tools input { width: 22px; height: 22px; accent-color: var(--accent); }
 .qz-zoom { display: inline-flex; gap: 6px; }
-.qz-zoom button { min-width: 48px; font-size: 1.05rem; font-weight: 800; }
+.qz-zoom button { min-width: 48px; min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--card-ring); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 1.05rem; font-weight: 800; }
 .qz-zoom button:hover:not(:disabled) { background: var(--accent-soft); }
 .qz-zoom button:disabled { opacity: .45; cursor: default; }
 .qz-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
-.jw .qz-hid { padding: 0 6px; margin: 0 2px; border: 0; border-radius: 10px; background: var(--accent-soft); color: inherit; font: inherit; line-height: 1.5; }
+.jw .qz-hid { min-width: 44px; padding: 0 6px; margin: 0 2px; border: 0; border-radius: 10px; background: var(--accent-soft); color: inherit; font: inherit; line-height: 1.9; vertical-align: baseline; }
 .qz-hid span { visibility: hidden; } .qz-hid.is-open span { visibility: visible; }
 .qz-gapword { display: inline-block; width: 3.2em; height: 1.3em; vertical-align: middle; border-bottom: 3px dashed var(--accent); }
 .qz-words { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 2vw, 28px); width: 100%; max-width: 1280px; }
@@ -339,7 +331,6 @@
 
   /* .qz sets its own size, so a verse in a question or an answer is scaled here too */
   .jw-stage > .qz { font-size: clamp(2rem, 3.4vw, 2.75rem); }
-  .jw-stage > .qz-basmala { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
   .jw-opt .qz { font-size: clamp(1.8rem, 2.6vw, 2.3rem); }
   .qz-page { font-size: calc(clamp(1.85rem, 3.4vw, 2.75rem) * var(--qz-scale, 1)); }
   .qz-words > div { gap: 14px; padding: clamp(20px, 2.6vw, 34px) clamp(18px, 2.2vw, 28px); border-radius: 22px; font-size: clamp(1.15rem, 1.5vw, 1.35rem); }

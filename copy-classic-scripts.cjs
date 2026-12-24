@@ -22,7 +22,7 @@ copyFiles(
 copyFiles(
   path.join(root, 'src', 'styles'),
   path.join(root, 'dist', 'src', 'styles'),
-  ['main.css', 'verb-lab.css', 'focus-mode.css', 'read-card.css', 'masterpiece.css', 'game-icons.css', 'english.css', 'world.css', 'montessori.css', 'learn.css', 'english-levels.css', 'story.css', 'care.css'],
+  ['main.css', 'verb-lab.css', 'focus-mode.css', 'read-card.css', 'masterpiece.css', 'game-icons.css', 'english.css', 'world.css', 'montessori.css', 'learn.css', 'quran-studio.css', 'english-levels.css', 'story.css', 'care.css'],
 );
 
 console.log('Copied classic browser assets to dist/src');

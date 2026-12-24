@@ -598,7 +598,7 @@
   function hear(text) {
     var a = askKey(text);
     if (window.JameaVoice.has(a.key)) window.JameaVoice.play(a.key);
-    else if (lang() === 'en') window.speakEn(text);
+    else if (lang() === 'en') window.speakEn(text.replace(/«?\s*[\u0600-\u06ff\u08a0-\u08ff][\u0600-\u06ff\u08a0-\u08ff\s]*»?/g, ' … '));   // a synthetic voice never reads Arabic
   }
   function recordAsk(button) {
     var V = window.JameaVoice, text = button.dataset.recask, a = askKey(text);
